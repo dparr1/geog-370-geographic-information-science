@@ -4,6 +4,10 @@
 \pagenumbering{arabic}
 ```
 
+::: {.content-visible when-format="html"}
+![](images/cover-web.jpg){.welcome-cover fig-alt="Cover of the textbook Geographic Information Science, built for GEOG 370, by David Parr. A dragon in a surveyor's outfit stands beside a tripod-mounted instrument above a map."}
+:::
+
 This book is an open educational resource textbook designed for my course, GEOG 370, Geographic Information Science, built from the course lectures.
 
 ::: {.content-visible when-format="html"}
