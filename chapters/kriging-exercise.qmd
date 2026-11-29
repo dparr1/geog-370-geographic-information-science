@@ -1,0 +1,251 @@
+# Lab exercise: Kriging Elevation and Mapping Its Uncertainty {.unnumbered}
+
+This lab goes with [Chapter 19, Kriging](kriging.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch19_Kriging_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch19_Kriging_ArcGIS_Pro.docx)
+- **Data from this site**: [check_points.csv](../exercises/data/check_points.csv) · [spot_heights.csv](../exercises/data/spot_heights.csv)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+Kriging is interpolation that learns from the data how quickly values change with distance, and then reports how uncertain each prediction is. In this exercise you will build an experimental semivariogram from the Chapter 18 spot heights by hand, fit a model to it, krige an elevation surface with its standard error, and test both against the same 40 check points. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 19 introduces the semivariogram, which turns Tobler's first law into a measurable curve: nugget, sill, and range. Kriging uses that curve to weight neighbors, and it is the only method in this course that tells you where its own map is least reliable.
+
+Geologists, soil scientists, epidemiologists, and climate scientists rely on kriging, and on its error maps, to decide where to sample next. Building a semivariogram yourself, pair by pair, makes the wizard's graph something you can read and question.
+
+**Knowledge you will use and build**
+
+- Semivariance as dissimilarity with distance (Chapter 19, Semivariance).
+- The semivariogram: nugget, sill, range, and models (The semivariogram).
+- Kriging weights, trends, and types of kriging (Kriging).
+- Cross-validation statistics and the kriging workflow (Judging the result).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet.
+- Includes a chart of your experimental semivariogram (Q2), and screenshots of the kriged surface and its standard error or variance (Q5).
+- Explains the "why" questions in one to three sentences, using terms from Chapter 19 (semivariance, lag, nugget, sill, range, model, kriging variance, cross-validation).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | Counting pairs | 1 |
+| Q2 | Experimental semivariogram | 3 |
+| Q3 | Nugget, sill, and range | 3 |
+| Q4 | The fitted model | 2 |
+| Q5 | The standard error map | 2 |
+| Q6 | Validation | 2 |
+| Q7 | Was kriging worth it? | 2 |
+|   | **Total** | **15** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Compute semivariances for pairs of points and bin them into an experimental semivariogram.
+- Read the nugget, sill, and range of a semivariogram, and recognize a trend.
+- Krige a surface and its variance with the SAGA Ordinary Kriging tool.
+- Validate kriging at check points and compare it with IDW and TIN.
+- Interpret a kriging standard error map.
+
+#### Task
+
+You will build a semivariogram with QGIS's vector tools, krige with the SAGA provider, and compare the result to your Chapter 18 surfaces. Install the **Processing Saga NextGen Provider** plugin (**Plugins > Manage and Install Plugins**) before class. Work through Parts 1 to 4 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| spot_heights.csv and check_points.csv | The Chapter 18 points: 150 spot heights and 40 check points, EPSG:32119. |
+| Your Chapter 18 project | For the TIN and IDW RMSE values, to compare with kriging. If you no longer have it, the RMSE values are given in Part 4. |
+| dem_ch | The Chapter 13 DEM, for extent, cell size, and comparison. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch19`, and copy `dem_ch` into it.
+2. Download into the folder: `spot_heights.csv`: on this exercise's page on the course website, or at [spot_heights.csv](../exercises/data/spot_heights.csv).
+3. Download into the folder: `check_points.csv`: on this exercise's page on the course website, or at [check_points.csv](../exercises/data/check_points.csv).
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 22 | Part 1. Build the experimental semivariogram |
+| 22 to 30 | Part 2. Read and fit the semivariogram |
+| 30 to 45 | Part 3. Krige the surface and its error |
+| 45 to 57 | Part 4. Validate and compare |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Build the experimental semivariogram (22 minutes)
+
+For every pair of spot heights, semivariance is half the squared difference in elevation. Averaging it over pairs at similar distances (lags) gives the experimental semivariogram.
+
+1. Start a new project with the project CRS set to **EPSG:32119**. Add `spot_heights.csv` (X `x`, Y `y`, EPSG:32119) and save it as `spots.gpkg`.
+2. Run **Vector analysis > Distance Matrix**: input and target both `spots`, unique ID field `id` for both, matrix type **Linear (N*k x 3) distance matrix**, nearest target points `0` (all), saving `pairs.gpkg`. It has one row per ordered pair: `InputID`, `TargetID`, `Distance`. How many rows? **(Q1)**
+3. Join elevations to both ends: **Join Attributes by Field Value** from `pairs` (`InputID`) to `spots` (`id`), copying `elev_m` with prefix `a_`; then join the result (`TargetID`) to `spots` again with prefix `b_`. Save `pairs_z.gpkg`.
+4. Add two fields: `gamma` = `0.5 * ("a_elev_m" - "b_elev_m")^2` and `lag` = `floor("Distance" / 1000)` (0 means 0 to 1 km, 1 means 1 to 2 km, and so on).
+5. Run **Statistics by Categories** on `pairs_z`: field `gamma`, category `lag`. The **mean** column is the semivariance at each lag. Copy the table into Excel and chart mean `gamma` (y) against `lag` (x, in km) as a scatter plot. **(Q2)**
+
+#### Part 2. Read and fit the semivariogram (8 minutes)
+
+1. On your chart, estimate the **nugget** (where the curve would meet the y-axis), the **sill** (the level where it flattens), and the **range** (the lag where it reaches the sill). Compare the sill with the variance of all 150 spot heights, which is 809 m². **(Q3)**
+2. Sketch a spherical model through your points: it rises nearly in a straight line from the nugget and curves to flatten at the range. **(Q3)**
+
+#### Part 3. Krige the surface and its error (15 minutes)
+
+1. Open **Processing Toolbox > SAGA Next Gen > Spatial and geostatistics - Kriging > Ordinary kriging**. Set:
+    - Points `spots`, Attribute `elev_m`
+    - Variogram: a spherical model, with the nugget, sill, and range from your Part 2 estimates (or let the tool fit one and record what it chooses)
+    - Target system: cell size `30`, extent from `dem_ch`
+    - Outputs: Prediction `krig.sdat`, Prediction error (variance) `krig_var.sdat`
+2. Style the prediction with the same ramp and limits as your Chapter 18 surfaces (70 to 185), and the variance with a single-hue ramp, overlaid with the spot heights. Screenshot both. **(Q4)** **(Q5)**
+
+#### Part 4. Validate and compare (12 minutes)
+
+1. Add `check_points.csv` as `checks.gpkg`. Run **Sample Raster Values** with `krig` (prefix `k_`), then with `krig_var` (prefix `v_`). Compute `err` = `"k_1" - "elev_m"` and `se` = `sqrt("v_1")`.
+2. Compute the RMSE of `err`. Count the check points where `abs("err") <= 1.96 * "se"`. **(Q6)**
+3. Compare the RMSE with your Chapter 18 results (QGIS: TIN 9.53 m, IDW power 2 with all points 11.89 m, Thiessen 13.79 m). **(Q7)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** How many rows does your pair table have? How many unique pairs of points is that? *(1 pts)*
+
+**Q2.** Attach your chart and fill in the first eight lags. *(3 pts)*
+
+| Lag (km) | Pairs | Mean semivariance (m²) |
+|---|---|---|
+| 0 to 1 |   |   |
+| 1 to 2 |   |   |
+| 2 to 3 |   |   |
+| 3 to 4 |   |   |
+| 4 to 5 |   |   |
+| 5 to 6 |   |   |
+| 6 to 7 |   |   |
+| 7 to 8 |   |   |
+
+**Q3.** Estimate the nugget, sill, and range from your chart. How does the sill compare with the sample variance (809 m²)? What does that suggest about the elevation surface? *(3 pts)*
+
+**Q4.** What nugget, sill (or partial sill), and range did your software fit? How do they compare with your estimates? Pro students: report the cross-validation RMSE and mean error. *(2 pts)*
+
+**Q5.** Attach your prediction and error maps. Where is the kriging error highest and lowest, and why? *(2 pts)*
+
+**Q6.** What is the kriging RMSE at the 40 check points? How many check points have an error within 1.96 standard errors, and how many would you expect? *(2 pts)*
+
+**Q7.** Compare kriging's RMSE with Chapter 18's methods. Was kriging worth the extra effort here? What does kriging give you that the other methods do not? *(2 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Compute semivariances for pairs of points and bin them into an experimental semivariogram.
+- Read the nugget, sill, and range of a semivariogram, and recognize a trend.
+- Krige a surface and its standard error with the Geostatistical Wizard.
+- Read cross-validation results, validate at check points, and compare with IDW and TIN.
+- Interpret a kriging standard error map.
+
+#### Task
+
+You will build a semivariogram with Pro's analysis tools, krige with the Geostatistical Wizard (Geostatistical Analyst extension), and compare the result to your Chapter 18 surfaces. Work through Parts 1 to 4 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| spot_heights.csv and check_points.csv | The Chapter 18 points: 150 spot heights and 40 check points, EPSG:32119. |
+| Your Chapter 18 project | For the TIN and IDW RMSE values, to compare with kriging. If you no longer have it, the RMSE values are given in Part 4. |
+| dem_ch | The Chapter 13 DEM, for extent, cell size, and comparison. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch19`, and copy `dem_ch` into it.
+2. Download into the folder: `spot_heights.csv`: on this exercise's page on the course website, or at [spot_heights.csv](../exercises/data/spot_heights.csv).
+3. Download into the folder: `check_points.csv`: on this exercise's page on the course website, or at [check_points.csv](../exercises/data/check_points.csv).
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 22 | Part 1. Build the experimental semivariogram |
+| 22 to 30 | Part 2. Read and fit the semivariogram |
+| 30 to 45 | Part 3. Krige the surface and its error |
+| 45 to 57 | Part 4. Validate and compare |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Build the experimental semivariogram (22 minutes)
+
+For every pair of spot heights, semivariance is half the squared difference in elevation. Averaging it over pairs at similar distances (lags) gives the experimental semivariogram.
+
+1. Start a new **Map** project and set the map's coordinate system to **NAD 1983 StatePlane North Carolina FIPS 3200 (Meters)**. Run **XY Table To Point** on `spot_heights.csv` (X `x`, Y `y`, EPSG:32119), saving `spots`.
+2. Run **Generate Near Table** with `spots` as both the input and the near features, no search radius, **Find only closest feature** unchecked, and Maximum number of closest matches blank (all), saving `pairs`. It has one row per ordered pair: `IN_FID`, `NEAR_FID`, `NEAR_DIST`. How many rows? **(Q1)**
+3. Join elevations to both ends: **Add Join** from `pairs` (`IN_FID`) to `spots` (`OBJECTID`), and calculate a new field `a_elev` = `!spots.elev_m!`; remove the join. Repeat with `NEAR_FID` for `b_elev`.
+4. Add two fields: `gamma` = `0.5 * (!a_elev! - !b_elev!)**2` and `lag` (Long) = `int(!NEAR_DIST! / 1000)` (0 means 0 to 1 km, 1 means 1 to 2 km, and so on).
+5. Run **Summary Statistics** on `pairs`: `gamma` **Mean** and **Count**, Case field `lag`. The mean is the semivariance at each lag. Make a **Scatter Plot** chart of mean `gamma` (y) against `lag` (x, km). **(Q2)**
+
+#### Part 2. Read and fit the semivariogram (8 minutes)
+
+1. On your chart, estimate the **nugget** (where the curve would meet the y-axis), the **sill** (the level where it flattens), and the **range** (the lag where it reaches the sill). Compare the sill with the variance of all 150 spot heights, which is 809 m². **(Q3)**
+2. Sketch a spherical model through your points: it rises nearly in a straight line from the nugget and curves to flatten at the range. **(Q3)**
+
+#### Part 3. Krige the surface and its error (15 minutes)
+
+1. Open **Analysis > Geostatistical Wizard**. Choose **Kriging/CoKriging**, source `spots`, data field `elev_m`. Click **Next**.
+2. Choose **Ordinary** kriging, output type **Prediction**, no transformation, trend removal **None**. Click **Next**.
+3. On the **Semivariogram/Covariance Modeling** page, choose model **Spherical**. Click **Optimize model**. Read the fitted nugget, major range, and partial sill, and compare the graph with your Part 1 chart. **(Q4)**
+4. Accept the default search neighborhood. On the **Cross Validation** page, record the **Root-Mean-Square** and **Mean** errors. Click **Finish**. **(Q4)**
+5. Right-click the result layer and use **Change Output to Prediction Standard Error Map**. Export both the prediction and the standard error to rasters with **GA Layer To Grid** (cell size 30, extent `dem_ch`), saving `krig` and `krig_se`. Screenshot both. **(Q5)**
+
+#### Part 4. Validate and compare (12 minutes)
+
+1. Run **XY Table To Point** on `check_points.csv` as `checks`. Run **Extract Multi Values to Points** with `krig` and `krig_se`. Compute `err` = `!krig! - !elev_m!`.
+2. Compute the RMSE of `err`. Count the check points where `abs(err) <= 1.96 * krig_se`. **(Q6)**
+3. Compare the RMSE with your Chapter 18 results (Pro: TIN 9.53 m, IDW power 2 with 12 neighbors 10.02 m, Thiessen 13.79 m). **(Q7)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** How many rows does your pair table have? How many unique pairs of points is that? *(1 pts)*
+
+**Q2.** Attach your chart and fill in the first eight lags. *(3 pts)*
+
+| Lag (km) | Pairs | Mean semivariance (m²) |
+|---|---|---|
+| 0 to 1 |   |   |
+| 1 to 2 |   |   |
+| 2 to 3 |   |   |
+| 3 to 4 |   |   |
+| 4 to 5 |   |   |
+| 5 to 6 |   |   |
+| 6 to 7 |   |   |
+| 7 to 8 |   |   |
+
+**Q3.** Estimate the nugget, sill, and range from your chart. How does the sill compare with the sample variance (809 m²)? What does that suggest about the elevation surface? *(3 pts)*
+
+**Q4.** What nugget, sill (or partial sill), and range did your software fit? How do they compare with your estimates? Pro students: report the cross-validation RMSE and mean error. *(2 pts)*
+
+**Q5.** Attach your prediction and error maps. Where is the kriging error highest and lowest, and why? *(2 pts)*
+
+**Q6.** What is the kriging RMSE at the 40 check points? How many check points have an error within 1.96 standard errors, and how many would you expect? *(2 pts)*
+
+**Q7.** Compare kriging's RMSE with Chapter 18's methods. Was kriging worth the extra effort here? What does kriging give you that the other methods do not? *(2 pts)*
+
+:::

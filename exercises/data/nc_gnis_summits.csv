@@ -1,0 +1,2645 @@
+feature_id,feature_name,feature_class,county_name,county_numeric,lat,lon
+330560,Ridgepole Mountain,Summit,Macon,113,34.9985559,-83.4863681
+980022,Abes Mountain,Summit,Cleveland,045,35.2006581,-81.6786023
+980034,Adam Mountain,Summit,Wake,183,35.9517043,-78.6500006
+980111,Allen Mountain,Summit,Rutherford,161,35.5134241,-81.8169782
+980182,Anderson Mountain,Summit,Catawba,035,35.5670734,-81.0895368
+980469,Bald Knob,Summit,McDowell,111,35.7947881,-81.9850405
+980470,Bald Knob,Summit,Alexander,003,35.8834132,-81.2689947
+980471,Bald Knob,Summit,Alleghany,005,36.550322,-81.096238
+980473,Bald Mountain,Summit,Wilkes,193,36.1191444,-80.9246268
+980474,Bald Mountain,Summit,Ashe,009,36.3678169,-81.5590599
+980519,Bank Mountain,Summit,Henderson,089,35.4339551,-82.4041974
+980578,Barnett Knob,Summit,Jackson,099,35.524295,-83.2360418
+980584,Barrett Mountain,Summit,Alexander,003,35.8689516,-81.2407032
+980606,Bass Mountain,Summit,Alamance,001,35.9451902,-79.3951897
+980639,Baux Mountain,Summit,Forsyth,067,36.2264223,-80.2019678
+980764,Bearwallow Mountain,Summit,Henderson,089,35.460944,-82.3567793
+980876,Becks Bald,Summit,Swain,173,35.5862549,-83.2885884
+980941,Bell Mountain,Summit,Wilkes,193,36.3597778,-81.1610656
+980989,Benge Knob,Summit,Ashe,009,36.2753994,-81.4314855
+981041,Berry Mountain,Summit,Gaston,071,35.2273616,-81.0825758
+981042,Berry Mountain,Summit,Wilkes,193,36.0951132,-81.2625455
+981461,Big Swag,Summit,Swain,173,35.5124256,-83.7920375
+981475,Biggerstaff Mountain,Summit,Rutherford,161,35.4997062,-81.8209708
+981480,Bill Cole Mountain,Summit,Buncombe,021,35.7546762,-82.516414
+981489,Bills Mountain,Summit,Rutherford,161,35.4375172,-82.1430998
+981536,Black Mountain,Summit,Ashe,009,36.3439442,-81.614104
+981571,Blackwood Mountain,Summit,Orange,135,35.9834576,-79.0860992
+981646,Bluff Mountain,Summit,Ashe,009,36.3909581,-81.5714962
+981696,Bolin Knob,Summit,Burke,023,35.5803864,-81.8224069
+981744,Boothe Hill,Summit,Chatham,037,35.826893,-79.0580425
+981811,Bradley Mountain,Summit,Henderson,089,35.3524808,-82.3230836
+981923,Brittain Mountain,Summit,Buncombe,021,35.7263866,-82.5143253
+981979,Brooks Knob,Summit,Wilkes,193,36.4129867,-81.1747648
+982018,Brown Mountain,Summit,Stokes,169,36.4539577,-80.3389424
+982112,Buck Mountain,Summit,Surry,171,36.5081795,-80.8334022
+982131,Buckhorn Bald,Summit,Swain,173,35.5240147,-83.509215
+982151,Bucks Peak,Summit,Wilkes,193,36.3712432,-81.0136898
+982226,Bullhead Mountain,Summit,Alleghany,005,36.4473459,-81.0670231
+982229,Bullinger Mountain,Summit,Caldwell,027,35.8954368,-81.397779
+982247,Bumgarther Mountain,Summit,Burke,023,35.597349,-81.6928932
+982277,Burkemont Mountain,Summit,Burke,023,35.6525005,-81.7076171
+982283,Burnett Mountain,Summit,Chatham,037,35.7734888,-79.1059298
+982338,Butte Mountain,Summit,Caldwell,027,36.0256341,-81.4257328
+982357,Buzzard Roost,Summit,Burke,023,35.6172113,-81.7438794
+982411,Caisson Hill,Summit,Cumberland,051,35.119747,-79.0253688
+982477,Camel Knob,Summit,Rutherford,161,35.5304028,-81.9138417
+982568,Campbell Lick,Summit,Jackson,099,35.4900388,-83.1376635
+982600,Cane Creek Mountain,Summit,Polk,149,35.402443,-82.2387449
+982601,Cane Creek Mountain,Summit,Rutherford,161,35.5371049,-81.8442037
+982662,Carolina Hill,Summit,Chatham,037,35.7117573,-79.3457887
+982670,Carpenter Knob,Summit,Cleveland,045,35.5471897,-81.5342105
+982745,Cataloochee Balsam,Summit,Haywood,087,35.581482,-83.1762538
+982802,Cedar Cliff,Summit,Buncombe,021,35.5561145,-82.4521882
+982882,Cedar Knob,Summit,Rutherford,161,35.5222264,-81.9440545
+982909,Cedder Mountain,Summit,Rockingham,157,36.4276376,-79.9405962
+983083,Cherry Knob,Summit,Swain,173,35.5314416,-83.7208697
+983111,Chestnut Knob,Summit,Jackson,099,35.3531501,-83.0381895
+983112,Chestnut Knob,Summit,Rutherford,161,35.5950733,-81.7570628
+983113,Chestnut Knob,Summit,Burke,023,35.6122844,-81.6397741
+983116,Chestnut Mountain,Summit,Caldwell,027,35.8717979,-81.4500921
+983117,Chestnut Mountain,Summit,Alexander,003,36.0233365,-81.1655497
+983118,Chestnut Mountain,Summit,Wilkes,193,36.2034909,-81.4606747
+983320,Coburn Knob,Summit,Swain,173,35.5025889,-83.4646011
+983391,Collins Mountain,Summit,Chatham,037,35.8685446,-79.2116816
+983408,Combs Knob,Summit,Wilkes,193,36.3624245,-81.0357856
+983464,Conoway Knob,Summit,Rutherford,161,35.5338582,-81.9302096
+983495,Coolyconch Mountain,Summit,Cumberland,051,35.1451385,-79.0704046
+983527,Copper Knob,Summit,Macon,113,35.2484203,-83.5095997
+983532,Copper Ridge Bald,Summit,Macon,113,35.2363173,-83.5596027
+983622,Cove Mountain,Summit,Rutherford,161,35.5145178,-81.7983237
+983646,Coward Bald,Summit,Jackson,099,35.3553721,-83.070691
+983675,Cox Knob,Summit,Caldwell,027,35.9794885,-81.3598554
+983854,Currie Hill,Summit,Orange,135,36.0113737,-79.1013142
+983960,Dark Mountain,Summit,Wilkes,193,36.1452726,-80.9672133
+984012,Davis Mountain,Summit,Alexander,003,36.0133013,-81.2300621
+984022,De Armond Bald,Summit,Swain,173,35.546043,-83.7193735
+984039,Deaver View Mountain,Summit,Buncombe,021,35.6009357,-82.6517924
+984142,Devils Chimney,Summit,Stokes,169,36.38137,-80.2913982
+984179,Dicks Mountain,Summit,Rutherford,161,35.5139223,-82.116181
+984301,Doughton Mountain,Summit,Alleghany,005,36.5402854,-81.1197237
+984475,Earl Mountain,Summit,Rutherford,161,35.5092927,-81.7745426
+984646,Edneyville 5,Summit,Henderson,089,35.4487969,-82.4646712
+984665,Edwards Mountain,Summit,Chatham,037,35.8457983,-79.0506925
+984727,Elliot Mountain,Summit,McDowell,111,35.5583357,-82.0755369
+984738,Ellis Knoll,Summit,Alleghany,005,36.4109576,-81.0439661
+984788,Engagement Hill,Summit,Dare,055,35.9637733,-75.6426722
+984862,Evans Mountain,Summit,Henderson,089,35.1942758,-82.3828921
+985054,Fern Knob,Summit,Swain,173,35.5278836,-83.5475963
+985055,Fern Mountain,Summit,Jackson,099,35.3657852,-83.104367
+985073,Finlayson Mountain,Summit,Hoke,093,35.074415,-79.1894096
+985075,Fire Scale Mountain,Summit,Watauga,189,36.2331773,-81.4917655
+985090,First Hammock Hills,Summit,Hyde,095,35.1230035,-75.9352567
+985185,Flat Rock Knob,Summit,Wilkes,193,36.3847527,-81.1836107
+985257,Fodder Stack,Summit,Alleghany,005,36.4284558,-81.1670285
+985297,Fork Mountain,Summit,Rutherford,161,35.4988751,-81.8086788
+985335,Four Brothers Knobs,Summit,Buncombe,021,35.6244341,-82.3920585
+985358,Fox Knob,Summit,Swain,173,35.5075219,-83.3276727
+985359,Fox Mountain,Summit,Polk,149,35.2823375,-82.1715019
+985360,Fox Mountain,Summit,Randolph,151,35.7030396,-79.7255506
+985407,Frenches Knob,Summit,Ashe,009,36.3647898,-81.4627473
+985575,Garner Mountain,Summit,Wilkes,193,36.3606438,-81.3119499
+985692,Gill Knob,Summit,Caldwell,027,36.0692968,-81.493431
+985720,Glassy Mountain,Summit,Henderson,089,35.2651104,-82.4570601
+985743,Mount Glory,Summit,Swain,173,35.5170999,-83.6019033
+985753,Gobblers Knob,Summit,Wilkes,193,36.1331373,-80.9278531
+985834,Gordon Mountain,Summit,Anson,007,34.9098068,-80.2030951
+985917,Grandmother Mountain,Summit,Wilkes,193,36.3660593,-81.2433125
+985965,Grassy Knob,Summit,Rutherford,161,35.524137,-81.8051623
+985966,Grassy Knob,Summit,McDowell,111,35.5343426,-82.0478838
+985967,Grassy Knob,Summit,Buncombe,021,35.6962098,-82.7429094
+985968,Grassy Knob,Summit,Iredell,097,36.0369391,-80.9353533
+986008,Greasy Mountain,Summit,Wilkes,193,36.0775788,-81.3668463
+986117,Greenstreets Mountain,Summit,Wilkes,193,36.3628574,-81.0771338
+986134,Greer Knob,Summit,Swain,173,35.5164714,-83.8107467
+986314,Hall Mountain,Summit,Wilkes,193,36.3106787,-81.236198
+986352,Handy Mountain,Summit,Wilkes,193,36.3435473,-81.1442917
+986371,Hanlon Mountain,Summit,Buncombe,021,35.6443575,-82.7367817
+986453,Harris Mountain,Summit,Rutherford,161,35.5204031,-82.0378831
+986454,Harris Mountain,Summit,Wilkes,193,36.1151681,-80.9571484
+986466,Harrold Mountain,Summit,Wilkes,193,36.2818948,-81.1560422
+986530,Hawkins Knob,Summit,Jackson,099,35.3257547,-83.053574
+986598,Heintooga Bald,Summit,Swain,173,35.5556175,-83.1811295
+986605,Helton Knob,Summit,Ashe,009,36.5437274,-81.4114885
+986681,Hibriten Mountain,Summit,Caldwell,027,35.9069641,-81.4895565
+986746,High Hill,Summit,Orange,135,35.8659029,-79.0386609
+986752,High Peak,Summit,Burke,023,35.722906,-81.6086425
+986768,High Top,Summit,Buncombe,021,35.5896483,-82.6736932
+987032,Hooper Knob,Summit,Jackson,099,35.3209268,-83.1393053
+987036,Hoover Mountain,Summit,Wilkes,193,36.179696,-81.3246672
+987220,Huffman Mountain,Summit,Wilkes,193,36.2281174,-81.3298389
+987277,Huntsville Mountains,Summit,McDowell,111,35.6097588,-81.9365761
+987298,Hyatt Bald,Summit,Swain,173,35.6327486,-83.233094
+987365,Indian Knob,Summit,Haywood,087,35.6684432,-83.1283901
+987398,Iron Mine Hill,Summit,Orange,135,35.9285979,-79.0690279
+987566,Jenny Knob,Summit,Jackson,099,35.3206157,-83.2437548
+987576,Jerry Bald,Summit,Swain,173,35.5289771,-83.4826578
+987579,Jerry Mountain,Summit,Caldwell,027,36.0409118,-81.3956055
+987607,Jim Long Mountain,Summit,Rutherford,161,35.5020046,-81.7875516
+987626,Joe Mountain,Summit,Jackson,099,35.411761,-83.1318053
+987684,Johnson Mountain,Summit,Wilkes,193,36.1629187,-81.4005409
+987759,Jones Mountain,Summit,McDowell,111,35.6077611,-82.0701935
+987895,Keller Knob,Summit,Burke,023,35.667916,-81.688301
+988005,Kings Mountain,Summit,Henderson,089,35.3260697,-82.3591764
+988070,Lackey Mountain,Summit,Alexander,003,35.9293518,-81.0299517
+988116,Lambeth Mountain,Summit,Chatham,037,35.780139,-79.1225099
+988196,Laurel Hill,Summit,Orange,135,35.9379547,-79.120355
+988203,Laurel Knob Mountain,Summit,Ashe,009,36.3562022,-81.5697432
+988215,Laurence Knob,Summit,Watauga,189,36.2655278,-81.5825831
+988282,Ledge Bald,Summit,Haywood,087,35.6428697,-83.2018532
+988355,Lens Knob,Summit,Surry,171,36.4629023,-80.92535
+988457,Lick Mountain,Summit,Caldwell,027,35.8767214,-81.456969
+988522,Lisenberry Mountain,Summit,Rutherford,161,35.4897773,-81.7192193
+988523,Lisenberry Mountain,Summit,Rutherford,161,35.5069485,-81.73937
+988627,Little Dugger Mountain,Summit,Watauga,189,36.1462334,-81.5512096
+988709,Little Mountain,Summit,Polk,149,35.2372753,-82.1237183
+988710,Little Mountain,Summit,Rutherford,161,35.5309595,-81.7675982
+988711,Little Mountain,Summit,Alexander,003,36.024656,-81.1396499
+988712,Little Mountain,Summit,Wilkes,193,36.0962421,-81.3250697
+988731,Little Phoenix Mountain,Summit,Ashe,009,36.4430755,-81.4477748
+988780,Little Stone Mountain,Summit,Wilkes,193,36.3826242,-81.0725786
+988849,Locust Knob,Summit,Swain,173,35.5575932,-83.2020876
+988871,Lone Mountain,Summit,Rutherford,161,35.5430433,-81.8293274
+989024,Lookadoo Mountain,Summit,McDowell,111,35.5456809,-81.8917681
+989034,Lost Knob,Summit,Jackson,099,35.3723146,-83.0435964
+989058,Love Mountain,Summit,Henderson,089,35.3773387,-82.4281741
+989085,Lowe Mountain,Summit,Alexander,003,36.0068951,-81.2051661
+989123,Luftee Knob,Summit,Haywood,087,35.6923491,-83.2151688
+989348,Marks Knob,Summit,Swain,173,35.6802835,-83.2480931
+989349,Marks Mountain,Summit,McDowell,111,35.5871204,-81.9336286
+989354,Marlin Knob,Summit,Rutherford,161,35.5095524,-81.8402715
+989362,Mars Mountain,Summit,Wilkes,193,36.084749,-81.2986591
+989452,Mast Knob,Summit,Watauga,189,36.1575965,-81.5620456
+989461,Mathis Hill,Summit,Harnett,085,35.2933175,-79.0298107
+989465,Matlock Bald,Summit,Clay,043,35.1295604,-83.7461111
+989586,McHargue Mountain,Summit,Iredell,097,35.9891611,-80.9656096
+989840,Mike Mountain,Summit,Rutherford,161,35.5289971,-82.0113872
+990051,Mineral Springs Mountain,Summit,Burke,023,35.7151463,-81.5597151
+990178,Moore Mountain,Summit,Alexander,003,36.0351244,-81.1956369
+990204,Moores Knob,Summit,Stokes,169,36.3981937,-80.28283
+990286,Moses Knob,Summit,Caldwell,027,35.995957,-81.4837029
+990770,Simone Mountain,Summit,Ashe,009,36.3476264,-81.5056604
+990916,Nettle Knob,Summit,Ashe,009,36.3370642,-81.4809333
+991548,Old Field Bald,Summit,Watauga,189,36.3495626,-81.6381606
+991718,Otter Mountain,Summit,Macon,113,35.2461092,-83.5837483
+991779,Paddy Mountain,Summit,Ashe,009,36.4169295,-81.5144218
+991836,Panther Knob,Summit,Macon,113,35.128545,-83.5566757
+991867,Parker Knob,Summit,Jackson,099,35.3352665,-83.1226606
+991915,Pasture Mountain,Summit,Rutherford,161,35.5572435,-81.8223638
+991977,Peach Bottom Mountain,Summit,Alleghany,005,36.4672314,-81.2159198
+991994,Pearson Knob,Summit,Alexander,003,35.9979786,-81.2183529
+992039,Pennycove Lump,Summit,McDowell,111,35.5852814,-82.0727359
+992157,Phoenix Mountain,Summit,Ashe,009,36.4612163,-81.4884593
+992183,Pigeon Mountain,Summit,Rutherford,161,35.5209589,-81.8338825
+992188,Pigpen Mountain,Summit,Rutherford,161,35.5311162,-81.8365305
+992212,Pilot Mountain,Summit,McDowell,111,35.6041721,-81.8333254
+992213,Pilot Mountain,Summit,Randolph,151,35.6629845,-79.6782547
+992214,Pilot Mountain,Summit,Caldwell,027,35.8716071,-81.4107094
+992215,Pilot Mountain,Summit,Surry,171,36.3400347,-80.4746104
+992258,Pine Knob,Summit,Watauga,189,36.1587333,-81.5334315
+992271,Pine Mountain,Summit,Wilkes,193,36.3392894,-81.243143
+992378,Piney Knob,Summit,Rutherford,161,35.4720671,-82.0501058
+992379,Piney Mountain,Summit,Rutherford,161,35.5134584,-81.8917677
+992380,Piney Mountain,Summit,Burke,023,35.7017636,-81.4640459
+992381,Piney Mountain,Summit,Orange,135,35.9884932,-79.0101592
+992417,Pisgah Hill,Summit,Guilford,081,36.1200143,-79.8402014
+992553,Pleasant Knob,Summit,Buncombe,021,35.6318295,-82.5408551
+992620,Point Lookout,Summit,Henderson,089,35.3920546,-82.3134452
+992655,Pond Knob,Summit,Swain,173,35.5326372,-83.7726445
+992668,Poor Knob,Summit,Watauga,189,36.181233,-81.5389879
+992696,Poplar Mountain,Summit,Henderson,089,35.3900754,-82.2836817
+992742,Potato Hill Bald,Summit,Swain,173,35.5945718,-83.2093323
+992744,Potrock Bald,Summit,Clay,043,35.1344992,-83.7349327
+992996,Rainbow Mountain,Summit,Burke,023,35.6100232,-81.7103722
+993053,Rattlesnake Knob,Summit,Swain,173,35.5514611,-83.3986583
+993054,Rattlesnake Mountain,Summit,Ashe,009,36.3786613,-81.3213761
+993065,Raven Knob,Summit,Surry,171,36.4698193,-80.8450092
+993097,Rector Knob,Summit,Burke,023,35.7171591,-81.5908462
+993106,Red Hill,Summit,Union,179,35.0661853,-80.6486376
+993107,Red Hill,Summit,Chatham,037,35.7653315,-79.0999022
+993217,Reese Mountain,Summit,Lincoln,109,35.4276508,-81.1132191
+993292,Rich Knob,Summit,Buncombe,021,35.6261539,-82.5124538
+993293,Rich Mountain,Summit,Henderson,089,35.2253887,-82.5106726
+993294,Rich Mountain,Summit,Henderson,089,35.4086071,-82.4365923
+993295,Rich Mountain,Summit,Ashe,009,36.3216697,-81.5911106
+993296,Rich Mountain,Summit,Wilkes,193,36.3472082,-81.2005979
+993297,Rich Mountain,Summit,Alleghany,005,36.4222757,-81.0498631
+993321,Richland Mountain,Summit,Swain,173,35.6328471,-83.3638499
+993364,Ringfire Mountain,Summit,Wilkes,193,36.0875471,-80.9074671
+993534,Rockey Face Mountain,Summit,Rutherford,161,35.5257692,-81.9556381
+993582,Rocky Face,Summit,Alexander,003,35.9723544,-81.108692
+993596,Rocky Knob,Summit,Watauga,189,36.1543817,-81.5233982
+993597,Rocky Knob,Summit,Watauga,189,36.215677,-81.6206577
+993598,Rocky Knob,Summit,Watauga,189,36.3219927,-81.7281625
+993608,Rocky Mountain,Summit,Transylvania,175,35.1181653,-82.7390145
+993745,Round Knob,Summit,Ashe,009,36.3727411,-81.4205992
+993754,Round Top,Summit,Caldwell,027,36.0415889,-81.4482556
+993755,Round Top Mountain,Summit,Chatham,037,35.6970204,-79.2355722
+993761,Roundtop Knob,Summit,Swain,173,35.5488202,-83.4598156
+993795,Ruben Mountain,Summit,Stokes,169,36.3872551,-80.3119533
+993799,Rumbling Bald Mountain,Summit,Rutherford,161,35.4672973,-82.2369816
+993824,Rust Mountain,Summit,McDowell,111,35.5839961,-81.9668985
+994356,Sassafras Knob,Summit,Swain,173,35.5257235,-83.4528922
+994372,Sauratown Mountain,Summit,Stokes,169,36.3752044,-80.3715294
+994428,Scott Mountain,Summit,McDowell,111,35.5443064,-81.8674198
+994487,Segraves Mountain,Summit,Wilkes,193,36.1554634,-80.8799446
+994500,Sentell Knob,Summit,Henderson,089,35.257611,-82.4909497
+994619,Sheep Knob,Summit,Jackson,099,35.2566542,-83.2438835
+994752,Shoal Mountain,Summit,Rutherford,161,35.5674197,-81.8081288
+994782,Shumont Mountain,Summit,Buncombe,021,35.4678624,-82.242526
+994886,Skull Camp Mountain,Summit,Surry,171,36.4754093,-80.8164602
+994989,Smith Mountain,Summit,Burke,023,35.7092785,-81.5254153
+995013,Smoky Mountain,Summit,Henderson,089,35.2273382,-82.3867847
+995037,Snaggy Bald,Summit,Jackson,099,35.3675222,-83.0650495
+995042,Snakeden Mountain,Summit,Watauga,189,36.2427438,-81.7222848
+995178,South Mountain,Summit,McDowell,111,35.5674704,-81.8297353
+995310,Spivey Mountain,Summit,Buncombe,021,35.6009693,-82.6517054
+995357,Spring Mountain,Summit,Alexander,003,35.9671989,-81.0125549
+995416,Star Peak,Summit,Yadkin,197,36.2091105,-80.793594
+995533,Stone Mountain,Summit,Watauga,189,36.2935285,-81.6205149
+995534,Stone Mountain,Summit,Alleghany,005,36.3937356,-81.0434104
+995539,Stoneman Mountain,Summit,Wilkes,193,36.0804085,-81.3203685
+995562,Stony Creek Mountain,Summit,Alamance,001,36.2447355,-79.4140592
+995569,Stony Hill,Summit,Orange,135,35.9452985,-79.1005644
+995573,Stony Knob,Summit,Alleghany,005,36.3817918,-80.9950745
+995591,Stott Knob,Summit,Surry,171,36.4052914,-80.6577139
+995635,Styron Hills,Summit,Hyde,095,35.1813134,-75.7807623
+995656,Sugarloaf Mountain,Summit,Jackson,099,35.3698162,-83.1209713
+995657,Sugarloaf Mountain,Summit,Henderson,089,35.4064997,-82.2687217
+995658,Sugarloaf Mountain,Summit,Alexander,003,36.0058363,-81.182218
+995669,Suli Knob,Summit,Swain,173,35.553334,-83.5508428
+995771,Swayback Knob,Summit,Burke,023,35.6167066,-81.7651832
+995943,Terrells Mountain,Summit,Chatham,037,35.866532,-79.1672361
+995953,Tharp Mountain,Summit,Buncombe,021,35.8137605,-82.3767732
+995984,The Knoll,Summit,Hyde,095,35.1434988,-75.8807248
+996001,Mount Douglass,Summit,Ashe,009,36.4100509,-81.3600741
+996286,Tryon Peak,Summit,Polk,149,35.2663127,-82.2438132
+996303,Tugman Mountain,Summit,Wilkes,193,36.0929948,-81.3930865
+996335,Turkey Hen Mountain,Summit,Caldwell,027,36.0652345,-81.4623173
+996338,Turkey Mountain,Summit,McDowell,111,35.5742221,-81.9125178
+996385,Twin Knobs,Summit,Wilkes,193,36.3543861,-81.0545681
+996602,Vaughn Hill,Summit,Cumberland,051,35.1237526,-79.0148787
+996747,Walnut Knob,Summit,Alexander,003,36.0050788,-81.3119056
+996781,Ward Mountain,Summit,Henderson,089,35.1851634,-82.4894327
+996851,Waterrock Knob,Summit,Haywood,087,35.4641389,-83.1376606
+996931,Welch Bald,Summit,Swain,173,35.4880552,-83.6290728
+996952,Wells Knob,Summit,Wilkes,193,36.3298206,-80.942703
+997032,West Newton Hill,Summit,Cumberland,051,35.1172936,-79.0135566
+997092,Wethero Mountain,Summit,Henderson,089,35.440388,-82.3795578
+997102,Wheat Patch Mountain,Summit,Wilkes,193,36.0859612,-81.4666871
+997116,Whim Knob,Summit,Haywood,087,35.5520382,-83.1563478
+997151,White Mountain,Summit,Caldwell,027,36.0107383,-81.4584054
+997184,White Oak Mountain,Summit,Polk,149,35.2814662,-82.2143498
+997241,Whiteoak Knob,Summit,Madison,115,35.7718264,-82.6039386
+997533,Wolf Knob,Summit,Wilkes,193,36.2170665,-81.4642637
+997543,Wolf Rock,Summit,Stokes,169,36.3841345,-80.2706544
+997544,Wolf Rock,Summit,Wilkes,193,36.3904022,-81.0534109
+997694,Yates Knob,Summit,Wilkes,193,36.1719637,-81.4500094
+997707,Yellow Face,Summit,Jackson,099,35.4509277,-83.1506953
+1000695,Blockhouse Mountain,Summit,Swain,173,35.5497923,-83.7107071
+1000704,Laurel Top,Summit,Swain,173,35.6645336,-83.3409847
+1000705,Mount Sequoyah,Summit,Swain,173,35.6745344,-83.2884823
+1000710,Rich Mountain Bald,Summit,Watauga,189,36.312341,-81.7167731
+1000718,Wildcat Top,Summit,Haywood,087,35.7854053,-83.0430052
+1000754,Hildebran Mountain,Summit,Burke,023,35.6974932,-81.5065008
+1000858,Three Dunes,Summit,Currituck,053,36.3063971,-75.8106659
+1000868,West Hill,Summit,Dare,055,36.0164796,-75.6743614
+1000977,Wysner Mountain,Summit,Montgomery,123,35.4929632,-79.9172179
+1000987,Buzzard Mountain,Summit,Montgomery,123,35.307463,-80.0531075
+1000990,Horse Trough Mountain,Summit,Montgomery,123,35.3204133,-80.0494959
+1000992,Walker Mountain,Summit,Montgomery,123,35.3348003,-80.0441959
+1000993,Dennis Mountain,Summit,Montgomery,123,35.3474271,-80.0373345
+1000996,Lick Mountain,Summit,Montgomery,123,35.3700119,-80.019727
+1001049,The Hill,Summit,Pitt,147,35.5967093,-77.361405
+1001089,Shelter Mountain,Summit,Montgomery,123,35.2821658,-80.0467194
+1001485,Printers Knob,Summit,Cleveland,045,35.5565191,-81.6584296
+1002008,Warrior Mountain,Summit,Surry,171,36.4719793,-80.8732132
+1002383,Bare Hill,Summit,Dare,055,35.2179467,-75.6648796
+1002437,Poyners Hill,Summit,Currituck,053,36.2747413,-75.7940075
+1002472,Luark Hill,Summit,Currituck,053,36.4279992,-75.8414784
+1003713,Buck Mountain,Summit,Montgomery,123,35.2525663,-79.8911545
+1004176,Crouse Mountain,Summit,Davidson,057,35.6860577,-80.0880156
+1004179,Steep Rock Mountain,Summit,Randolph,151,35.6849639,-80.0585499
+1004180,Lick Mountain,Summit,Randolph,151,35.690051,-80.0520521
+1004181,Sols Mountain,Summit,Randolph,151,35.6847198,-80.0427374
+1004182,Bell Mountain,Summit,Randolph,151,35.6795815,-80.0412841
+1004527,Big Ball,Summit,Mitchell,121,36.1291485,-82.2747006
+1004641,Mount Stand Watie,Summit,Swain,173,35.533746,-83.333794
+1004642,Mount Weaver,Summit,Swain,173,35.605574,-83.4368867
+1004645,Mount Clark,Summit,Swain,173,35.5476714,-83.3248821
+1008057,Calahaln Mountain,Summit,Davie,059,35.9264922,-80.6694874
+1008283,Blackrock Mountain,Summit,Jackson,099,35.4448163,-83.1748631
+1008415,Buck Hollow Mountain,Summit,Rutherford,161,35.4995005,-81.7583679
+1008509,Piney Mountain,Summit,Rutherford,161,35.3637351,-81.7781552
+1008623,Fowler Balsam Mountain,Summit,Haywood,087,35.475478,-83.0784043
+1008649,Abner Mountain,Summit,Montgomery,123,35.4676841,-79.8968303
+1008686,Allen Mountain,Summit,Macon,113,35.0534155,-83.4216069
+1008705,Ammon Knob,Summit,Clay,043,35.0795311,-83.9065692
+1008740,Angelico Knob,Summit,Madison,115,35.9894899,-82.7260133
+1008818,Austin Mountain,Summit,Yancey,199,35.8798281,-82.3565137
+1008834,Back Creek Mountain,Summit,Randolph,151,35.7370732,-79.8469354
+1008881,Bald Rock Mountain,Summit,Jackson,099,35.1374504,-83.0335786
+1008906,Balsam Cone,Summit,Yancey,199,35.7895541,-82.2559521
+1008911,Bandy Cove Mountain,Summit,Burke,023,35.8949825,-81.8452725
+1008939,Barnett Mountain,Summit,Madison,115,35.8257413,-82.7229967
+1008945,Barrett Mountain,Summit,Caldwell,027,36.0431615,-81.5070587
+1008971,Beach Mountain,Summit,Clay,043,35.0241951,-83.8843668
+1009057,Bearwallow Knob,Summit,Yancey,199,35.8038953,-82.2858225
+1009068,Beauty Spot,Summit,Mitchell,121,36.1169458,-82.3325053
+1009076,Beaver Top,Summit,Cherokee,039,34.999233,-84.0224909
+1009194,Bergen Mountain,Summit,McDowell,111,35.644554,-82.1875481
+1009249,Big Bald,Summit,Mitchell,121,35.9875155,-82.0592355
+1009250,Big Bald,Summit,Yancey,199,35.9897024,-82.4901769
+1009283,Big Butt Mountain,Summit,Haywood,087,35.5975989,-82.7990194
+1009347,Big Peachtree Bald,Summit,Clay,043,35.1279083,-83.864749
+1009350,Big Pine Mountain,Summit,Yancey,199,35.7637203,-82.2912304
+1009386,Big Stamp,Summit,Clay,043,35.1386931,-83.8173945
+1009387,Big Tom,Summit,Yancey,199,35.7798319,-82.2598409
+1009428,Black Balsam Knob,Summit,Haywood,087,35.3278774,-82.874294
+1009436,Black Knob,Summit,Buncombe,021,35.5614661,-82.3443869
+1009437,Black Mountain,Summit,Macon,113,35.0919572,-83.4470963
+1009438,Black Mountain,Summit,Transylvania,175,35.3276052,-82.7340114
+1009439,Black Mountain,Summit,Henderson,089,35.4028826,-82.6870669
+1009440,Black Mountain,Summit,Randolph,151,35.5479087,-79.9589294
+1009452,Blackjack Mountain,Summit,Henderson,089,35.2556658,-82.5523398
+1009483,Blevins Knob,Summit,Yancey,199,35.9232301,-82.373268
+1009497,Blue Rock Mountain,Summit,Buncombe,021,35.5043135,-82.3213728
+1009501,Bluerock Knob,Summit,Yancey,199,35.8776949,-82.2534127
+1009504,Bluff Mountain,Summit,Madison,115,35.8410843,-82.9065718
+1009552,Bowlens Pyramid,Summit,Yancey,199,35.8822433,-82.264522
+1009569,Braden Mountain,Summit,Cherokee,039,35.1184127,-83.9246223
+1009621,Britton Mountain,Summit,Buncombe,021,35.4664954,-82.5667857
+1009662,Brown Mountain,Summit,Buncombe,021,35.4853855,-82.5092838
+1009663,Brown Mountain,Summit,Caldwell,027,35.9291676,-81.7577702
+1009672,Bruce Knob,Summit,Transylvania,175,35.2463815,-82.9166674
+1009694,Brushy Head Mountain,Summit,Cherokee,039,35.1668667,-83.8879567
+1009720,Bryson Knob,Summit,Macon,113,35.1512516,-83.3267735
+1009745,Buck Knob,Summit,Macon,113,35.0448563,-83.3348698
+1009746,Buck Knob,Summit,Cherokee,039,35.1510955,-84.1190775
+1009771,Buckeye Knob,Summit,Watauga,189,36.3163855,-81.7916266
+1009867,Buzzard Roost,Summit,Graham,075,35.2178883,-83.9671263
+1009956,Camp Creek Bald,Summit,Madison,115,36.0233616,-82.7152456
+1009993,Candler Knob,Summit,Henderson,089,35.4312142,-82.7323467
+1010036,Caraway Mountain,Summit,Randolph,151,35.7515254,-79.8892028
+1010048,Carr Mountain,Summit,Caldwell,027,36.0337171,-81.5532787
+1010054,Carroll Knob,Summit,Clay,043,35.0748019,-83.9162878
+1010111,Cattail Peak,Summit,Yancey,199,35.7985673,-82.2561837
+1010116,Cedar Cliff,Summit,Buncombe,021,35.6326772,-82.3833631
+1010132,Cedar Knob,Summit,Madison,115,35.7553735,-82.8635974
+1010136,Cedar Rock Mountain,Summit,Transylvania,175,35.2570481,-82.8009568
+1010138,Cedar Top,Summit,Graham,075,35.325862,-83.9269074
+1010141,Celo Knob,Summit,Yancey,199,35.8522963,-82.2485812
+1010163,Chambers Mountain,Summit,Haywood,087,35.5684117,-82.9069506
+1010184,Chasteen Mountain,Summit,Clay,043,35.0369402,-83.9008165
+1010190,Cheoah Bald,Summit,Swain,173,35.3254295,-83.6809789
+1010216,Cherry Knob,Summit,Jackson,099,35.2467174,-83.16136
+1010253,Chestnut Knob,Summit,Caldwell,027,36.1096882,-81.5940713
+1010255,Chestnut Mountain,Summit,McDowell,111,35.5649499,-81.9936084
+1010256,Chestnut Mountain,Summit,Caldwell,027,36.0301748,-81.6111479
+1010271,Chestnutwood Mountain,Summit,McDowell,111,35.6826132,-82.1737229
+1010377,Cold Mountain,Summit,Avery,011,35.9754511,-81.8639941
+1010378,Cold Mountain,Summit,Haywood,087,35.4095443,-82.8562391
+1010425,Commissary Hill,Summit,Yancey,199,35.7537214,-82.2553956
+1010493,Cottrell Knob,Summit,Caldwell,027,36.0761647,-81.517295
+1010541,Coxcomb Mountain,Summit,Yancey,199,35.8179365,-82.3734557
+1010562,Cranberry Knob,Summit,Burke,023,35.9820653,-81.8848296
+1010625,Curtis Knob,Summit,Caldwell,027,36.0935256,-81.5828951
+1010628,Cut Laurel Knob,Summit,Ashe,009,36.5360812,-81.6993858
+1010642,Dan Payne Mountain,Summit,Madison,115,35.75192,-82.729322
+1010697,Davy Mountain,Summit,Clay,043,34.999526,-83.8590612
+1010707,DeHart Bald,Summit,Swain,173,35.2946357,-83.5603068
+1010792,Devils Courthouse,Summit,Transylvania,175,35.3028766,-82.8956834
+1010797,Devils Nest,Summit,Mitchell,121,36.0826049,-82.2517931
+1010817,Dill Knob,Summit,Buncombe,021,35.5559449,-82.3037238
+1010839,Dobson Mountain,Summit,Macon,113,35.1335544,-83.4595968
+1010857,Dog Mountain,Summit,Macon,113,35.0542477,-83.2328636
+1010891,Doubletop Mountain,Summit,Haywood,087,35.5070623,-82.7850621
+1010892,Doubletop Mountain,Summit,Jackson,099,35.3752145,-83.0982162
+1010934,Ducker Mountain,Summit,Buncombe,021,35.4945508,-82.5534724
+1010943,Duncan Mountain,Summit,Transylvania,175,35.1478876,-82.622899
+1010966,Eaglenest Mountain,Summit,Haywood,087,35.496207,-83.0431905
+1011016,Ed Top,Summit,Haywood,087,35.7017606,-82.9995833
+1011023,Edmondson Mountain,Summit,McDowell,111,35.5945428,-82.2207739
+1011116,Evans Knob,Summit,Swain,173,35.4349488,-83.5519542
+1011203,Ferrin Knob,Summit,Buncombe,021,35.4595697,-82.6731119
+1011235,Fishhawk Mountain,Summit,Macon,113,35.0981098,-83.3116438
+1011267,Flat Top Mountain,Summit,Watauga,189,36.1623805,-81.6768756
+1011270,Flattop,Summit,Yancey,199,36.0484359,-82.4084651
+1011278,The Flea,Summit,Clay,043,35.0023071,-83.7198869
+1011283,Fletcher Knob,Summit,Caldwell,027,35.9547236,-81.6916144
+1011298,Fodderstack Mountain,Summit,Transylvania,175,35.2847274,-82.6424062
+1011309,Forge Mountain,Summit,Henderson,089,35.3642737,-82.6220644
+1011314,Fork Knob,Summit,Rutherford,161,35.5225461,-82.188206
+1011315,Fork Mountain,Summit,McDowell,111,35.7485348,-82.1100237
+1011401,Frosty Knob,Summit,Buncombe,021,35.7420493,-82.4790768
+1011404,Frozen Knob,Summit,Madison,115,35.8904821,-82.59289
+1011407,Fry Mountain,Summit,Swain,173,35.3814959,-83.4141689
+1011415,Funneltop Mountain,Summit,Transylvania,175,35.3714935,-82.7212341
+1011420,Gage Bald,Summit,Jackson,099,35.3068671,-82.9749175
+1011478,Gibbs Mountain,Summit,McDowell,111,35.6817161,-81.961533
+1011532,Glenn Bald,Summit,Buncombe,021,35.4870497,-82.6001205
+1011603,Granite City,Summit,Macon,113,35.0443976,-83.140043
+1011609,Grant Mountain,Summit,McDowell,111,35.6587798,-81.9937571
+1011618,Grassy Bald,Summit,Haywood,087,35.4210293,-83.0526983
+1011645,Grassy Knob,Summit,Buncombe,021,35.470105,-82.6251213
+1011650,Grassy Mountain,Summit,Caldwell,027,36.0545674,-81.550096
+1011661,Grassy Top,Summit,Haywood,087,35.5575999,-82.7756843
+1011662,Grassy Top,Summit,Cherokee,039,35.2887552,-84.0354411
+1011702,Green Knob,Summit,Haywood,087,35.3569462,-82.8008072
+1011732,Greenlee Mountain,Summit,McDowell,111,35.6920589,-82.119554
+1011804,Hall Knob,Summit,Burke,023,35.6312578,-81.7801985
+1011837,Hanging Dog Mountain,Summit,Cherokee,039,35.2025848,-83.9726861
+1011898,Harveys Mountain,Summit,Randolph,151,35.637752,-79.7919741
+1011916,Hawk Knob,Summit,Cherokee,039,35.2497961,-84.0411467
+1011920,Hawksbill Mountain,Summit,Burke,023,35.9134888,-81.8861951
+1011938,Haynes Knob,Summit,Haywood,087,35.7128722,-82.9645826
+1011947,Hazel Top,Summit,Haywood,087,35.6345648,-83.0388569
+1011950,Headquarters Mountain,Summit,Avery,011,35.992899,-81.8673293
+1012030,Hicks Mountain,Summit,McDowell,111,35.5818158,-82.2386152
+1012032,Higgins Bald,Summit,Yancey,199,35.7515789,-82.2420725
+1012035,Higgins Mountain,Summit,McDowell,111,35.6342989,-81.9156851
+1012036,High Eagle,Summit,Caldwell,027,36.0434566,-81.5695612
+1012039,High Knob,Summit,Buncombe,021,35.6916791,-82.7515206
+1012040,High Knob,Summit,Yancey,199,35.8091524,-82.3325779
+1012041,High Knob,Summit,Caldwell,027,35.9663209,-81.6846904
+1012046,High Rock,Summit,Madison,115,35.8675118,-82.6888075
+1012048,High Rocks,Summit,Swain,173,35.499729,-83.6211524
+1012051,High Top,Summit,Cherokee,039,35.202578,-83.9724041
+1012052,High Top,Summit,Jackson,099,35.3534254,-83.2879238
+1012053,High Top,Summit,Haywood,087,35.3846298,-82.9160701
+1012054,High Top,Summit,Graham,075,35.4204472,-83.775169
+1012055,High Top,Summit,Haywood,087,35.5548515,-82.991131
+1012101,Hogback Mountain,Summit,Macon,113,35.1573109,-83.2237561
+1012129,Holland Mountain,Summit,Haywood,087,35.5575984,-82.7756843
+1012206,Horse Shoe Mountain,Summit,Henderson,089,35.331032,-82.5635565
+1012236,Houston Knob,Summit,Macon,113,35.1331432,-83.262647
+1012242,Howard Knob,Summit,Watauga,189,36.2307803,-81.6764434
+1012275,Hump Mountain,Summit,Avery,011,36.1400125,-82.0117178
+1012276,Humpback Mountain,Summit,Avery,011,35.9387441,-81.9634281
+1012370,Iowa Hill,Summit,Mitchell,121,35.923727,-82.0648355
+1012395,Jack Top,Summit,Cherokee,039,34.9960581,-84.0026628
+1012411,Jackson Knob,Summit,Caldwell,027,35.9880396,-81.7517477
+1012412,Jackson Knob,Summit,McDowell,111,35.8751185,-81.9948725
+1012413,Jackson Line Mountain,Summit,Swain,173,35.4134211,-83.5001573
+1012476,Jim Carroll Top,Summit,Clay,043,35.0509146,-83.8607287
+1012489,Joe White Mountain,Summit,Caldwell,027,35.991373,-81.7312333
+1012509,Johnnys Knob,Summit,Caldwell,027,36.0068594,-81.5861013
+1012514,Johns Knob,Summit,Graham,075,35.3309098,-84.0301834
+1012518,Johnson Bald,Summit,Clay,043,35.1264757,-83.7517244
+1012561,Jones Knob,Summit,Macon,113,35.0814219,-83.2949532
+1012568,Joshua Mountain,Summit,Transylvania,175,35.121806,-82.8095492
+1012578,Julius Knob,Summit,Yancey,199,36.0002786,-82.3291472
+1012594,Kagle Mountain,Summit,Transylvania,175,35.2373965,-82.7951653
+1012644,Kitsuma Peak,Summit,McDowell,111,35.6201118,-82.2605403
+1012666,Lamb Knob,Summit,Madison,115,35.8631512,-82.8695839
+1012673,Lance Mountain,Summit,Buncombe,021,35.4759387,-82.6042872
+1012677,Lane Pinnacle,Summit,Buncombe,021,35.6812008,-82.4214655
+1012745,Laurel Knob,Summit,Jackson,099,35.1274219,-83.1267228
+1012755,Laurel Top,Summit,Graham,075,35.2970261,-84.0229606
+1012773,Leatherwood Mountain,Summit,Cherokee,039,35.1961927,-83.8171176
+1012802,Lee Mountain,Summit,Haywood,087,35.6378383,-82.8728732
+1012863,Licklog Mountain,Summit,Caldwell,027,36.064012,-81.5023167
+1012866,Lickstone Bald,Summit,Haywood,087,35.4254247,-82.9716052
+1012901,Little Bald,Summit,Macon,113,34.9985556,-83.522123
+1012902,Little Bald,Summit,Yancey,199,36.0076196,-82.4607151
+1012929,Little Chestnut Mountain,Summit,Caldwell,027,35.9409555,-81.7767686
+1012978,Little Huckleberry Knob,Summit,Graham,075,35.3293445,-83.9925555
+1012992,Little Mountain,Summit,McDowell,111,35.6501186,-81.9173225
+1013005,Little Piney Top,Summit,Haywood,087,35.563915,-82.8189975
+1013006,Little Pisgah Mountain,Summit,Henderson,089,35.5001798,-82.3327405
+1013020,Little Rocky Mountain,Summit,Macon,113,35.2017432,-83.2445924
+1013024,Little Sam Knob,Summit,Haywood,087,35.320932,-82.8965171
+1013026,Little Sandymush Bald,Summit,Madison,115,35.6891073,-82.8705617
+1013040,Little White Rock Mountain,Summit,Caldwell,027,36.1117021,-81.5443474
+1013048,Little Yellow Mountain,Summit,Avery,011,36.0652815,-82.0684187
+1013081,Logan Mountain,Summit,McDowell,111,35.5478581,-82.2067995
+1013086,Lone Bald,Summit,Haywood,087,35.3774571,-83.0097059
+1013181,Longarm Mountain,Summit,Haywood,087,35.7034255,-83.0673684
+1013190,Looking Glass Rock,Summit,Transylvania,175,35.3038546,-82.7933715
+1013191,Lookout Mountain,Summit,Buncombe,021,35.6224486,-82.5651413
+1013194,Loose Mountain,Summit,Caldwell,027,35.9457823,-81.7401627
+1013209,Love Knob,Summit,Watauga,189,36.2656048,-81.8284426
+1013242,Lower Haw Knob,Summit,Madison,115,35.934963,-82.5157946
+1013267,Lyle Knob,Summit,Macon,113,35.2515316,-83.3631841
+1013284,Mackey Mountain,Summit,McDowell,111,35.7089503,-82.1448526
+1013308,Maple Camp Bald,Summit,Yancey,199,35.782193,-82.2447546
+1013323,Marg Mountain,Summit,Haywood,087,35.4393043,-82.9716476
+1013358,Mason Knob,Summit,Cherokee,039,35.1862626,-83.9530239
+1013359,Mason Mountain,Summit,Macon,113,35.251479,-83.3632043
+1013380,Max Patch Mountain,Summit,Madison,115,35.7966556,-82.957
+1013521,Middle Ridge Bald,Summit,Yancey,199,35.8005624,-82.2420067
+1013528,Mikes Knob,Summit,Madison,115,35.729697,-82.8247056
+1013564,Mill Mountain,Summit,Haywood,087,35.5889841,-82.9280808
+1013650,Mollie Mountain,Summit,Madison,115,35.9394744,-82.6680554
+1013655,Monroe Mountain,Summit,Cherokee,039,35.2125762,-84.0526856
+1013669,Moody Top,Summit,Haywood,087,35.5531503,-83.0835573
+1013745,Mount Mitchell,Summit,Yancey,199,35.7647624,-82.2648609
+1013843,Mumblehead Top,Summit,Cherokee,039,35.1163266,-83.9713784
+1013866,Nancy Mountain,Summit,Transylvania,175,35.0972893,-82.8316029
+1013987,North Eaglenest Mountain,Summit,Haywood,087,35.5002672,-83.0416956
+1014064,Oakes Knob,Summit,Haywood,087,35.6567283,-82.9524443
+1014065,Oakie Mountain,Summit,Randolph,151,35.7244697,-79.8047103
+1014090,Old Billy Top,Summit,Cherokee,039,35.2482588,-83.8559236
+1014101,Old Mattie Top,Summit,Cherokee,039,35.2330625,-83.8931275
+1014121,Onion Mountain,Summit,Macon,113,35.2045897,-83.2952313
+1014126,Orators Knob,Summit,Clay,043,35.0375827,-83.8160039
+1014170,Pack Mountain,Summit,Cherokee,039,35.0499361,-84.28609
+1014218,Panther Top,Summit,Cherokee,039,35.0657862,-84.0992019
+1014278,Payne Mountain,Summit,Cherokee,039,35.0450212,-84.2459619
+1014291,Peaks Bald,Summit,Macon,113,35.3193935,-83.4160055
+1014328,Penson Mountain,Summit,Macon,113,35.0132132,-83.3566897
+1014373,Phillips Knob,Summit,Yancey,199,35.9379883,-82.296555
+1014405,Pilot Rock,Summit,Transylvania,175,35.3921011,-82.729468
+1014428,Pine Knob,Summit,Cherokee,039,35.1907718,-83.9419325
+1014429,Pine Mountain,Summit,McDowell,111,35.7325439,-82.14541
+1014467,Pinnacle,Summit,Yancey,199,35.7045559,-82.2752002
+1014496,Mount Pisgah,Summit,Haywood,087,35.4256561,-82.7567918
+1014535,Plot Knob,Summit,Clay,043,35.0425557,-83.9149841
+1014536,Plott Balsam,Summit,Haywood,087,35.4801284,-83.0881925
+1014547,Point Misery,Summit,Yancey,199,35.7679364,-82.3376651
+1014598,Poplar Spring Top,Summit,Graham,075,35.2379572,-83.9023591
+1014613,Potato Hill,Summit,Yancey,199,35.8016397,-82.2529792
+1014614,Potato Hill,Summit,Swain,173,35.41315,-83.5004899
+1014645,Pressley Mountain,Summit,Haywood,087,35.5042183,-82.8936228
+1014675,Purchase Knob,Summit,Haywood,087,35.5845551,-83.061974
+1014689,Quillen Mountain,Summit,Transylvania,175,35.1262209,-82.6831791
+1014741,Ratcliff Mountain,Summit,Haywood,087,35.4862596,-82.9269658
+1014753,Rattlesnake Knob,Summit,Cherokee,039,35.1734307,-83.776879
+1014754,Rattlesnake Knob,Summit,Macon,113,35.256125,-83.6794195
+1014755,Rattlesnake Mountain,Summit,Jackson,099,35.492619,-83.2863242
+1014767,Raven Rock Knob,Summit,Caldwell,027,36.1046193,-81.5893917
+1014811,Reedy Mountain,Summit,McDowell,111,35.6740073,-81.9348235
+1014845,Rice Knob,Summit,Buncombe,021,35.6560089,-82.4896105
+1014860,Rich Mountain,Summit,Transylvania,175,35.1768135,-82.6816588
+1014861,Rich Mountain,Summit,Transylvania,175,35.3705446,-82.6998399
+1014862,Rich Mountain,Summit,Madison,115,35.9271103,-82.8051424
+1014863,Rich Mountain,Summit,Watauga,189,36.235642,-81.7059812
+1014864,Rich Mountain,Summit,Jackson,099,35.2951514,-82.9973837
+1014865,Rich Mountain Bald,Summit,Jackson,099,35.2950941,-82.9973538
+1014869,Richland Balsam,Summit,Jackson,099,35.3671315,-82.9900864
+1014888,Ridges Mountain,Summit,Randolph,151,35.7125434,-79.9522173
+1015040,Rocky Face Knob,Summit,Macon,113,35.2646006,-83.3159576
+1015041,Rocky Face Mountain,Summit,Haywood,087,35.4655542,-82.8002012
+1015049,Rocky Knobs,Summit,Transylvania,175,35.0806891,-82.9778301
+1015060,Rockyface Mountain,Summit,Macon,113,35.0782294,-83.4746647
+1015102,Rough Knob,Summit,Madison,115,35.7467614,-82.9231935
+1015109,Round Mountain,Summit,Buncombe,021,35.5381533,-82.222912
+1015110,Round Mountain,Summit,Caldwell,027,35.9027096,-81.650417
+1015114,Round Top,Summit,Graham,075,35.3861596,-83.5919288
+1015198,Sam Doane Mountain,Summit,Yancey,199,35.8886814,-82.4326537
+1015205,Sampson Peak,Summit,Yancey,199,35.9582279,-82.4428424
+1015218,Sand Mountain,Summit,Caldwell,027,35.9843593,-81.6611229
+1015288,Satulah Mountain,Summit,Macon,113,35.0364724,-83.1920915
+1015313,Scaly Mountain,Summit,Macon,113,35.0371481,-83.285042
+1015336,Scott Knob,Summit,Swain,173,35.3744975,-83.4801974
+1015337,Scottish Mount,Summit,Haywood,087,35.6921778,-83.0855673
+1015342,Seay Mountain,Summit,Haywood,087,35.6106507,-82.9984695
+1015349,See Off Mountain,Summit,Transylvania,175,35.1830504,-82.7135656
+1015388,Sharp Top,Summit,Clay,043,34.9957991,-83.5935961
+1015389,Sharp Top,Summit,Swain,173,35.4677812,-83.4575496
+1015402,Sheep Mountain,Summit,Transylvania,175,35.1928871,-82.6326204
+1015469,Boteler Peak,Summit,Clay,043,35.0682777,-83.658387
+1015480,Shope Knob,Summit,Macon,113,35.2650722,-83.5008178
+1015494,Shuckstack,Summit,Swain,173,35.4854619,-83.815065
+1015510,Signal Pole Hill,Summit,Cherokee,039,35.0501118,-84.2861126
+1015604,Smathers View,Summit,Buncombe,021,35.5253591,-82.7801709
+1015615,Smith Mountain,Summit,McDowell,111,35.6409512,-81.9712131
+1015654,Snowbird Top,Summit,Cherokee,039,35.2194703,-83.954603
+1015745,Spring Mountain,Summit,Caldwell,027,36.0637341,-81.542596
+1015774,Stack Rock Mountain,Summit,Randolph,151,35.6653042,-79.8033619
+1015780,Stairs Mountain,Summit,Haywood,087,35.3756465,-82.86846
+1015818,Mount Sterling,Summit,Haywood,087,35.7016009,-83.1223677
+1015856,Stone Mountain,Summit,Transylvania,175,35.2479536,-82.8132844
+1015857,Stone Mountain,Summit,Rutherford,161,35.5147302,-82.2332505
+1015858,Stone Mountain,Summit,Caldwell,027,36.0615292,-81.5553086
+1015874,Stradley Mountain,Summit,Buncombe,021,35.4898941,-82.6598022
+1015925,Sugar Knob,Summit,Burke,023,35.9717882,-81.8367075
+1016079,Teyahalee Bald,Summit,Graham,075,35.2575818,-83.7954506
+1016082,The Bald,Summit,Watauga,189,36.3539704,-81.8083159
+1016121,Thompson Knob,Summit,Buncombe,021,35.5196305,-82.778014
+1016127,Thorn Mountain,Summit,Macon,113,35.1294805,-83.5742196
+1016132,Three Forks Mountain,Summit,Transylvania,175,35.2194765,-82.83192
+1016133,Three Knobs,Summit,McDowell,111,35.8186517,-82.1364349
+1016134,Three Knobs,Summit,Avery,011,35.9865087,-81.9661522
+1016209,Toxaway Mountain,Summit,Jackson,099,35.1320334,-82.9831916
+1016227,Trimont Mountain,Summit,Macon,113,35.1904034,-83.4258346
+1016277,Turkey Knob,Summit,Macon,113,35.2550016,-83.5326365
+1016404,Walker Knob,Summit,Buncombe,021,35.7474001,-82.336421
+1016432,Walnut Knob,Summit,Madison,115,35.8933264,-82.7559927
+1016476,Wayah Bald,Summit,Macon,113,35.1802585,-83.5606286
+1016495,Weedy Knob,Summit,Yancey,199,35.8137549,-82.2964871
+1016508,Wells Mountain,Summit,Cherokee,039,35.0049473,-83.9841213
+1016514,Wesser Bald,Summit,Macon,113,35.2770303,-83.577382
+1016545,West Knob,Summit,Buncombe,021,35.4397696,-82.6185089
+1016602,White Rock Mountain,Summit,Caldwell,027,36.1174145,-81.5454802
+1016625,Whiteoak Mountain,Summit,Transylvania,175,35.0682714,-82.7548479
+1016654,Wiggins Top,Summit,Clay,043,35.0368908,-83.9007713
+1016676,Wildcat Knob,Summit,Macon,113,35.1872214,-83.4857949
+1016677,Wildcat Knob,Summit,McDowell,111,35.6074053,-82.1994704
+1016690,Will Knob,Summit,Swain,173,35.3946539,-83.4372269
+1016695,Will Scott Mountain,Summit,Cherokee,039,35.1025249,-83.9938162
+1016730,Wilson Knob,Summit,Mitchell,121,35.9873352,-82.1253958
+1016742,Winding Stairs Mountain,Summit,Caldwell,027,36.0545328,-81.5224651
+1016759,Winter Star Mountain,Summit,Yancey,199,35.8176442,-82.2491358
+1016783,Wolf Pen Mountain,Summit,McDowell,111,35.5443863,-82.1482694
+1016820,Woods Mountain,Summit,McDowell,111,35.7781707,-82.088166
+1016832,Woodys Knob,Summit,Mitchell,121,35.8799407,-82.1042592
+1016840,Worley Knob,Summit,Swain,173,35.4593992,-83.4197951
+1016858,Yellow Buck Mountain,Summit,Caldwell,027,35.987449,-81.7726237
+1016867,Yellow Mountain,Summit,Macon,113,35.1356012,-83.1914411
+1016888,Zade Knob,Summit,Madison,115,35.8981683,-82.6130706
+1016898,The Pinnacle,Summit,Clay,043,35.0629999,-83.6752274
+1016899,Podgys Mountain,Summit,Macon,113,35.156226,-83.4657457
+1016900,George Gray Mountain,Summit,Macon,113,35.0804513,-83.3641451
+1017359,Percys Peak,Summit,Yancey,199,35.8479563,-82.2474496
+1017360,Kitchens Knob,Summit,Clay,043,35.0181262,-83.708903
+1017384,Rocky Knob,Summit,Caldwell,027,36.0859167,-81.6631606
+1017693,Baird Mountain,Summit,Watauga,189,36.2186519,-81.7464105
+1017786,Rabbit Mountain,Summit,Montgomery,123,35.3832924,-80.0081036
+1017788,Palmer Mountain,Summit,Stanly,167,35.4375499,-80.1048741
+1017790,Cole Mountain,Summit,Montgomery,123,35.4596257,-80.0042332
+1017814,Patton Knob,Summit,Buncombe,021,35.7329646,-82.3056851
+1017815,Hallback,Summit,Yancey,199,35.7488602,-82.2753712
+1017965,Chestnut Knob,Summit,Yancey,199,35.7257533,-82.2580438
+1018005,Grassy Mountain,Summit,McDowell,111,35.8501145,-82.0995574
+1018022,Bates Mountain,Summit,Cherokee,039,35.1227108,-84.0568952
+1018098,Green Knob,Summit,Yancey,199,35.720339,-82.2237505
+1018108,Hyatt Knob,Summit,Macon,113,35.1840364,-83.3483713
+1018109,Snakeden Mountain,Summit,Avery,011,36.0109538,-81.9137202
+1018120,Grassy Knob,Summit,Caldwell,027,36.0038366,-81.7307998
+1018126,Falls Mountain,Summit,Montgomery,123,35.4018007,-80.0586601
+1018183,Shingle Top,Summit,Cherokee,039,35.0179916,-84.067811
+1018190,Fains Knob,Summit,Cherokee,039,35.1220564,-84.0320217
+1018226,Little Peak,Summit,Cherokee,039,35.2239738,-83.7849572
+1018227,Rocky Knob,Summit,Cherokee,039,35.1939458,-83.9725755
+1018756,Abbot Top,Summit,Cherokee,039,35.1428354,-84.1154243
+1018766,Ad Tate Knob,Summit,Haywood,087,35.5347832,-83.010808
+1018768,Adams Mountain,Summit,Caldwell,027,35.9308689,-81.7245656
+1018777,Aiken Mountain,Summit,Transylvania,175,35.1692748,-82.7542909
+1018782,Alabama Hills,Summit,Harnett,085,35.3193269,-78.9890285
+1018784,Albert Mountain,Summit,Macon,113,35.0524134,-83.4774186
+1018794,Allen Hill Mountain,Summit,Henderson,089,35.468412,-82.3018432
+1018796,Allen Mountain,Summit,Buncombe,021,35.6289986,-82.3462277
+1018800,Alley Knob,Summit,Ashe,009,36.5561454,-81.5815225
+1018809,Alum Knob,Summit,Jackson,099,35.29426,-83.1348606
+1018810,Alum Knob,Summit,Madison,115,35.9736046,-82.726782
+1018814,Ammons Knob,Summit,Swain,173,35.3405022,-83.5460134
+1018815,Ammons Knob,Summit,Macon,113,35.1248268,-83.3370709
+1018821,Anderson Mountain,Summit,Haywood,087,35.5208488,-82.8823025
+1018823,Andrews Bald,Summit,Swain,173,35.5417195,-83.4934715
+1018825,Angel Mountain,Summit,Macon,113,35.1097201,-83.5678684
+1018826,Angelico Mountain,Summit,Cherokee,039,35.0389037,-84.2906956
+1018827,Anglin Knob,Summit,Yancey,199,35.9313561,-82.32286
+1018828,Ann Mountain,Summit,Henderson,089,35.2382368,-82.4931066
+1018829,Annie Mountain,Summit,Henderson,089,35.333922,-82.3215671
+1018831,Anthony Mountain,Summit,Avery,011,36.0301206,-81.8859416
+1018836,Apple Hole Knob,Summit,Caldwell,027,36.0155049,-81.7218115
+1018841,Arch Hill,Summit,Macon,113,35.2843067,-83.4958573
+1018844,Archies Knob,Summit,Stokes,169,36.5392962,-80.4372782
+1018853,Arnold Knob,Summit,Mitchell,121,35.905118,-82.0156659
+1018854,Arnold Mountain,Summit,Yadkin,197,36.1790577,-80.8168435
+1018859,Asbury Mountain,Summit,Alexander,003,35.9631884,-81.0384117
+1018860,Ash Bearpen Knob,Summit,Watauga,189,36.1323788,-81.7690802
+1018861,Ash Knob,Summit,Clay,043,35.0501931,-83.74446
+1018862,Ashe Knob,Summit,Clay,043,35.0499469,-83.7568341
+1018883,Awl Knob,Summit,Jackson,099,35.1999183,-83.0065647
+1018896,Bad Knob,Summit,Mitchell,121,36.0708001,-82.2398049
+1018900,Bailey Cabin Knob,Summit,Yancey,199,35.8345503,-82.3901247
+1018902,Bailey Hill,Summit,Yancey,199,35.9553499,-82.2650594
+1018903,Bailey Mountain,Summit,Yancey,199,35.8618128,-82.18112
+1018904,Bailey Mountain,Summit,Wilkes,193,36.1179116,-80.9147958
+1018905,Baines Mountain,Summit,Swain,173,35.3939076,-83.4564375
+1018906,Baird Mountain,Summit,Buncombe,021,35.6656661,-82.5726289
+1018908,Baker Mountain,Summit,Catawba,035,35.6606309,-81.4014569
+1018917,Bald Hill,Summit,Carteret,031,34.6675238,-76.5868481
+1018918,Bald Knob,Summit,Jackson,099,35.1877656,-83.0717386
+1018919,Bald Knob,Summit,Jackson,099,35.2453724,-82.9249592
+1018920,Bald Knob,Summit,Yancey,199,35.7148672,-82.276077
+1018921,Bald Knob,Summit,Haywood,087,35.7369523,-82.9152245
+1018922,Bald Knob,Summit,Yancey,199,35.9476774,-82.2359545
+1018923,Bald Knob,Summit,Yadkin,197,36.1540235,-80.8297076
+1018925,Bald Mountain,Summit,Jackson,099,35.1623054,-83.1843504
+1018926,Bald Mountain,Summit,Rutherford,161,35.4537912,-82.2693412
+1018927,Bald Mountain,Summit,Madison,115,36.052876,-82.6687507
+1018928,Bald Mountain,Summit,Avery,011,36.1268213,-81.9017564
+1018929,Bald Mountain,Summit,McDowell,111,35.7397012,-82.0373269
+1018930,Bald Rock,Summit,Henderson,089,35.1766575,-82.5608688
+1018931,Bald Rock,Summit,Jackson,099,35.2250609,-82.9357713
+1018932,Bald Rock,Summit,Henderson,089,35.3939117,-82.3161373
+1018933,Bald Rock Mountain,Summit,Alexander,003,36.031166,-81.2159786
+1018934,Bald Top,Summit,Haywood,087,35.6491203,-83.1086
+1018935,Bald Top Mountain,Summit,Henderson,089,35.4263678,-82.3934079
+1018939,Ball Ground Mountain,Summit,Burke,023,35.9704505,-81.9011115
+1018940,Ball Mountain,Summit,Buncombe,021,35.4681595,-82.5941807
+1018944,Balsam Corner,Summit,Haywood,087,35.6712737,-83.1817446
+1018946,Balsam High Top,Summit,Haywood,087,35.6623139,-83.192367
+1018964,Barker Butt,Summit,Swain,173,35.3615484,-83.4095523
+1018966,Barlow High Top,Summit,Clay,043,35.0798035,-83.8587847
+1018970,Barnhill Mountain,Summit,Henderson,089,35.4719912,-82.4114424
+1018971,Barnwell Mountain,Summit,Henderson,089,35.4426111,-82.3148338
+1018976,Bartlett Mountain,Summit,Buncombe,021,35.6375013,-82.4440291
+1018984,Bates Mountain,Summit,Macon,113,35.0888808,-83.4211574
+1018993,Beacon Heights,Summit,Avery,011,36.0824298,-81.8288409
+1018994,Beal Knob,Summit,Clay,043,35.1550831,-83.7654475
+1019000,Bear Knob,Summit,Macon,113,35.0556205,-83.5161801
+1019001,Bear Knob,Summit,Jackson,099,35.2106118,-83.0737037
+1019002,Bear Knob,Summit,Cherokee,039,35.2255634,-83.9775133
+1019003,Bear Mountain,Summit,Jackson,099,35.1648113,-83.0812499
+1019004,Bear Mountain,Summit,Wilkes,193,36.1178385,-81.0026804
+1019007,Bear Wallow Knob,Summit,Yancey,199,35.7351104,-82.2590062
+1019010,Bearpen Knob,Summit,Buncombe,021,35.6993603,-82.3939879
+1019011,Bearpen Mountain,Summit,Macon,113,35.0404735,-83.4732085
+1019012,Bearpen Mountain,Summit,Jackson,099,35.0542506,-83.1031992
+1019013,Bearpen Mountain,Summit,Macon,113,35.0614,-83.1845273
+1019014,Bearpen Mountain,Summit,Transylvania,175,35.0950124,-83.0214865
+1019015,Bearpen Mountain,Summit,Transylvania,175,35.2970498,-82.7495666
+1019016,Bearpen Rock,Summit,Avery,011,36.0744356,-82.0468247
+1019018,Beartrap Knob,Summit,Haywood,087,35.3265529,-82.9555571
+1019019,Bearwallow Bald,Summit,Swain,173,35.5053808,-83.6073947
+1019022,Beaty Spring Knob,Summit,Haywood,087,35.4564862,-82.9484646
+1019023,Beaucatcher Mountain,Summit,Buncombe,021,35.6137917,-82.5337572
+1019029,Beaver Top,Summit,Cherokee,039,35.0645185,-84.2176907
+1019035,Beck Knob,Summit,Jackson,099,35.2949026,-83.2256138
+1019038,Beckworth Hill,Summit,Transylvania,175,35.1356655,-82.6345663
+1019039,Becky Hill,Summit,Anson,007,34.8809885,-80.2395071
+1019040,Becky Mountain,Summit,Transylvania,175,35.1958891,-82.7021499
+1019042,Bee Cove Knob,Summit,Graham,075,35.4355039,-83.7933647
+1019043,Bee Knob,Summit,Swain,173,35.48565,-83.608756
+1019044,Bee Knob,Summit,Wilkes,193,36.1130332,-80.9346905
+1019045,Bee Knobs,Summit,Graham,075,35.288444,-83.9648201
+1019047,Bee Mountain,Summit,Caldwell,027,35.9181788,-81.6189844
+1019048,Bee Mountain,Summit,Avery,011,36.0306772,-81.8231615
+1019049,Bee Tree Knob,Summit,Macon,113,35.0753667,-83.5418637
+1019050,Beebranch Mountain,Summit,Yancey,199,35.8886139,-82.2992051
+1019052,Beech Cove Knob,Summit,Macon,113,35.2164185,-83.6391806
+1019054,Beech Knob,Summit,Haywood,087,35.3867299,-82.7818979
+1019055,Beech Mountain,Summit,Yancey,199,36.0164224,-82.4063276
+1019056,Beech Mountain,Summit,Avery,011,36.1841474,-81.8814989
+1019058,Beef Market Top,Summit,Jackson,099,35.4104755,-83.0716987
+1019059,Beetree Knob,Summit,Jackson,099,35.218773,-83.0395769
+1019065,Bell Coney Mountain,Summit,Jackson,099,35.2240685,-83.0925716
+1019067,Bell Knob,Summit,Clay,043,35.1015206,-83.6068465
+1019068,Bell Knob,Summit,Wilkes,193,36.3837731,-81.1685452
+1019069,Bell Mountain,Summit,Cherokee,039,35.029714,-84.0871514
+1019082,Belmont Mountain,Summit,Henderson,089,35.3778875,-82.449282
+1019084,Belview Mountain,Summit,Avery,011,36.113765,-81.9566706
+1019085,Ben Cox Knob,Summit,Mitchell,121,35.9935342,-82.101848
+1019087,Bench Mountain,Summit,Macon,113,35.2862869,-83.339379
+1019089,Benn Knob,Summit,Burke,023,35.5654065,-81.660373
+1019091,Bennett Knob,Summit,Transylvania,175,35.3132279,-82.8139053
+1019092,Bennett Mountain,Summit,Chatham,037,35.8251043,-79.0969741
+1019095,Bent Knee Knob,Summit,Haywood,087,35.6351464,-83.042319
+1019096,Bentley Knob,Summit,Watauga,189,36.159358,-81.611381
+1019097,Bernard Mountain,Summit,McDowell,111,35.6345362,-82.2553113
+1019099,Berry Mountain,Summit,Jackson,099,35.3210057,-83.2132013
+1019100,Bert Mountain,Summit,Buncombe,021,35.6112296,-82.7002554
+1019112,Bethel Hill,Summit,Person,145,36.5132769,-78.9118571
+1019117,Betsy Peak,Summit,Alleghany,005,36.4541482,-81.2385073
+1019121,Big Bald,Summit,Haywood,087,35.3984405,-82.7623267
+1019122,Big Butt,Summit,Macon,113,35.0405599,-83.4732733
+1019123,Big Butt,Summit,Yancey,199,35.7867227,-82.3462543
+1019124,Big Butte,Summit,Swain,173,35.4695269,-83.7457241
+1019126,Big Cataloochee Mountain,Summit,Haywood,087,35.6719328,-83.1760207
+1019128,Big Dog Mountain,Summit,Macon,113,35.0600144,-83.2429485
+1019130,Big Elk Knob,Summit,Graham,075,35.3984534,-83.7270911
+1019131,Big Elk Mountain,Summit,Avery,011,36.050119,-81.9731673
+1019132,Big Firescald Knob,Summit,Madison,115,36.038709,-82.6887506
+1019134,Big Fork Knob,Summit,Buncombe,021,35.725385,-82.3940103
+1019136,Big Green Mountain,Summit,Jackson,099,35.1587,-83.0276368
+1019137,Big Haw Mountain,Summit,Avery,011,36.076473,-81.9593009
+1019138,Big Hill,Summit,Orange,135,35.9622076,-79.1139207
+1019140,Big Junction,Summit,Graham,075,35.3014656,-84.0212949
+1019141,Big Knob,Summit,Jackson,099,35.2120709,-83.0636829
+1019142,Big Knob,Summit,Graham,075,35.2789665,-83.9865717
+1019143,Big Knob,Summit,Henderson,089,35.3867377,-82.6450149
+1019144,Big Knob,Summit,Madison,115,35.7033778,-82.8984694
+1019145,Big Knob,Summit,Madison,115,35.887115,-82.5565226
+1019146,Big Knob,Summit,Madison,115,35.9771477,-82.6400287
+1019147,Big Knob,Summit,Madison,115,36.0162094,-82.6756937
+1019148,Big Knob,Summit,Ashe,009,36.3912283,-81.6276055
+1019151,Big Laurel,Summit,Clay,043,35.0280815,-83.5687461
+1019155,Big Mountain,Summit,Jackson,099,35.172522,-83.1923795
+1019156,Big Muckle Knob,Summit,Haywood,087,35.5448517,-82.9897299
+1019159,Big Pisgah Mountain,Summit,Transylvania,175,35.1724459,-82.9701348
+1019161,Big Rough Knob,Summit,Avery,011,36.0487322,-81.8423291
+1019162,Big Scaly,Summit,Clay,043,35.0181412,-83.5343209
+1019163,Big Spring Mountain,Summit,Ashe,009,36.5127257,-81.6266455
+1019167,Big Warrior Mountain,Summit,Polk,149,35.2348092,-82.2736135
+1019169,Big Yellow Mountain,Summit,Avery,011,36.1102028,-82.0269091
+1019170,Bill Raines Mountain,Summit,Transylvania,175,35.1733044,-82.7315755
+1019171,Bill Top,Summit,Cherokee,039,35.1747033,-84.1426671
+1019172,Billie Top,Summit,Haywood,087,35.5670255,-82.7663495
+1019175,Bills Knob,Summit,Haywood,087,35.7737034,-83.0651431
+1019176,Billy Cove Knob,Summit,Buncombe,021,35.4802873,-82.6653741
+1019177,Billy Top,Summit,Haywood,087,35.6955797,-83.0097122
+1019178,Billys Knob,Summit,Caldwell,027,36.0551226,-81.7053798
+1019183,Bingham Hill,Summit,Watauga,189,36.2399547,-81.7378087
+1019185,Birch Knob,Summit,Clay,043,35.0615406,-83.6882395
+1019186,Bird Knob,Summit,Cherokee,039,35.2027107,-84.1892906
+1019187,Birdstand Mountain,Summit,Haywood,087,35.3614873,-82.9029066
+1019192,Black Bald,Summit,Macon,113,35.2469779,-83.5633202
+1019195,Black Knob,Summit,Transylvania,175,35.2128864,-82.6623428
+1019197,Black Mountain,Summit,Jackson,099,35.3506481,-83.2715996
+1019198,Black Mountain,Summit,Rutherford,161,35.5739148,-81.7078946
+1019199,Black Mountain,Summit,Jackson,099,35.3657614,-83.1043577
+1019201,Black Rock Mountain,Summit,Jackson,099,35.1459215,-83.2032
+1019203,Blackburn Knob,Summit,Watauga,189,36.1739074,-81.6375206
+1019206,Blackrock Mountain,Summit,Macon,113,35.0545285,-83.1507008
+1019207,Blackrock Mountain,Summit,Jackson,099,35.1731452,-83.0273584
+1019208,Blackrock Knob,Summit,Swain,173,35.3716891,-83.379979
+1019209,Blackstock Knob,Summit,Yancey,199,35.7379826,-82.3185412
+1019210,Blackwell Mountain,Summit,Cherokee,039,35.1395807,-84.029843
+1019212,Blaine Knob,Summit,Macon,113,35.1198086,-83.45293
+1019213,Blake Mountain,Summit,Buncombe,021,35.4964453,-82.5266986
+1019214,Blakes Peak,Summit,Henderson,089,35.233442,-82.3595582
+1019225,Blowing Rock,Summit,Caldwell,027,36.1132902,-81.6609816
+1019227,Blue Knob,Summit,Yancey,199,35.8447415,-82.3442459
+1019228,Blue Knob,Summit,Watauga,189,36.1892884,-81.5887118
+1019232,Blue Rock Knob,Summit,Yancey,199,35.8838094,-82.1663761
+1019233,Bluerock Mountain,Summit,Henderson,089,35.4376289,-82.2781447
+1019234,Blues Mountain,Summit,Hoke,093,35.0926108,-79.2349449
+1019235,Bluff Mountain,Summit,Alleghany,005,36.4201223,-81.1856405
+1019238,Boardtree Knob,Summit,Jackson,099,35.219504,-83.0294703
+1019239,Bob Bald,Summit,Graham,075,35.3709104,-84.0010145
+1019240,Bob Knob,Summit,Burke,023,35.6368052,-81.6464399
+1019245,Bollers Knob,Summit,Henderson,089,35.2888092,-82.5063555
+1019247,Bonas Defeat,Summit,Jackson,099,35.2106471,-83.0115227
+1019257,Boone Knob,Summit,Yancey,199,35.9206672,-82.161229
+1019271,Bracken Mountain,Summit,Transylvania,175,35.2095972,-82.9067101
+1019273,Bradford Mountain,Summit,Transylvania,175,35.126221,-82.652067
+1019274,Bradford Mountain,Summit,Caldwell,027,35.8673529,-81.5475954
+1019275,Bradley Butt,Summit,Macon,113,35.2900535,-83.3267045
+1019279,Brank Mountain,Summit,Buncombe,021,35.7146255,-82.5110251
+1019282,Brasstown Knob,Summit,Jackson,099,35.3288404,-83.0868457
+1019284,Breedlove Mountain,Summit,Swain,173,35.3157119,-83.5590038
+1019285,Brendle Mountain,Summit,Catawba,035,35.5715842,-81.4551487
+1019294,Bridges Mountain,Summit,Rutherford,161,35.4605569,-81.7497976
+1019296,Brier Knob,Summit,Avery,011,36.0811966,-81.8735705
+1019299,Briertown Mountain,Summit,Swain,173,35.3005703,-83.6420855
+1019301,Briery Mountain,Summit,Mitchell,121,35.8672111,-82.0549527
+1019312,Brock Mountain,Summit,Henderson,089,35.3389969,-82.5953313
+1019319,Broomstraw Mountain,Summit,Madison,115,35.8487467,-82.4682773
+1019320,Brown Mountain,Summit,Jackson,099,35.2339696,-83.1744477
+1019321,Brown Mountain,Summit,Jackson,099,35.2994574,-83.0811534
+1019324,Browning Knob,Summit,Haywood,087,35.4631491,-83.1320004
+1019325,Browns Knob,Summit,Buncombe,021,35.486943,-82.6755943
+1019328,Bruce Knob,Summit,Macon,113,35.1896693,-83.4511538
+1019329,Bruce Knob,Summit,Buncombe,021,35.7526045,-82.4915144
+1019330,Brush Mountain,Summit,Randolph,151,35.6107731,-79.92574
+1019331,Brushy Face,Summit,Macon,113,35.0375836,-83.2154256
+1019332,Brushy Knob,Summit,Transylvania,175,35.2409701,-82.8391225
+1019333,Brushy Knob,Summit,Burke,023,35.6060077,-81.5882515
+1019334,Brushy Knob,Summit,Buncombe,021,35.6577147,-82.3131494
+1019335,Brushy Mountain,Summit,Clay,043,35.0159362,-83.5776365
+1019336,Brushy Mountain,Summit,Jackson,099,35.0355015,-83.1025609
+1019337,Brushy Mountain,Summit,Polk,149,35.2575971,-82.3076154
+1019338,Brushy Mountain,Summit,Buncombe,021,35.6607047,-82.4232375
+1019339,Brushy Mountain,Summit,Haywood,087,35.7078007,-83.084783
+1019340,Brushy Mountain,Summit,Madison,115,35.8948584,-82.5387649
+1019341,Brushy Mountain,Summit,Madison,115,35.9116929,-82.8601642
+1019342,Brushy Mountain,Summit,Henderson,089,35.2853874,-82.5587289
+1019343,Brushy Mountain,Summit,Transylvania,175,35.2528794,-82.8426251
+1019344,Brushy Top,Summit,McDowell,111,35.5295145,-82.1082925
+1019346,Bryant Mountain,Summit,Cherokee,039,35.0111993,-84.2855341
+1019347,Bryants Knob,Summit,Wilkes,193,36.3879557,-80.9840198
+1019349,Bryson Knob,Summit,Jackson,099,35.2653719,-82.9909645
+1019350,Bryson Mountain,Summit,Henderson,089,35.4087174,-82.6140092
+1019351,Bryson Mountain,Summit,Henderson,089,35.3746373,-82.4537266
+1019355,Buck Cove Mountain,Summit,Haywood,087,35.5841629,-82.8533802
+1019356,Buck Hill,Summit,Alexander,003,35.8515034,-81.2456173
+1019357,Buck Hill,Summit,Avery,011,36.0034527,-81.9945565
+1019358,Buck Knob,Summit,Transylvania,175,35.0659176,-83.0295853
+1019359,Buck Knob,Summit,Macon,113,35.103282,-83.524109
+1019360,Buck Knob,Summit,Jackson,099,35.1583667,-83.0396235
+1019361,Buck Knob,Summit,Cherokee,039,35.187705,-84.1990798
+1019362,Buck Knob,Summit,Jackson,099,35.2032697,-83.2036027
+1019363,Buck Knob,Summit,Jackson,099,35.2510662,-83.2024304
+1019364,Buck Knob,Summit,Jackson,099,35.2987055,-82.993187
+1019365,Buck Knob,Summit,Jackson,099,35.3503715,-83.1437502
+1019366,Buck Knob,Summit,Haywood,087,35.5501101,-83.1390734
+1019367,Buck Knob,Summit,Madison,115,35.8686156,-82.5660291
+1019368,Buck Knob,Summit,Madison,115,35.9017831,-82.7130186
+1019369,Buck Knob,Summit,Alexander,003,35.9943689,-81.0155699
+1019370,Buck Knob,Summit,Watauga,189,36.1436986,-81.7557645
+1019371,Buck Mountain,Summit,Macon,113,35.1705538,-83.5566761
+1019372,Buck Mountain,Summit,Polk,149,35.2297677,-82.2982968
+1019373,Buck Mountain,Summit,Henderson,089,35.3534046,-82.6592221
+1019374,Buck Mountain,Summit,Haywood,087,35.5476785,-83.0969743
+1019375,Buck Mountain,Summit,Ashe,009,36.3890156,-81.5231829
+1019376,Buck Water Mountain,Summit,Macon,113,35.149255,-83.2351457
+1019378,Buckeye Knob,Summit,McDowell,111,35.7047954,-82.1848802
+1019379,Buckeye Knob,Summit,Watauga,189,36.2707111,-81.7389953
+1019381,Buckhorn Mountain,Summit,Macon,113,35.0777084,-83.2689895
+1019385,Buckwheat Knob,Summit,Transylvania,175,35.3339924,-82.7794838
+1019391,Buffalo Knob,Summit,Lincoln,109,35.5544663,-81.511667
+1019396,Bull Mountain,Summit,Buncombe,021,35.5962177,-82.4915088
+1019397,Bull Mountain,Summit,Buncombe,021,35.6812234,-82.4213767
+1019398,Bull Mountain,Summit,Watauga,189,36.1314424,-81.7179041
+1019399,Bull Pen Mountain,Summit,Jackson,099,35.0292496,-83.1245897
+1019400,Bullhead Mountain,Summit,Buncombe,021,35.7163925,-82.3576605
+1019401,Bullhead Mountain,Summit,Wilkes,193,36.2748469,-81.2280558
+1019404,Bunches Bald,Summit,Jackson,099,35.5160828,-83.1898009
+1019406,Bunker Hill,Summit,Transylvania,175,35.1844102,-82.7772622
+1019411,Burge Mountain,Summit,Henderson,089,35.3983468,-82.4630046
+1019412,Burger Knob,Summit,Cherokee,039,35.1450051,-84.2603432
+1019413,Burger Mountain,Summit,Cherokee,039,35.1247631,-84.2426922
+1019415,Burke Mountain,Summit,Wilkes,193,36.2981788,-81.2448094
+1019417,Burl Mountain,Summit,Transylvania,175,35.2462176,-82.7487324
+1019418,Burl Mountain,Summit,Transylvania,175,35.2520494,-82.7756778
+1019419,Burl Mountain,Summit,Henderson,089,35.3162205,-82.5470621
+1019420,Burleson Bald,Summit,Avery,011,35.9803949,-82.043725
+1019424,Burningtown Bald,Summit,Macon,113,35.2287996,-83.5604586
+1019428,Burnt Mountain,Summit,Transylvania,175,35.08677,-82.8206859
+1019429,Burnt Mountain,Summit,Transylvania,175,35.1606827,-82.6365734
+1019430,Burnt Mountain,Summit,Yancey,199,35.8384569,-82.2450119
+1019431,Burnt Mountain,Summit,Mitchell,121,35.9773338,-82.1543501
+1019432,Burntshirt Mountain,Summit,Henderson,089,35.4807979,-82.3303773
+1019434,Burt Mountain,Summit,Buncombe,021,35.7771719,-82.4230421
+1019438,Busbee Mountain,Summit,Buncombe,021,35.5284801,-82.4946081
+1019440,Butler Knob,Summit,Burke,023,35.6323498,-81.6034069
+1019441,Butler Mountain,Summit,Henderson,089,35.221904,-82.3953864
+1019442,Butler Mountain,Summit,Buncombe,021,35.531497,-82.4684503
+1019444,Butt Mountain,Summit,Henderson,089,35.2575597,-82.4146654
+1019445,Butt Mountain,Summit,Madison,115,35.9067517,-82.4850872
+1019446,Butt Mountain,Summit,Caldwell,027,36.0375709,-81.6193066
+1019447,Buttermilk Mountain,Summit,Henderson,089,35.3692728,-82.6562322
+1019450,Buzzard Cliffs,Summit,Watauga,189,36.1786998,-81.7317488
+1019451,Buzzard Knob,Summit,Macon,113,35.1129685,-83.5948823
+1019452,Buzzard Knob,Summit,Buncombe,021,35.4645469,-82.7290139
+1019453,Buzzard Knob,Summit,Buncombe,021,35.4937478,-82.6649526
+1019454,Buzzard Knob,Summit,Macon,113,35.1251573,-83.311815
+1019455,Buzzard Rock,Summit,Yancey,199,35.8709454,-82.1595608
+1019456,Buzzard Roost,Summit,Jackson,099,35.2020354,-83.0268015
+1019457,Buzzard Roost,Summit,Haywood,087,35.7453704,-83.0455482
+1019458,Buzzardroost Mountain,Summit,Swain,173,35.4660871,-83.4925812
+1019459,Byers Mountain,Summit,Henderson,089,35.4070955,-82.4827702
+1019461,Byrd Mountain,Summit,Wilkes,193,36.1408104,-80.9966161
+1019466,Cagle Mountain,Summit,Henderson,089,35.363524,-82.3908671
+1019468,Cajah Mountain,Summit,Caldwell,027,35.8275091,-81.5367609
+1019471,Caler Knob,Summit,Macon,113,35.3070678,-83.4539338
+1019475,Callaway Mountain,Summit,Yancey,199,35.8706603,-82.3432272
+1019477,Calloway Peak,Summit,Avery,011,36.1114053,-81.8115384
+1019485,Cameron Hill,Summit,Harnett,085,35.2804366,-79.0986377
+1019489,Camp Creek Mountain,Summit,Avery,011,35.994565,-81.9092753
+1019494,Camp Knob,Summit,Cleveland,045,35.5467954,-81.653706
+1019496,Camp Mountain,Summit,Jackson,099,35.2670547,-82.9344142
+1019502,Campground Knob,Summit,Yancey,199,35.8176058,-82.4026246
+1019504,Canadian Top,Summit,Haywood,087,35.6482882,-83.1033899
+1019510,Cane Creek Mountain,Summit,Mitchell,121,36.0084224,-82.04875
+1019512,Cane Mountain,Summit,Yancey,199,35.9622591,-82.3626506
+1019514,Canedy Mountain,Summit,Cherokee,039,35.0804251,-84.2204246
+1019516,Caney Mountain,Summit,Henderson,089,35.4203842,-82.6034533
+1019517,Cansadie Top,Summit,Haywood,087,35.5929619,-82.9852223
+1019519,Cantrell Mountain,Summit,Henderson,089,35.296499,-82.522895
+1019520,Cantrell Top,Summit,Cherokee,039,35.2625978,-84.2334961
+1019526,Capps Hill,Summit,Mecklenburg,119,35.2944799,-80.8689382
+1019527,Capps Mountain,Summit,Transylvania,175,35.1532355,-82.6398867
+1019539,Carrol Knob,Summit,Macon,113,35.0769569,-83.4560272
+1019540,Carroll Mountain,Summit,Clay,043,35.0520037,-83.8642704
+1019544,Carson Mountain,Summit,Buncombe,021,35.7609736,-82.4468113
+1019546,Carter Mountain,Summit,Buncombe,021,35.80955,-82.4637743
+1019547,Carter Top,Summit,Jackson,099,35.4434908,-83.2505282
+1019548,Carters Mountain,Summit,Wilkes,193,36.3353328,-81.1254244
+1019551,Carver Mountain,Summit,Jackson,099,35.3787726,-83.1643474
+1019563,Catherine Knob,Summit,Alleghany,005,36.4671594,-81.215913
+1019569,Cedar Cliff,Summit,Swain,173,35.3881578,-83.3444444
+1019570,Ferguson Mountain,Summit,Haywood,087,35.6358081,-82.957166
+1019571,Cedar Cliff Knob,Summit,Buncombe,021,35.7777632,-82.3916608
+1019572,Cedar Cliff Mountain,Summit,Macon,113,35.0419626,-83.3988062
+1019573,Cedar Cliff Mountain,Summit,Jackson,099,35.2508564,-83.0769104
+1019579,Cedar Knob,Summit,Macon,113,35.1698113,-83.2579238
+1019580,Cedar Knob,Summit,Rutherford,161,35.460668,-82.2514985
+1019582,Cedar Mountain,Summit,Polk,149,35.2328061,-82.3248747
+1019583,Cedar Mountain,Summit,Burke,023,35.6505565,-81.6866127
+1019584,Cedar Rock,Summit,Transylvania,175,35.1798316,-82.6340097
+1019587,Cedar Rock Mountain,Summit,Randolph,151,35.6145746,-79.8908692
+1019598,Chalk Mountain,Summit,Rutherford,161,35.5138044,-82.0561096
+1019599,Chalk Mountain,Summit,Mitchell,121,35.9009478,-82.0967808
+1019606,Charley Bald,Summit,Jackson,099,35.2998408,-82.986336
+1019607,Charley Knob,Summit,Jackson,099,35.2595392,-82.9765194
+1019608,Charleys Knob,Summit,Transylvania,175,35.2843088,-82.6796936
+1019611,Cheek Mountain,Summit,Alleghany,005,36.4738689,-81.1984601
+1019618,Cherry Mountain,Summit,Clay,043,35.0106024,-83.8446185
+1019619,Cherry Mountain,Summit,Yancey,199,35.7412299,-82.2819508
+1019624,Chestnut Bald,Summit,Haywood,087,35.3071464,-82.8893153
+1019626,Chestnut Gap Mountain,Summit,Cherokee,039,35.0890007,-84.2331625
+1019630,Chestnut Knob,Summit,Macon,113,35.1469801,-83.6024249
+1019631,Chestnut Knob,Summit,Transylvania,175,35.2673269,-82.7767893
+1019632,Chestnut Knob,Summit,Graham,075,35.3905996,-84.0082366
+1019633,Chestnut Knob,Summit,Buncombe,021,35.7214132,-82.5065188
+1019634,Chestnut Knob,Summit,Yancey,199,36.0267527,-82.3844255
+1019635,Chestnut Knob,Summit,Watauga,189,36.1209205,-81.7409172
+1019636,Chestnut Mountain,Summit,Macon,113,35.0317323,-83.1571788
+1019637,Chestnut Mountain,Summit,Macon,113,35.0311886,-83.3240579
+1019638,Chestnut Mountain,Summit,Transylvania,175,35.07648,-82.9384697
+1019639,Chestnut Mountain,Summit,Transylvania,175,35.1476141,-82.9007515
+1019640,Chestnut Mountain,Summit,Jackson,099,35.1500884,-83.0440267
+1019641,Chestnut Mountain,Summit,Transylvania,175,35.1663953,-82.7159995
+1019642,Chestnut Mountain,Summit,Cherokee,039,35.2471408,-84.0439889
+1019643,Chestnut Mountain,Summit,Polk,149,35.2519507,-82.2793529
+1019644,Chestnut Mountain,Summit,Transylvania,175,35.2612136,-82.8234577
+1019645,Chestnut Mountain,Summit,Haywood,087,35.5263858,-82.7958771
+1019646,Chestnut Mountain,Summit,Buncombe,021,35.5421209,-82.4550943
+1019647,Chestnut Mountain,Summit,Yancey,199,35.8698789,-82.4223144
+1019648,Chestnut Mountain,Summit,Yancey,199,35.9084794,-82.1636001
+1019649,Chestnut Mountain,Summit,Caldwell,027,35.9618928,-81.8071341
+1019650,Chestnut Mountain,Summit,Yancey,199,35.9637366,-82.2255502
+1019651,Chestnut Mountain,Summit,Avery,011,36.0312305,-81.9637223
+1019652,Chestnut Mountain,Summit,Caldwell,027,36.0983938,-81.4887513
+1019653,Chestnut Mountain,Summit,Wilkes,193,36.301235,-81.1786948
+1019654,Chestnut Mountain,Summit,Watauga,189,36.2327336,-81.6083485
+1019655,Chestnut Mountain,Summit,Jackson,099,35.1979413,-83.1252425
+1019656,Chestnut Stomp Knob,Summit,Clay,043,35.1171828,-83.7663005
+1019657,Chestnut Top,Summit,Buncombe,021,35.4378842,-82.5902485
+1019659,Chickasaw Knobs,Summit,Henderson,089,35.4273328,-82.3334455
+1019661,Chiltoes Mountain,Summit,Swain,173,35.5987039,-83.1858479
+1019662,Chimney Knob,Summit,Macon,113,35.091475,-83.4690413
+1019663,Chimney Rock Mountain,Summit,Rutherford,161,35.4300377,-82.2543359
+1019664,Chimneytop,Summit,Polk,149,35.2952201,-82.2738327
+1019665,Chimneytop Mountain,Summit,Jackson,099,35.1015214,-83.0643943
+1019668,Chinquapin Mountain,Summit,Macon,113,35.0331391,-83.2490378
+1019672,Choga Butt Knob,Summit,Jackson,099,35.361116,-83.028189
+1019674,Chunky Gal Mountain,Summit,Clay,043,35.0683351,-83.6584143
+1019678,Cisco Mountain,Summit,Buncombe,021,35.6088914,-82.5165303
+1019684,Clark Mountain,Summit,Anson,007,34.9862466,-79.9242873
+1019687,Clawhammer Mountain,Summit,Transylvania,175,35.3348924,-82.7427719
+1019688,Claypole Mountain,Summit,Transylvania,175,35.1098239,-82.8367969
+1019697,Cliff Hill,Summit,Avery,011,36.0978964,-81.9495558
+1019698,Cliffield Mountain,Summit,Henderson,089,35.3417829,-82.2962267
+1019703,Clingmans Peak,Summit,Yancey,199,35.73504,-82.2860147
+1019704,Clink Webster Mountain,Summit,Cherokee,039,34.9911873,-84.1229636
+1019710,Coal Pit Mountain,Summit,McDowell,111,35.5667919,-81.9103801
+1019716,Coffee Pot Mountain,Summit,Henderson,089,35.4395353,-82.6756068
+1019717,Coggins Hill,Summit,Richmond,153,34.9910212,-79.8198603
+1019723,Cold Knob,Summit,Buncombe,021,35.4551045,-82.6528999
+1019724,Cold Knob,Summit,Yancey,199,35.8337859,-82.4168125
+1019725,Cold Mountain,Summit,Jackson,099,35.1662014,-82.985968
+1019726,Cold Spring Knob,Summit,Haywood,087,35.3904963,-82.9731454
+1019727,Cold Spring Knob,Summit,Graham,075,35.422022,-83.9724009
+1019729,Coldsides Mountain,Summit,Jackson,099,35.0464724,-83.0809766
+1019732,Cole Mountain,Summit,Macon,113,35.1105576,-83.1976655
+1019740,Collins Mountain,Summit,Swain,173,35.4246016,-83.5273166
+1019752,Concord Mountain,Summit,Buncombe,021,35.4828234,-82.4703974
+1019757,Connelly Mountain,Summit,Swain,173,35.3808168,-83.3651748
+1019762,Cook Mountain,Summit,Transylvania,175,35.2129644,-82.8845523
+1019770,Coolers Knob Mountain,Summit,Randolph,151,35.6234635,-79.9072587
+1019772,Coon Mountain,Summit,Alexander,003,35.9475627,-81.1514927
+1019773,Coontree Mountain,Summit,Transylvania,175,35.310555,-82.7642897
+1019775,Cooper Knob,Summit,Graham,075,35.3062761,-83.7733316
+1019776,Cope Knob,Summit,Macon,113,35.2889801,-83.3184804
+1019777,Cope Mountain,Summit,Jackson,099,35.3970384,-83.1451393
+1019779,Copperas Bald,Summit,Avery,011,36.0647012,-82.0047281
+1019782,Corbin Knob,Summit,Macon,113,35.2295354,-83.2829235
+1019790,Corn Mountain,Summit,Henderson,089,35.2518297,-82.5384088
+1019791,Corner Knob,Summit,Macon,113,35.3011824,-83.3227106
+1019792,Cornet Knob,Summit,Macon,113,35.0222951,-83.2159181
+1019795,Corundum Hill,Summit,Macon,113,35.1500412,-83.2872385
+1019802,Couch Mountain,Summit,Henderson,089,35.4095256,-82.4572139
+1019803,Couch Mountain,Summit,Orange,135,36.0219825,-79.0002448
+1019804,Courthouse Bald,Summit,Clay,043,35.0029616,-83.5846896
+1019805,Courthouse Knob,Summit,Buncombe,021,35.6893753,-82.4565111
+1019809,Cove Hill,Summit,Jackson,099,35.0597428,-83.1396129
+1019811,Cove Mountain,Summit,Polk,149,35.2656704,-82.3070608
+1019812,Cove Mountain,Summit,Rutherford,161,35.5795714,-81.7456115
+1019814,Covington Mountain,Summit,Cleveland,045,35.548028,-81.6864621
+1019815,Cow Mill Knob,Summit,Mitchell,121,35.9945589,-82.0953945
+1019816,Cow Mountain,Summit,Jackson,099,35.173075,-83.0767608
+1019820,Cowee Bald,Summit,Jackson,099,35.3279913,-83.3363463
+1019823,Cowpen Top,Summit,Haywood,087,35.6682014,-83.0568293
+1019824,Cowrock Mountain,Summit,Jackson,099,35.1403658,-83.0534719
+1019825,Cowstamp Mountain,Summit,Swain,173,35.3773035,-83.3961159
+1019827,Cox Knob,Summit,Yancey,199,35.8968828,-82.1624457
+1019829,Cox Mountain,Summit,Randolph,151,35.6554077,-79.7819745
+1019836,Crabtree Bald,Summit,Haywood,087,35.6495916,-82.9129998
+1019837,Crabtree Mountain,Summit,Mitchell,121,35.8767799,-82.1315041
+1019839,Craggy Dome,Summit,Buncombe,021,35.7059415,-82.3667865
+1019840,Craggy Knob,Summit,Buncombe,021,35.6891336,-82.3847167
+1019841,Craggy Pinnacle,Summit,Buncombe,021,35.7032321,-82.3771683
+1019842,Craig Mountain,Summit,Macon,113,35.0182382,-83.4077585
+1019850,Crawford Mountain,Summit,Orange,135,35.9573452,-79.2214268
+1019851,Crawford Mountain,Summit,Transylvania,175,35.1282879,-82.7504665
+1019854,Creeds Hill,Summit,Dare,055,35.2402277,-75.5819038
+1019856,Crescent Hill,Summit,Buncombe,021,35.4564968,-82.5165062
+1019861,Crisawn Knob,Summit,Yancey,199,35.7895556,-82.2090055
+1019866,Cross Mountain,Summit,Buncombe,021,35.5601128,-82.2515001
+1019867,Cross Mountain,Summit,Wilkes,193,36.3558865,-81.3550281
+1019868,Crossing Knob,Summit,Watauga,189,36.2620621,-81.865666
+1019871,Crowders Mountain,Summit,Gaston,071,35.2323286,-81.2765719
+1019883,Cumberland Knob,Summit,Surry,171,36.550123,-80.9086837
+1019886,Cunningham Mountain,Summit,Henderson,089,35.4092653,-82.4753558
+1019888,Curtiss Knob,Summit,Macon,113,35.0425139,-83.2788878
+1019897,Damons Mountain,Summit,Cherokee,039,35.0280284,-84.1863215
+1019898,Dan Knob,Summit,Clay,043,34.9910237,-83.7408934
+1019899,Dan Knob,Summit,Clay,043,35.0465223,-83.7649545
+1019900,Dan Knob,Summit,Madison,115,35.8771144,-82.5892152
+1019903,Dancy Mountain,Summit,Wilkes,193,36.3465118,-81.2123081
+1019908,Dark Mountain,Summit,Montgomery,123,35.4727542,-79.9513009
+1019909,Dave Bellew Top,Summit,Cherokee,039,35.006294,-84.2856199
+1019911,Davenport Mountain,Summit,Henderson,089,35.334243,-82.544902
+1019912,Daves Mountain,Summit,Randolph,151,35.7262408,-79.8291988
+1019913,Daves Rock,Summit,Transylvania,175,35.2239905,-82.8420705
+1019918,Davie Mountain,Summit,Henderson,089,35.3866116,-82.6452526
+1019919,Davis Bald,Summit,Swain,173,35.3243588,-83.4047019
+1019923,Davis Top,Summit,Haywood,087,35.5680642,-82.9897949
+1019929,Deaden Top,Summit,Cherokee,039,35.1454726,-84.1259971
+1019930,Deadening Knob,Summit,Macon,113,35.0306554,-83.5255831
+1019934,Deck Hill,Summit,Watauga,189,36.1790463,-81.6736712
+1019937,Deep Ford Hill,Summit,Wilkes,193,36.2282384,-81.2558379
+1019938,Deep Gap Mountain,Summit,Graham,075,35.3440603,-83.6827292
+1019940,Deer Mountain,Summit,Yancey,199,35.8163073,-82.2537497
+1019941,Deer Park Mountain,Summit,Madison,115,35.8825606,-82.8565093
+1019942,Deerlick Knob,Summit,Macon,113,35.2174151,-83.2925808
+1019943,Defeat Knob,Summit,Clay,043,35.1565772,-83.7701722
+1019944,Dehon Mountain,Summit,Transylvania,175,35.1442761,-82.6959567
+1019957,Devil Knob,Summit,Madison,115,35.9142674,-82.5806884
+1019958,Devils Den Mountain,Summit,Madison,115,35.8912276,-82.6518006
+1019959,Devils Fork Mountain,Summit,Rutherford,161,35.5725641,-81.7878664
+1019960,Devils Race Patch,Summit,Swain,173,35.5582247,-83.7033893
+1019962,Deweese Mountain,Summit,Madison,115,35.8309718,-82.4826085
+1019963,Diamond City Hills,Summit,Carteret,031,34.6457125,-76.5374216
+1019964,Dick Knob,Summit,Madison,115,35.7478046,-82.8239156
+1019968,Dickey Mountain,Summit,Cherokee,039,35.0212216,-84.154869
+1019969,Dickey Top,Summit,Cherokee,039,35.0211937,-84.1548947
+1019972,Dillard Top,Summit,Graham,075,35.2735707,-84.0097561
+1019974,Dills Knob,Summit,Macon,113,35.1284205,-83.297648
+1019978,Ditney Knob,Summit,McDowell,111,35.5455507,-82.183036
+1019979,Divide Mountain,Summit,Madison,115,35.8330908,-82.8083615
+1019985,Dixon Mountain,Summit,Madison,115,35.7811174,-82.9176411
+1019988,Dobson Hill,Summit,Graham,075,35.3125602,-83.8715447
+1019989,Dobson Knob,Summit,McDowell,111,35.806837,-81.9873083
+1019990,Dobson Mountain,Summit,Jackson,099,35.1323098,-83.0265268
+1019991,Dodging Hill,Summit,Henderson,089,35.2795538,-82.3926144
+1019993,Doe Hill Mountain,Summit,Avery,011,35.9712307,-81.9734438
+1019994,Doe Knob,Summit,Clay,043,35.0819563,-83.6012474
+1019996,Dog Loser Knob,Summit,Haywood,087,35.370378,-82.8537384
+1019997,Dogback Mountain,Summit,McDowell,111,35.8666985,-81.9142933
+1019998,Doggett Knob,Summit,Madison,115,35.7192635,-82.82569
+1020000,Dogwood Stamp Mountain,Summit,Burke,023,35.5829071,-81.6353724
+1020001,Doll Top,Summit,Cherokee,039,35.0488459,-84.0531087
+1020003,Dolves Mountain,Summit,Transylvania,175,35.0946282,-82.7269046
+1020005,Double Head,Summit,Henderson,089,35.4442717,-82.6421315
+1020007,Double Knob,Summit,Jackson,099,35.1626649,-83.0625587
+1020008,Double Knob,Summit,Henderson,089,35.43683,-82.6233471
+1020009,Double Knobs,Summit,Clay,043,35.065186,-83.7646352
+1020010,Double Knobs,Summit,Avery,011,36.1696843,-81.9250439
+1020012,Double Springs Mountain,Summit,Transylvania,175,35.1777618,-82.8321247
+1020013,Double Top,Summit,Jackson,099,35.4163418,-83.2717285
+1020014,Doublehead Mountain,Summit,Burke,023,35.6189779,-81.5655996
+1020015,Doublehead Mountain,Summit,Avery,011,36.0469577,-82.0408118
+1020016,Doubleside Knob,Summit,Haywood,087,35.603711,-82.8203254
+1020017,Doubletop Mountain,Summit,Macon,113,35.0316429,-83.4228445
+1020018,Doubletop Mountain,Summit,Jackson,099,35.2762045,-83.0845802
+1020021,Dover Knob,Summit,Macon,113,35.0044228,-83.3653212
+1020023,Dowdle Knob,Summit,Macon,113,35.1564414,-83.3665408
+1020024,Downs Mountain,Summit,Macon,113,35.0232071,-83.3940399
+1020026,Drake Mountain,Summit,Henderson,089,35.2892771,-82.5148392
+1020034,Dryland Laurel,Summit,Jackson,099,35.1581444,-83.073472
+1020035,Dryman Mountain,Summit,Buncombe,021,35.6122744,-82.6151451
+1020038,Duck Mountain,Summit,Macon,113,35.0250277,-83.2996145
+1020039,Duckett Top,Summit,Madison,115,35.7804593,-82.8905231
+1020044,Dugger Mountain,Summit,Watauga,189,36.1541689,-81.5542566
+1020046,Dula Knob,Summit,Mitchell,121,35.8667482,-82.0551316
+1020052,Dunn Mountain,Summit,Rowan,159,35.6268061,-80.4234778
+1020057,Dunsmore Mountain,Summit,Buncombe,021,35.4917687,-82.724292
+1020061,Dutchman Mountain,Summit,Randolph,151,35.6894532,-79.9961709
+1020062,Dyeleaf Mountain,Summit,Buncombe,021,35.5358918,-82.3674974
+1020063,Dyer Knob,Summit,Watauga,189,36.2751175,-81.8556659
+1020064,Dyer Top,Summit,Clay,043,35.0520256,-83.8643401
+1020066,Eagle Knob,Summit,Jackson,099,35.2238849,-83.2170015
+1020067,Eagle Knob,Summit,Graham,075,35.3445264,-83.7782265
+1020068,Eagle Rock,Summit,Henderson,089,35.2518122,-82.5384517
+1020098,Ebb Knob,Summit,Jackson,099,35.2895373,-83.2050582
+1020104,Ed Knob,Summit,Madison,115,35.9192686,-82.5153854
+1020115,Egg Knob,Summit,Watauga,189,36.2314905,-81.8814768
+1020122,Elk Knob,Summit,Watauga,189,36.3270296,-81.6765149
+1020123,Elk Knob,Summit,Alleghany,005,36.4095661,-81.2423102
+1020124,Elk Lodge Mountain,Summit,Transylvania,175,35.2641882,-82.7270452
+1020128,Elk Wallow Knob,Summit,Yancey,199,35.9474805,-82.4800669
+1020130,Elkwallow Knob,Summit,Mitchell,121,36.110555,-82.2546575
+1020136,Ellicott Mountain,Summit,Jackson,099,35.0184154,-83.0740331
+1020139,Ellis Mountain,Summit,Mitchell,121,35.9566037,-82.1762104
+1020140,Ellison Mountain,Summit,Watauga,189,36.3140076,-81.7309402
+1020155,England Knob,Summit,Burke,023,35.6324376,-81.7693818
+1020157,English Knob,Summit,Mitchell,121,35.9428943,-82.0534466
+1020161,Enon Mountain,Summit,Transylvania,175,35.2774323,-82.6662311
+1020162,Ephraim Knob,Summit,Madison,115,35.8726777,-82.5530603
+1020164,Epperson Knob,Summit,Caldwell,027,36.0201233,-81.5517618
+1020177,Evans Knob,Summit,McDowell,111,35.5992766,-82.2887868
+1020178,Evans Mountain,Summit,Henderson,089,35.2602151,-82.5539409
+1020179,Everett Mountain,Summit,Macon,113,35.1201604,-83.2550601
+1020184,Face Rock,Summit,Henderson,089,35.4695265,-82.3876827
+1020186,Fain Mountain,Summit,Cherokee,039,35.1271588,-84.0259092
+1020189,Fair Mountain,Summit,Watauga,189,36.1231498,-81.7272777
+1020216,Farmer Field,Summit,Buncombe,021,35.7584427,-82.5066413
+1020217,Farmer Mountain,Summit,Madison,115,35.8064862,-82.7701352
+1020218,Farmer Top,Summit,Cherokee,039,35.0925763,-84.0676844
+1020219,Farmer Top,Summit,Cherokee,039,35.1816661,-84.1016189
+1020225,Fawn Mountain,Summit,Yancey,199,35.8809446,-82.1778954
+1020227,Feds Mountain,Summit,McDowell,111,35.7150026,-82.1095309
+1020229,Fender Knob,Summit,Clay,043,35.1231387,-83.7779476
+1020230,Fender Mountain,Summit,Alleghany,005,36.4901216,-81.1761962
+1020233,Ferguson Hill,Summit,Yancey,199,35.9089957,-82.2976236
+1020234,Ferguson Peak,Summit,Buncombe,021,35.4862219,-82.3640016
+1020237,Fidilly Top,Summit,Haywood,087,35.5625963,-82.9645783
+1020238,Fie Top,Summit,Haywood,087,35.5479909,-83.0967093
+1020243,Fincher Mountain,Summit,Haywood,087,35.5473711,-82.9674653
+1020248,Firescald Mountain,Summit,Yancey,199,35.9506928,-82.4617127
+1020249,Firescald Mountain,Summit,Avery,011,36.0614995,-82.0640489
+1020251,First Grass,Summit,Hyde,095,35.0915525,-75.9904525
+1020259,Fitches Knob,Summit,Wilkes,193,36.094838,-80.9993307
+1020269,Flat Creek Bald,Summit,Swain,173,35.5667585,-83.1821943
+1020271,Flat Knob,Summit,Macon,113,35.2392882,-83.5414375
+1020272,Flat Mountain,Summit,Jackson,099,35.0359832,-83.0482185
+1020273,Flat Mountain,Summit,Macon,113,35.0784186,-83.217369
+1020275,Flat Rock,Summit,Avery,011,36.0509541,-81.860941
+1020278,Flat Spring Knob,Summit,Buncombe,021,35.7923298,-82.3426218
+1020280,Flat Top,Summit,Buncombe,021,35.5734732,-82.3850045
+1020282,Flat Top,Summit,Caldwell,027,35.9242903,-81.5935127
+1020283,Flattop Mountain,Summit,Avery,011,36.1121904,-81.8672254
+1020285,Flea Mountain,Summit,Cherokee,039,35.175076,-84.0704635
+1020288,Flint Hill,Summit,Cleveland,045,35.2189292,-81.6816555
+1020289,Flint Knob,Summit,Buncombe,021,35.528657,-82.1966054
+1020290,Flint Knob,Summit,Wilkes,193,36.1856781,-81.4384283
+1020295,Flower Knob,Summit,Haywood,087,35.3589888,-82.8642941
+1020298,Fodderstack Mountain,Summit,Macon,113,35.0369751,-83.1816011
+1020307,Fork Mountain,Summit,Macon,113,35.0478477,-83.2654253
+1020308,Fork Mountain,Summit,Macon,113,35.2375498,-83.6353107
+1020309,Fork Mountain,Summit,Macon,113,35.2836468,-83.5834302
+1020310,Fork Mountain,Summit,Swain,173,35.3524493,-83.4184642
+1020311,Fork Mountain,Summit,Henderson,089,35.410839,-82.3052189
+1020312,Fork Mountain,Summit,Haywood,087,35.4235434,-82.7606634
+1020313,Fork Mountain,Summit,Buncombe,021,35.4584184,-82.715433
+1020314,Fork Mountain,Summit,Haywood,087,35.6704761,-83.1245076
+1020315,Fork Mountain,Summit,Buncombe,021,35.6778314,-82.4165924
+1020316,Fork Mountain,Summit,Madison,115,35.7625965,-82.820691
+1020317,Fork Mountain,Summit,Caldwell,027,36.0433872,-81.5695612
+1020318,Fork Mountain,Summit,Mitchell,121,36.074404,-82.1712992
+1020319,Fork Mountain,Summit,Avery,011,36.1108028,-81.9557013
+1020320,Fork Mountain,Summit,Haywood,087,35.3481814,-82.88648
+1020321,Fork Mountain,Summit,Rutherford,161,35.5327809,-81.8764266
+1020322,Fork River Bald,Summit,Transylvania,175,35.314267,-82.8612379
+1020323,Forked Mountain,Summit,Transylvania,175,35.1503674,-82.5802241
+1020325,Fort Butler Mountain,Summit,Cherokee,039,35.0488283,-84.053067
+1020329,Fort Hill,Summit,Clay,043,35.037097,-83.823676
+1020335,Foster Knob,Summit,Macon,113,35.0796326,-83.4915225
+1020336,Foster Mountain,Summit,Polk,149,35.2594536,-82.1996037
+1020341,Fowler Mountain,Summit,Alexander,003,35.9479107,-81.0317448
+1020342,Fox Bark,Summit,Bertie,015,36.1884899,-77.2887255
+1020343,Fox Hill,Summit,Harnett,085,35.2961466,-79.0317602
+1020344,Fox Knob,Summit,Jackson,099,35.2024535,-83.0420574
+1020345,Fox Mountain,Summit,Iredell,097,35.9979976,-80.9999279
+1020347,Foxtown Mountain,Summit,Madison,115,35.7734292,-82.8548589
+1020349,Frady Mountain,Summit,Buncombe,021,35.4979546,-82.5345399
+1020350,Fradys Rough,Summit,Madison,115,35.7959297,-82.8226364
+1020354,Franklin Mountain,Summit,Cherokee,039,34.9971945,-84.2802444
+1020355,Franklin Mountain,Summit,Cherokee,039,35.0204219,-84.2858131
+1020356,Franklin Mountain,Summit,Madison,115,35.9700978,-82.7190266
+1020359,Franks Knob,Summit,Alleghany,005,36.4875486,-81.3144084
+1020363,Freeman Knob,Summit,Cherokee,039,35.2414282,-84.0176193
+1020364,French Mountain,Summit,McDowell,111,35.596252,-82.0421996
+1020368,Frog Mountain,Summit,Macon,113,35.0473397,-83.5335963
+1020370,Frozen Knob,Summit,Transylvania,175,35.1081535,-82.8770767
+1020371,Frozen Mountain,Summit,Transylvania,175,35.1190965,-82.8640415
+1020376,Fryingpan Mountain,Summit,Haywood,087,35.3935409,-82.7744633
+1020378,Fulcher Mountain,Summit,Surry,171,36.5020089,-80.8390244
+1020382,Funnel Top,Summit,Graham,075,35.3470744,-83.8818212
+1020388,Gaddys Mountain,Summit,Hoke,093,35.1244168,-79.190112
+1020392,Galloway Mountain,Summit,Clay,043,35.0098598,-83.6960374
+1020393,Gamble Hill,Summit,Gaston,071,35.252031,-81.2793526
+1020398,Garland Mountain,Summit,Clay,043,34.9990441,-83.7338624
+1020400,Garren Mountain,Summit,Henderson,089,35.442061,-82.417896
+1020401,Garren Mountain,Summit,Buncombe,021,35.5281666,-82.3440019
+1020407,Gay Mountain,Summit,Caldwell,027,36.1173442,-81.7187145
+1020414,George Hills,Summit,Carteret,031,34.9618265,-76.1812939
+1020415,George Orr Mountain,Summit,Transylvania,175,35.3005377,-82.6632211
+1020422,Ghormley Mountain,Summit,Cherokee,039,35.1076677,-84.2103183
+1020423,Gibbs Mountain,Summit,Yancey,199,35.8404037,-82.2479608
+1020426,Gibson Knob,Summit,Macon,113,35.1794559,-83.449127
+1020427,Gibson Knob,Summit,Jackson,099,35.4143377,-83.2922207
+1020435,Gingercake Mountain,Summit,Burke,023,35.9387316,-81.8903841
+1020440,Glass Rock Knob,Summit,McDowell,111,35.6984954,-82.2581705
+1020441,Glassmine Mountain,Summit,Transylvania,175,35.1998202,-82.8940182
+1020442,Glassyrock Mountain,Summit,Jackson,099,35.1682151,-83.1013579
+1020454,Globe Mountain,Summit,Caldwell,027,36.0665356,-81.670938
+1020457,Goat Bald,Summit,Macon,113,35.1800852,-83.6071048
+1020458,Goat Knob,Summit,Jackson,099,35.1170313,-83.1804222
+1020459,Goat Knob,Summit,Jackson,099,35.2177698,-83.0325278
+1020460,Goat Knob,Summit,Haywood,087,35.6208259,-82.9485961
+1020462,Goat Rock,Summit,Haywood,087,35.5982582,-82.8563075
+1020470,Goldview Knob,Summit,Buncombe,021,35.6612887,-82.5878213
+1020476,Gordon Mountain,Summit,Transylvania,175,35.0914629,-82.7624332
+1020480,Goshen Hill,Summit,Watauga,189,36.175955,-81.6181568
+1020481,Gosnell Knob,Summit,Madison,115,35.8948387,-82.6358406
+1020482,Gouge Mountain,Summit,Mitchell,121,35.9619682,-82.1742649
+1020485,Graham Top,Summit,Cherokee,039,35.1881338,-84.0917031
+1020488,Grandmother Mountain,Summit,Avery,011,36.0628984,-81.8428217
+1020490,Granger Mountain,Summit,Madison,115,35.7645363,-82.855891
+1020492,Granny Green Mountain,Summit,Macon,113,35.114253,-83.4879975
+1020493,Grant Knob,Summit,Macon,113,35.3081799,-83.4114962
+1020494,Grant Mountain,Summit,Henderson,089,35.4595555,-82.3290008
+1020498,Grapevine Knob,Summit,Madison,115,35.8784337,-82.6098548
+1020503,Grassland Mountain,Summit,Madison,115,35.7540023,-82.8049203
+1020505,Grassy Cove Top,Summit,Haywood,087,35.3484333,-82.8640163
+1020507,Grassy Knob,Summit,Jackson,099,35.0284157,-83.0262535
+1020508,Grassy Knob,Summit,Macon,113,35.1927575,-83.4321605
+1020509,Grassy Knob,Summit,Rutherford,161,35.4077791,-82.1828476
+1020510,Grassy Knob,Summit,Haywood,087,35.6976109,-83.031338
+1020511,Grassy Knob,Summit,Buncombe,021,35.7372575,-82.4798898
+1020512,Grassy Knob,Summit,McDowell,111,35.7574361,-82.0524666
+1020513,Grassy Knob,Summit,Yancey,199,35.8496915,-82.2650767
+1020514,Grassy Knob,Summit,Madison,115,35.8723785,-82.4605538
+1020515,Grassy Knob,Summit,Yancey,199,35.8879004,-82.3861096
+1020516,Grassy Knob,Summit,Caldwell,027,35.9333871,-81.6093706
+1020517,Grassy Knob,Summit,Mitchell,121,36.1193066,-82.2206596
+1020518,Grassy Knob,Summit,Watauga,189,36.1715108,-81.5659329
+1020519,Grassy Knob,Summit,Watauga,189,36.2551206,-81.725939
+1020520,Grassy Knobs,Summit,Macon,113,35.0237369,-83.3180768
+1020521,Grassy Mountain,Summit,Henderson,089,35.1959988,-82.5732591
+1020522,Grassy Mountain,Summit,McDowell,111,35.5384732,-82.0210671
+1020523,Grassy Ridge Bald,Summit,Avery,011,36.0998357,-82.0803954
+1020524,Grassy Top,Summit,Jackson,099,35.2406833,-83.109751
+1020525,Grassy Top,Summit,Swain,173,35.3431406,-83.6296075
+1020526,Gravel Knob,Summit,Madison,115,36.0613486,-82.627447
+1020527,Graveyard High Top,Summit,Clay,043,35.0981375,-83.8326928
+1020528,Graveyard Hill,Summit,Transylvania,175,35.1649823,-82.7942273
+1020529,Graveyard Mountain,Summit,McDowell,111,35.7742834,-82.0312187
+1020530,Graybeard Mountain,Summit,Buncombe,021,35.6839991,-82.2951168
+1020536,Green Cove Mountain,Summit,Ashe,009,36.5033781,-81.6427997
+1020539,Green Knob,Summit,Haywood,087,35.330931,-82.921518
+1020540,Green Knob,Summit,Watauga,189,36.1492885,-81.717326
+1020543,Green Mountain,Summit,Henderson,089,35.4105674,-82.4026607
+1020544,Green Mountain,Summit,McDowell,111,35.9015088,-81.9145506
+1020545,Green Mountain,Summit,Caldwell,027,36.108562,-81.7953491
+1020546,Green Mountain,Summit,Wilkes,193,36.4309214,-81.1167701
+1020548,Green Ridge Knob,Summit,Madison,115,36.045099,-82.6218047
+1020549,Green Top,Summit,Buncombe,021,35.4696182,-82.6677946
+1020554,Greene Knob,Summit,Watauga,189,36.2864061,-81.6606805
+1020566,Grindstone Knob,Summit,Macon,113,35.175645,-83.2493122
+1020567,Grindstone Mountain,Summit,Transylvania,175,35.0731469,-82.904664
+1020573,Guice Mountain,Summit,Henderson,089,35.3414989,-82.4895608
+1020582,Gusher Knob,Summit,Avery,011,35.9790077,-82.0092787
+1020583,Guy Knob,Summit,Macon,113,35.1411459,-83.3422865
+1020584,Hack Knob,Summit,Madison,115,35.9607941,-82.6269092
+1020585,Hagers Mountain,Summit,Person,145,36.4652599,-78.9693465
+1020590,Hall Mountain,Summit,Macon,113,35.2598135,-83.4264333
+1020591,Hall Top,Summit,Haywood,087,35.5151122,-82.9941927
+1020592,Hall Top,Summit,Haywood,087,35.6426988,-83.0308012
+1020594,Halls Knob,Summit,Cherokee,039,35.0591403,-84.1093953
+1020596,Hamburg Mountain,Summit,Buncombe,021,35.7075142,-82.5328277
+1020600,Hammett Mountain,Summit,Henderson,089,35.3693429,-82.6487094
+1020602,Hammond Mountain,Summit,Henderson,089,35.2300935,-82.4906496
+1020606,Hams Hill,Summit,Harnett,085,35.2583064,-78.9797913
+1020609,Hanging Rock,Summit,Mitchell,121,35.9352209,-82.0457325
+1020610,Hanging Rock,Summit,Watauga,189,36.1537313,-81.8242742
+1020611,Hangover Top,Summit,Cherokee,039,35.2426968,-84.0290956
+1020612,Hannah Mountain,Summit,Macon,113,35.0292657,-83.4051308
+1020614,Happy Hill,Summit,Macon,113,35.002949,-83.3283358
+1020622,Harmon Den Mountain,Summit,Haywood,087,35.7725324,-83.0021808
+1020623,Harmon Knob,Summit,Watauga,189,36.2876197,-81.7059391
+1020628,Harris Mountain,Summit,McDowell,111,35.5907228,-82.0936415
+1020629,Harris Top,Summit,Cherokee,039,35.0544866,-84.2293995
+1020630,Harris Top,Summit,Cherokee,039,35.0602664,-84.2941922
+1020641,Haw Knob,Summit,Buncombe,021,35.7367464,-82.4495437
+1020645,Hawk Knob,Summit,Swain,173,35.5159293,-83.6044141
+1020646,Hawk Mountain,Summit,Transylvania,175,35.1424208,-82.9369492
+1020647,Hawk Mountain,Summit,Mitchell,121,36.0553923,-82.0762278
+1020648,Hawkbill Rock,Summit,Buncombe,021,35.7062757,-82.4141488
+1020651,Hawshaw Mountain,Summit,Avery,011,36.0453974,-81.9373326
+1020652,Haydon Top,Summit,Cherokee,039,35.0684102,-84.0385161
+1020654,Hayes Knob,Summit,Caldwell,027,36.0198453,-81.6453768
+1020655,Hayes Top,Summit,Buncombe,021,35.6008296,-82.706153
+1020658,Hays Knob,Summit,Cherokee,039,35.03924,-84.3058761
+1020661,Hazanet Knob,Summit,Graham,075,35.3883118,-83.8082478
+1020665,Heady Mountain,Summit,Jackson,099,35.0424077,-83.0693955
+1020667,Hebo Mountain,Summit,Haywood,087,35.6844009,-82.9019943
+1020668,Hebron Mountain,Summit,Henderson,089,35.299139,-82.5288142
+1020669,Heddrick Knob,Summit,McDowell,111,35.5991367,-82.0046766
+1020670,Hedrick Mountain,Summit,Randolph,151,35.7301298,-79.813919
+1020672,Hemlock Hill,Summit,Avery,011,36.1562303,-81.8759428
+1020673,Hemlock Knob,Summit,Swain,173,35.57168,-83.6224375
+1020674,Hemphill Bald,Summit,Haywood,087,35.563861,-83.1038147
+1020675,Hemphill Knob,Summit,Buncombe,021,35.5683008,-82.4888361
+1020676,Hemphill Knob,Summit,Buncombe,021,35.712441,-82.5098291
+1020677,Hemric Mountain,Summit,Yadkin,197,36.1690929,-80.824494
+1020678,Hench Knob,Summit,Jackson,099,35.3005793,-83.054685
+1020679,Henderson Mountain,Summit,Macon,113,35.1069928,-83.2946559
+1020680,Henderson Mountain,Summit,Jackson,099,35.1478661,-83.1131963
+1020681,Henderson Mountain,Summit,Henderson,089,35.3681653,-82.3865028
+1020683,Henry Knob,Summit,Haywood,087,35.5296465,-83.0406889
+1020685,Henry Mountain,Summit,Transylvania,175,35.162329,-82.7727732
+1020688,Hensley Mountain,Summit,Madison,115,36.0075986,-82.6573596
+1020689,Henson Mountain,Summit,Ashe,009,36.2753991,-81.4662095
+1020690,Herrin Knob,Summit,Haywood,087,35.2964187,-82.9237173
+1020694,Hetherly Height,Summit,Henderson,089,35.2191033,-82.3874642
+1020697,Hibbert Mountain,Summit,Cherokee,039,35.0967794,-84.1729429
+1020702,Hickory Flat Knob,Summit,Jackson,099,35.3203721,-83.0084656
+1020703,Hickory Flats,Summit,Jackson,099,35.2364885,-83.012081
+1020706,Hickory Knob,Summit,Macon,113,35.2075903,-83.2752949
+1020707,Hickory Knob,Summit,Cherokee,039,35.2197533,-83.7067693
+1020708,Hickory Knob,Summit,Transylvania,175,35.3086944,-82.7287975
+1020709,Hickory Knob,Summit,Burke,023,35.6166372,-81.7378969
+1020710,Hickory Knob,Summit,Caldwell,027,35.9966413,-81.3283774
+1020711,Hickory Mountain,Summit,Jackson,099,35.2105269,-83.0737049
+1020712,Hickory Mountain,Summit,Transylvania,175,35.2214983,-82.6051191
+1020713,Hickory Mountain,Summit,Chatham,037,35.7299365,-79.3524288
+1020714,Hickory Mountain,Summit,Wilkes,193,36.112582,-80.8937482
+1020717,Hickory Top,Summit,Buncombe,021,35.489964,-82.659888
+1020719,Hickorynut Knob,Summit,Swain,173,35.3850723,-83.404619
+1020720,Hickorynut Mountain,Summit,Burke,023,35.6040692,-81.7048606
+1020724,Hicks Mountain,Summit,Madison,115,35.9648039,-82.6646265
+1020726,Higdon Mountain,Summit,Macon,113,35.1630887,-83.2750824
+1020729,Higgins Knob,Summit,Yancey,199,35.94231,-82.3761108
+1020732,High Hickory Knob,Summit,Buncombe,021,35.5759425,-82.3940051
+1020733,High Hill,Summit,Carteret,031,34.6771884,-76.6171012
+1020734,High Holly,Summit,Macon,113,35.0055019,-83.3341466
+1020735,High Knob,Summit,Macon,113,35.0164034,-83.4216701
+1020736,High Knob,Summit,Jackson,099,35.150641,-83.1709934
+1020737,High Knob,Summit,Transylvania,175,35.2730045,-82.7180479
+1020738,High Knob,Summit,Jackson,099,35.3424194,-83.00887
+1020739,High Knob,Summit,Buncombe,021,35.7823815,-82.3672373
+1020740,High Knob,Summit,Yancey,199,35.8553842,-82.3495683
+1020741,High Knob,Summit,Madison,115,35.8898207,-82.6812911
+1020742,High Knob,Summit,Mitchell,121,35.9863654,-82.0768884
+1020743,High Knob,Summit,Caldwell,027,36.0098452,-81.7428805
+1020744,High Knob,Summit,Mitchell,121,36.0287246,-82.1040066
+1020745,High Knob,Summit,Watauga,189,36.2078734,-81.5730527
+1020746,High Knob Ridge,Summit,Haywood,087,35.7118818,-83.0465702
+1020747,High Loaf Mountain,Summit,Transylvania,175,35.1992068,-82.7514678
+1020748,High Peak,Summit,Cherokee,039,35.235229,-83.771922
+1020749,High Peak,Summit,Burke,023,35.6051625,-81.7243056
+1020750,High Peak,Summit,Yancey,199,35.9326027,-82.4709875
+1020751,High Peak,Summit,Yancey,199,35.9753823,-82.3629057
+1020752,High Peak,Summit,Watauga,189,36.1287335,-81.550098
+1020753,High Point,Summit,Jackson,099,35.3830748,-83.3304486
+1020754,High Point,Summit,Buncombe,021,35.5867694,-82.6474095
+1020755,High Rock,Summit,Burke,023,35.5665002,-81.6242162
+1020756,High Rock,Summit,Madison,115,35.9643487,-82.5778502
+1020757,High Rocks,Summit,Yancey,199,36.0227241,-82.4284853
+1020760,High Swan,Summit,Buncombe,021,35.6628133,-82.4540159
+1020761,High Top,Summit,Macon,113,35.0260265,-83.3620949
+1020762,High Top,Summit,Jackson,099,35.2352852,-83.1070186
+1020763,High Top,Summit,Henderson,089,35.4903896,-82.3178891
+1020764,High Top,Summit,Buncombe,021,35.5785996,-82.3286384
+1020765,High Top,Summit,Haywood,087,35.5894935,-83.0447674
+1020766,High Windy,Summit,Buncombe,021,35.5694852,-82.3373567
+1020770,Highpeak,Summit,Transylvania,175,35.2881641,-82.6102692
+1020771,Highrock,Summit,Madison,115,35.9469549,-82.7369556
+1020773,Hightop Mountain,Summit,Henderson,089,35.4188654,-82.4323205
+1020783,Hipp Knob,Summit,Burke,023,35.6359702,-81.6708422
+1020788,Hog Hill,Summit,Catawba,035,35.5753232,-81.3655971
+1020790,Hogback Knob,Summit,Henderson,089,35.425106,-82.616532
+1020792,Hogback Mountain,Summit,Graham,075,35.3848255,-83.6958713
+1020793,Hogback Mountain,Summit,Madison,115,35.8670473,-82.4981848
+1020794,Hogback Mountain,Summit,Madison,115,35.7989841,-82.8923607
+1020795,Hogback Mountain,Summit,Jackson,099,35.1386434,-83.0149022
+1020804,Holloway Mountain,Summit,Caldwell,027,35.9478838,-81.5839217
+1020810,Holmes Hill,Summit,Harnett,085,35.3146031,-79.0425257
+1020811,Holt Knob,Summit,Macon,113,35.0570288,-83.2101471
+1020815,Honeycutt Mountain,Summit,McDowell,111,35.8898414,-81.9564964
+1020819,Hooker Knob,Summit,Madison,115,35.8590152,-82.545475
+1020822,Hooper Bald,Summit,Graham,075,35.3059107,-83.9940715
+1020828,Hoover Mountain,Summit,McDowell,111,35.6974937,-82.1106683
+1020834,Horde Mountain,Summit,Wilkes,193,36.1737451,-80.8997952
+1020836,Hornyhead Mountain,Summit,Jackson,099,35.2759268,-83.0618013
+1020837,Horse Knob,Summit,Transylvania,175,35.3206612,-82.7209553
+1020838,Horse Knob,Summit,Madison,115,35.8187774,-82.7716089
+1020840,Horse Mountain,Summit,Randolph,151,35.6895743,-79.7826987
+1020843,Horsefork Mountain,Summit,Haywood,087,35.61705,-82.8535869
+1020844,Horsepen Mountain,Summit,Henderson,089,35.2339998,-82.5167837
+1020845,Horseshoe Mountain,Summit,Macon,113,35.036546,-83.2285697
+1020846,Horton Hill,Summit,Yancey,199,36.0164581,-82.2832481
+1020847,Horton Knob,Summit,Macon,113,35.2398917,-83.4520861
+1020848,Hot Springs Mountain,Summit,Madison,115,35.8686727,-82.8171231
+1020850,House Rock,Summit,Stokes,169,36.3793033,-80.282106
+1020851,Houston Knob,Summit,Yancey,199,35.8931947,-82.4063262
+1020854,Huckleberry Knob,Summit,Graham,075,35.3220218,-83.9935154
+1020855,Huckleberry Knob,Summit,Madison,115,35.9916262,-82.676997
+1020856,Huckleberry Mountain,Summit,Henderson,089,35.400202,-82.415911
+1020857,Huckleberry Mountain,Summit,Rutherford,161,35.5493286,-81.7304596
+1020859,Huey Top,Summit,Haywood,087,35.6020397,-82.9901358
+1020861,Hughes Knob,Summit,Jackson,099,35.2122319,-83.1930432
+1020863,Humes Mountain,Summit,Polk,149,35.2440844,-82.3190414
+1020866,Hurricane Mountain,Summit,Swain,173,35.4246368,-83.51894
+1020867,Hurricane Mountain,Summit,Haywood,087,35.7105462,-82.9746664
+1020868,Hurricane Top,Summit,Macon,113,35.1195305,-83.5174206
+1020869,Husky Knob,Summit,Watauga,189,36.21908,-81.7406611
+1020873,Hyder Mountain,Summit,Haywood,087,35.558289,-82.9285117
+1020877,Icy Cliff Knob,Summit,Madison,115,35.7312085,-82.7851337
+1020878,Icy Knob,Summit,Burke,023,35.6123494,-81.7545425
+1020883,Indian Camp Mountain,Summit,Transylvania,175,35.0852611,-82.7924349
+1020887,Indian Top,Summit,Cherokee,039,35.1587538,-84.0992043
+1020889,Ingraham Mountain,Summit,Buncombe,021,35.7765738,-82.410487
+1020890,Ingram Mountain,Summit,Anson,007,35.0212633,-79.9436681
+1020895,Iron Mountain,Summit,McDowell,111,35.6826117,-82.2323367
+1020896,Iron Mountain,Summit,Randolph,151,35.697464,-79.7293253
+1020897,Ironmonger Mountain,Summit,Burke,023,35.6969987,-81.632185
+1020901,Isinglass Knob,Summit,Jackson,099,35.213375,-83.04225
+1020906,Ivy Knob,Summit,Clay,043,35.0288647,-83.8638914
+1020907,Ivy Knob,Summit,Buncombe,021,35.8017732,-82.3809567
+1020908,Ivy Knob,Summit,Mitchell,121,36.0253396,-82.1015924
+1020909,Ivy Knob,Summit,Henderson,089,35.3359411,-82.6037304
+1020913,Jack Knob,Summit,Macon,113,35.2319324,-83.3223469
+1020914,Jack Moore Mountain,Summit,Rutherford,161,35.4099753,-81.7323195
+1020915,Jack Trail Mountain,Summit,Madison,115,35.7698158,-82.9383234
+1020917,Jackrabbit Mountain,Summit,Clay,043,35.0114733,-83.7615561
+1020918,Jacks Knob,Summit,Jackson,099,35.0470983,-83.1102956
+1020919,Jacks Mountain,Summit,McDowell,111,35.6103387,-82.1375234
+1020922,Jackson Knob,Summit,Gaston,071,35.2063719,-81.1711025
+1020923,Jackson Knob,Summit,Caldwell,027,36.0326231,-81.6103756
+1020928,Jacobs Knob,Summit,Macon,113,35.1534214,-83.3043144
+1020929,Jake Mountain,Summit,Watauga,189,36.2033504,-81.599801
+1020932,Jane Knob,Summit,Macon,113,35.2319854,-83.302153
+1020935,Jarrett Bald,Summit,Macon,113,35.171006,-83.6213356
+1020937,Jarrett Knob,Summit,Macon,113,35.1478072,-83.6317006
+1020940,Mount Jefferson,Summit,Ashe,009,36.4002107,-81.4592537
+1020946,Jerdon Mountain,Summit,McDowell,111,35.6549745,-82.199665
+1020947,Jerry Knob,Summit,Haywood,087,35.5148179,-82.9467129
+1020948,Jess Knob,Summit,Buncombe,021,35.7272567,-82.4428352
+1020949,Jesses High Top,Summit,Buncombe,021,35.577837,-82.3556909
+1020951,Jeter Mountain,Summit,Henderson,089,35.2628874,-82.5762291
+1020953,Jim Raines Mountain,Summit,Transylvania,175,35.1562875,-82.7451943
+1020954,Jimmy Knob,Summit,Burke,023,35.6276216,-81.6873149
+1020956,Joanna Mountain,Summit,Transylvania,175,35.1860482,-82.6022765
+1020957,Jobs Peak,Summit,McDowell,111,35.6031161,-82.2816729
+1020958,Joe Knob,Summit,Clay,043,35.0021844,-83.851178
+1020959,Joe Mountain,Summit,Alexander,003,36.0162011,-81.1590759
+1020960,Joe Top,Summit,Cherokee,039,35.2216349,-84.1724541
+1020962,John Ish High Top,Summit,Cherokee,039,35.086742,-84.1332427
+1020963,John Rock,Summit,Transylvania,175,35.2773261,-82.7909567
+1020964,Johnson Knob,Summit,Henderson,089,35.4078293,-82.7165755
+1020965,Johnson Mountain,Summit,Hoke,093,35.1416208,-79.2417616
+1020966,Johnson Mountain,Summit,Transylvania,175,35.2846536,-82.7073432
+1020972,Jolly Mountain,Summit,Cleveland,045,35.2108564,-81.677981
+1020979,Jones Knob,Summit,Cherokee,039,35.0763951,-84.2612405
+1020980,Jones Knob,Summit,Jackson,099,35.2681277,-83.2669199
+1020981,Jones Knob,Summit,Henderson,089,35.37352,-82.3315039
+1020982,Jones Knob,Summit,Buncombe,021,35.6780352,-82.4884982
+1020984,Jones Mountain,Summit,Buncombe,021,35.5971153,-82.7640613
+1020985,Jones Mountain,Summit,Buncombe,021,35.597401,-82.4505218
+1020988,Jordan Mountain,Summit,Transylvania,175,35.1014418,-82.7654908
+1020990,Joshua Mountain,Summit,Rutherford,161,35.4776583,-81.8349271
+1020994,Judaculla Mountain,Summit,Jackson,099,35.4233909,-83.1021676
+1020995,Judd Mountain,Summit,Wilkes,193,36.251234,-81.3487032
+1020996,Judd Wilson Mountain,Summit,Henderson,089,35.2852493,-82.5789428
+1021001,Julie High Top,Summit,Clay,043,35.1000472,-83.8120085
+1021002,Julie Knob,Summit,Clay,043,35.1149436,-83.7276014
+1021003,Jump Off,Summit,Haywood,087,35.5748197,-82.8917989
+1021004,Jumpoff Mountain,Summit,Henderson,089,35.3122143,-82.5228317
+1021015,Kate Knob,Summit,Macon,113,35.1138876,-83.4479071
+1021017,Kaylor Knob,Summit,Burke,023,35.6455,-81.7152009
+1021019,Keener Knob,Summit,Macon,113,35.1551304,-83.2702965
+1021020,Keener Mountain,Summit,Macon,113,35.0974138,-83.2489527
+1021022,Kelley Mountain,Summit,Transylvania,175,35.1576077,-82.7626251
+1021025,Kelly Bennett Peak,Summit,Swain,173,35.4883189,-83.479163
+1021029,Kennedy Top,Summit,Cherokee,039,35.185361,-83.7515582
+1021031,Kettle Rock,Summit,Macon,113,35.0457483,-83.2429893
+1021033,Kies Mountain,Summit,Randolph,151,35.5987818,-79.8591805
+1021034,Kildeer Mountain,Summit,Cherokee,039,35.0928859,-84.2684178
+1021037,Killens Hill,Summit,Harnett,085,35.2826093,-78.820791
+1021038,Killian Knob,Summit,Haywood,087,35.5268843,-83.0685989
+1021039,Killian Mountain,Summit,Buncombe,021,35.6527643,-82.5596582
+1021041,Kimsey Bald,Summit,Macon,113,35.0704096,-83.5666935
+1021045,King Mountain,Summit,Transylvania,175,35.2251035,-82.8092912
+1021046,King Mountain,Summit,Henderson,089,35.2542415,-82.4259688
+1021047,King Mountain,Summit,Randolph,151,35.5175613,-79.9544627
+1021050,Kings Mountain,Summit,Jackson,099,35.3595375,-83.2287542
+1021051,Kinley Mountain,Summit,Macon,113,35.0011208,-83.3404712
+1021052,Kirby Knob,Summit,Macon,113,35.2391072,-83.2430449
+1021056,Kitchens Knob,Summit,Clay,043,35.0159504,-83.577615
+1021057,Kits Knob,Summit,Buncombe,021,35.683369,-82.4942063
+1021064,Knoll Cedars,Summit,Hyde,095,35.1383818,-75.8907624
+1021068,Kramers Vista,Summit,Henderson,089,35.4459379,-82.6579
+1021069,Krunkleton Knob,Summit,Burke,023,35.6273431,-81.7284272
+1021075,Lagerhead Hills,Summit,Dare,055,35.6439246,-75.4815901
+1021089,Lakey Knob,Summit,Buncombe,021,35.5836873,-82.3100686
+1021090,Lamb Mountain,Summit,Macon,113,35.1178503,-83.2642281
+1021091,Lamb Mountain,Summit,Henderson,089,35.3744235,-82.3217803
+1021092,Lambert Mountain,Summit,Macon,113,35.2080466,-83.6742458
+1021098,Lankford Mountain,Summit,Buncombe,021,35.7542799,-82.5306927
+1021100,Lark Knob,Summit,Macon,113,35.2984567,-83.3373058
+1021107,Laurel Knob,Summit,Jackson,099,35.1542378,-83.0551155
+1021108,Laurel Knob,Summit,McDowell,111,35.7047904,-82.2169343
+1021109,Laurel Knob,Summit,McDowell,111,35.9165089,-81.9151066
+1021110,Laurel Mountain,Summit,Polk,149,35.306452,-82.3181708
+1021111,Laurel Mountain,Summit,Transylvania,175,35.3576054,-82.6965109
+1021112,Laurel Mountain,Summit,Henderson,089,35.4062153,-82.7095677
+1021113,Laurel Mountain,Summit,Caldwell,027,36.0449813,-81.7511264
+1021117,Laurel Patch Bald,Summit,Jackson,099,35.4066546,-83.0435786
+1021123,Leatherman Knob,Summit,Swain,173,35.3292569,-83.3726499
+1021124,Leatherwood Top,Summit,Haywood,087,35.5431175,-83.0585334
+1021125,Ledbetter Mountain,Summit,McDowell,111,35.5485917,-82.0566638
+1021126,Ledford Mountain,Summit,Yancey,199,35.8428833,-82.3962362
+1021137,Lewis Mountain,Summit,Henderson,089,35.3837209,-82.3706689
+1021138,Lewis Mountain,Summit,McDowell,111,35.6143091,-82.0366037
+1021142,Licklog Knob,Summit,McDowell,111,35.6712141,-82.238809
+1021143,Licklog Knob,Summit,Madison,115,35.9841599,-82.7327432
+1021144,Licklog Mountain,Summit,Yancey,199,35.8332244,-82.3558941
+1021146,Lightwood Mountain,Summit,Mitchell,121,36.0368501,-82.0938369
+1021147,Lihue Knob,Summit,Ashe,009,36.4625439,-81.6711963
+1021157,Linney Mountain,Summit,Alexander,003,35.9291078,-81.1632442
+1021161,Little Bald,Summit,Cherokee,039,35.2457053,-83.7733117
+1021162,Little Bald,Summit,Graham,075,35.3181394,-83.6890553
+1021163,Little Bald,Summit,Mitchell,121,35.983258,-82.0728919
+1021164,Little Bald,Summit,Avery,011,36.0545653,-81.8470516
+1021166,Little Bald Knob,Summit,Haywood,087,35.5514571,-83.1197343
+1021167,Little Bald Knob,Summit,Mitchell,121,36.1309375,-82.2451273
+1021168,Little Bald Mountain,Summit,Transylvania,175,35.4070477,-82.7456799
+1021169,Little Bald Mountain,Summit,Madison,115,36.028622,-82.7149477
+1021170,Little Bald Rock Mountain,Summit,Jackson,099,35.1296753,-83.0363986
+1021171,Little Bearpen Mountain,Summit,Macon,113,35.0623068,-83.1932019
+1021172,Little Bearwallow Mountain,Summit,Henderson,089,35.4651109,-82.3462234
+1021173,Little Buck Hill,Summit,Avery,011,36.008452,-82.011224
+1021174,Little Butt,Summit,Yancey,199,35.7756799,-82.3436252
+1021175,Little Cedar Mountain,Summit,Buncombe,021,35.5620521,-82.4645623
+1021176,Little Cedar Mountain,Summit,Burke,023,35.6565655,-81.6789206
+1021177,Little Chimney Knob,Summit,Macon,113,35.0952793,-83.4672458
+1021178,Little Celo Mountain,Summit,Yancey,199,35.8676103,-82.2171924
+1021179,Little Cow Mountain,Summit,Jackson,099,35.1785957,-83.0832154
+1021180,Little Craggy Knob,Summit,Buncombe,021,35.6930318,-82.3527162
+1021183,Little Davis Mountain,Summit,Buncombe,021,35.6756506,-82.5365621
+1021184,Little Elk Knob,Summit,Graham,075,35.4053827,-83.7100815
+1021185,Little Elk Mountain,Summit,Avery,011,36.0560202,-81.9906993
+1021186,Little Firescald Knob,Summit,Madison,115,36.0342645,-82.7012507
+1021187,Little Fishhawk Mountain,Summit,Macon,113,35.09208,-83.3061932
+1021188,Little Fodderstack Mountain,Summit,Macon,113,35.0405338,-83.1816428
+1021189,Little Fork Mountain,Summit,Henderson,089,35.4300411,-82.2985947
+1021190,Little Grandfather Mountain,Summit,Wilkes,193,36.3764408,-81.2257281
+1021192,Little Green Mountain,Summit,Jackson,099,35.1634224,-83.0134693
+1021193,Little Haw Knob,Summit,Graham,075,35.3149013,-84.0358672
+1021194,Little Haw Mountain,Summit,Avery,011,36.0853961,-81.9817791
+1021195,Little Hawk Mountain,Summit,Mitchell,121,36.0460903,-82.0730949
+1021196,Little Hickory Knob,Summit,Transylvania,175,35.2984717,-82.7316811
+1021197,Little Hickory Top,Summit,Buncombe,021,35.4962482,-82.6521528
+1021198,Little Hogback Mountain,Summit,Jackson,099,35.138699,-83.0148594
+1021199,Little Hogback Mountain,Summit,Jackson,099,35.1588542,-83.2179537
+1021200,Little Huckleberry Mountain,Summit,Rutherford,161,35.5451961,-81.779928
+1021201,Little Hump Mountain,Summit,Avery,011,36.138356,-81.9984085
+1021202,Little Hump Mountain,Summit,Avery,011,36.1247566,-82.0286914
+1021204,Little Knob,Summit,Cleveland,045,35.5456804,-81.5256431
+1021205,Little Knob,Summit,Madison,115,35.9201485,-82.8198841
+1021206,Little Long Mountain,Summit,Montgomery,123,35.5008074,-79.9525626
+1021207,Little Middle Mountain,Summit,Buncombe,021,35.7191212,-82.5136755
+1021208,Little Mountain,Summit,Clay,043,35.0295664,-83.6029543
+1021209,Little Mountain,Summit,Macon,113,35.0548427,-83.3983793
+1021210,Little Mountain,Summit,Polk,149,35.2381283,-82.3123328
+1021211,Little Mountain,Summit,Transylvania,175,35.2984401,-82.6840096
+1021212,Little Mountain,Summit,Haywood,087,35.4606513,-83.0365234
+1021213,Little Mountain,Summit,Haywood,087,35.4850958,-83.0359679
+1021214,Little Mountain,Summit,McDowell,111,35.5743151,-82.2037017
+1021215,Little Mountain,Summit,Yancey,199,35.7571893,-82.2454231
+1021216,Little Mountain,Summit,Mitchell,121,36.0125102,-82.0929388
+1021217,Little Mountain,Summit,Caldwell,027,36.0541581,-81.4394311
+1021218,Little Mountain,Summit,Alleghany,005,36.4148472,-80.9639624
+1021219,Little Mountain,Summit,Henderson,089,35.3078863,-82.5951188
+1021220,Little Mountain,Summit,Madison,115,35.7912088,-82.7509675
+1021221,Little Muckle Knob,Summit,Haywood,087,35.5402707,-82.9885756
+1021222,Little Clay Knob,Summit,Clay,043,35.1240153,-83.6799965
+1021223,Little Panther Knob,Summit,Jackson,099,35.2889818,-83.2137534
+1021224,Little Panthertail Mountain,Summit,Transylvania,175,35.1565488,-82.95227
+1021225,Little Pilot Mountain,Summit,Jackson,099,35.2052479,-83.1295839
+1021226,Little Pine Mountain,Summit,Haywood,087,35.6334284,-82.9796034
+1021227,Little Pinnacle,Summit,Macon,113,35.0658171,-83.4657924
+1021228,Little Pisgah Mountain,Summit,Transylvania,175,35.4228807,-82.7451247
+1021231,Little Rich Mountain,Summit,Henderson,089,35.3951056,-82.6595659
+1021232,Little Ridgepole Mountain,Summit,Macon,113,35.0143048,-83.4790207
+1021235,Little Rocky Knob,Summit,Caldwell,027,36.0801225,-81.6810612
+1021236,Little Sam Mountain,Summit,Haywood,087,35.5718692,-82.8771203
+1021237,Little Scaly,Summit,Macon,113,35.0311947,-83.2573713
+1021238,Little Sheep Cliff,Summit,Jackson,099,35.1327348,-83.0934777
+1021239,Little Shuckstack,Summit,Swain,173,35.4826388,-83.8057681
+1021240,Little Snowball Mountain,Summit,Buncombe,021,35.7203154,-82.4306565
+1021243,Little Terrapin Mountain,Summit,Jackson,099,35.07967,-83.0821283
+1021244,Little Warrior Mountain,Summit,Polk,149,35.2324346,-82.2812436
+1021245,Little White Oak Mountain,Summit,Polk,149,35.2925453,-82.1944315
+1021246,Little Yellow Mountain,Summit,Macon,113,35.0418383,-83.2189101
+1021249,Livert Mountain,Summit,Henderson,089,35.3617701,-82.3072498
+1021252,Lizzie Mountain,Summit,Jackson,099,35.2234251,-83.1037487
+1021257,Locust Knob,Summit,Buncombe,021,35.7281639,-82.3506756
+1021258,Locust Knob,Summit,McDowell,111,35.8187259,-82.092334
+1021259,Locust Knob,Summit,Madison,115,35.9523902,-82.6760982
+1021260,Locust Knob,Summit,Avery,011,36.0051207,-81.9003864
+1021261,Locust Knob,Summit,Mitchell,121,36.0331292,-82.2024105
+1021262,Locust Mountain,Summit,Randolph,151,35.7025086,-79.961684
+1021263,Locust Rough Mountain,Summit,Yancey,199,35.9498292,-82.2620679
+1021268,Loggy Knob,Summit,Mitchell,121,36.1222571,-82.24829
+1021270,London Bald,Summit,Cherokee,039,35.2284171,-83.6946109
+1021271,Lone Knob,Summit,Madison,115,35.9867645,-82.7123149
+1021272,Lone Pine Mountain,Summit,Buncombe,021,35.5406617,-82.5420642
+1021273,Lonesome Mountain,Summit,Madison,115,35.9137611,-82.7386417
+1021274,Long Arm Mountain,Summit,Burke,023,35.9598775,-81.8988923
+1021276,Long Hope Mountain,Summit,Ashe,009,36.3609511,-81.6545501
+1021278,Long John Mountain,Summit,Henderson,089,35.3306657,-82.4967832
+1021279,Long Mountain,Summit,Henderson,089,35.1917772,-82.468172
+1021280,Long Mountain,Summit,Buncombe,021,35.4842693,-82.7087357
+1021281,Long Mountain,Summit,Madison,115,35.8534289,-82.8673613
+1021282,Long Mountain,Summit,Montgomery,123,35.4989694,-79.9420448
+1021285,Long Ridge,Summit,McDowell,111,35.6841403,-82.1318601
+1021288,Lookadoo Mountain,Summit,Rutherford,161,35.4641693,-81.8283045
+1021289,Lookout Mountain,Summit,Buncombe,021,35.6373332,-82.2867815
+1021292,Lost Cove Knob,Summit,McDowell,111,35.6658759,-82.212892
+1021295,Lovelace Knob,Summit,Buncombe,021,35.7261124,-82.4506347
+1021298,Lowe Mountain,Summit,Randolph,151,35.6682727,-79.9411258
+1021301,Lowery Knob,Summit,Macon,113,35.1374776,-83.4091257
+1021303,Lowing Bald,Summit,Swain,173,35.2923075,-83.6096061
+1021308,Lump Mountain,Summit,Rutherford,161,35.5088956,-82.0363947
+1021311,Luther Knob,Summit,Buncombe,021,35.5906048,-82.6904236
+1021312,Luther Mountain,Summit,Montgomery,123,35.2123521,-79.8348751
+1021313,Lydie Mountain,Summit,Buncombe,021,35.6795028,-82.5124546
+1021316,Lynn Hill,Summit,Columbus,047,34.3417598,-78.7615969
+1021317,Lynn Mountain,Summit,Catawba,035,35.600681,-81.4436095
+1021322,Mackerel Mountain,Summit,Henderson,089,35.1744849,-82.4866992
+1021327,Mahogany Rock Mountain,Summit,Alleghany,005,36.4409567,-81.0898021
+1021328,Major Mountain,Summit,McDowell,111,35.5574057,-82.2058365
+1021347,Marion Top,Summit,Haywood,087,35.570288,-82.9024609
+1021349,Marks Mountain,Summit,Avery,011,36.0411982,-81.7989714
+1021351,Marley Knob,Summit,Avery,011,36.0182234,-81.8989052
+1021358,Martin Knob,Summit,Watauga,189,36.1581963,-81.7219222
+1021359,Mary Gray Knob,Summit,Haywood,087,35.5934657,-82.881841
+1021360,Mary King Mountain,Summit,Cherokee,039,35.0180267,-84.0677274
+1021361,Mary Knob,Summit,Madison,115,35.7275952,-82.907637
+1021363,Masa Knob,Summit,Swain,173,35.6346828,-83.3777174
+1021366,Mathis Mountain,Summit,Wilkes,193,36.1378759,-80.9738373
+1021368,Matt Mountain,Summit,Swain,173,35.461471,-83.7654473
+1021372,Maybin Mountain,Summit,Henderson,089,35.190681,-82.5114218
+1021378,McAlpine Mountain,Summit,Henderson,089,35.2428028,-82.4358176
+1021379,McCall Mountain,Summit,Transylvania,175,35.3298281,-82.6987327
+1021382,McCauley Mount,Summit,Orange,135,35.8904216,-79.1044568
+1021384,McCraw Mountain,Summit,Polk,149,35.3192823,-82.28706
+1021386,McDaniel Bald,Summit,Cherokee,039,35.2417439,-84.0065733
+1021389,McDowell Mountain,Summit,Macon,113,35.0346027,-83.3685291
+1021394,McHan Knob,Summit,Swain,173,35.3816491,-83.511929
+1021397,Meadlock Mountain,Summit,Mitchell,121,36.0480279,-82.1422924
+1021399,Meadow Fork Mountain,Summit,Madison,115,35.7492394,-82.9130016
+1021401,Meadows Mountain,Summit,Buncombe,021,35.6287562,-82.507753
+1021405,Medford Mountain,Summit,Rutherford,161,35.5188429,-82.1404158
+1021406,Meditation Mountain,Summit,Wilkes,193,36.3067885,-81.3598154
+1021408,Meetinghouse Mountain,Summit,Graham,075,35.4039129,-83.6595612
+1021410,Melrose Mountain,Summit,Polk,149,35.2057561,-82.2780352
+1021413,Merrill Mountain,Summit,Buncombe,021,35.5070524,-82.4842832
+1021417,Messer Mountain,Summit,Haywood,087,35.6113806,-82.92473
+1021419,Miami Mountain,Summit,Buncombe,021,35.6052946,-82.2954227
+1021420,Mica Knob,Summit,Swain,173,35.3255388,-83.4654094
+1021424,Middle Elk Mountain,Summit,Avery,011,36.0494713,-81.9797477
+1021427,Middle Mountain,Summit,Transylvania,175,35.1342763,-82.6942903
+1021428,Middle Mountain,Summit,Rutherford,161,35.5137366,-81.8370442
+1021429,Middle Mountain,Summit,Randolph,151,35.6437409,-79.7644738
+1021430,Middle Mountain,Summit,Buncombe,021,35.6761503,-82.3046328
+1021431,Middle Mountain,Summit,Buncombe,021,35.7431593,-82.4865771
+1021432,Middle Mountain,Summit,Madison,115,35.8585289,-82.5592785
+1021434,Middle Top,Summit,Haywood,087,35.5481856,-83.0637268
+1021447,Milksick Knob,Summit,Clay,043,35.0881762,-83.584817
+1021448,Milksick Knob,Summit,Macon,113,35.1517531,-83.5090432
+1021453,Mill Knob,Summit,Macon,113,35.0690448,-83.4170493
+1021454,Mill Knob,Summit,Yancey,199,35.8445497,-82.4061496
+1021455,Mill Knob,Summit,Madison,115,35.9856366,-82.6849035
+1021457,Mill Mountain,Summit,Caldwell,027,35.9737515,-81.6997138
+1021464,Miller Mountain,Summit,Buncombe,021,35.4998344,-82.3078887
+1021465,Miller Mountain,Summit,Buncombe,021,35.5960911,-82.666236
+1021466,Miller Mountain,Summit,Burke,023,35.8580545,-81.8122587
+1021467,Miller Mountain,Summit,Wilkes,193,36.173526,-81.4198566
+1021468,Miller Mountain,Summit,Polk,149,35.2557394,-82.2567392
+1021472,Mills Knob,Summit,Henderson,089,35.4139958,-82.586786
+1021473,Mills Knob,Summit,Caldwell,027,36.0665291,-81.6708901
+1021478,Millstone Mountain,Summit,Haywood,087,35.5777029,-82.8543398
+1021482,Mine Hill,Summit,Mitchell,121,36.022872,-82.1066237
+1021483,Mine Knob,Summit,Yancey,199,35.9561494,-82.2374532
+1021484,Mine Mountain,Summit,Transylvania,175,35.162525,-82.6137521
+1021485,Mine Mountain,Summit,Henderson,089,35.202737,-82.359662
+1021486,Mine Mountain,Summit,Transylvania,175,35.3084396,-82.6959545
+1021487,Mine Mountain,Summit,Swain,173,35.4712693,-83.490693
+1021496,Misery Mountain,Summit,Transylvania,175,35.0514681,-82.9800357
+1021497,Mission Mountain,Summit,Cherokee,039,35.0841195,-83.9423564
+1021499,Mitchell Knob,Summit,Madison,115,35.9340921,-82.6281878
+1021502,Mitchell Lick,Summit,Cherokee,039,35.2882992,-84.0260491
+1021503,Mitchell Mountain,Summit,Henderson,089,35.4570837,-82.3308572
+1021504,Mitchell Mountain,Summit,Orange,135,35.960418,-79.2366823
+1021505,Moccasin Mountain,Summit,Cherokee,039,34.9984173,-84.0182405
+1021508,Moffitt Mountain,Summit,Jackson,099,35.3393962,-83.0692162
+1021521,Moody Knob,Summit,Buncombe,021,35.8103305,-82.4469189
+1021522,Moody Mountain,Summit,Yancey,199,35.8524873,-82.2805911
+1021523,Moore Knob,Summit,Macon,113,35.2033739,-83.2614056
+1021525,Moore Mountain,Summit,Avery,011,36.0792866,-81.8895534
+1021531,Morgan Hill,Summit,Transylvania,175,35.1767355,-82.8080734
+1021532,Morgan Mountain,Summit,Stanly,167,35.2492239,-80.1017916
+1021533,Morgan Mountain,Summit,McDowell,111,35.5755745,-82.0411106
+1021541,Moss Knob,Summit,Jackson,099,35.2384281,-83.2240864
+1021578,Mouse Knob,Summit,Graham,075,35.2734812,-83.9767632
+1021579,Mouse Mountain,Summit,Macon,113,35.3081016,-83.4114625
+1021583,Mule Stomp,Summit,Madison,115,35.7447158,-82.9176006
+1021585,Mullin Hill,Summit,Avery,011,35.9687301,-82.0037227
+1021597,Myria Knob,Summit,Watauga,189,36.1588892,-81.7406615
+1021600,Naked Place Mountain,Summit,Haywood,087,35.7298855,-82.9478528
+1021601,Nancys Mountain,Summit,Randolph,151,35.5945641,-79.8501005
+1021602,Nanny Mountain,Summit,Buncombe,021,35.4659807,-82.2603029
+1021604,Narrows Knob,Summit,McDowell,111,35.7134464,-82.1656023
+1021606,Nayor Knob,Summit,Caldwell,027,35.9606444,-81.5736833
+1021608,Ned Mountain,Summit,Avery,011,36.0359548,-81.8264951
+1021609,Neddie Knob,Summit,Jackson,099,35.2687373,-83.0057721
+1021610,Needhams Mountain,Summit,Randolph,151,35.5366409,-79.763727
+1021612,Hellbender Summit,Summit,Avery,011,36.0148427,-81.9073311
+1021613,Revels Mountain,Summit,Transylvania,175,35.2150334,-82.8099104
+1021619,Nesbert Hill,Summit,Wilkes,193,36.0956367,-80.9886889
+1021620,Nettle Creek Bald,Summit,Swain,173,35.5665978,-83.3814556
+1021621,Nettle Knob,Summit,Watauga,189,36.1657803,-81.7881609
+1021622,Nettle Knob,Summit,Watauga,189,36.2572401,-81.6836503
+1021624,Never Mountain,Summit,Alexander,003,35.9680826,-81.2978227
+1021646,Newton Bald,Summit,Swain,173,35.5439183,-83.3590626
+1021650,Nix Mountain,Summit,Jackson,099,35.1073056,-83.0448844
+1021651,No Business Knob,Summit,Madison,115,35.9692651,-82.6902192
+1021652,No Business Mountain,Summit,Cleveland,045,35.5352681,-81.6678289
+1021653,Noah Mountain,Summit,Burke,023,35.6185284,-81.5552786
+1021656,Nofat Mountain,Summit,Buncombe,021,35.8014926,-82.4990162
+1021657,Noland Mountain,Summit,Haywood,087,35.6596597,-83.0878699
+1021669,North Knob,Summit,Buncombe,021,35.7257892,-82.4958401
+1021680,Nunn Mountain,Summit,Orange,135,35.954136,-79.0490907
+1021681,O'Dear Knob,Summit,Jackson,099,35.4644291,-83.3444484
+1021699,Oak Mountain,Summit,Rutherford,161,35.5263369,-82.1015385
+1021707,Oakey Knob,Summit,Rutherford,161,35.5613771,-81.7831971
+1021711,Oaks Knob,Summit,Avery,011,36.0674774,-82.0385329
+1021715,Occoneechee Mountain,Summit,Orange,135,36.0618938,-79.1218515
+1021723,Ogle Knob,Summit,Swain,173,35.4059213,-83.4882121
+1021727,Old Bald,Summit,Haywood,087,35.3832204,-83.0278482
+1021729,Old Butt Knob,Summit,Haywood,087,35.3717673,-82.8431825
+1021736,Old Rocky Mountain,Summit,Macon,113,35.1952895,-83.2271636
+1021737,Old Sheep Knob,Summit,Cleveland,045,35.5456628,-81.5984446
+1021741,Oldfield Top,Summit,Haywood,087,35.4718647,-83.0978531
+1021753,Ore Knob,Summit,Haywood,087,35.7495025,-82.9687516
+1021757,Osage Mountain,Summit,Macon,113,35.0050829,-83.2851498
+1021759,Osborne Mountain,Summit,Watauga,189,36.2157112,-81.5274279
+1021760,Ostin Knob,Summit,Macon,113,35.0153606,-83.2393156
+1021765,Otter Knobs,Summit,Mitchell,121,35.9521965,-82.1255462
+1021769,Owen Mountain,Summit,Jackson,099,35.1703671,-83.1193068
+1021771,Owl Knob,Summit,Macon,113,35.2826246,-83.393591
+1021775,Pack Top,Summit,Cherokee,039,35.0653508,-84.3032496
+1021777,Paine Mountain,Summit,Cleveland,045,35.546795,-81.673151
+1021779,Paint Mountain,Summit,Swain,173,35.3025331,-83.5933236
+1021783,Painter Knob,Summit,Burke,023,35.5629067,-81.6507148
+1021791,Panther Knob,Summit,Macon,113,35.1244261,-83.3322639
+1021792,Panther Knob,Summit,Jackson,099,35.2787394,-83.1020608
+1021793,Panther Knob,Summit,Macon,113,35.2814427,-83.3121556
+1021794,Panther Knob,Summit,Jackson,099,35.2851604,-83.223048
+1021795,Panther Knob,Summit,Madison,115,35.8031507,-82.9004166
+1021796,Panther Knob,Summit,Yancey,199,35.8309063,-82.3368525
+1021797,Panther Knob,Summit,Madison,115,35.8691148,-82.4426894
+1021799,Panther Mountain,Summit,Macon,113,35.1158356,-83.225617
+1021800,Panther Mountain,Summit,Transylvania,175,35.1507969,-82.8480559
+1021801,Panther Mountain,Summit,Transylvania,175,35.1635274,-82.6693949
+1021803,Pantherflat Top,Summit,Graham,075,35.2661882,-84.0104621
+1021804,Panthertail Mountain,Summit,Transylvania,175,35.1651058,-82.9752189
+1021807,Parker Knob,Summit,Haywood,087,35.3132276,-82.9512052
+1021808,Parker Mountain,Summit,Cherokee,039,35.0804924,-84.2055956
+1021809,Parker Mountain,Summit,Randolph,151,35.6963259,-79.9646968
+1021811,Parkers Hill,Summit,Hyde,095,35.1381827,-75.8971146
+1021816,Parks Mountain,Summit,Burke,023,35.9617876,-81.8787177
+1021821,Parmer Mountain,Summit,Wilkes,193,36.1384047,-81.4403728
+1021825,Passmore Knob,Summit,Macon,113,35.2309441,-83.3156585
+1021826,Pat Knob,Summit,Macon,113,35.3108531,-83.3863902
+1021830,Patterson Top,Summit,Cherokee,039,35.159638,-84.1845069
+1021831,Patton Mountain,Summit,Macon,113,35.1310017,-83.4423967
+1021832,Patton Mountain,Summit,Buncombe,021,35.6237163,-82.5317889
+1021836,Paynes Knob,Summit,Buncombe,021,35.6620517,-82.4251202
+1021842,Peach Knob,Summit,Buncombe,021,35.638195,-82.4964688
+1021845,Peak Knob,Summit,Macon,113,35.174364,-83.2640565
+1021846,Peak Knob,Summit,Jackson,099,35.1842567,-83.1123627
+1021847,Peak Mountain,Summit,Avery,011,36.1308149,-81.8342338
+1021849,Peaked Top,Summit,Caldwell,027,35.9308698,-81.5966352
+1021850,Pearson Mountain,Summit,Henderson,089,35.2178887,-82.510395
+1021851,Pecks Corner,Summit,Swain,173,35.6547052,-83.3099709
+1021855,Peggy Knob,Summit,Macon,113,35.060883,-83.2869228
+1021856,Peggy Peak,Summit,Buncombe,021,35.5226015,-82.7273485
+1021859,Pendergrass Mountain,Summit,Macon,113,35.1325497,-83.4257522
+1021866,Penson Knob,Summit,Macon,113,34.999806,-83.3690397
+1021869,Perry Knob,Summit,Graham,075,35.4178974,-83.7473686
+1021871,Perry Top,Summit,Jackson,099,35.4242821,-83.2188915
+1021874,Peter Cove Mountain,Summit,Madison,115,35.9581188,-82.577882
+1021881,Phillip Knob,Summit,Swain,173,35.3703466,-83.4600677
+1021882,Pickards Mountain,Summit,Orange,135,35.9638739,-79.1593498
+1021883,Pickens Mountain,Summit,Transylvania,175,35.1078875,-82.7520708
+1021884,Pickens Nose,Summit,Macon,113,35.0224447,-83.458038
+1021889,Piercy Bald,Summit,Macon,113,35.2336924,-83.6912368
+1021890,Pig Pen Bluff,Summit,Yancey,199,35.9599399,-82.2482567
+1021892,Pigpen Flats,Summit,Swain,173,35.3519758,-83.358223
+1021893,Pigpen Knob,Summit,Clay,043,35.1026179,-83.7954685
+1021894,Pigpen Knob,Summit,Buncombe,021,35.7795513,-82.3773448
+1021895,Pigpen Knob,Summit,Watauga,189,36.1432823,-81.734253
+1021898,Pilot Knob,Summit,Swain,173,35.4645046,-83.573001
+1021899,Pilot Knob,Summit,Madison,115,35.7554299,-82.6982279
+1021900,Pilot Knob,Summit,Avery,011,36.1003646,-81.7857016
+1021901,Pilot Mountain,Summit,Jackson,099,35.2126387,-83.1369982
+1021902,Pilot Mountain,Summit,Transylvania,175,35.2733984,-82.867178
+1021903,Pilot Mountain,Summit,Henderson,089,35.3694254,-82.3459273
+1021907,Pine Hill,Summit,Watauga,189,36.2340071,-81.8695546
+1021909,Pine Knob,Summit,Clay,043,34.9989741,-83.6296039
+1021910,Pine Knob,Summit,Macon,113,35.0210933,-83.3609195
+1021911,Pine Knob,Summit,Jackson,099,35.229567,-83.2086365
+1021912,Pine Knob,Summit,Mitchell,121,35.9640057,-82.0484469
+1021913,Pine Knob,Summit,Mitchell,121,36.0518234,-82.2903407
+1021914,Pine Knob,Summit,Caldwell,027,36.1131536,-81.6020013
+1021915,Pine Knob,Summit,Henderson,089,35.326932,-82.6112734
+1021918,Pine Mountain,Summit,Macon,113,35.0820828,-83.5407585
+1021919,Pine Mountain,Summit,Macon,113,35.1061097,-83.441667
+1021920,Pine Mountain,Summit,Transylvania,175,35.2615454,-82.732087
+1021921,Pine Mountain,Summit,Transylvania,175,35.2898298,-82.651231
+1021922,Pine Mountain,Summit,Transylvania,175,35.3259396,-82.6831767
+1021923,Pine Mountain,Summit,Buncombe,021,35.4495493,-82.6445662
+1021924,Pine Mountain,Summit,Moore,125,35.5101896,-79.4921573
+1021925,Pine Mountain,Summit,Burke,023,35.6811289,-81.6590466
+1021926,Pine Mountain,Summit,Buncombe,021,35.7165291,-82.4729444
+1021927,Pine Mountain,Summit,Caldwell,027,35.8816518,-81.4487201
+1021928,Pine Mountain,Summit,Mitchell,121,35.9131696,-82.1078929
+1021929,Pine Mountain,Summit,Alleghany,005,36.4190109,-81.2109197
+1021930,Pine Orchard Knob,Summit,Watauga,189,36.3296001,-81.6464509
+1021943,Piney Cliff,Summit,Jackson,099,35.1650872,-83.1183499
+1021945,Piney Field Top,Summit,Haywood,087,35.4105894,-82.7939087
+1021951,Piney Knob,Summit,Transylvania,175,35.1974029,-82.7451218
+1021952,Piney Knob,Summit,Jackson,099,35.3697129,-83.1815298
+1021953,Piney Knob,Summit,Haywood,087,35.5823718,-82.9060961
+1021955,Piney Mountain,Summit,Clay,043,34.9968888,-83.7062737
+1021956,Piney Mountain,Summit,Clay,043,35.062459,-83.8360912
+1021957,Piney Mountain,Summit,Transylvania,175,35.1766289,-82.8655772
+1021958,Piney Mountain,Summit,Polk,149,35.2102122,-82.2551328
+1021959,Piney Mountain,Summit,Polk,149,35.2925471,-82.2559699
+1021960,Piney Mountain,Summit,Henderson,089,35.3542832,-82.356228
+1021961,Piney Mountain,Summit,Jackson,099,35.3555619,-83.0004948
+1021962,Piney Mountain,Summit,Henderson,089,35.4144389,-82.3810579
+1021963,Piney Mountain,Summit,Buncombe,021,35.5171683,-82.7246562
+1021964,Piney Mountain,Summit,McDowell,111,35.5953844,-82.0800207
+1021965,Piney Mountain,Summit,Buncombe,021,35.5995502,-82.5228989
+1021966,Piney Mountain,Summit,Haywood,087,35.643272,-83.0477873
+1021967,Piney Mountain,Summit,McDowell,111,35.6651135,-82.1681665
+1021968,Piney Mountain,Summit,Madison,115,35.7941741,-82.8951171
+1021969,Piney Mountain,Summit,Madison,115,35.8317623,-82.8693053
+1021970,Piney Mountain,Summit,Madison,115,35.8775962,-82.7808035
+1021971,Piney Mountain,Summit,Wilkes,193,36.1014184,-80.8978744
+1021972,Piney Mountain,Summit,Stokes,169,36.3279689,-80.1686825
+1021973,Piney Mountain,Summit,Rutherford,161,35.4631933,-81.7402687
+1021975,Piney Ridge Knob,Summit,Jackson,099,35.3601596,-83.1066549
+1021976,Piney Top,Summit,Clay,043,35.0556929,-83.7060816
+1021978,Pinnacle,Summit,Macon,113,35.2894812,-83.5274853
+1021979,Pinnacle,Summit,Burke,023,35.8230008,-81.9264289
+1021980,Pinnacle Bald,Summit,Jackson,099,35.4390679,-83.2001353
+1021981,Pinnacle Knob,Summit,Swain,173,35.3053655,-83.4865439
+1021982,Pinnacle Knob,Summit,Graham,075,35.3321992,-83.7815578
+1021983,Pinnacle Knob,Summit,Haywood,087,35.4461473,-83.0186684
+1021984,Pinnacle Knob,Summit,Buncombe,021,35.6428763,-82.7917981
+1021985,Pinnacle Mountain,Summit,Macon,113,35.0601178,-83.4773114
+1021986,Pinnacle Mountain,Summit,Buncombe,021,35.7670513,-82.3845669
+1021987,Pinnacles of the Beech,Summit,Avery,011,36.1841281,-81.8815633
+1021993,Pixie Mountain,Summit,Avery,011,36.0617871,-81.876775
+1021994,Pizzle Knob,Summit,Mitchell,121,35.9950621,-82.0993253
+1021997,Play Rock Hill,Summit,Henderson,089,35.255111,-82.4903942
+1022016,Poga Mountain,Summit,Avery,011,36.247339,-81.9281679
+1022017,Pogue Mountain,Summit,McDowell,111,35.6223577,-81.9475567
+1022019,Point Lookout Mountain,Summit,Henderson,089,35.390362,-82.3087469
+1022020,Poison Cove Top,Summit,Haywood,087,35.4736038,-82.8533779
+1022022,Polecat Knob,Summit,Avery,011,36.0523447,-81.74677
+1022024,Polk Mountain,Summit,Union,179,35.0923641,-80.3983947
+1022025,Polly Mountain,Summit,Jackson,099,35.0184474,-83.1196125
+1022027,Pond Mountain,Summit,Ashe,009,36.5741863,-81.6528738
+1022028,Pond Mountain,Summit,Randolph,151,35.5846091,-79.7473139
+1022030,Pool Mountain,Summit,McDowell,111,35.6429281,-82.0346527
+1022032,Poorhouse Mountain,Summit,Cherokee,039,35.045464,-83.9997516
+1022040,Poplar Cove Knob,Summit,Macon,113,34.9953622,-83.4079292
+1022044,Poplar Mountain,Summit,Jackson,099,35.1866923,-83.0325285
+1022048,Pores Knob,Summit,Wilkes,193,36.046635,-81.1565558
+1022055,Potato Hill,Summit,Henderson,089,35.2474736,-82.4954789
+1022057,Potato Knob,Summit,Jackson,099,35.1670336,-83.1304186
+1022058,Potato Knob,Summit,Haywood,087,35.5064891,-82.7981633
+1022059,Potato Knob,Summit,Buncombe,021,35.5781626,-82.4216121
+1022060,Potato Knob,Summit,Buncombe,021,35.6207585,-82.7462408
+1022061,Potato Knob,Summit,Yancey,199,35.7296814,-82.2908821
+1022066,Poundingstone Mountain,Summit,Transylvania,175,35.3562167,-82.689844
+1022074,Prettyland Mountain,Summit,Haywood,087,35.6066698,-83.1468707
+1022078,Price Mountain,Summit,Madison,115,35.8552204,-82.7193003
+1022080,Prickly Ash Mountain,Summit,Jackson,099,35.2278583,-83.1525024
+1022081,Prickly Pear Mountain,Summit,Davidson,057,35.6896502,-80.0660907
+1022089,Prophet Knob,Summit,Watauga,189,36.2874617,-81.7984193
+1022091,Propst Mountain,Summit,Burke,023,35.6157163,-81.7540943
+1022098,Pug Knob,Summit,Haywood,087,35.7159973,-82.9104361
+1022099,Pump Mountain,Summit,Jackson,099,35.3851614,-83.1903535
+1022102,Pumpkin Patch Mountain,Summit,Mitchell,121,36.0330641,-82.2024285
+1022104,Puncheon Camp Mountain,Summit,Transylvania,175,35.1173806,-82.9521
+1022110,Purgatory Mountain,Summit,Randolph,151,35.6401298,-79.7577843
+1022122,Quebec Mountain,Summit,Transylvania,175,35.1431554,-82.8601301
+1022123,Queen Creek Mountain,Summit,Henderson,089,35.3870498,-82.6712329
+1022124,Queen Mountain,Summit,Macon,113,35.010181,-83.1899569
+1022125,Queens Mountain,Summit,Cleveland,045,35.5669125,-81.5782939
+1022130,Rabbit Mountain,Summit,Macon,113,35.2067588,-83.3325204
+1022133,Raccoon Mountain,Summit,Polk,149,35.3017319,-82.2946879
+1022135,Racoon Mountain,Summit,Surry,171,36.4789632,-80.8751776
+1022136,Radford Top,Summit,Cherokee,039,35.2138365,-84.0697798
+1022139,Rainy Knobs,Summit,Transylvania,175,35.0943577,-83.0012713
+1022140,Rall Top,Summit,Cherokee,039,35.0056853,-84.0409926
+1022143,Ramsey Mountain,Summit,Buncombe,021,35.7687153,-82.4965151
+1022152,Rattlesnake Knob,Summit,Macon,113,35.0956241,-83.2187134
+1022153,Rattlesnake Knob,Summit,Macon,113,35.1157786,-83.5602427
+1022154,Rattlesnake Knob,Summit,Jackson,099,35.1798989,-83.1340606
+1022155,Rattlesnake Knob,Summit,Jackson,099,35.1845346,-83.0154129
+1022156,Rattlesnake Knob,Summit,Macon,113,35.2364754,-83.5340456
+1022157,Rattlesnake Knob,Summit,Jackson,099,35.2492458,-83.2955715
+1022158,Rattlesnake Knob,Summit,Swain,173,35.3888912,-83.4021618
+1022159,Rattlesnake Knob,Summit,Henderson,089,35.4003592,-82.4370824
+1022160,Rattlesnake Knob,Summit,Buncombe,021,35.480946,-82.2673321
+1022162,Raven Den,Summit,Swain,173,35.5279844,-83.6524727
+1022163,Raven Knob,Summit,Jackson,099,35.2056115,-83.1122751
+1022164,Raven Knob,Summit,Buncombe,021,35.7315996,-82.4695255
+1022165,Raven Mountain,Summit,Macon,113,35.327901,-83.3609826
+1022166,Raven Rock,Summit,Henderson,089,35.4546956,-82.3131896
+1022167,Raven Rock,Summit,Watauga,189,36.1380918,-81.6392709
+1022168,Raven Rocks,Summit,Avery,011,36.1014225,-81.8231673
+1022169,Raven Rocks,Summit,Watauga,189,36.1443415,-81.7064732
+1022171,Ravenrock Mountain,Summit,Jackson,099,35.1489788,-82.9820797
+1022175,Ray Knob,Summit,Buncombe,021,35.6964033,-82.4712555
+1022177,Razor Mountain,Summit,Buncombe,021,35.8046885,-82.4170047
+1022180,Rebel Hill,Summit,Anson,007,35.0788119,-80.2850197
+1022181,Rector Butt,Summit,Madison,115,35.8258609,-82.8091305
+1022183,Rector Knob,Summit,Macon,113,35.0695296,-83.2968155
+1022184,Rector Mountain,Summit,Madison,115,35.8262972,-82.6841484
+1022192,Red Hill,Summit,Mitchell,121,36.0076469,-82.2607989
+1022195,Red Hill Knob,Summit,Madison,115,35.8529647,-82.6422059
+1022196,Red Mountain,Summit,Person,145,36.2402639,-78.9150078
+1022198,Red Oak Knob,Summit,Buncombe,021,35.753371,-82.615604
+1022202,Redcove Lump,Summit,McDowell,111,35.5826591,-82.0806212
+1022204,Redding Mountain,Summit,Wilkes,193,36.1498388,-80.9096692
+1022208,Redmond Mountain,Summit,Iredell,097,36.0468345,-80.9913356
+1022209,Redoak Mountain,Summit,Madison,115,35.9339867,-82.7229147
+1022210,Reed Mountain,Summit,Madison,115,35.9270275,-82.5660746
+1022218,Reinhart Knob,Summit,Jackson,099,35.3500978,-82.9769255
+1022219,Rendezvous Mountain,Summit,Wilkes,193,36.227197,-81.2932778
+1022220,Renfro Knob,Summit,Yancey,199,35.9264065,-82.4052984
+1022232,Reynolds Mountain,Summit,Buncombe,021,35.6510987,-82.5685045
+1022242,Rice Knob,Summit,Henderson,089,35.2114847,-82.473426
+1022244,Rice Pinnacle,Summit,Buncombe,021,35.5188167,-82.6285641
+1022248,Rich Gap Mountain,Summit,Henderson,089,35.4073265,-82.7015548
+1022250,Rich Hill Mountain,Summit,Alleghany,005,36.4617912,-80.9731296
+1022251,Rich Knob,Summit,Macon,113,35.022441,-83.4284871
+1022252,Rich Knob,Summit,Macon,113,35.1904641,-83.7115547
+1022253,Rich Knob,Summit,Buncombe,021,35.4657792,-82.6686896
+1022254,Rich Knob,Summit,Buncombe,021,35.679587,-82.4448233
+1022255,Rich Knob,Summit,Madison,115,35.7659294,-82.8404139
+1022256,Rich Knob,Summit,Yancey,199,35.8067969,-82.1746945
+1022257,Rich Knob,Summit,Mitchell,121,35.8661909,-82.0981033
+1022259,Rich Mountain,Summit,Macon,113,35.0366864,-83.1690614
+1022260,Rich Mountain,Summit,Macon,113,35.0953639,-83.2326469
+1022261,Rich Mountain,Summit,Transylvania,175,35.2611575,-82.843436
+1022262,Rich Mountain,Summit,Polk,149,35.2979484,-82.3356497
+1022263,Rich Mountain,Summit,Transylvania,175,35.3414926,-82.7706794
+1022264,Rich Mountain,Summit,Swain,173,35.3847764,-83.4296203
+1022265,Rich Mountain,Summit,Jackson,099,35.4274336,-83.2638396
+1022266,Rich Mountain,Summit,Henderson,089,35.4306669,-82.2734438
+1022267,Rich Mountain,Summit,Rutherford,161,35.5344476,-82.0333042
+1022268,Rich Mountain,Summit,Burke,023,35.5768301,-81.6723381
+1022269,Rich Mountain,Summit,Watauga,189,36.1705738,-81.7084766
+1022272,Rich Top,Summit,Haywood,087,35.6231332,-82.9144274
+1022273,Richey Knob,Summit,Macon,113,35.0559854,-83.348376
+1022275,Richland Knob,Summit,Buncombe,021,35.6826064,-82.4501218
+1022276,Richland Mountain,Summit,Buncombe,021,35.6826064,-82.4501218
+1022277,Richland Mountain,Summit,Madison,115,35.9513195,-82.6254923
+1022281,Richmond Hill,Summit,Buncombe,021,35.617153,-82.5845457
+1022293,Riley Knob,Summit,Clay,043,35.0676203,-83.6181307
+1022294,Riley Knob,Summit,Macon,113,35.1631443,-83.2751467
+1022295,Riley Mountain,Summit,Jackson,099,35.1316519,-83.0742635
+1022296,Rippetoe Mountain,Summit,Caldwell,027,35.8565197,-81.5423172
+1022297,Ripshin Mountain,Summit,Buncombe,021,35.4294411,-82.7564239
+1022298,Ripshin Mountain,Summit,Caldwell,027,36.0201233,-81.5517618
+1022299,Rittle Knob,Summit,Watauga,189,36.3215292,-81.6585429
+1022308,Roan Horse Top,Summit,Rutherford,161,35.5178579,-82.1503014
+1022312,Roaring Fork Mountain,Summit,Madison,115,35.8100946,-82.9298621
+1022314,Roaringrock Mountain,Summit,Rutherford,161,35.4598344,-82.2603877
+1022318,Roberts Mountain,Summit,Madison,115,35.8037099,-82.7040221
+1022319,Roberts Mountain,Summit,Wilkes,193,36.1130674,-80.9347751
+1022320,Robertson Mountain,Summit,Jackson,099,35.3587046,-83.171807
+1022323,Rock Creek Knob,Summit,Graham,075,35.3876838,-83.9207089
+1022324,Rock Creek Mountain,Summit,Mitchell,121,36.0459651,-82.094417
+1022325,Rock House Mountain,Summit,Yadkin,197,36.1964368,-80.7774619
+1022326,Rock Knob,Summit,Buncombe,021,35.6509407,-82.4284532
+1022327,Rock Knob,Summit,Madison,115,35.9451504,-82.6858218
+1022331,Rockhouse Knob,Summit,Macon,113,35.0203067,-83.4350883
+1022332,Rockhouse Mountain,Summit,McDowell,111,35.5884232,-81.960146
+1022335,Rocky Bald,Summit,Macon,113,35.1875854,-83.5971043
+1022336,Rocky Bald,Summit,Macon,113,35.2513749,-83.5672942
+1022338,Rocky Cove Knob,Summit,Macon,113,35.1137116,-83.5390231
+1022339,Rocky Face,Summit,Cherokee,039,35.029799,-84.3008781
+1022340,Rocky Face,Summit,Jackson,099,35.3376962,-83.1618923
+1022341,Rocky Face,Summit,Jackson,099,35.4178733,-83.2219168
+1022342,Rocky Face,Summit,Jackson,099,35.4273164,-83.1476395
+1022343,Rocky Face,Summit,Watauga,189,36.207342,-81.8112189
+1022344,Rocky Face Mountain,Summit,Swain,173,35.3944131,-83.4425265
+1022346,Rocky Knob,Summit,Macon,113,35.0115775,-83.2927368
+1022347,Rocky Knob,Summit,Macon,113,35.1115106,-83.3175844
+1022348,Rocky Knob,Summit,Jackson,099,35.1912015,-83.0443027
+1022349,Rocky Knob,Summit,Cherokee,039,35.228342,-84.0561051
+1022350,Rocky Knob,Summit,Macon,113,35.2328997,-83.5119721
+1022351,Rocky Knob,Summit,Transylvania,175,35.2753754,-82.9201284
+1022352,Rocky Knob,Summit,Jackson,099,35.2824339,-82.9974192
+1022353,Rocky Knob,Summit,Haywood,087,35.491765,-82.9015193
+1022354,Rocky Knob,Summit,Swain,173,35.4980946,-83.3450448
+1022355,Rocky Knob,Summit,Buncombe,021,35.5389994,-82.2911574
+1022356,Rocky Knob,Summit,Haywood,087,35.5856003,-82.9109653
+1022357,Rocky Knob,Summit,Haywood,087,35.5929619,-82.842225
+1022358,Rocky Knob,Summit,Buncombe,021,35.6715815,-82.4480707
+1022359,Rocky Knob,Summit,Buncombe,021,35.821495,-82.3895687
+1022360,Rocky Knob,Summit,Yancey,199,35.8914933,-82.4198496
+1022361,Rocky Knob,Summit,Yancey,199,35.9324989,-82.4433995
+1022362,Rocky Knob,Summit,Yancey,199,35.9385783,-82.3084569
+1022363,Rocky Knob,Summit,Caldwell,027,35.9519285,-81.6676185
+1022364,Rocky Knob,Summit,Watauga,189,36.1873239,-81.7315064
+1022365,Rocky Knob,Summit,Watauga,189,36.2015081,-81.8459423
+1022366,Rocky Knob,Summit,Watauga,189,36.2812807,-81.8873982
+1022369,Rocky Mountain,Summit,Jackson,099,35.1104315,-83.0707187
+1022370,Rocky Mountain,Summit,Transylvania,175,35.1289725,-82.8442106
+1022371,Rocky Mountain,Summit,Henderson,089,35.3864746,-82.4381517
+1022372,Rocky Mountain,Summit,McDowell,111,35.5356978,-82.1459615
+1022373,Rocky Mountain,Summit,McDowell,111,35.6826117,-82.2323367
+1022374,Rocky Spring Top,Summit,Graham,075,35.2283247,-83.9255016
+1022375,Rocky Top,Summit,Clay,043,35.1087271,-83.7431588
+1022377,Rockyface Mountain,Summit,Jackson,099,35.2415734,-82.9288924
+1022378,Rockyface Mountain,Summit,Buncombe,021,35.5886233,-82.780814
+1022380,Rockyknob Mountain,Summit,Yancey,199,35.8754837,-82.3482374
+1022382,Roddy Mountain,Summit,Madison,115,35.9658441,-82.7210532
+1022384,Rogers Mountain,Summit,Yancey,199,35.8726743,-82.3972195
+1022385,Roland Knob,Summit,Yancey,199,35.9256614,-82.3337568
+1022388,Roper Knob,Summit,Macon,113,35.2261976,-83.5309897
+1022389,Roper Knob,Summit,Macon,113,35.2399064,-83.4255666
+1022390,Roper Knob,Summit,Burke,023,35.6508337,-81.7213348
+1022394,Rose Top,Summit,Cherokee,039,35.2351085,-84.1666863
+1022404,Rough Butt Bald,Summit,Jackson,099,35.3152008,-82.9645749
+1022405,Rough Knob,Summit,Macon,113,35.1695333,-83.2743131
+1022406,Rough Mountain,Summit,Jackson,099,35.169629,-83.1995366
+1022408,Round Bald,Summit,Mitchell,121,36.1070565,-82.1040079
+1022410,Round Knob,Summit,Haywood,087,35.4487086,-82.93827
+1022411,Round Mountain,Summit,Jackson,099,35.0275824,-83.0379206
+1022412,Round Mountain,Summit,Transylvania,175,35.082322,-82.8551323
+1022413,Round Mountain,Summit,Macon,113,35.1130051,-83.2161914
+1022414,Round Mountain,Summit,Jackson,099,35.1995782,-82.9685754
+1022415,Round Mountain,Summit,Polk,149,35.2450019,-82.2728899
+1022416,Round Mountain,Summit,Cherokee,039,35.2494486,-84.0238607
+1022417,Round Mountain,Summit,Graham,075,35.4419551,-83.8373101
+1022418,Round Mountain,Summit,Mitchell,121,36.0860326,-82.1028106
+1022419,Round Mountain,Summit,Caldwell,027,36.1174829,-81.6912745
+1022420,Round Mountain,Summit,Wilkes,193,36.2471461,-81.0792051
+1022421,Round Mountain Knob,Summit,Swain,173,35.4953596,-83.7776697
+1022422,Round Peak,Summit,Surry,171,36.5231792,-80.8136795
+1022423,Round Top,Summit,Cherokee,039,35.1123509,-84.2491027
+1022424,Round Top,Summit,Cherokee,039,35.2434217,-84.1614072
+1022425,Round Top,Summit,Harnett,085,35.2851256,-79.139063
+1022426,Round Top,Summit,Alexander,003,35.9646111,-81.1482665
+1022427,Round Top,Summit,Alexander,003,35.9900285,-81.0388397
+1022428,Round Top Mountain,Summit,Clay,043,35.00127,-83.6318477
+1022429,Round Top Mountain,Summit,Rutherford,161,35.4459019,-82.2441511
+1022431,Roundtop,Summit,Transylvania,175,35.1041015,-82.9634078
+1022438,Rube Green Top,Summit,Mitchell,121,36.0237272,-82.0567617
+1022442,Runaway Knob,Summit,Macon,113,35.0892702,-83.5183599
+1022444,Rush Mountain,Summit,Henderson,089,35.2384088,-82.4663953
+1022445,Rush Mountain,Summit,Randolph,151,35.7291741,-79.9871757
+1022451,Rutledge Mountain,Summit,Henderson,089,35.2839992,-82.4601158
+1022452,Rye Mountain,Summit,Jackson,099,35.1789962,-83.0512899
+1022456,Saddle Mountain,Summit,Alleghany,005,36.5012678,-80.9268882
+1022458,Sage Rock,Summit,Yancey,199,35.8737232,-82.1576164
+1022464,Sal Teague Hill,Summit,Alexander,003,35.8606874,-81.2631407
+1022470,Sally Mountain,Summit,Yancey,199,35.9001033,-82.464018
+1022472,Sam Knob,Summit,Haywood,087,35.3295456,-82.8947013
+1022474,Sampson Mountain,Summit,Yancey,199,35.9581521,-82.4428299
+1022475,Sams Knob,Summit,McDowell,111,35.7227853,-82.1688277
+1022477,Sand Hill,Summit,Brunswick,019,34.0968731,-78.5237115
+1022478,Sand Hill,Summit,Brunswick,019,34.1554774,-78.1345335
+1022480,Sanders Knob,Summit,Macon,113,35.0737991,-83.4408777
+1022481,Sanders Knob,Summit,Macon,113,35.1288915,-83.3923696
+1022484,Sandstone Hill,Summit,Hoke,093,35.0497856,-79.339135
+1022489,Sandy Flat Mountain,Summit,Henderson,089,35.4447688,-82.4237497
+1022491,Sandy Knob,Summit,McDowell,111,35.5620001,-82.1031859
+1022496,Sandymush Bald,Summit,Buncombe,021,35.6798185,-82.8823572
+1022500,Sapling Mountain,Summit,Madison,115,35.9418711,-82.6956813
+1022504,Sassafras Knob,Summit,Macon,113,35.0416868,-83.2095907
+1022505,Sassafras Knob,Summit,Clay,043,35.160639,-83.752669
+1022506,Sassafras Knob,Summit,Jackson,099,35.2331341,-82.9412839
+1022507,Sassafras Knob,Summit,Transylvania,175,35.2834335,-82.8673487
+1022508,Sassafras Knob,Summit,Jackson,099,35.3450941,-83.0775274
+1022509,Sassafras Knob,Summit,Avery,011,36.0366143,-81.8378641
+1022510,Sassafras Mountain,Summit,Transylvania,175,35.0825851,-83.0359737
+1022511,Sassafras Mountain,Summit,Jackson,099,35.1809233,-83.023469
+1022516,Saw Mountain,Summit,Buncombe,021,35.4589177,-82.7465792
+1022518,Scarlett Hill,Summit,Orange,135,36.0241515,-79.0933433
+1022519,Schoolhouse Hill,Summit,Clay,043,35.0346194,-83.775123
+1022523,Scott Mountain,Summit,Buncombe,021,35.5267627,-82.6376089
+1022526,Scrag Cedars,Summit,Hyde,095,35.1546396,-75.8523232
+1022534,Second Grass,Summit,Hyde,095,35.0851634,-75.9954527
+1022541,Seniard Mountain,Summit,Haywood,087,35.3184346,-82.8370703
+1022542,Seniard Mountain,Summit,Henderson,089,35.4271877,-82.6414697
+1022545,Setzer Mountain,Summit,Haywood,087,35.4995392,-83.1373615
+1022548,Seven Sisters,Summit,Dare,055,35.9498338,-75.6246157
+1022563,Sharptop,Summit,Yancey,199,35.8451418,-82.3308908
+1022564,Sharpy Mountain,Summit,Transylvania,175,35.3311672,-82.6724934
+1022569,Shear Knob,Summit,Swain,173,35.3914431,-83.5314615
+1022570,Sheep Knob,Summit,Macon,113,35.1326385,-83.5503496
+1022571,Sheep Knob,Summit,Swain,173,35.4806888,-83.8245957
+1022572,Sheep Knob,Summit,McDowell,111,35.713974,-82.0918103
+1022573,Sheep Knob,Summit,Macon,113,35.2779904,-83.3745092
+1022574,Sheep Mountain,Summit,Jackson,099,35.3353716,-83.1045815
+1022575,Sheep Mountain,Summit,Haywood,087,35.5971664,-82.8667254
+1022576,Sheep Rock,Summit,Buncombe,021,35.4845478,-82.6770678
+1022577,Sheep Rock,Summit,Alleghany,005,36.4420669,-81.1553613
+1022578,Sheep Top,Summit,Buncombe,021,35.5153067,-82.7796795
+1022580,Sheepback Knob,Summit,Haywood,087,35.5530219,-83.1258112
+1022581,Sheepback Mountain,Summit,Jackson,099,35.4434269,-83.2243097
+1022582,Sheepstamp Knob,Summit,Madison,115,35.8940742,-82.6666962
+1022583,Sheepwallow Knob,Summit,Buncombe,021,35.7795512,-82.3842895
+1022585,Shell Knob,Summit,Buncombe,021,35.4527063,-82.7062148
+1022591,Shelton Mountain,Summit,Jackson,099,35.2762045,-83.084858
+1022592,Shelton Pisgah Mountain,Summit,Transylvania,175,35.1749032,-82.9883604
+1022594,Shepherd Bald,Summit,Macon,113,35.3266691,-83.386239
+1022595,Shepherd Knob,Summit,Mitchell,121,36.1036132,-82.2193776
+1022596,Shepherd Mountain,Summit,Randolph,151,35.7551015,-79.9520683
+1022597,Shepherd Mountain,Summit,Mitchell,121,36.1192494,-82.2206222
+1022604,Shewbird Mountain,Summit,Clay,043,34.9965238,-83.8418823
+1022609,Shining Rock,Summit,Haywood,087,35.3681555,-82.8623498
+1022610,Shoal Mountain,Summit,Jackson,099,35.1949389,-83.1434191
+1022614,Shope Knob,Summit,Swain,173,35.337486,-83.4386975
+1022615,Shortoff Knob,Summit,Clay,043,35.118692,-83.866008
+1022616,Shortoff Mountain,Summit,Burke,023,35.8384531,-81.8942701
+1022617,Shortoff Mountain,Summit,Macon,113,35.1077063,-83.1818803
+1022618,Shorty Top,Summit,Cherokee,039,35.1775549,-84.1017261
+1022621,Shuford Mountain,Summit,Henderson,089,35.275942,-82.6101188
+1022622,Shuler Mountain,Summit,Cherokee,039,35.0472974,-84.1582434
+1022624,Shumaker Mountain,Summit,Iredell,097,36.0026851,-80.9915525
+1022626,Sid Hill,Summit,Yancey,199,36.0087679,-82.2996276
+1022628,Sidney Top,Summit,Haywood,087,35.5766798,-82.8156013
+1022629,Signal Bald,Summit,Clay,043,35.1450459,-83.7264082
+1022631,Siler Bald,Summit,Macon,113,35.1393576,-83.5773815
+1022634,Silver Creek Knob,Summit,Rutherford,161,35.5837913,-81.7966145
+1022639,Silvermine Bald,Summit,Haywood,087,35.3095835,-82.8827967
+1022643,Simms Hill,Summit,Burke,023,35.6310929,-81.6357779
+1022646,Sitting Bear Mountain,Summit,Burke,023,35.9301898,-81.8897853
+1022649,Skalley Knob,Summit,Avery,011,36.1783132,-81.9316495
+1022652,Skull Knob,Summit,Rutherford,161,35.6046214,-81.742041
+1022656,Slaty Knob,Summit,Madison,115,35.8467122,-82.7731273
+1022657,Slick Rock,Summit,Macon,113,35.0255364,-83.1484794
+1022658,Slick Rock,Summit,Macon,113,35.0929867,-83.2860866
+1022659,Slick Rock Mountain,Summit,Transylvania,175,35.1781645,-82.6881777
+1022661,Slickrock Knob,Summit,Yancey,199,35.940937,-82.4209621
+1022662,Slickrock Mountain,Summit,Yancey,199,35.855437,-82.3494607
+1022663,Sliding Knob,Summit,Madison,115,35.7297662,-82.8447276
+1022666,Slipoff Knob,Summit,Swain,173,35.3573983,-83.351644
+1022669,Sly Mountain,Summit,Wilkes,193,36.1216057,-81.4860383
+1022671,Smart Mountain,Summit,Rutherford,161,35.5187527,-81.8111888
+1022676,Smoky Mountain,Summit,Avery,011,36.1339215,-81.9395726
+1022678,Snaggy Mountain,Summit,Henderson,089,35.2289997,-82.517895
+1022679,Snaggy Point,Summit,Madison,115,35.8059968,-82.8916993
+1022680,Snake Knob,Summit,Yancey,199,35.8312213,-82.2190072
+1022681,Snake Knob,Summit,Yancey,199,35.9964924,-82.3978668
+1022682,Snake Mountain,Summit,Watauga,189,36.3312294,-81.7076066
+1022683,Snakeden Knob,Summit,Macon,113,35.043141,-83.4343182
+1022684,Snakeden Mountain,Summit,Madison,115,35.9523232,-82.6142185
+1022685,Snakeden Top,Summit,Haywood,087,35.5573864,-82.993189
+1022686,Snooks Nose,Summit,McDowell,111,35.6943483,-82.2187456
+1022689,Snow Hill,Summit,Mitchell,121,35.9696992,-82.1298409
+1022690,Snowball Mountain,Summit,Buncombe,021,35.7015637,-82.4069356
+1022691,Snowbird Mountain,Summit,Macon,113,35.1756451,-83.2243112
+1022694,Soapstone Knob,Summit,Swain,173,35.3204179,-83.4931061
+1022695,Soapstone Mountain,Summit,Avery,011,36.02354,-81.9437847
+1022696,Soco Bald,Summit,Swain,173,35.5152671,-83.1829432
+1022699,Sodom Mountain,Summit,Madison,115,35.8903058,-82.7315047
+1022712,South Mountain,Summit,Madison,115,35.8361807,-82.4302828
+1022717,South Spring Top,Summit,Haywood,087,35.3251017,-82.8248478
+1022721,Southern Mountain,Summit,Transylvania,175,35.2484393,-82.7573438
+1022726,Spanish Oak Mountain,Summit,Avery,011,36.0681749,-81.939833
+1022729,Spear Tops,Summit,Avery,011,36.0076172,-82.0392809
+1022734,Spencer Mountain,Summit,Gaston,071,35.2974675,-81.115183
+1022736,Spice Cove Mountain,Summit,Transylvania,175,35.1669926,-82.8502574
+1022738,Split Mountain,Summit,Haywood,087,35.7159663,-82.9104858
+1022740,Spot Knob,Summit,Haywood,087,35.3267626,-82.9637417
+1022745,Spring Creek Mountain,Summit,Madison,115,35.7659063,-82.8403027
+1022750,Spring Hill,Summit,Harnett,085,35.3682144,-78.9491896
+1022753,Spring Mountain,Summit,Haywood,087,35.4690626,-82.7946752
+1022754,Spring Mountain,Summit,Buncombe,021,35.5410661,-82.3526137
+1022755,Spring Mountain,Summit,Madison,115,35.9543503,-82.7869977
+1022760,Spruce Pinnacle,Summit,Buncombe,021,35.7184572,-82.3895226
+1022761,Squire Knob,Summit,Rutherford,161,35.5831827,-81.7400976
+1022763,Stack Rock,Summit,Yancey,199,35.8404878,-82.3729235
+1022764,Stafford Knob,Summit,Madison,115,35.8087085,-82.766524
+1022766,Staircase Mountain,Summit,Caldwell,027,36.0215906,-81.709544
+1022767,Stalcup Top,Summit,Cherokee,039,35.0061389,-84.0326172
+1022771,Stamey Knob,Summit,Clay,043,35.0607311,-83.7278771
+1022775,Standhill Mountain,Summit,Buncombe,021,35.4726023,-82.7301252
+1022780,Starret Knob,Summit,Madison,115,35.7712081,-82.7909681
+1022785,Steeltrap Knob,Summit,Macon,113,35.0367699,-83.4839159
+1022787,Steestachee Bald,Summit,Jackson,099,35.4154408,-83.0449201
+1022795,Stockade Mountain,Summit,Cherokee,039,35.0356316,-84.102963
+1022798,Stone Mountain,Summit,Henderson,089,35.2224723,-82.5713977
+1022799,Stones Knob,Summit,Yancey,199,35.8006675,-82.1790044
+1022803,Stoney Knob,Summit,Buncombe,021,35.6800404,-82.5779705
+1022804,Stoney Mountain,Summit,Henderson,089,35.3536181,-82.4865482
+1022805,Stony Bald,Summit,Henderson,089,35.4382511,-82.7247485
+1022808,Stony Knob,Summit,Transylvania,175,35.2700706,-82.7561042
+1022809,Stony Knob,Summit,McDowell,111,35.8518,-82.0626721
+1022810,Stony Knob,Summit,Madison,115,35.8907091,-82.5248315
+1022811,Stony Mountain,Summit,Henderson,089,35.4189999,-82.2728884
+1022813,Stratton Bald,Summit,Graham,075,35.3734105,-83.9929586
+1022814,Strawberry Knob,Summit,Haywood,087,35.5502044,-83.1534636
+1022826,Sugar Loaf Mountain,Summit,Transylvania,175,35.2112012,-82.7313394
+1022827,Sugar Mountain,Summit,Avery,011,36.1247026,-81.8755359
+1022828,Sugar Top,Summit,Haywood,087,35.4673187,-82.8276936
+1022829,Sugarloaf Knob,Summit,Madison,115,35.992478,-82.6150297
+1022830,Sugarloaf Mountain,Summit,Burke,023,35.6344879,-81.5689842
+1022831,Sugarloaf Mountain,Summit,Yancey,199,36.0257154,-82.4033861
+1022832,Sugarloaf Mountain,Summit,Watauga,189,36.2706758,-81.6992719
+1022849,Sunset Mountain,Summit,Buncombe,021,35.6191325,-82.5325996
+1022851,Susie Knob,Summit,Haywood,087,35.5356345,-82.9810551
+1022857,Sutton Knob,Summit,Transylvania,175,35.3104193,-82.687534
+1022858,Sutton Mountain,Summit,Transylvania,175,35.3222756,-82.6998019
+1022862,Swan Mountain,Summit,Buncombe,021,35.6627069,-82.4539822
+1022866,Swansee Knob,Summit,Cherokee,039,35.1809238,-84.2114323
+1022869,Swenk Knob,Summit,Burke,023,35.600382,-81.6062432
+1022871,Swim Bald,Summit,Swain,173,35.3367512,-83.6548438
+1022876,Table Rock Mountain,Summit,Burke,023,35.8909536,-81.8828824
+1022878,Tanasee Bald,Summit,Haywood,087,35.2917645,-82.9176285
+1022880,Tapping Hill,Summit,Hyde,095,35.4762789,-76.2907517
+1022888,Tarkiln Mountain,Summit,Transylvania,175,35.2274625,-82.8227956
+1022889,Tarkiln Mountain,Summit,Henderson,089,35.3417735,-82.644287
+1022890,Tate Mountain,Summit,Caldwell,027,36.0190118,-81.7014901
+1022891,Tater Hill,Summit,Macon,113,35.0175344,-83.3312387
+1022892,Tater Hill,Summit,Macon,113,35.1094288,-83.3233083
+1022893,Tater Knob,Summit,Buncombe,021,35.4906841,-82.3561175
+1022894,Taylor Knob,Summit,Clay,043,35.0317133,-83.6259727
+1022901,Tellico Bald,Summit,Macon,113,35.2431242,-83.5591115
+1022902,Tempa Mountain,Summit,Mitchell,121,35.9151164,-82.0537237
+1022903,Teneriffe Mountain,Summit,Henderson,089,35.2714995,-82.4776162
+1022905,Tennent Mountain,Summit,Haywood,087,35.3370442,-82.8690163
+1022906,Tennessee Bluff,Summit,Madison,115,35.8417615,-82.9162514
+1022911,Terrapin Mountain,Summit,Jackson,099,35.0516769,-83.0910399
+1022915,Tester Mountain,Summit,Watauga,189,36.2167518,-81.7722859
+1022920,The Chimneys,Summit,Burke,023,35.877638,-81.888545
+1022921,The Glades,Summit,Buncombe,021,35.617327,-82.842636
+1022922,The Lookoff,Summit,Mitchell,121,35.9610445,-82.0789985
+1022923,The Lump,Summit,Wilkes,193,36.2745311,-81.3794751
+1022924,The Peak,Summit,Mitchell,121,35.923273,-82.1335798
+1022925,The Peak,Summit,Alleghany,005,36.457586,-81.1599969
+1022926,The Peak,Summit,Ashe,009,36.4031723,-81.6434394
+1022927,The Pinnacle,Summit,Macon,113,35.0891297,-83.3578442
+1022928,The Pinnacle,Summit,Transylvania,175,35.2083571,-82.9599385
+1022929,The Pinnacle,Summit,Henderson,089,35.2295549,-82.5398399
+1022930,The Pinnacle,Summit,Jackson,099,35.4302422,-83.200966
+1022931,The Pinnacle,Summit,Swain,173,35.498259,-83.725884
+1022932,The Pinnacle,Summit,Buncombe,021,35.579091,-82.7427786
+1022934,Thermo Knob,Summit,Haywood,087,35.6935025,-83.2238423
+1022935,Third Knob,Summit,Ashe,009,36.3126095,-81.5775205
+1022936,Thomas Knob,Summit,Macon,113,35.0012929,-83.3218813
+1022938,Thomas Peak,Summit,Jackson,099,35.453806,-83.3199573
+1022941,Thompson Mountain,Summit,Orange,135,35.9807649,-79.2219168
+1022943,Three Top Mountain,Summit,Ashe,009,36.4246277,-81.5836974
+1022944,Thunder Hill,Summit,Watauga,189,36.1386649,-81.6398019
+1022945,Thunderstruck Knob,Summit,Yancey,199,35.9501086,-82.2212328
+1022946,Thunderstruck Knob,Summit,Yancey,199,35.9589924,-82.4220738
+1022948,Thurz Knob,Summit,Buncombe,021,35.7353888,-82.5170739
+1022951,Timothy Knob,Summit,Watauga,189,36.1765972,-81.7686753
+1022953,Tin Cup Knob,Summit,Macon,113,35.1313335,-83.631313
+1022955,Tipton Knob,Summit,Cherokee,039,35.2383213,-84.0719809
+1022962,Tom Price Mountain,Summit,Rutherford,161,35.4465653,-81.7361183
+1022963,Tommy Knob,Summit,Graham,075,35.414076,-83.7670523
+1022966,Toms Knob,Summit,Watauga,189,36.2228963,-81.8642765
+1022967,Toms Mountain,Summit,Rutherford,161,35.4976247,-82.0569607
+1022968,Toms Top,Summit,Haywood,087,35.564818,-82.9918037
+1022970,Tough Hill,Summit,Caldwell,027,36.0847924,-81.737581
+1022974,Town Mountain,Summit,Clay,043,35.047997,-83.8381869
+1022981,Trealy Mountain,Summit,Wilkes,193,36.3492553,-81.1888877
+1022982,Tricorner Knob,Summit,Swain,173,35.6956459,-83.2540366
+1022986,Trit Knob,Summit,Haywood,087,35.5450955,-83.0324641
+1022987,Tritt Knob,Summit,Jackson,099,35.205907,-83.0195991
+1022991,Truckwheel Mountain,Summit,Buncombe,021,35.4653127,-82.6369398
+1023002,Turkey Flyup,Summit,Swain,173,35.5780695,-83.3857311
+1023003,Turkey Knob,Summit,Macon,113,35.0386286,-83.3393167
+1023004,Turkey Knob,Summit,Henderson,089,35.17011,-82.583453
+1023005,Turkey Knob,Summit,Jackson,099,35.1900904,-83.0243019
+1023006,Turkey Knob,Summit,Macon,113,35.2292081,-83.2684333
+1023007,Turkey Knob,Summit,Henderson,089,35.4517772,-82.3631684
+1023008,Turkey Knob,Summit,Watauga,189,36.2073437,-81.6081572
+1023009,Turkey Mountain,Summit,Transylvania,175,35.108686,-82.7112766
+1023010,Turkey Mountain,Summit,Madison,115,35.793256,-82.8472519
+1023012,Turkeypen Knob,Summit,Madison,115,35.8856887,-82.7054357
+1023014,Turner Mountain,Summit,Surry,171,36.4260934,-80.6594213
+1023015,Turner Top,Summit,Cherokee,039,35.2098279,-84.177435
+1023022,Tusquitee Bald,Summit,Clay,043,35.1418384,-83.7267289
+1023023,Twelve O'Clock Top,Summit,Haywood,087,35.4703785,-82.8004051
+1023027,Tyre Knob,Summit,Graham,075,35.3527931,-83.6158252
+1023030,Una Mountain,Summit,Swain,173,35.3546486,-83.3706998
+1023050,Upper Haw Knob,Summit,Madison,115,35.9569074,-82.4967999
+1023051,Upper Mountain,Summit,Ashe,009,36.390051,-81.2746512
+1023056,Utah Mountain,Summit,Haywood,087,35.5545388,-82.9910512
+1023061,Valhalla Dome,Summit,Mitchell,121,36.1058328,-82.2925022
+1023063,Valle Mountain,Summit,Watauga,189,36.196315,-81.8017062
+1023068,Vance Knob,Summit,Buncombe,021,35.6967361,-82.4845904
+1023070,Vance Mountain,Summit,Cherokee,039,35.0053525,-84.2251906
+1023077,Vein Mountain,Summit,McDowell,111,35.555958,-81.9559367
+1023080,View Rock,Summit,Jackson,099,35.1316228,-83.0742218
+1023083,Vineyard Mountain,Summit,Clay,043,35.0629328,-83.6752263
+1023088,Waddle Mountain,Summit,Transylvania,175,35.0525836,-83.0292426
+1023096,Walker Bald,Summit,Haywood,087,35.5423681,-83.0716144
+1023097,Walker Mountain,Summit,Transylvania,175,35.1260273,-82.7871576
+1023098,Walker Top,Summit,Burke,023,35.6428466,-81.7194105
+1023104,Wallace Mountain,Summit,Buncombe,021,35.6509427,-82.3453951
+1023105,Wallace Mountain,Summit,Wilkes,193,36.1238313,-80.9474676
+1023109,Walnut Cove Mountain,Summit,Transylvania,175,35.1656514,-82.9142981
+1023114,Ward Mountain,Summit,Henderson,089,35.4009496,-82.4559526
+1023115,Ward Mountain,Summit,Avery,011,36.2422002,-81.9082542
+1023119,Warrior Mountain,Summit,Caldwell,027,35.9748977,-81.549517
+1023124,Watch Knob,Summit,Buncombe,021,35.6266674,-82.4167424
+1023125,Watershed Mountain,Summit,Madison,115,35.873086,-82.6732517
+1023128,Watkins Knob,Summit,Clay,043,34.9951132,-83.6646436
+1023132,Wauchecha Bald,Summit,Graham,075,35.3863025,-83.7725777
+1023139,Wease Knob,Summit,Rutherford,161,35.5174859,-81.826703
+1023140,Weatherman Bald,Summit,Clay,043,35.1604286,-83.7451709
+1023146,Webster Knob,Summit,Jackson,099,35.2654384,-83.1608012
+1023148,Weedy Cove Knob,Summit,Yancey,199,35.8389613,-82.3287326
+1023150,Wehutty Mountain,Summit,Cherokee,039,35.0885116,-84.2716678
+1023151,Welch Top,Summit,Jackson,099,35.4362484,-83.2772629
+1023158,Wesner Bald,Summit,Jackson,099,35.4236323,-83.0532109
+1023171,West Mountain,Summit,Cherokee,039,35.1131285,-84.2596372
+1023172,West Mountain,Summit,Rutherford,161,35.5220717,-81.7081519
+1023185,Weston Knob,Summit,Buncombe,021,35.4861214,-82.4878776
+1023189,Whale Head Hill,Summit,Currituck,053,36.3650259,-75.8260362
+1023192,Whetstone Mountain,Summit,Caldwell,027,36.0214772,-81.5826516
+1023204,White Oak Mountain,Summit,Haywood,087,35.6683234,-83.0567703
+1023209,White Rock,Summit,Watauga,189,36.170362,-81.8159643
+1023210,White Rock Mountain,Summit,Buncombe,021,35.4802611,-82.7717263
+1023211,White Rocks,Summit,Mitchell,121,35.9992283,-82.0552822
+1023213,White Top,Summit,Swain,173,35.3628648,-83.5298803
+1023218,Whiteoak Knob,Summit,Cherokee,039,35.1485943,-83.794811
+1023219,Whiteoak Stamp,Summit,Clay,043,35.0246076,-83.5793045
+1023221,Whiterock Mountain,Summit,Macon,113,35.0857819,-83.3051048
+1023223,Whites Knob,Summit,Burke,023,35.6181474,-81.8006957
+1023224,Whiteside Mountain,Summit,Jackson,099,35.0846412,-83.1342727
+1023225,Whiteside Mountain,Summit,Henderson,089,35.4131659,-82.3451126
+1023233,Whitted Knob,Summit,Buncombe,021,35.7180628,-82.5328214
+1023235,Widow Mountain,Summit,Wilkes,193,36.3288051,-81.1686945
+1023241,Wildcat Knob,Summit,Macon,113,35.2289526,-83.2217614
+1023242,Wildcat Knob,Summit,Graham,075,35.2582397,-83.9298369
+1023243,Wildcat Knob,Summit,Buncombe,021,35.7559389,-82.4459575
+1023246,Wildcat Mountain,Summit,Cherokee,039,35.065003,-84.0516042
+1023247,Wildcat Mountain,Summit,Buncombe,021,35.7527433,-82.4708174
+1023249,Wildes Knob,Summit,Macon,113,35.2315431,-83.5230624
+1023251,Wiley Mountain,Summit,Buncombe,021,35.7280796,-82.5149361
+1023252,Wilkes Knob,Summit,Macon,113,35.1976048,-83.4730812
+1023255,Wilkins Hill,Summit,Northampton,131,36.5159823,-77.7891516
+1023258,Williams Mountain,Summit,Haywood,087,35.5958639,-82.8041911
+1023262,Willie Knob,Summit,Graham,075,35.2785683,-83.884685
+1023277,Windling Stair Knob,Summit,Burke,023,35.9594095,-81.8557673
+1023281,Wine Spring Bald,Summit,Macon,113,35.1730185,-83.5806929
+1023282,Wines Top,Summit,Haywood,087,35.5915057,-82.8612216
+1023288,Wise Knob,Summit,Buncombe,021,35.505416,-82.6713431
+1023290,Wolf Bald,Summit,Jackson,099,35.3039859,-82.9362405
+1023293,Wolf Knob,Summit,Cherokee,039,35.1687245,-84.1096435
+1023294,Wolf Knob,Summit,Jackson,099,35.2083821,-83.2164151
+1023295,Wolf Knob,Summit,Jackson,099,35.3039793,-83.2340965
+1023296,Wolf Knob,Summit,Swain,173,35.3435097,-83.3361104
+1023297,Wolf Knob,Summit,Buncombe,021,35.502204,-82.6393962
+1023299,Wolf Mountain,Summit,Jackson,099,35.2932174,-82.9451179
+1023301,Wolf Mountain,Summit,McDowell,111,35.5309596,-81.9623038
+1023302,Wolf Mountain,Summit,Madison,115,35.9328023,-82.6429671
+1023303,Wolf Mountain,Summit,Henderson,089,35.2737216,-82.5226171
+1023304,Wolf Rock,Summit,Macon,113,35.1029664,-83.320317
+1023305,Wolfden Knob,Summit,Buncombe,021,35.681425,-82.4330074
+1023306,Wolfpen Mountain,Summit,Haywood,087,35.4545556,-82.9613228
+1023309,Woodcock Knob,Summit,Caldwell,027,35.9670147,-81.7681354
+1023310,Wooded Mountain,Summit,Madison,115,35.9020667,-82.4987725
+1023317,Woodruff Mountain,Summit,Transylvania,175,35.1275679,-82.8565408
+1023322,Woodward Knob,Summit,Swain,173,35.5168752,-83.7169603
+1023325,Wooten Mountain,Summit,Macon,113,35.1981094,-83.3514971
+1023329,Wright Knob,Summit,Haywood,087,35.6251993,-83.0203092
+1023333,Wykle Hill,Summit,Macon,113,35.2746644,-83.6330887
+1023336,Yarnall Knob,Summit,Watauga,189,36.1869975,-81.648499
+1023338,Yates Top,Summit,Cherokee,039,35.0124745,-84.0680684
+1023339,Yellow Bald,Summit,Macon,113,35.0501768,-83.4835941
+1023342,Yellow Knob,Summit,Cherokee,039,35.013688,-84.0471267
+1023343,Yellow Mountain,Summit,Macon,113,35.0466149,-83.5624237
+1023344,Yellow Mountain,Summit,Buncombe,021,35.6805657,-82.8263304
+1023345,Yellow Mountain,Summit,Burke,023,35.6911815,-81.6432558
+1023346,Yellow Mountain,Summit,Mitchell,121,35.9876163,-82.0592814
+1023348,Yellow Spot,Summit,Mitchell,121,36.0745536,-82.1709553
+1023349,Yellowtop Mountain,Summit,Rutherford,161,35.4897252,-81.8296501
+1023350,Young Mountain,Summit,Cherokee,039,35.102573,-84.258526
+1023351,Young Pisgah Mountain,Summit,Buncombe,021,35.4706587,-82.697624
+1023453,Coward Knob,Summit,Jackson,099,35.3131492,-83.1070815
+1023454,Coward Mountain,Summit,Jackson,099,35.3553993,-83.0707642
+1023455,Hap Mountain,Summit,Madison,115,35.8086726,-82.8265459
+1023484,Owens Knob,Summit,Wilkes,193,36.1277803,-81.2011081
+1023499,Little Brush Mountain,Summit,Alexander,003,35.9401946,-81.3300271
+1023521,Alexander Knob,Summit,Buncombe,021,35.7218374,-82.4384025
+1023524,Gouch Peak,Summit,Buncombe,021,35.6513091,-82.5682459
+1023556,Black Mountain,Summit,Haywood,087,35.3060688,-82.9199087
+1023564,Barnard Knob,Summit,Madison,115,35.8280865,-82.7190827
+1023566,Piney Bald,Summit,Mitchell,121,36.1509218,-82.188249
+1023574,Silver Knob,Summit,McDowell,111,35.7858415,-82.0746542
+1023582,Pinnacle,Summit,McDowell,111,35.5329014,-82.0406612
+1023615,Round Mountain,Summit,Madison,115,36.0028753,-82.7295832
+1023657,Mount Collins,Summit,Swain,173,35.5868095,-83.4723775
+1023658,Mount Craig,Summit,Yancey,199,35.7776097,-82.2617853
+1023659,Mount Gibbes,Summit,Yancey,199,35.7389873,-82.2851441
+1023660,Mount Guyot,Summit,Haywood,087,35.7053166,-83.257456
+1023661,Mount Hardison,Summit,Swain,173,35.6884238,-83.2493139
+1023662,Mount Hardy,Summit,Haywood,087,35.3042737,-82.9272857
+1023665,Mount Lyn Lowry,Summit,Jackson,099,35.4636692,-83.1103728
+1023666,Mount Noble,Summit,Swain,173,35.5046827,-83.3375337
+1023669,Mount Yonaguska,Summit,Swain,173,35.6941919,-83.2483278
+1023705,Glade Mountain,Summit,Haywood,087,35.6140133,-82.8461933
+1023706,Jamison Mountain,Summit,McDowell,111,35.6548404,-81.9487125
+1023707,Piney Mountain,Summit,Buncombe,021,35.6122188,-82.6861096
+1023727,High Rock Mountain,Summit,Davidson,057,35.6129015,-80.2077991
+1023802,Bald Mountain,Summit,Davidson,057,35.5462783,-80.1957101
+1023834,Big Laurel Mountain,Summit,Yancey,199,35.7446192,-82.2006983
+1023856,Buck Mountain,Summit,Montgomery,123,35.4068003,-79.998658
+1023865,Buzzards Roost,Summit,Rutherford,161,35.4430335,-82.1834229
+1023877,Cane Creek Mountains,Summit,Alamance,001,35.946978,-79.4356174
+1023904,Chestnut Knob,Summit,Yancey,199,35.728687,-82.2486275
+1023966,Fall Mountain,Summit,Stanly,167,35.3876407,-80.0792991
+1024014,Grist Mountain,Summit,Davidson,057,35.6474661,-80.1509049
+1024028,Hattaway Mountain,Summit,Stanly,167,35.3756331,-80.0799576
+1024035,Hickorynut Mountain,Summit,McDowell,111,35.5684833,-82.122746
+1024118,Long Mountain,Summit,McDowell,111,35.5329471,-82.0406375
+1024164,Morris Mountain,Summit,Montgomery,123,35.441034,-79.9724358
+1024165,Morrow Mountain,Summit,Stanly,167,35.3523573,-80.0928294
+1024223,Piney Mountain,Summit,Montgomery,123,35.2505545,-79.911008
+1024325,Stony Mountain,Summit,Stanly,167,35.3288517,-80.0983441
+1024332,Sugarloaf Mountain,Summit,Stanly,167,35.3667358,-80.0843087
+1024344,Tater Top Mountain,Summit,Stanly,167,35.3584027,-80.0713979
+1024350,Three Hat Mountain,Summit,Davidson,057,35.7533676,-80.1339339
+1024396,Weed Patch Mountain,Summit,Rutherford,161,35.4965096,-82.2253898
+1024407,Wildcat Mountain,Summit,Davidson,057,35.6605738,-80.1445254
+1024419,Youngs Mountain,Summit,Rutherford,161,35.4775877,-82.1740826
+1024500,Shingle Trap Mountain,Summit,Montgomery,123,35.4068714,-80.0445915
+1024515,Bunnel Mountain,Summit,Montgomery,123,35.4283964,-79.9902792
+1024519,Round Mountain,Summit,Montgomery,123,35.4798542,-79.9914327
+1024520,Horse Mountain,Summit,Montgomery,123,35.4591435,-79.9643792
+1024521,Joe Mountain,Summit,Montgomery,123,35.458015,-79.974016
+1024522,Flint Hill,Summit,Montgomery,123,35.4743534,-79.9259525
+1024525,Cottonstone Mountain,Summit,Montgomery,123,35.4088314,-79.8822401
+1024526,Jenny Wright Mountain,Summit,Montgomery,123,35.4179197,-79.9300434
+1024528,Millstone Mountain,Summit,Montgomery,123,35.4519254,-79.9917724
+1024719,Mill Mountain,Summit,Stanly,167,35.3658455,-80.0586601
+1024750,Glaghorn Mountain,Summit,Rutherford,161,35.5051235,-82.0476887
+1024938,Bell Mountain,Summit,Henderson,089,35.2754674,-82.5635202
+1025455,Kill Devil Hill,Summit,Dare,055,36.014327,-75.6679518
+1025675,Sand Ball Hill,Summit,Pender,141,34.4217019,-78.0232539
+1025807,Wolf Hill,Summit,Robeson,155,34.5297661,-78.8575672
+1026035,Susies Hill,Summit,Bladen,017,34.7313221,-78.5230194
+1026076,Pine Island,Summit,Pender,141,34.5476673,-77.7160883
+1026301,Kill Devil Hills,Summit,Dare,055,36.0143103,-75.6679375
+1027378,Big Butt,Summit,Haywood,087,35.6715505,-83.1705734
+1027395,Cooks Knob,Summit,Haywood,087,35.6571606,-83.1115521
+1027448,Rich Mountain,Summit,Mitchell,121,36.105769,-82.2924611
+1027450,Rocky Mountain,Summit,Transylvania,175,35.1428528,-82.9114151
+1027453,Rough Mountain,Summit,Haywood,087,35.7449299,-83.169238
+1027459,Shanty Mountain,Summit,Haywood,087,35.6146465,-83.1715605
+1027464,Spruce Mountain,Summit,Haywood,087,35.6137911,-83.1734325
+1027470,Tomkins Knob,Summit,Ashe,009,36.2406774,-81.4773206
+1027484,Youngs Mountain,Summit,Rowan,159,35.7373366,-80.6472641
+1271889,Sunup Knob,Summit,Haywood,087,35.7458544,-83.1706381
+1272437,The Sawteeth,Summit,Swain,173,35.6434224,-83.3623745
+1277270,Big Chestnut Bald,Summit,Swain,173,35.5661184,-83.6399132
+1278875,Mount Buckley,Summit,Swain,173,35.5620316,-83.5062703
+1279359,Camel Hump Knob,Summit,Haywood,087,35.725646,-83.2173691
+1281343,Cosby Knob,Summit,Haywood,087,35.7296388,-83.1868567
+1281705,Cross Mountain,Summit,Madison,115,35.9287926,-82.9198852
+1282580,Doe Knob,Summit,Swain,173,35.5258862,-83.8199029
+1296886,Parson Bald,Summit,Swain,173,35.5157729,-83.882931
+1297567,Pine Mountain,Summit,Ashe,009,36.4338641,-81.7212843
+1299883,Rocky Face Mountain,Summit,Haywood,087,35.7442512,-83.1774713
+1299942,Rocky Top,Summit,Swain,173,35.564085,-83.7139096
+1300127,Ross Knob,Summit,Haywood,087,35.7253032,-83.1975508
+1326387,Kuwohi,Summit,Swain,173,35.562778,-83.498535
+1327953,Coldspring Mountain,Summit,Madison,115,36.0613353,-82.6274465
+1328409,Haw Knob,Summit,Graham,075,35.309521,-84.0265727
+1474671,Slate Mountain,Summit,Surry,171,36.54317,-80.515096
+1495867,Long Branch Mountain,Summit,Surry,171,36.5538638,-80.5115345
+1639586,Rich Mountain,Summit,Madison,115,35.8195033,-82.9484717
+1640704,Peels Top,Summit,Cherokee,039,35.2445155,-84.2590824
+1652096,Little Chestnut Bald,Summit,Swain,173,35.5658127,-83.6454316
+1805953,Browns Mountain,Summit,Wilkes,193,36.0645749,-81.3837041
+1848184,Osborne Knob,Summit,Mitchell,121,35.8356301,-82.1095261
+1853984,Medoc Mountain,Summit,Halifax,083,36.2579633,-77.8784873
+1952658,Cole Gap Mountain,Summit,Stokes,169,36.3865788,-80.2668457
+1952659,Cooks Wall Mountain,Summit,Stokes,169,36.3794588,-80.2874019
+1952664,Flat Shoal Mountain,Summit,Stokes,169,36.3776884,-80.2228277
+1953312,Brush Mountain,Summit,Rockingham,157,36.4785923,-79.9679479
+1959832,Sampson Mountain,Summit,Watauga,189,36.1491496,-81.6011028
+1959842,Hamby Mountain,Summit,Wilkes,193,36.1606863,-81.2825905
+1959863,Sharper Mountain,Summit,Wilkes,193,36.2094879,-81.2669921
+1959905,Lilah Hill,Summit,Alleghany,005,36.5267921,-81.323153
+1959946,Rocky Knob,Summit,Alleghany,005,36.545958,-81.3325986
+1959982,Debs Knob,Summit,Wilkes,193,36.1065211,-81.1045261
+1959987,Gill Mountain,Summit,Wilkes,193,36.1109643,-81.2523105
+1959991,Greasy Mountain,Summit,Wilkes,193,36.0407905,-81.3702624
+1960003,McInnis Mountain,Summit,Wilkes,193,36.0414675,-81.3276546
+1960013,Pilot Mountain,Summit,Wilkes,193,36.0962608,-81.0736056
+1960015,Pole Mountain,Summit,Wilkes,193,36.1237434,-81.0914069
+1960018,Rich Mountain,Summit,Wilkes,193,36.1217297,-81.0879255
+1960024,Smith Walker Mountain,Summit,Wilkes,193,36.0731863,-81.3150903
+1966753,Glenns Mountain,Summit,Person,145,36.2611829,-78.9009256
+1988106,Clay Knob,Summit,Macon,113,35.1553061,-83.7143545
+1988107,Cedar Valley Knob,Summit,Jackson,099,35.2539822,-83.0648569
+2806902,Potato Hill,Summit,Watauga,189,36.3025101,-81.7221474
+2807011,Mountain Page,Summit,Henderson,089,35.20937,-82.364476
+2829456,Stiles Mountain,Summit,Cherokee,039,35.0557665,-84.1431223
+2830155,Daniel Mountain,Summit,Montgomery,123,35.4107927,-80.0340919
+2831492,Bald Mountain,Summit,Orange,135,35.975454,-79.112738
+2831724,Will High Top,Summit,Cherokee,039,35.168878,-83.998324

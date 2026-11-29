@@ -1,0 +1,41 @@
+# Lab exercises {.unnumbered}
+
+Each chapter from 2 to 21 has a one-hour lab exercise, in a QGIS version and an ArcGIS Pro version. Each lab's page has the steps for both programs, links to the data, and the handout with its answer sheet. The labs use free data, mostly for North Carolina.
+
+| Chapter | Lab exercise | Software | Handouts |
+|---|---|---|---|
+| [2. What Is Geographic Data?](chapters/what-is-geographic-data.qmd) | [Exploring Vector and Raster Data](chapters/what-is-geographic-data-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch2_Vector_and_Raster_Data_QGIS.docx) · [Pro](exercises/GEOG370_Ch2_Vector_and_Raster_Data_ArcGIS_Pro.docx) |
+| [3. Location and Coordinate Systems](chapters/location-and-coordinates.qmd) | [Coordinates, Precision, and Datums](chapters/location-and-coordinates-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch3_Coordinates_and_Datums_QGIS.docx) · [Pro](exercises/GEOG370_Ch3_Coordinates_and_Datums_ArcGIS_Pro.docx) |
+| [4. Map Projections](chapters/map-projections.qmd) | [Measuring North Carolina in Different Projections](chapters/map-projections-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch4_Map_Projections_QGIS.docx) · [Pro](exercises/GEOG370_Ch4_Map_Projections_ArcGIS_Pro.docx) |
+| [5. Attribute Queries](chapters/attribute-queries.qmd) | [Asking Questions of a Table](chapters/attribute-queries-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch5_Attribute_Queries_QGIS.docx) · [Pro](exercises/GEOG370_Ch5_Attribute_Queries_ArcGIS_Pro.docx) |
+| [6. Table Joins](chapters/database-joins.qmd) | [Joining Census and Place-Name Tables to Counties](chapters/database-joins-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch6_Table_Joins_QGIS.docx) · [Pro](exercises/GEOG370_Ch6_Table_Joins_ArcGIS_Pro.docx) |
+| [7. Spatial Joins](chapters/spatial-joins.qmd) | [Counting and Matching Features by Location](chapters/spatial-joins-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch7_Spatial_Joins_QGIS.docx) · [Pro](exercises/GEOG370_Ch7_Spatial_Joins_ArcGIS_Pro.docx) |
+| [8. Data Classing](chapters/data-classing.qmd) | [One Variable, Four Maps](chapters/data-classing-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch8_Data_Classing_QGIS.docx) · [Pro](exercises/GEOG370_Ch8_Data_Classing_ArcGIS_Pro.docx) |
+| [9. Census Data](chapters/census-data.qmd) | [Mapping Income and Its Margin of Error by Census Tract](chapters/census-data-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch9_Census_Data_QGIS.docx) · [Pro](exercises/GEOG370_Ch9_Census_Data_ArcGIS_Pro.docx) |
+| [10. Federal Data](chapters/federal-data.qmd) | [Water and Elevation from The National Map](chapters/federal-data-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch10_Federal_Data_QGIS.docx) · [Pro](exercises/GEOG370_Ch10_Federal_Data_ArcGIS_Pro.docx) |
+| [11. OpenStreetMap and Data Quality](chapters/osm-data-quality.qmd) | [How Good Is OpenStreetMap in Orange County?](chapters/osm-data-quality-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch11_OSM_Data_Quality_QGIS.docx) · [Pro](exercises/GEOG370_Ch11_OSM_Data_Quality_ArcGIS_Pro.docx) |
+| [12. Uncertainty](chapters/uncertainty.qmd) | [Is Wake Really the Richest County? Mapping Uncertainty](chapters/uncertainty-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch12_Uncertainty_QGIS.docx) · [Pro](exercises/GEOG370_Ch12_Uncertainty_ArcGIS_Pro.docx) |
+| [13. Digital Elevation Models](chapters/digital-elevation-models.qmd) | [Slope, Aspect, Hillshade, and Viewshed around Chapel Hill](chapters/digital-elevation-models-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch13_DEMs_QGIS.docx) · [Pro](exercises/GEOG370_Ch13_DEMs_ArcGIS_Pro.docx) |
+| [14. Spatial Analysis: Selection, Buffers, and Overlay](chapters/spatial-analysis.qmd) | [Stream Buffers in Chapel Hill and Carrboro](chapters/spatial-analysis-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch14_Buffers_and_Overlay_QGIS.docx) · [Pro](exercises/GEOG370_Ch14_Buffers_and_Overlay_ArcGIS_Pro.docx) |
+| [15. Geocoding and Georeferencing](chapters/geocoding-georeferencing.qmd) | [Geocoding Addresses and Georeferencing a 1946 Topographic Map](chapters/geocoding-georeferencing-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch15_Geocoding_and_Georeferencing_QGIS.docx) · [Pro](exercises/GEOG370_Ch15_Geocoding_and_Georeferencing_ArcGIS_Pro.docx) |
+| [16. Density and Neighborhoods](chapters/density.qmd) | [The Density of Named Places in North Carolina](chapters/density-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch16_Density_QGIS.docx) · [Pro](exercises/GEOG370_Ch16_Density_ArcGIS_Pro.docx) |
+| [17. Raster Analysis](chapters/raster.qmd) | [Map Algebra on the Chapel Hill Quadrangle](chapters/raster-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch17_Raster_Analysis_QGIS.docx) · [Pro](exercises/GEOG370_Ch17_Raster_Analysis_ArcGIS_Pro.docx) |
+| [18. Spatial Interpolation](chapters/interpolation.qmd) | [Interpolating Elevation from Spot Heights](chapters/interpolation-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch18_Interpolation_QGIS.docx) · [Pro](exercises/GEOG370_Ch18_Interpolation_ArcGIS_Pro.docx) |
+| [19. Kriging](chapters/kriging.qmd) | [Kriging Elevation and Mapping Its Uncertainty](chapters/kriging-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch19_Kriging_QGIS.docx) · [Pro](exercises/GEOG370_Ch19_Kriging_ArcGIS_Pro.docx) |
+| [20. Suitability Modeling](chapters/suitability-modeling.qmd) | [Siting a Community Garden near Chapel Hill and Carrboro](chapters/suitability-modeling-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch20_Suitability_QGIS.docx) · [Pro](exercises/GEOG370_Ch20_Suitability_ArcGIS_Pro.docx) |
+| [21. Risk Analysis](chapters/risk-analysis.qmd) | [A Flood Risk Index for Orange County Census Tracts](chapters/risk-analysis-exercise.qmd) | QGIS, ArcGIS Pro | [QGIS](exercises/GEOG370_Ch21_Risk_QGIS.docx) · [Pro](exercises/GEOG370_Ch21_Risk_ArcGIS_Pro.docx) |
+
+Data posted on this site for the labs:
+
+- [acs2024_nc_county.csv](exercises/data/acs2024_nc_county.csv): Chapters 6, 12
+- [acs2024_orange_tracts.csv](exercises/data/acs2024_orange_tracts.csv): Chapters 9, 21
+- [chapel_hill_1946.jpg](exercises/data/chapel_hill_1946.jpg): Chapter 15
+- [chapel_hill_addresses.csv](exercises/data/chapel_hill_addresses.csv): Chapter 15
+- [chapel_hill_quad.geojson](exercises/data/chapel_hill_quad.geojson): Chapters 13, 17, 20
+- [check_points.csv](exercises/data/check_points.csv): Chapters 18, 19
+- [community_sites.csv](exercises/data/community_sites.csv): Chapters 14, 20
+- [nc_counties_2025.csv](exercises/data/nc_counties_2025.csv): Chapter 8
+- [nc_gnis_populated_places.csv](exercises/data/nc_gnis_populated_places.csv): Chapters 7, 16
+- [nc_gnis_summits.csv](exercises/data/nc_gnis_summits.csv): Chapters 6, 7, 11
+- [nc_places_dms.csv](exercises/data/nc_places_dms.csv): Chapter 3
+- [spot_heights.csv](exercises/data/spot_heights.csv): Chapters 18, 19

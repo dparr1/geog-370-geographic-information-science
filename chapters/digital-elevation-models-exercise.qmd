@@ -1,0 +1,295 @@
+# Lab exercise: Slope, Aspect, Hillshade, and Viewshed around Chapel Hill {.unnumbered}
+
+This lab goes with [Chapter 13, Digital Elevation Models](digital-elevation-models.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch13_DEMs_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch13_DEMs_ArcGIS_Pro.docx)
+- **Data from this site**: [chapel_hill_quad.geojson](../exercises/data/chapel_hill_quad.geojson)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+In 1946 the USGS mapped the Chapel Hill quadrangle with 10-foot contours drawn by hand. Today a lidar-based elevation model covers the same 156 km² with one number every 30 meters. In this exercise you will clip and project a 3DEP elevation model to the Chapel Hill 7.5-minute quadrangle, find its highest point, derive slope, aspect, and hillshade, and calculate how much of the quadrangle you could see from the top of Blackwood Mountain, on foot and from a 30-meter tower. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 13 shows how a grid of elevations becomes slope, aspect, shaded relief, and visibility, through neighborhood calculations on each cell and its eight neighbors. These derivatives drive work in hydrology, forestry, construction, solar siting, cell-tower planning, and the suitability models of Chapter 20.
+
+Doing the analysis in a projected coordinate system, with units you know, and checking the results against what you know of the landscape are the habits that make terrain analysis trustworthy.
+
+**Knowledge you will use and build**
+
+- What a DEM is, and DEM resolution (Chapter 13, What a DEM is; Getting a DEM).
+- Slope by neighborhood methods (Slope).
+- Hillshade and relief inversion (Hillshade).
+- Aspect (Aspect).
+- Line of sight and viewshed (Line of sight and viewshed).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet, with units (m, degrees, %, km²) where asked.
+- Works in NC State Plane (EPSG:32119) with 30 m cells for every calculation.
+- Explains the "why" questions in one to three sentences, using terms from Chapter 13 (cell, resolution, slope, aspect, hillshade, azimuth, viewshed, observer offset).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | Prepare a DEM | 2 |
+| Q2 | Elevation statistics | 2 |
+| Q3 | Slope statistics | 3 |
+| Q4 | Read a slope map | 2 |
+| Q5 | Aspect | 2 |
+| Q6 | Hillshade and relief inversion | 2 |
+| Q7 | Viewshed | 3 |
+|   | **Total** | **16** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Reproject a DEM to a projected CRS with a chosen cell size and resampling method, and clip it to a study area.
+- Read raster statistics and locate the highest cell.
+- Calculate slope, aspect, and hillshade with the terrain analysis tools.
+- Summarize a derived raster with the raster calculator and statistics.
+- Compute a viewshed from an observer point with an offset.
+
+#### Task
+
+You will prepare a DEM of the Chapel Hill quadrangle and derive four surfaces from it in QGIS. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| USGS_1_n36w080.tif | USGS 3DEP 1 arc-second (about 30 m) DEM for 35° to 36° N, 79° to 80° W, in NAD83 latitude and longitude, elevations in meters. About 57 MB. The same file as the Chapter 2 and 10 labs. |
+| chapel_hill_quad.geojson | A polygon of the USGS Chapel Hill 7.5-minute quadrangle: 35° 52′ 30″ to 36° 00′ N and 79° 00′ to 79° 07′ 30″ W. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch13`.
+2. Download the 1 arc-second elevation model that covers Chapel Hill (about 57 MB; you may still have it from the Chapter 2 lab). Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w080/USGS_1_n36w080.tif>, or
+    - In The National Map Downloader, check **Elevation Products (3DEP) > 1 arc-second DEM**, format **GeoTIFF**, search around Chapel Hill, and download the product named **n36w080**.
+3. Download into the same folder: `chapel_hill_quad.geojson`: on this exercise's page on the course website, or at [chapel_hill_quad.geojson](../exercises/data/chapel_hill_quad.geojson).
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 12 | Part 1. Prepare the DEM |
+| 12 to 20 | Part 2. Elevation |
+| 20 to 35 | Part 3. Slope |
+| 35 to 45 | Part 4. Aspect and hillshade |
+| 45 to 57 | Part 5. Viewshed from Blackwood Mountain |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Prepare the DEM (12 minutes)
+
+Slope needs horizontal and vertical distances in the same units. The downloaded DEM is in degrees, so first project it to meters.
+
+1. Start a new project, set the project CRS to **EPSG:32119**, and add `USGS_1_n36w080.tif` and `chapel_hill_quad.geojson`.
+2. Open **Raster > Projections > Warp (Reproject)**. Set:
+    - Input layer: `USGS_1_n36w080`; Target CRS: **EPSG:32119**
+    - Resampling method: **Bilinear**
+    - Output file resolution in target georeferenced units: `30`
+    - Reprojected: save to `dem_32119.tif`
+3. Open **Raster > Extraction > Clip Raster by Mask Layer**. Set:
+    - Input layer: `dem_32119`; Mask layer: `chapel_hill_quad`
+    - Check **Match the extent of the clipped raster to the extent of the mask layer**
+    - Clipped (mask): save to `dem_ch.tif`
+4. Open `dem_ch`'s **Properties > Information**. Record the number of columns and rows, and the cell size. **(Q1)**
+
+#### Part 2. Elevation (8 minutes)
+
+1. Run **Raster analysis > Raster Layer Statistics** on `dem_ch`. Record the minimum, maximum, and mean. **(Q2)**
+2. Find the highest cell: in **Symbology**, use **Singleband pseudocolor** with a minimum of 225 and maximum of 231, and look for the one bright spot (or use the **Identify** tool). Click it with **Identify Features** and record its location. Add an OpenStreetMap basemap (**XYZ Tiles**) to see which hill it is. **(Q2)**
+
+#### Part 3. Slope (15 minutes)
+
+1. Run **Raster terrain analysis > Slope** on `dem_ch` (Z factor 1). Save `slope.tif`. Its values are degrees.
+2. Run **Raster Layer Statistics** on `slope`. Record the mean and maximum. **(Q3)**
+3. Open **Raster > Raster Calculator** and compute `"slope@1" > 10`, saving `steep10.tif`. This raster is 1 where slope is over 10° and 0 elsewhere, so its mean is the share of the quadrangle over 10°. Run Raster Layer Statistics on it. Repeat for 15°. **(Q3)**
+4. Style the slope with a color ramp and turn the quadrangle's streams on (if you have the NHD from the Chapter 10 lab). Where are the steepest slopes? **(Q4)**
+
+#### Part 4. Aspect and hillshade (10 minutes)
+
+1. Run **Raster terrain analysis > Aspect** on `dem_ch`. Save `aspect.tif` (degrees clockwise from north).
+2. Classify it into the eight compass directions with **Raster analysis > Reclassify by Table**: 0 to 22.5 and 337.5 to 360 = 1 (N), 22.5 to 67.5 = 2 (NE), and so on to 292.5 to 337.5 = 8 (NW). Run **Raster Layer Unique Values Report** on the result and turn the counts into percents. **(Q5)**
+3. Run **Raster terrain analysis > Hillshade** twice, with azimuth 315° and altitude 45°, then azimuth 135°. Compare the two around Morgan Creek in the south of the quadrangle. **(Q6)**
+
+#### Part 5. Viewshed from Blackwood Mountain (12 minutes)
+
+Blackwood Mountain, in Duke Forest north of Chapel Hill, is at 601,837 m E, 247,769 m N in EPSG:32119 (35.98346° N, 79.08610° W).
+
+1. Open **Raster > Analysis > Viewshed** (GDAL). Set:
+    - Input layer: `dem_ch`
+    - Observer location: `601837,247769 [EPSG:32119]`
+    - Observer height: `1.7`; Target height: `0`; Maximum distance: `20000`
+    - Output: `vs_17.tif`
+2. Visible cells are 255 and hidden cells 0. Use **Raster Layer Unique Values Report** to count visible cells, and convert to km² (each cell is 900 m²) and to a percent of the quadrangle. **(Q7)**
+3. Run it again with observer height `30`, as if from a fire tower. Record the area and percent. **(Q7)**
+
+::: {.callout-note appearance="simple"}
+**Note:** A bare-earth DEM has no trees or buildings. Real visibility from Blackwood Mountain, in a forest, is far less.
+:::
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** How many columns and rows does your clipped DEM have, and what is its cell size? Why did you project the DEM before computing slope, and why bilinear resampling? *(2 pts)*
+
+**Q2.** Give the minimum, maximum, and mean elevation. Where is the highest point, and what is it called? *(2 pts)*
+
+**Q3.** Fill in the slope statistics. *(3 pts)*
+
+| Measure | Value |
+|---|---|
+| Mean slope (degrees) |   |
+| Maximum slope (degrees) |   |
+| Share of cells over 10° |   |
+| Share of cells over 15° |   |
+
+**Q4.** Where are the steepest slopes in the quadrangle, and why there? *(2 pts)*
+
+**Q5.** Which direction do most slopes face, and which the fewest? Give the percents. Is the pattern strong? *(2 pts)*
+
+**Q6.** How do the two hillshades differ? Which one looks right, and why? *(2 pts)*
+
+**Q7.** Fill in the table for the viewshed from Blackwood Mountain. *(3 pts)*
+
+| Observer height | Visible cells | Visible km² | Percent of quadrangle |
+|---|---|---|---|
+| 1.7 m |   |   |   |
+| 30 m |   |   |   |
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Project a DEM to a projected coordinate system with a chosen cell size and resampling method, and clip it.
+- Read raster statistics and locate the highest cell.
+- Calculate slope, aspect, and hillshade with the Spatial Analyst surface tools.
+- Summarize a derived raster with the Raster Calculator and statistics.
+- Compute a viewshed from an observer point with an offset.
+
+#### Task
+
+You will prepare a DEM of the Chapel Hill quadrangle and derive four surfaces from it in ArcGIS Pro, with the Spatial Analyst extension. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| USGS_1_n36w080.tif | USGS 3DEP 1 arc-second (about 30 m) DEM for 35° to 36° N, 79° to 80° W, in NAD83 latitude and longitude, elevations in meters. About 57 MB. The same file as the Chapter 2 and 10 labs. |
+| chapel_hill_quad.geojson | A polygon of the USGS Chapel Hill 7.5-minute quadrangle: 35° 52′ 30″ to 36° 00′ N and 79° 00′ to 79° 07′ 30″ W. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch13`.
+2. Download the 1 arc-second elevation model that covers Chapel Hill (about 57 MB; you may still have it from the Chapter 2 lab). Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w080/USGS_1_n36w080.tif>, or
+    - In The National Map Downloader, check **Elevation Products (3DEP) > 1 arc-second DEM**, format **GeoTIFF**, search around Chapel Hill, and download the product named **n36w080**.
+3. Download into the same folder: `chapel_hill_quad.geojson`: on this exercise's page on the course website, or at [chapel_hill_quad.geojson](../exercises/data/chapel_hill_quad.geojson).
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 12 | Part 1. Prepare the DEM |
+| 12 to 20 | Part 2. Elevation |
+| 20 to 35 | Part 3. Slope |
+| 35 to 45 | Part 4. Aspect and hillshade |
+| 45 to 57 | Part 5. Viewshed from Blackwood Mountain |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Prepare the DEM (12 minutes)
+
+Slope needs horizontal and vertical distances in the same units. The downloaded DEM is in degrees, so first project it to meters.
+
+1. Start a new **Map** project and set the map's coordinate system to **NAD 1983 StatePlane North Carolina FIPS 3200 (Meters)**. Add `USGS_1_n36w080.tif`, and run **JSON To Features** on `chapel_hill_quad.geojson` (output `quad`).
+2. Open **Project Raster**. Set:
+    - Input Raster: `USGS_1_n36w080`; Output: `dem_32119` in the project geodatabase
+    - Output Coordinate System: **NAD 1983 StatePlane North Carolina FIPS 3200 (Meters)**
+    - Resampling Technique: **Bilinear**; Output Cell Size: `30`
+3. Open **Extract by Mask** with Input raster `dem_32119` and mask `quad`. Save the output as `dem_ch`.
+4. Open `dem_ch`'s **Properties > Source > Raster Information**. Record the number of columns and rows, and the cell size. **(Q1)**
+
+#### Part 2. Elevation (8 minutes)
+
+1. Open `dem_ch`'s **Properties > Source > Statistics** (calculate them if prompted). Record the minimum, maximum, and mean. **(Q2)**
+2. Find the highest cell: in **Symbology**, use **Stretch** with a minimum of 225 and maximum of 231, and look for the one bright spot. Click it to see its value and location, and switch the basemap to **Topographic** to see which hill it is. **(Q2)**
+
+#### Part 3. Slope (15 minutes)
+
+1. Run **Slope** on `dem_ch` (Output measurement **Degree**, Method **Planar**, Z factor 1). Save `slope`.
+2. Open its statistics (Properties > Source > Statistics). Record the mean and maximum. **(Q3)**
+3. Open **Raster Calculator** and compute `Con("slope" > 10, 1, 0)`, saving `steep10`. This raster is 1 where slope is over 10° and 0 elsewhere, so its mean is the share of the quadrangle over 10°. Read its mean in its statistics. Repeat for 15°. **(Q3)**
+4. Style the slope with a color scheme and turn the quadrangle's streams on (if you have the NHD from the Chapter 10 lab). Where are the steepest slopes? **(Q4)**
+
+#### Part 4. Aspect and hillshade (10 minutes)
+
+1. Run **Aspect** on `dem_ch` (Method **Planar**). Save `aspect` (degrees clockwise from north; −1 is flat).
+2. Classify it into the eight compass directions with **Reclassify**: 0 to 22.5 and 337.5 to 360 = 1 (N), 22.5 to 67.5 = 2 (NE), and so on to 292.5 to 337.5 = 8 (NW). Open the output's attribute table and turn the counts into percents. **(Q5)**
+3. Run **Hillshade** twice, with azimuth 315 and altitude 45, then azimuth 135. Compare the two around Morgan Creek in the south of the quadrangle. **(Q6)**
+
+#### Part 5. Viewshed from Blackwood Mountain (12 minutes)
+
+Blackwood Mountain, in Duke Forest north of Chapel Hill, is at 601,837 m E, 247,769 m N in EPSG:32119 (35.98346° N, 79.08610° W).
+
+1. Create a point at the summit: in the Catalog pane, create a point feature class `observer` in the project geodatabase (coordinate system EPSG:32119), and add one point with **Edit > Create**, typing the coordinates with the absolute X, Y tool (or run **XY Table To Point** on a one-row CSV).
+2. Open **Viewshed 2**. Set:
+    - Input raster: `dem_ch`; Input point or polyline observer features: `observer`
+    - Output raster: `vs_17`; Analysis type: **Frequency**
+    - Observer elevation offset: `1.7` meters; Outer radius: `20000` meters
+3. Visible cells have a value of 1. Open the output's attribute table, count visible cells, and convert to km² (each cell is 900 m²) and to a percent of the quadrangle. **(Q7)**
+4. Run it again with an observer offset of `30`, as if from a fire tower. Record the area and percent. **(Q7)**
+
+::: {.callout-note appearance="simple"}
+**Note:** A bare-earth DEM has no trees or buildings. Real visibility from Blackwood Mountain, in a forest, is far less.
+:::
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** How many columns and rows does your clipped DEM have, and what is its cell size? Why did you project the DEM before computing slope, and why bilinear resampling? *(2 pts)*
+
+**Q2.** Give the minimum, maximum, and mean elevation. Where is the highest point, and what is it called? *(2 pts)*
+
+**Q3.** Fill in the slope statistics. *(3 pts)*
+
+| Measure | Value |
+|---|---|
+| Mean slope (degrees) |   |
+| Maximum slope (degrees) |   |
+| Share of cells over 10° |   |
+| Share of cells over 15° |   |
+
+**Q4.** Where are the steepest slopes in the quadrangle, and why there? *(2 pts)*
+
+**Q5.** Which direction do most slopes face, and which the fewest? Give the percents. Is the pattern strong? *(2 pts)*
+
+**Q6.** How do the two hillshades differ? Which one looks right, and why? *(2 pts)*
+
+**Q7.** Fill in the table for the viewshed from Blackwood Mountain. *(3 pts)*
+
+| Observer height | Visible cells | Visible km² | Percent of quadrangle |
+|---|---|---|---|
+| 1.7 m |   |   |   |
+| 30 m |   |   |   |
+
+:::

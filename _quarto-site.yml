@@ -33,56 +33,76 @@ book:
         - chapters/what-is-gis.qmd
         - chapters/what-is-gis-quiz.qmd
         - chapters/what-is-geographic-data.qmd
+        - chapters/what-is-geographic-data-exercise.qmd
         - chapters/what-is-geographic-data-quiz.qmd
         - chapters/location-and-coordinates.qmd
+        - chapters/location-and-coordinates-exercise.qmd
         - chapters/location-and-coordinates-quiz.qmd
         - chapters/map-projections.qmd
+        - chapters/map-projections-exercise.qmd
         - chapters/map-projections-quiz.qmd
         - units/unit-1-quiz.qmd
     - part: units/unit-2.qmd
       chapters:
         - chapters/attribute-queries.qmd
+        - chapters/attribute-queries-exercise.qmd
         - chapters/attribute-queries-quiz.qmd
         - chapters/database-joins.qmd
+        - chapters/database-joins-exercise.qmd
         - chapters/database-joins-quiz.qmd
         - chapters/spatial-joins.qmd
+        - chapters/spatial-joins-exercise.qmd
         - chapters/spatial-joins-quiz.qmd
         - chapters/data-classing.qmd
+        - chapters/data-classing-exercise.qmd
         - chapters/data-classing-quiz.qmd
         - units/unit-2-quiz.qmd
     - part: units/unit-3.qmd
       chapters:
         - chapters/census-data.qmd
+        - chapters/census-data-exercise.qmd
         - chapters/census-data-quiz.qmd
         - chapters/federal-data.qmd
+        - chapters/federal-data-exercise.qmd
         - chapters/federal-data-quiz.qmd
         - chapters/osm-data-quality.qmd
+        - chapters/osm-data-quality-exercise.qmd
         - chapters/osm-data-quality-quiz.qmd
         - chapters/uncertainty.qmd
+        - chapters/uncertainty-exercise.qmd
         - chapters/uncertainty-quiz.qmd
         - chapters/digital-elevation-models.qmd
+        - chapters/digital-elevation-models-exercise.qmd
         - chapters/digital-elevation-models-quiz.qmd
         - units/unit-3-quiz.qmd
     - part: units/unit-4.qmd
       chapters:
         - chapters/spatial-analysis.qmd
+        - chapters/spatial-analysis-exercise.qmd
         - chapters/spatial-analysis-quiz.qmd
         - chapters/geocoding-georeferencing.qmd
+        - chapters/geocoding-georeferencing-exercise.qmd
         - chapters/geocoding-georeferencing-quiz.qmd
         - chapters/density.qmd
+        - chapters/density-exercise.qmd
         - chapters/density-quiz.qmd
         - chapters/raster.qmd
+        - chapters/raster-exercise.qmd
         - chapters/raster-quiz.qmd
         - units/unit-4-quiz.qmd
     - part: units/unit-5.qmd
       chapters:
         - chapters/interpolation.qmd
+        - chapters/interpolation-exercise.qmd
         - chapters/interpolation-quiz.qmd
         - chapters/kriging.qmd
+        - chapters/kriging-exercise.qmd
         - chapters/kriging-quiz.qmd
         - chapters/suitability-modeling.qmd
+        - chapters/suitability-modeling-exercise.qmd
         - chapters/suitability-modeling-quiz.qmd
         - chapters/risk-analysis.qmd
+        - chapters/risk-analysis-exercise.qmd
         - chapters/risk-analysis-quiz.qmd
         - units/unit-5-quiz.qmd
     - part: "GIS Software"
@@ -93,6 +113,7 @@ book:
       chapters:
         - chapters/whats-next.qmd
     # Units and chapters go here, each chapter followed by its (unnumbered)
+    # lab exercise page (chapters/*-exercise.qmd, from Chapter 2 on) and its
     # chapter quiz page, and each unit ending with its unit quiz. Add the
     # same unit and chapter (without the quiz pages) to _quarto-textbook.yml.
     # Templates for each page are in _templates/. For example:
@@ -103,5 +124,7 @@ book:
     #     - chapters/what-is-gis-quiz.qmd
     #     - units/unit-1-quiz.qmd
   appendices:
+    # Index of the lab exercises (one per chapter, 2 to 21).
+    - exercises.qmd
     - glossary.qmd
     - references.qmd

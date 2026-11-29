@@ -1,0 +1,415 @@
+# Lab exercise: Exploring Vector and Raster Data {.unnumbered}
+
+This lab goes with [Chapter 2, What Is Geographic Data?](what-is-geographic-data.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch2_Vector_and_Raster_Data_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch2_Vector_and_Raster_Data_ArcGIS_Pro.docx)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+In this exercise you will take apart a real federal dataset: the USGS National Hydrography Dataset (NHD) for the Haw River basin, which drains Greensboro, Burlington, and Chapel Hill into Jordan Lake. You will find out how a shapefile is stored, what points, lines, and polygons look like in a real layer, what its metadata says, and how a raster elevation model is built from cells. Then you will turn Jordan Lake into a raster at two cell sizes and see what the vector model keeps that the raster model loses. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 2 describes how GIS turns the world into data: entities become features, features are stored in a data model, and the data model is written to files. Every GIS project you do from now on starts with data someone else made, so you need to be able to open an unfamiliar download and answer four questions quickly. What files are here and which ones belong together? What kind of features are they? What do the attributes mean? And can I trust them for my purpose? This lab practices exactly those habits.
+
+These skills carry well beyond this course. Analysts in planning departments, environmental consulting, and public health spend much of their time downloading, inspecting, and documenting data before any analysis begins.
+
+**Knowledge you will use and build**
+
+- Entities and features; points, lines, and polygons (Chapter 2, How a map represents the world).
+- Discrete objects and continuous data; spatial and attribute data (What types of data do we use?).
+- The vector and raster models, cell size, and cell coordinates (How do data models describe geography?).
+- Shapefiles and metadata (How is geographic data stored?).
+- Advantages of vector and raster: *vector is corrector, but raster is faster* (Vector or raster?).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet, with units on every number (km², m, degrees, cells).
+- Reports values that match what the software shows, rounded sensibly (two decimal places for areas in km², whole meters for elevations).
+- Explains the "why" questions in your own words, in one to three sentences, using terms from Chapter 2 (feature, attribute, data model, cell size, resolution, metadata).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | Files of a shapefile | 2 |
+| Q2 | Non-spatial tables (tabular data model) | 1 |
+| Q3 | Geometry types and feature counts | 2 |
+| Q4 | Feature codes in a related table | 1 |
+| Q5 | Shapefile field-name limit | 1 |
+| Q6 | Sort attributes; discrete vs continuous | 2 |
+| Q7 | Read the metadata | 2 |
+| Q8 | Fitness for use from metadata | 2 |
+| Q9 | Raster properties | 2 |
+| Q10 | Cell coordinates from row and column | 3 |
+| Q11 | Cell size on the ground | 2 |
+| Q12 | Vector to raster: cell size and area | 2 |
+| Q13 | Vector or raster? (evaluate) | 3 |
+|   | **Total** | **25** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Download data from The National Map and unzip it into an organized folder.
+- Identify the files that make up a shapefile and explain what each one does.
+- Read a layer's geometry type, feature count, coordinate system, and attributes in QGIS.
+- Find the key facts in a metadata record.
+- Read a raster's rows, columns, cell size, and extent, and locate a cell from its row and column.
+- Convert a polygon to a raster at two cell sizes and compare the results.
+
+#### Task
+
+You will download two free USGS datasets, inspect four vector layers and one raster in QGIS, read the metadata, and rasterize Jordan Lake at 30 m and 300 m. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| NHD_H_03030002_HU8_Shape.zip | USGS National Hydrography Dataset (NHD), best resolution, for watershed 03030002 (the Haw River subbasin), in shapefile format. About 29 MB. Streams, lakes, stream gages, and watershed boundaries. |
+| USGS_1_n36w080.tif | USGS 3D Elevation Program (3DEP) 1 arc-second (about 30 m) digital elevation model for the 1° by 1° block from 35° to 36° N and 79° to 80° W, which includes Chapel Hill. About 57 MB. Elevation in meters. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch2`, on your computer or OneDrive. Avoid spaces and special characters in the folder name.
+2. Download the NHD for the Haw River subbasin. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/HU8/Shape/NHD_H_03030002_HU8_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Hydrography (NHD) and Watersheds (WBD)**, then **National Hydrography Dataset Best Resolution (NHD) - HU-8 Subbasin**, and choose the **Shapefile** format. Zoom to Chapel Hill, click **Search Products**, and download the product for HU 03030002.
+3. Download the elevation model. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w080/USGS_1_n36w080.tif>, or
+    - In The National Map Downloader, check **Elevation Products (3DEP)**, then **1 arc-second DEM**, with the **GeoTIFF** format. Search the same area and download the product named **n36w080**.
+4. Move both files into your lab folder. Right-click the .zip file and choose **Extract All**, and extract it into the same folder. You should now have a folder named `Shape`, plus a `.xml` and a `.jpg` file.
+
+::: {.callout-note appearance="simple"}
+The National Map is run by the U.S. Geological Survey. Its data are in the public domain, so you can use them in any project, including your final project, as long as you cite the source.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 10 | Part 1. Download the data and look inside a shapefile |
+| 10 to 22 | Part 2. Points, lines, polygons, and attributes |
+| 22 to 30 | Part 3. Read the metadata |
+| 30 to 45 | Part 4. Inside a raster |
+| 45 to 57 | Part 5. Vector or raster? Jordan Lake at two cell sizes |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Look inside a shapefile (10 minutes)
+
+A shapefile is not one file. It is a set of files with the same name and different extensions that must stay together. The NHD download holds many shapefiles at once.
+
+1. Open the `Shape` folder in File Explorer. On the **View** menu, choose **Details**, and turn on **Show > File name extensions** so you can see each file's extension.
+2. Find every file whose name starts with `NHDWaterbody`. List their extensions and what each one holds. (Chapter 2, The Esri shapefile.) **(Q1)**
+3. Now look for names that appear only as a `.dbf`, with no `.shp` beside them, such as `NHDFCode.dbf`. **(Q2)**
+
+::: {.callout-note appearance="simple"}
+**Tip:** Never rename or move one file of a shapefile on its own. If the `.shx` or `.dbf` goes missing, the layer will not open, and if the `.prj` goes missing, the software no longer knows where on Earth the coordinates are.
+:::
+
+#### Part 2. Points, lines, polygons, and attributes (12 minutes)
+
+Each NHD layer stores one kind of entity with one kind of geometry. You will add four of them and look at their geometry and attributes.
+
+1. Start a new project in QGIS and save it in your lab folder.
+2. In the **Browser** panel, expand **Home** or your drive until you reach your `Shape` folder. Drag `WBDHU8.shp`, `NHDWaterbody.shp`, `NHDFlowline.shp`, and `NHDPoint.shp` onto the map, in that order, so the points end up on top.
+3. For each of the four layers, right-click it and choose **Properties > Information**. Record its geometry type and feature count. **(Q3)**
+4. Right-click `NHDPoint` and choose **Open Attribute Table**. Look at the `fcode` column. Feature codes are numbers; the words that explain them are in a separate table.
+5. Choose **Layer > Add Layer > Add Vector Layer**, browse to `NHDFCode.dbf`, and click **Add**. It appears in the Layers panel with a table icon and nothing on the map. Open its attribute table, click the `fcode` column header to sort it, and find the description of each `fcode` used in `NHDPoint`. **(Q4)**
+6. Open the attribute table of `NHDWaterbody`. Look across the field names. Shapefile field names are limited to 10 characters. **(Q5)**
+7. Click the `areasqkm` column header twice to sort from largest to smallest. Click the row number of the first row to select it, then click **Zoom map to the selected rows** (the magnifying glass on the toolbar at the top of the table). **(Q6)**
+8. Leave this lake selected. You will use it again in Part 5. Close the attribute tables.
+
+#### Part 3. Read the metadata (8 minutes)
+
+The `NHD_H_03030002_HU8_Shape.xml` file beside the `Shape` folder is the dataset's metadata, written in the federal FGDC standard. It is long, but you only need a few facts from it.
+
+1. Right-click `NHD_H_03030002_HU8_Shape.xml` and choose **Open with**, then a web browser (Edge, Chrome, or Firefox) or Notepad.
+2. Press Ctrl+F and search for each of these tags. The answer is the text right after the tag: `<origin>` (who made it; use the first one), `<pubdate>` (publication date, written YYYYMMDD), `<horizdn>` (horizontal datum), `<ellips>` (ellipsoid), and `<geogunit>` (units of the coordinates). **(Q7)**
+3. Search for `<horizpar>`, the horizontal positional accuracy report, and read the first two sentences. **(Q8)**
+4. Search for `<useconst>` (use constraints) and read it. **(Q8)**
+
+#### Part 4. Inside a raster (15 minutes)
+
+A raster is a grid of cells. Its location on Earth comes from three numbers: where the grid starts, how big each cell is, and how many rows and columns there are. This DEM stores elevation, a continuous surface, one value per cell.
+
+1. Drag `USGS_1_n36w080.tif` from the Browser panel onto the map, and drag it to the bottom of the Layers panel.
+2. Open its **Properties > Information**. Record the **Width** and **Height** (columns and rows), the **Pixel Size**, the **Extent**, the CRS, the **Data type**, and the **NoData Value**. **(Q9)**
+3. In the Processing Toolbox, run **Raster analysis > Raster layer statistics** on the DEM. Record the minimum and maximum elevation. **(Q9)**
+4. Now locate a cell from its row and column. Chapter 2 numbers rows and columns from 0, starting at the lower-left cell. The lower-left corner of the whole raster is the first and second numbers of the Extent (*x* min, *y* min). Each cell is 1 arc-second, or 1/3600 of a degree, on a side. Use the formulas from Chapter 2 to find the longitude (*E*) and latitude (*N*) of the lower-left corner of the cell in **row 3,300, column 3,400**. Keep six decimal places. **(Q10)**
+5. Check your answer by reading the elevation at the center of that cell, which is half a cell (0.000139°) north and east of its lower-left corner:
+    - In the Processing Toolbox, search for and run **Create layer from point**. In the **Point** box, type the center's longitude and latitude separated by a comma, such as `-79.057083,35.915139` (use your own numbers), and set the CRS to **EPSG:4269 - NAD83**. Save it as a temporary layer.
+    - Run **Raster analysis > Sample raster values** with that point as the **Input Point Layer** and the DEM as the **Raster Layer**. Open the output's attribute table and read the value in the `SAMPLE_1` field. **(Q10)**
+6. Zoom to that point. Is it on campus? Then answer the question about cell shape. **(Q11)**
+
+::: {.callout-note appearance="simple"}
+**Note:** Most software counts raster rows from the *top*, so the row number a program reports may not match the Chapter 2 convention. The formula from the lower-left corner works either way, as long as you know where you started counting.
+:::
+
+#### Part 5. Vector or raster? Jordan Lake at two cell sizes (12 minutes)
+
+Jordan Lake, still selected from Part 2, is a vector polygon with long, narrow arms. You will convert it to a raster with 30 m cells and with 300 m cells and compare the areas and shapes. Raster tools need cell sizes in meters, so the first step saves the lake in North Carolina State Plane, a coordinate system in meters. You will learn about it in Chapters 3 and 4.
+
+1. Check that Jordan Lake is still selected (it is yellow). Right-click `NHDWaterbody` and choose **Export > Save Selected Features As**. Set **Format** to **ESRI Shapefile**, **File name** to `jordan_lake.shp` in your lab folder, and **CRS** to **EPSG:32119 - NAD83 / North Carolina**. Make sure **Save only selected features** is checked. Click **OK**.
+2. Open **Raster > Conversion > Rasterize (Vector to Raster)**. Set:
+    - Input layer: `jordan_lake`
+    - A fixed value to burn: **1**
+    - Output raster size units: **Georeferenced units**
+    - Width/Horizontal resolution: **30**; Height/Vertical resolution: **30**
+    - Output extent: click the arrow at the right and choose **Calculate from Layer > jordan_lake**
+    - Assign a specified NoData value to output bands: **0**
+    - Output data type: **Byte**
+    - Rasterized: save to file as `jordan_30m.tif`
+3. Run it. Then run it again with a resolution of **300** for both width and height, and save it as `jordan_300m.tif`.
+4. In the Processing Toolbox, run **Raster analysis > Raster layer unique values report** on `jordan_30m`. Read the **Count** and the **Area** (in m²) for value 1. Divide the area by 1,000,000 to get km². Repeat for `jordan_300m`. **(Q12)**
+5. Turn off everything except `jordan_lake`, `jordan_30m`, and `jordan_300m`. Zoom in on the narrow arms at the north end of the lake and toggle the layers on and off. **(Q13)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** List the extensions of the files that make up the `NHDWaterbody` shapefile, and say in a few words what each one holds. Which one is optional, and what goes wrong without it? *(2 pts)*
+
+**Q2.** Some files in the `Shape` folder are only a `.dbf`, such as `NHDFCode.dbf`. What are they, and which of the four data models from Chapter 2 do they belong to? *(1 pts)*
+
+**Q3.** Fill in the table. *(2 pts)*
+
+| Layer | Geometry type | Number of features |
+|---|---|---|
+| NHDPoint |   |   |
+| NHDFlowline |   |   |
+| NHDWaterbody |   |   |
+| WBDHU8 |   |   |
+
+**Q4.** What do the `fcode` values in `NHDPoint` mean? What real-world entity does each point represent? *(1 pts)*
+
+**Q5.** Give two field names in `NHDWaterbody` that look cut short to 10 characters, and guess the full name of each. *(1 pts)*
+
+**Q6.** What is the largest waterbody in the Haw River subbasin, and what is its area in km² (`areasqkm`)? Is a lake a discrete object or continuous data? Why? *(2 pts)*
+
+**Q7.** From the metadata, fill in the table. *(2 pts)*
+
+| Item | Your answer |
+|---|---|
+| Who made it (first origin) |   |
+| Publication date |   |
+| Horizontal datum |   |
+| Ellipsoid |   |
+| Units of the coordinates |   |
+
+**Q8.** The accuracy report says the data meet National Map Accuracy Standards: 90 percent of tested points are within 0.02 inch of their true position *at map scale*. Most NHD lines were digitized from 1:24,000 topographic maps. How many meters on the ground is 0.02 inch at 1:24,000? Based on this and the use constraints, would you use NHD streams to tell a homeowner whether a creek runs through their lot? *(2 pts)*
+
+**Q9.** Fill in the table for the DEM. *(2 pts)*
+
+| Property | Value |
+|---|---|
+| Columns × rows |   |
+| Cell size (with units) |   |
+| Coordinate system |   |
+| Lower-left corner (x min, y min) |   |
+| Data type |   |
+| NoData value |   |
+| Minimum and maximum elevation (m) |   |
+
+**Q10.** Show your work. What are the longitude (*E*) and latitude (*N*) of the lower-left corner of the cell in row 3,300, column 3,400? What elevation did the software report at the center of that cell? *(3 pts)*
+
+**Q11.** Where is that cell? A cell is 1/3600 of a degree on each side. Using the numbers in Chapter 2 and 3 (1° of latitude ≈ 111 km; 1° of longitude at Chapel Hill ≈ 90 km), how many meters tall and how many meters wide is one cell on the ground? Are the cells square on the ground? Why not? *(2 pts)*
+
+**Q12.** Fill in the table for Jordan Lake. *(2 pts)*
+
+| Version | Number of lake cells | Area (km²) |
+|---|---|---|
+| Vector polygon (`areasqkm`) | — |   |
+| Raster, 30 m cells |   |   |
+| Raster, 300 m cells |   |   |
+
+**Q13.** Describe what happened to the lake's narrow arms in the 300 m raster. The total area changed only a little; why might that be misleading? Use the phrase *vector is corrector, but raster is faster* to explain which model you would use (a) to map Jordan Lake's shoreline for a boating guide and (b) to model water temperature across the whole lake surface. *(3 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Download data from The National Map and unzip it into an organized folder.
+- Identify the files that make up a shapefile and explain what each one does.
+- Read a layer's geometry type, feature count, coordinate system, and attributes in ArcGIS Pro.
+- Find the key facts in a metadata record.
+- Read a raster's rows, columns, cell size, and extent, and locate a cell from its row and column.
+- Convert a polygon to a raster at two cell sizes and compare the results.
+
+#### Task
+
+You will download two free USGS datasets, inspect four vector layers and one raster in ArcGIS Pro, read the metadata, and rasterize Jordan Lake at 30 m and 300 m. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| NHD_H_03030002_HU8_Shape.zip | USGS National Hydrography Dataset (NHD), best resolution, for watershed 03030002 (the Haw River subbasin), in shapefile format. About 29 MB. Streams, lakes, stream gages, and watershed boundaries. |
+| USGS_1_n36w080.tif | USGS 3D Elevation Program (3DEP) 1 arc-second (about 30 m) digital elevation model for the 1° by 1° block from 35° to 36° N and 79° to 80° W, which includes Chapel Hill. About 57 MB. Elevation in meters. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch2`, on your computer or OneDrive. Avoid spaces and special characters in the folder name.
+2. Download the NHD for the Haw River subbasin. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/HU8/Shape/NHD_H_03030002_HU8_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Hydrography (NHD) and Watersheds (WBD)**, then **National Hydrography Dataset Best Resolution (NHD) - HU-8 Subbasin**, and choose the **Shapefile** format. Zoom to Chapel Hill, click **Search Products**, and download the product for HU 03030002.
+3. Download the elevation model. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w080/USGS_1_n36w080.tif>, or
+    - In The National Map Downloader, check **Elevation Products (3DEP)**, then **1 arc-second DEM**, with the **GeoTIFF** format. Search the same area and download the product named **n36w080**.
+4. Move both files into your lab folder. Right-click the .zip file and choose **Extract All**, and extract it into the same folder. You should now have a folder named `Shape`, plus a `.xml` and a `.jpg` file.
+
+::: {.callout-note appearance="simple"}
+The National Map is run by the U.S. Geological Survey. Its data are in the public domain, so you can use them in any project, including your final project, as long as you cite the source.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 10 | Part 1. Download the data and look inside a shapefile |
+| 10 to 22 | Part 2. Points, lines, polygons, and attributes |
+| 22 to 30 | Part 3. Read the metadata |
+| 30 to 45 | Part 4. Inside a raster |
+| 45 to 57 | Part 5. Vector or raster? Jordan Lake at two cell sizes |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Look inside a shapefile (10 minutes)
+
+A shapefile is not one file. It is a set of files with the same name and different extensions that must stay together. The NHD download holds many shapefiles at once.
+
+1. Open the `Shape` folder in File Explorer. On the **View** menu, choose **Details**, and turn on **Show > File name extensions** so you can see each file's extension.
+2. Find every file whose name starts with `NHDWaterbody`. List their extensions and what each one holds. (Chapter 2, The Esri shapefile.) **(Q1)**
+3. Now look for names that appear only as a `.dbf`, with no `.shp` beside them, such as `NHDFCode.dbf`. **(Q2)**
+
+::: {.callout-note appearance="simple"}
+**Tip:** Never rename or move one file of a shapefile on its own. If the `.shx` or `.dbf` goes missing, the layer will not open, and if the `.prj` goes missing, the software no longer knows where on Earth the coordinates are.
+:::
+
+#### Part 2. Points, lines, polygons, and attributes (12 minutes)
+
+Each NHD layer stores one kind of entity with one kind of geometry. You will add four of them and look at their geometry and attributes.
+
+1. Start ArcGIS Pro and create a new project with the **Map** template. Save it in your lab folder.
+2. In the **Catalog** pane, right-click **Folders** and choose **Add Folder Connection**. Choose your lab folder. Expand it, then expand `Shape`.
+3. Drag `WBDHU8.shp`, `NHDWaterbody.shp`, `NHDFlowline.shp`, and `NHDPoint.shp` onto the map, in that order, so the points end up on top.
+4. For each of the four layers, right-click it in the **Contents** pane and choose **Properties > Source**. Expand **Data Source** and **Geometry** (or **Spatial Reference**) to read the geometry type. Then open the layer's attribute table (right-click > **Attribute Table**); the feature count is shown at the bottom of the table, as in "0 of 27 selected". **(Q3)**
+5. In the `NHDPoint` table, look at the `fcode` column. Feature codes are numbers; the words that explain them are in a separate table.
+6. In the Catalog pane, drag `NHDFCode.dbf` onto the map. It appears under **Standalone Tables** in the Contents pane. Open it, right-click the `fcode` column header, choose **Sort Ascending**, and find the description of each `fcode` used in `NHDPoint`. **(Q4)**
+7. Open the attribute table of `NHDWaterbody`. Look across the field names. Shapefile field names are limited to 10 characters. **(Q5)**
+8. Right-click the `areasqkm` column header and choose **Sort Descending**. Click the gray box at the left of the first row to select it, then right-click that box and choose **Zoom To**. **(Q6)**
+9. Leave this lake selected. You will use it again in Part 5.
+
+#### Part 3. Read the metadata (8 minutes)
+
+The `NHD_H_03030002_HU8_Shape.xml` file beside the `Shape` folder is the dataset's metadata, written in the federal FGDC standard. It is long, but you only need a few facts from it.
+
+1. Right-click `NHD_H_03030002_HU8_Shape.xml` and choose **Open with**, then a web browser (Edge, Chrome, or Firefox) or Notepad.
+2. Press Ctrl+F and search for each of these tags. The answer is the text right after the tag: `<origin>` (who made it; use the first one), `<pubdate>` (publication date, written YYYYMMDD), `<horizdn>` (horizontal datum), `<ellips>` (ellipsoid), and `<geogunit>` (units of the coordinates). **(Q7)**
+3. Search for `<horizpar>`, the horizontal positional accuracy report, and read the first two sentences. **(Q8)**
+4. Search for `<useconst>` (use constraints) and read it. **(Q8)**
+
+#### Part 4. Inside a raster (15 minutes)
+
+A raster is a grid of cells. Its location on Earth comes from three numbers: where the grid starts, how big each cell is, and how many rows and columns there are. This DEM stores elevation, a continuous surface, one value per cell.
+
+1. Drag `USGS_1_n36w080.tif` from the Catalog pane onto the map. If Pro asks to build pyramids, click **Yes**. Drag it to the bottom of the Contents pane.
+2. Open its **Properties > Source**. Expand **Raster Information** and record the **Columns** and **Rows**, the **Cell Size X** and **Y**, the **Pixel Type** and **Pixel Depth**, and the **NoData Value**. Expand **Extent** and **Spatial Reference** and record them. Expand **Statistics** and record the minimum and maximum. If statistics are missing, run the **Calculate Statistics** tool on the DEM first. **(Q9)**
+3. Now locate a cell from its row and column. Chapter 2 numbers rows and columns from 0, starting at the lower-left cell. The lower-left corner of the whole raster is the **Left** and **Bottom** values of the Extent. Each cell is 1 arc-second, or 1/3600 of a degree, on a side. Use the formulas from Chapter 2 to find the longitude (*E*) and latitude (*N*) of the lower-left corner of the cell in **row 3,300, column 3,400**. Keep six decimal places. **(Q10)**
+4. Check your answer by reading the elevation at the center of that cell, which is half a cell (0.000139°) north and east of its lower-left corner. Open the **Get Cell Value** tool. Set **Input Raster** to the DEM and type the center's longitude and latitude, separated by a space, in **Location**, such as `-79.057083 35.915139` (use your own numbers). Run it and read the value in the message at the bottom of the pane (click **View Details** if needed). **(Q10)**
+5. On the **Map** tab, click **Go To XY**, set the units to **Decimal Degrees**, type the same longitude and latitude, and click **Zoom To** and then **Flash**. Is it on campus? Then answer the question about cell shape. **(Q11)**
+
+::: {.callout-note appearance="simple"}
+**Note:** Most software counts raster rows from the *top*, so the row number a program reports may not match the Chapter 2 convention. The formula from the lower-left corner works either way, as long as you know where you started counting.
+:::
+
+#### Part 5. Vector or raster? Jordan Lake at two cell sizes (12 minutes)
+
+Jordan Lake, still selected from Part 2, is a vector polygon with long, narrow arms. You will convert it to a raster with 30 m cells and with 300 m cells and compare the areas and shapes. Raster tools need cell sizes in meters, so the first step saves the lake in North Carolina State Plane, a coordinate system in meters. You will learn about it in Chapters 3 and 4.
+
+1. Check that Jordan Lake is still selected. Open the **Project** tool. Set **Input Dataset or Feature Class** to `NHDWaterbody` (geoprocessing tools use only the selected features), **Output Dataset or Feature Class** to `jordan_lake.shp` in your lab folder, and **Output Coordinate System** to **NAD 1983 StatePlane North Carolina FIPS 3200 (Meters)** (type `32119` in the search box). Run it.
+2. Open the **Polygon to Raster** tool. Set:
+    - Input Features: `jordan_lake`
+    - Value field: `ftype` (every lake has the value 390, so every lake cell will be 390)
+    - Output Raster Dataset: `jordan_30m.tif` in your lab folder
+    - Cell assignment type: **Cell center**
+    - Cellsize: **30**
+3. Run it. Then run it again with a cell size of **300**, and save it as `jordan_300m.tif`.
+4. Open the attribute table of `jordan_30m.tif`. The **Count** field gives the number of lake cells. Multiply by the area of one cell (30 m × 30 m = 900 m²) and divide by 1,000,000 to get km². Repeat for `jordan_300m.tif`, where one cell is 90,000 m². **(Q12)**
+5. Turn off everything except `jordan_lake`, `jordan_30m`, and `jordan_300m`. Zoom in on the narrow arms at the north end of the lake and toggle the layers on and off. **(Q13)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** List the extensions of the files that make up the `NHDWaterbody` shapefile, and say in a few words what each one holds. Which one is optional, and what goes wrong without it? *(2 pts)*
+
+**Q2.** Some files in the `Shape` folder are only a `.dbf`, such as `NHDFCode.dbf`. What are they, and which of the four data models from Chapter 2 do they belong to? *(1 pts)*
+
+**Q3.** Fill in the table. *(2 pts)*
+
+| Layer | Geometry type | Number of features |
+|---|---|---|
+| NHDPoint |   |   |
+| NHDFlowline |   |   |
+| NHDWaterbody |   |   |
+| WBDHU8 |   |   |
+
+**Q4.** What do the `fcode` values in `NHDPoint` mean? What real-world entity does each point represent? *(1 pts)*
+
+**Q5.** Give two field names in `NHDWaterbody` that look cut short to 10 characters, and guess the full name of each. *(1 pts)*
+
+**Q6.** What is the largest waterbody in the Haw River subbasin, and what is its area in km² (`areasqkm`)? Is a lake a discrete object or continuous data? Why? *(2 pts)*
+
+**Q7.** From the metadata, fill in the table. *(2 pts)*
+
+| Item | Your answer |
+|---|---|
+| Who made it (first origin) |   |
+| Publication date |   |
+| Horizontal datum |   |
+| Ellipsoid |   |
+| Units of the coordinates |   |
+
+**Q8.** The accuracy report says the data meet National Map Accuracy Standards: 90 percent of tested points are within 0.02 inch of their true position *at map scale*. Most NHD lines were digitized from 1:24,000 topographic maps. How many meters on the ground is 0.02 inch at 1:24,000? Based on this and the use constraints, would you use NHD streams to tell a homeowner whether a creek runs through their lot? *(2 pts)*
+
+**Q9.** Fill in the table for the DEM. *(2 pts)*
+
+| Property | Value |
+|---|---|
+| Columns × rows |   |
+| Cell size (with units) |   |
+| Coordinate system |   |
+| Lower-left corner (x min, y min) |   |
+| Data type |   |
+| NoData value |   |
+| Minimum and maximum elevation (m) |   |
+
+**Q10.** Show your work. What are the longitude (*E*) and latitude (*N*) of the lower-left corner of the cell in row 3,300, column 3,400? What elevation did the software report at the center of that cell? *(3 pts)*
+
+**Q11.** Where is that cell? A cell is 1/3600 of a degree on each side. Using the numbers in Chapter 2 and 3 (1° of latitude ≈ 111 km; 1° of longitude at Chapel Hill ≈ 90 km), how many meters tall and how many meters wide is one cell on the ground? Are the cells square on the ground? Why not? *(2 pts)*
+
+**Q12.** Fill in the table for Jordan Lake. *(2 pts)*
+
+| Version | Number of lake cells | Area (km²) |
+|---|---|---|
+| Vector polygon (`areasqkm`) | — |   |
+| Raster, 30 m cells |   |   |
+| Raster, 300 m cells |   |   |
+
+**Q13.** Describe what happened to the lake's narrow arms in the 300 m raster. The total area changed only a little; why might that be misleading? Use the phrase *vector is corrector, but raster is faster* to explain which model you would use (a) to map Jordan Lake's shoreline for a boating guide and (b) to model water temperature across the whole lake surface. *(3 pts)*
+
+:::

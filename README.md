@@ -64,9 +64,14 @@ To add more:
    after the chapter, in `_quarto-site.yml` only) and write `quizzes/<chapter>.json` from
    `_templates/quiz-bank.json`. Add the bank's `id` to `BOOK_ORDER` in `admin/index.html`. See
    `quizzes/README.md`.
-4. **A unit quiz:** `_templates/unit-quiz.qmd` and a `quizzes/unit-<n>.json` that lists the unit's
+4. **Its lab exercise** (Chapters 2–21): `chapters/<chapter>-exercise.qmd`, listed between the
+   chapter and its quiz in `_quarto-site.yml` only, with a row in the appendix index `exercises.qmd`.
+   The page has a QGIS tab and an ArcGIS Pro tab with the same steps as the Word handouts in
+   `exercises/`, and links to the data in `exercises/data/`. **Answer keys never go in this
+   repository**: upload them on the admin page's Exercise keys tab (see below).
+5. **A unit quiz:** `_templates/unit-quiz.qmd` and a `quizzes/unit-<n>.json` that lists the unit's
    chapter banks.
-5. **Key terms:** add them to `glossary.yml` (there's an example at the bottom). They get hover
+6. **Key terms:** add them to `glossary.yml` (there's an example at the bottom). They get hover
    definitions in the chapters and appear on the Glossary page.
 
 Readers get the same features as the GEOG 215 book, except that this book has no R: no code
@@ -92,7 +97,11 @@ cells, no webR, and no "write R code" quiz questions.
   and instructor emails can sign in.
 - **Admin page.** https://geog370.org/admin/ (`admin/index.html`) is the same admin page as
   geog215.org/admin/; pick GEOG 370 in its Course picker. It is copied only into the geog370.org
-  build, never the public copy.
+  build, never the public copy. Its **Exercise keys** tab lists a QGIS key and an ArcGIS Pro key
+  for each chapter's lab (`<chapter>-exercise-qgis-key.docx`, `<chapter>-exercise-arcgis-pro-key.docx`)
+  and stores them in the private `exercise-keys` Storage bucket, folder `geog370/`. The bucket and
+  its instructor-only policies are GEOG 215's (section 10 of its `supabase/setup.sql`); the Supabase
+  project is shared, so nothing more needs to be set up.
 - **Home-screen app.** geog370.org can be added to a phone's home screen, where it opens full
   screen with its own icon (the cover's dragon with a Piedmont Pine "370" band). `pwa/` holds the
   manifest, icons, iPhone/iPad loading screens (made from `images/cover.jpg`), an offline page,
@@ -110,8 +119,10 @@ how to write a quiz bank.
 |---|---|
 | `index.qmd`, `syllabus.qmd`, `materials.qmd`, `about.qmd`, `privacy.qmd`, `student-services.qmd` | Course pages |
 | `preface.qmd` | Textbook preface |
-| `units/`, `chapters/` | Unit pages, and one `.qmd` per chapter plus its `-quiz.qmd` page (empty for now) |
+| `units/`, `chapters/` | Unit pages, and one `.qmd` per chapter plus its `-exercise.qmd` and `-quiz.qmd` pages |
 | `_templates/` | Templates for a unit, chapter, chapter quiz, unit quiz and quiz bank (never rendered) |
+| `exercises.qmd` | Appendix: index of the lab exercises |
+| `exercises/` | Lab exercise handouts (Word, QGIS and ArcGIS Pro versions) and `exercises/data/`, the small data files posted for them |
 | `quizzes/` | Chapter quiz question banks (JSON) and how to write them |
 | `assets/quiz/` | The quiz engine (`quiz.js`, `quiz.css`), including the instructor cartoon |
 | `assets/auth-gate.html` | The geog370.org sign-in screen and progress tracking |
@@ -208,3 +219,12 @@ selection, buffers, and overlay, geocoding and georeferencing, density, raster a
 Surfaces and Spatial Modeling (18–21: interpolation, kriging, suitability modeling, risk analysis).
 Chapters are renumbered to match, cross-references and forward/backward wording are updated, and
 Units 4 and 5 get unit quizzes. The software chapters stay 22 and 23, and *What's Next in GIS* 24.
+
+**November 29, 2026: lab exercises for Chapters 2–21.** Each chapter from 2 to 21 gets a one-hour
+lab exercise in a QGIS version and an ArcGIS Pro version, framed with Transparency in Learning and
+Teaching (purpose, task, criteria), using free North Carolina data. Each lab has a page after its
+chapter and before the chapter quiz (`chapters/<chapter>-exercise.qmd`) with both programs' steps in
+tabs, the Word handouts with answer sheets (`exercises/`), and links to the data (`exercises/data/`
+for the small files made for the labs; USGS and Census downloads are linked from the steps). The
+appendix gets an index, *Lab exercises* (`exercises.qmd`). The instructor keys are uploaded on the
+admin page's new Exercise keys tab, not committed here.

@@ -1,0 +1,295 @@
+# Lab exercise: Counting and Matching Features by Location {.unnumbered}
+
+This lab goes with [Chapter 7, Spatial Joins](spatial-joins.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch7_Spatial_Joins_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch7_Spatial_Joins_ArcGIS_Pro.docx)
+- **Data from this site**: [nc_gnis_populated_places.csv](../exercises/data/nc_gnis_populated_places.csv) · [nc_gnis_summits.csv](../exercises/data/nc_gnis_summits.csv)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+In the Chapter 6 lab you counted North Carolina's named summits per county with a table join on the `county_name` field. In this exercise you will count them again, this time by location, with a spatial join, and find the summits where the two methods disagree. Then you will use a nearest-feature join to find which town each of Orange County's 142 named communities is closest to, and how far away it is. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 7 shows that location can be a key: if two layers share space, you can join them even when they share no field. Spatial joins answer everyday questions such as which watershed a well is in, how many crashes are near each school, or which hospital is closest to each town. They also let you check one dataset's attributes against another's geometry, which is a quick, powerful test of data quality.
+
+Planning a spatial join before you run it (destination, source, relationship, cardinality, and distance units) is what keeps the result meaningful.
+
+**Knowledge you will use and build**
+
+- Destination and source layers, and the spatial relationship (Chapter 7, What is a spatial join?).
+- Inside, intersect, nearest, and within-a-distance joins (Four kinds of spatial join).
+- One-to-one vs. one-to-many, and simple vs. summarized joins (Cardinality decides simple or summarized).
+- Distances in degrees vs. meters, and projecting first (Coordinate systems and distance joins).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet, with counts and distances in kilometers where asked.
+- Names the destination layer, source layer, and spatial relationship for each join you run.
+- Explains the "why" questions in one to three sentences, using terms from Chapter 7 (destination, source, inside, nearest, one-to-many, summarized join, projected CRS).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | A summarized spatial join | 2 |
+| Q2 | Check the total | 1 |
+| Q3 | A point outside every polygon | 2 |
+| Q4 | Compare an attribute with location | 3 |
+| Q5 | Nearest join: setup and inside features | 2 |
+| Q6 | Summarize a nearest join | 3 |
+| Q7 | Plan a join (create) | 2 |
+|   | **Total** | **15** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Turn a table of latitudes and longitudes into a point layer.
+- Count points in polygons with a summarizing spatial join.
+- Give each point the attributes of the polygon it falls in with **Join attributes by location**.
+- Compare an attribute with a spatial join result to find inconsistent records.
+- Find the nearest feature and its distance with **Join attributes by nearest**, in a projected CRS.
+
+#### Task
+
+You will make point layers from two GNIS tables, run three kinds of spatial join in QGIS, and compare the results with the Chapter 6 table join. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset (about 50 MB). You need `GU_CountyOrEquivalent` and `GU_IncorporatedPlace`. Reuse your copy from an earlier lab. |
+| nc_gnis_summits.csv | The 2,644 GNIS summits in North Carolina, with `county_name` and latitude and longitude (NAD83). The same file as the Chapter 6 lab. |
+| nc_gnis_populated_places.csv | The 6,902 GNIS populated places in North Carolina: towns, crossroads communities, and neighborhoods, with the same fields. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch7`.
+2. Download the North Carolina boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+4. Download into the same folder: `nc_gnis_summits.csv`: on this exercise's page on the course website, or at [nc_gnis_summits.csv](../exercises/data/nc_gnis_summits.csv).
+5. Also download `nc_gnis_populated_places.csv`: on this exercise's page on the course website, or at [nc_gnis_populated_places.csv](../exercises/data/nc_gnis_populated_places.csv).
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Make the point layers |
+| 8 to 20 | Part 2. Count summits per county by location |
+| 20 to 35 | Part 3. Which county is each summit in? |
+| 35 to 50 | Part 4. The nearest town |
+| 50 to 57 | Part 5. Plan a join |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Make the point layers (8 minutes)
+
+1. Start a new project in your lab folder and add `GU_CountyOrEquivalent.shp` and `GU_IncorporatedPlace.shp`.
+2. Open **Layer > Add Layer > Add Delimited Text Layer**. Choose `nc_gnis_summits.csv`. Under **Geometry definition**, choose **Point coordinates**, X field `lon`, Y field `lat`, and Geometry CRS **EPSG:4269 - NAD83**. Under **Record and fields options**, uncheck **Detect field types** so the codes stay text. Click **Add**.
+3. Do the same for `nc_gnis_populated_places.csv`.
+4. Save each as a GeoPackage so the next tools run faster: right-click > **Export > Save Features As**, naming them `summits.gpkg` and `gnis_places.gpkg`, with CRS EPSG:4269.
+
+#### Part 2. Count summits per county by location (12 minutes)
+
+The destination is the counties (we want one row per county); the source is the summits. Each county contains many summits, so this is a one-to-many, summarized join.
+
+1. Open **Processing > Toolbox > Vector analysis > Count Points in Polygon**. Set:
+    - Polygons: `GU_CountyOrEquivalent`; Points: `summits`
+    - Count field name: `NUMPOINTS`
+    - Count: save to file `county_summits.gpkg`
+2. Open the output table and sort by `NUMPOINTS`. Record the top three counties, Orange County's count, and how many counties have 0. **(Q1)**
+3. Use **View > Statistical Summary** to find the sum of `NUMPOINTS`. Compare it with the 2,644 summits in the table. **(Q2)**
+
+#### Part 3. Which county is each summit in? (15 minutes)
+
+Now flip it: the destination is the summits, and each summit is inside one county, so this is a simple one-to-one join.
+
+1. Open **Vector general > Join Attributes by Location**. Set:
+    - Join to features in: `summits`
+    - Features they (geometric predicate): **are within**
+    - By comparing to: `GU_CountyOrEquivalent`; Fields to add: `COUNTY_NAM` only
+    - Join type: **Take attributes of the first matching feature only (one-to-one)**
+    - Uncheck **Discard records which could not be joined**
+    - Joined layer: save to file `summits_county.gpkg`
+2. The log at the end lists how many features were not joined. In the output, select `"COUNTY_NAM" IS NULL`. Which summit is not in any North Carolina county? Zoom to it. **(Q3)**
+3. Select the summits where GNIS and the map disagree: `"county_name" <> "COUNTY_NAM"`. How many are there? List three, and measure how far one of them is from the county line (use the **Measure Line** tool, with the project CRS set to EPSG:32119). **(Q4)**
+
+::: {.callout-note appearance="simple"}
+**Think:** GNIS records the county a feature is *officially* in; the spatial join records the county its *point* falls in. A summit is a hill, not a point.
+:::
+
+#### Part 4. The nearest town (15 minutes)
+
+Distances must be measured in meters, so first project both layers. Then join each Orange County community to its nearest incorporated place.
+
+1. Select the Orange County communities in `gnis_places` with `"county_name" = 'Orange'`. Record how many there are. **(Q5)**
+2. Run **Vector general > Reproject Layer** on `gnis_places` with **Selected features only** checked, target CRS **EPSG:32119**, saving `orange_places.gpkg`. Reproject `GU_IncorporatedPlace` to EPSG:32119 as `places_32119.gpkg`.
+3. Open **Vector analysis > Join Attributes by Nearest**. Set:
+    - Input layer: `orange_places`; Input layer 2: `places_32119`
+    - Layer 2 fields to copy: `PLACE_NAME`; Maximum nearest neighbors: 1
+    - Joined layer: save to file `orange_nearest.gpkg`
+4. The output has a `distance` field in meters, 0 for communities inside a town. Count how many have `"distance" = 0`, and run **Statistics by Categories** on `PLACE_NAME` to see how many communities are nearest each town. **(Q5, Q6)**
+5. Sort by `distance`. Which community is farthest from any town, which town is that, and how far? **(Q6)**
+
+#### Part 5. Plan a join (7 minutes)
+
+Use Chapter 7's six planning questions. You do not need to run anything.
+
+1. A county emergency manager asks: "For each fire station in Orange County, how many of these 142 communities are within 8 km?" Plan the join. **(Q7)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Which three counties have the most summits by location, and how many? How many does Orange County have, and how many counties have none? *(2 pts)*
+
+**Q2.** What is the sum of the counts? Why is it not 2,644? *(1 pts)*
+
+**Q3.** Which summit is not inside any North Carolina county, and where is it? Why might this happen? *(2 pts)*
+
+**Q4.** How many summits have a GNIS `county_name` that differs from the county their point falls in? List three, with both counties. How far from the county line was the one you measured? What does this tell you about counting by attribute versus by location? *(3 pts)*
+
+**Q5.** How many Orange County communities are there, and how many are inside an incorporated place (distance 0)? Why did you project both layers first? *(2 pts)*
+
+**Q6.** How many communities are nearest each town? Which community is farthest from any town, which town is nearest to it, and how far is it (km)? *(3 pts)*
+
+**Q7.** For the fire-station question, name the destination and source layers, the spatial relationship and distance, the cardinality, whether the join is simple or summarized, and the CRS you would use. *(2 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Turn a table of latitudes and longitudes into a point layer.
+- Count points in polygons with a summarizing spatial join.
+- Give each point the attributes of the polygon it falls in with **Spatial Join**.
+- Compare an attribute with a spatial join result to find inconsistent records.
+- Find the nearest feature and its distance with **Spatial Join** (Closest) in a projected coordinate system.
+
+#### Task
+
+You will make point layers from two GNIS tables, run three kinds of spatial join in ArcGIS Pro, and compare the results with the Chapter 6 table join. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset (about 50 MB). You need `GU_CountyOrEquivalent` and `GU_IncorporatedPlace`. Reuse your copy from an earlier lab. |
+| nc_gnis_summits.csv | The 2,644 GNIS summits in North Carolina, with `county_name` and latitude and longitude (NAD83). The same file as the Chapter 6 lab. |
+| nc_gnis_populated_places.csv | The 6,902 GNIS populated places in North Carolina: towns, crossroads communities, and neighborhoods, with the same fields. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch7`.
+2. Download the North Carolina boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+4. Download into the same folder: `nc_gnis_summits.csv`: on this exercise's page on the course website, or at [nc_gnis_summits.csv](../exercises/data/nc_gnis_summits.csv).
+5. Also download `nc_gnis_populated_places.csv`: on this exercise's page on the course website, or at [nc_gnis_populated_places.csv](../exercises/data/nc_gnis_populated_places.csv).
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Make the point layers |
+| 8 to 20 | Part 2. Count summits per county by location |
+| 20 to 35 | Part 3. Which county is each summit in? |
+| 35 to 50 | Part 4. The nearest town |
+| 50 to 57 | Part 5. Plan a join |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Make the point layers (8 minutes)
+
+1. Start a new **Map** project in your lab folder and add `GU_CountyOrEquivalent.shp` and `GU_IncorporatedPlace.shp`.
+2. Open the **XY Table To Point** tool. Set:
+    - Input Table: `nc_gnis_summits.csv`
+    - Output Feature Class: `summits` in the project geodatabase
+    - X Field: `lon`; Y Field: `lat`
+    - Coordinate System: **GCS North American 1983** (type `4269`)
+3. Run it again for `nc_gnis_populated_places.csv`, naming the output `gnis_places`.
+
+#### Part 2. Count summits per county by location (12 minutes)
+
+The destination is the counties (we want one row per county); the source is the summits. Each county contains many summits, so this is a one-to-many, summarized join.
+
+1. Open the **Spatial Join** tool. Set:
+    - Target Features: `GU_CountyOrEquivalent`; Join Features: `summits`
+    - Output Feature Class: `county_summits`
+    - Join Operation: **Join one to one**; Keep All Target Features: checked
+    - Match Option: **Completely contains**
+2. Open the output table and sort by `Join_Count`. Record the top three counties, Orange County's count, and how many counties have 0. **(Q1)**
+3. Right-click `Join_Count` > **Statistics** and read the **Sum**. Compare it with the 2,644 summits in the table. **(Q2)**
+
+#### Part 3. Which county is each summit in? (15 minutes)
+
+Now flip it: the destination is the summits, and each summit is inside one county, so this is a simple one-to-one join.
+
+1. Open **Spatial Join** again. Set:
+    - Target Features: `summits`; Join Features: `GU_CountyOrEquivalent`
+    - Output Feature Class: `summits_county`
+    - Join Operation: **Join one to one**; Keep All Target Features: checked
+    - Match Option: **Within**
+    - In **Fields**, remove every field from `GU_CountyOrEquivalent` except `COUNTY_NAM`
+2. In the output, select `COUNTY_NAM IS NULL`. Which summit is not in any North Carolina county? Zoom to it. **(Q3)**
+3. Select the summits where GNIS and the map disagree: build the SQL `county_name <> COUNTY_NAM`. How many are there? List three, and measure how far one of them is from the county line (use the **Measure** tool on the **Map** tab). **(Q4)**
+
+::: {.callout-note appearance="simple"}
+**Think:** GNIS records the county a feature is *officially* in; the spatial join records the county its *point* falls in. A summit is a hill, not a point.
+:::
+
+#### Part 4. The nearest town (15 minutes)
+
+Distances must be measured in meters, so first project both layers. Then join each Orange County community to its nearest incorporated place.
+
+1. Select the Orange County communities in `gnis_places` with `county_name = 'Orange'`. Record how many there are. **(Q5)**
+2. Run **Project** on `gnis_places` (only the selected features are projected) to **NAD 1983 StatePlane North Carolina FIPS 3200 (Meters)**, saving `orange_places`. Project `GU_IncorporatedPlace` the same way as `places_32119`.
+3. Open **Spatial Join**. Set:
+    - Target Features: `orange_places`; Join Features: `places_32119`
+    - Output Feature Class: `orange_nearest`
+    - Join Operation: **Join one to one**; Match Option: **Closest**
+    - Distance Field Name: `distance`
+    - In **Fields**, keep only `PLACE_NAME` from `places_32119`
+4. The `distance` field is in meters, 0 for communities inside a town. Count how many have `distance = 0`, and run **Summary Statistics** (Statistics Field `distance`, **Count**; Case Field `PLACE_NAME`) to see how many communities are nearest each town. **(Q5, Q6)**
+5. Sort by `distance`. Which community is farthest from any town, which town is that, and how far? **(Q6)**
+
+#### Part 5. Plan a join (7 minutes)
+
+Use Chapter 7's six planning questions. You do not need to run anything.
+
+1. A county emergency manager asks: "For each fire station in Orange County, how many of these 142 communities are within 8 km?" Plan the join. **(Q7)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Which three counties have the most summits by location, and how many? How many does Orange County have, and how many counties have none? *(2 pts)*
+
+**Q2.** What is the sum of the counts? Why is it not 2,644? *(1 pts)*
+
+**Q3.** Which summit is not inside any North Carolina county, and where is it? Why might this happen? *(2 pts)*
+
+**Q4.** How many summits have a GNIS `county_name` that differs from the county their point falls in? List three, with both counties. How far from the county line was the one you measured? What does this tell you about counting by attribute versus by location? *(3 pts)*
+
+**Q5.** How many Orange County communities are there, and how many are inside an incorporated place (distance 0)? Why did you project both layers first? *(2 pts)*
+
+**Q6.** How many communities are nearest each town? Which community is farthest from any town, which town is nearest to it, and how far is it (km)? *(3 pts)*
+
+**Q7.** For the fire-station question, name the destination and source layers, the spatial relationship and distance, the cardinality, whether the join is simple or summarized, and the CRS you would use. *(2 pts)*
+
+:::

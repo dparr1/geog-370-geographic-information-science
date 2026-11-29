@@ -1,0 +1,285 @@
+# Lab exercise: How Good Is OpenStreetMap in Orange County? {.unnumbered}
+
+This lab goes with [Chapter 11, OpenStreetMap and Data Quality](osm-data-quality.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch11_OSM_Data_Quality_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch11_OSM_Data_Quality_ArcGIS_Pro.docx)
+- **Data from this site**: [nc_gnis_summits.csv](../exercises/data/nc_gnis_summits.csv)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+OpenStreetMap (OSM) is a map of the world made by volunteers, and anyone can edit it, including you. In this exercise you will look at how OSM records a building you know, trace its edit history, download OSM summits and downtown Chapel Hill buildings with Overpass Turbo, and test them against the USGS Geographic Names Information System (GNIS). You will measure completeness, positional agreement, and attribute completeness, and then decide what OSM is fit to be used for. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 11 defines data quality as fitness for use, measured by elements such as completeness, positional accuracy, attribute accuracy, logical consistency, and lineage. Volunteered geographic information such as OSM is often more current and detailed than official data, but uneven. The only way to know whether it is good enough for your purpose is to measure it, by comparing it with a reference dataset (extrinsic quality) or by looking at its own history and tags (intrinsic quality).
+
+OSM underlies apps, humanitarian maps, and many commercial products, and you will use it in projects where no official data exist. This lab builds the habit of testing a dataset before you depend on it.
+
+**Knowledge you will use and build**
+
+- Defining data quality and fitness for use (Chapter 11, Defining data quality).
+- Volunteered geographic information (Volunteered geographic information).
+- OSM's data model: nodes, ways, relations, and tags (OpenStreetMap).
+- Extrinsic and intrinsic measures of OSM quality (Measuring the quality of OSM).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet, and gives the date you downloaded the OSM data.
+- Shows how each number was measured (the query, the join, or the expression).
+- Names the data quality element (completeness, positional accuracy, attribute accuracy, logical consistency, lineage, or currency) that each measurement tests.
+- Is turned in on Canvas by the due date. Your numbers will differ from your classmates'; full credit goes to correct methods and consistent numbers.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | Read OSM tags | 2 |
+| Q2 | Intrinsic quality: history | 2 |
+| Q3 | Counts in each dataset | 2 |
+| Q4 | Completeness against a reference | 2 |
+| Q5 | Positional agreement and lineage | 3 |
+| Q6 | Attribute completeness | 3 |
+| Q7 | Name the quality element | 2 |
+| Q8 | Fitness for use (evaluate) | 2 |
+|   | **Total** | **18** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Read OSM tags and an object's edit history on openstreetmap.org.
+- Download OSM data for an area with an Overpass Turbo query and export it as GeoJSON.
+- Compare OSM with an authoritative reference using a nearest-feature join in a projected CRS.
+- Measure completeness, positional agreement, and attribute completeness.
+- Judge a dataset's fitness for a stated use with the elements of data quality.
+
+#### Task
+
+You will explore OSM in a web browser, download two OSM layers, and compare OSM summits with GNIS in QGIS. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**. Because OSM changes every day, your counts will be your own; what matters is that your method is right and your numbers are consistent.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| peaks.geojson, buildings.geojson | OpenStreetMap summits near Orange County and buildings in downtown Chapel Hill, which you will download with Overpass Turbo in Part 2. OSM data are © OpenStreetMap contributors, under the Open Database License. |
+| nc_gnis_summits.csv | The 2,644 GNIS summits in North Carolina (the same file as the Chapter 6 and 7 labs). |
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset; you need `GU_CountyOrEquivalent`. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch11`.
+2. Download the North Carolina boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+4. Download into the same folder: `nc_gnis_summits.csv`: on this exercise's page on the course website, or at [nc_gnis_summits.csv](../exercises/data/nc_gnis_summits.csv).
+
+::: {.callout-note appearance="simple"}
+Write down the date and time you download the OSM data. Your answers describe OSM on that day.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 10 | Part 1. One feature, its tags, and its history |
+| 10 to 20 | Part 2. Download OSM with Overpass Turbo |
+| 20 to 38 | Part 3. Summits: completeness and position |
+| 38 to 50 | Part 4. Buildings: attribute completeness |
+| 50 to 57 | Part 5. Fit for use? |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. One feature, its tags, and its history (10 minutes)
+
+1. Go to `www.openstreetmap.org` and zoom to the UNC campus. Click the **Query features** button (the arrow with a question mark, on the right), then click on Wilson Library (or another building you know). Choose the building from the list of nearby features.
+2. Read its tags in the left panel. Record the OSM type (node, way, or relation), its ID, and every tag with its value. Which tags would you expect that are missing? **(Q1)**
+3. At the bottom of the panel, click **View History**. Record the number of versions, the number of different users, and the dates of the first and last edits. **(Q2)**
+
+#### Part 2. Download OSM with Overpass Turbo (10 minutes)
+
+1. Go to `overpass-turbo.eu`. Delete the example query on the left and paste this query, which asks for every point tagged as a summit in a box around Orange County: `[out:json][timeout:60]; node["natural"="peak"](35.85,-79.35,36.25,-78.94); out;`
+2. Click **Run**. When it finishes, click **Export**, choose **GeoJSON**, and **download**. Save it as `peaks.geojson` in your lab folder.
+3. Replace the query with this one, for buildings in a box around downtown Chapel Hill: `[out:json][timeout:60]; way["building"](35.905,-79.065,35.920,-79.040); out geom;` Run and export it as `buildings.geojson`.
+4. In QGIS, drag both GeoJSON files onto the map with `GU_CountyOrEquivalent.shp`. Open the attribute tables: each OSM tag became a field.
+
+::: {.callout-note appearance="simple"}
+**Note:** Overpass Turbo is free and needs no account. If it is busy, wait a minute and run again.
+:::
+
+#### Part 3. Summits: completeness and position (18 minutes)
+
+GNIS is the federal reference for names. Here it is the reference dataset: you will ask how many GNIS summits in Orange County OSM has, and how far apart the two datasets put them.
+
+1. Add `nc_gnis_summits.csv` as points (X `lon`, Y `lat`, EPSG:4269), as in the Chapter 7 lab. Select the Orange County summits with `"county_name" = 'Orange'` and record the count. **(Q3)**
+2. Select the OSM peaks inside Orange County with **Select by Location** (features from `peaks` that are within the Orange County polygon; select Orange first and check **Selected features only**). Record the count. **(Q3)**
+3. Reproject both selections to EPSG:32119 (Reproject Layer, **Selected features only**): `gnis_orange.gpkg` and `osm_orange.gpkg`.
+4. Run **Join Attributes by Nearest** with `gnis_orange` as the input, `osm_orange` as layer 2, copying the OSM `name` field with prefix `osm_`. Save `gnis_osm.gpkg`.
+5. In the output, a GNIS summit counts as "found" in OSM if the nearest OSM peak is within 250 m and has the same name. Select `"distance" <= 250 AND "osm_name" = "feature_name"`. Record how many are found, the mean `distance` of those (Statistical Summary), and the names of any that are missing. **(Q4, Q5)**
+6. Look at the OSM peaks' fields. Do any have a `gnis:feature_id` tag? **(Q5)**
+
+#### Part 4. Buildings: attribute completeness (12 minutes)
+
+1. Open the `buildings` attribute table and record the number of buildings. **(Q6)**
+2. Count the buildings with a name: `"name" IS NOT NULL`. Count those tagged only `"building" = 'yes'` (a building of unknown type). Count those with a house number: `"addr:housenumber" IS NOT NULL`. Turn each into a percent. **(Q6)**
+3. Turn on an imagery basemap (**XYZ Tiles > ESRI World Imagery** in the Browser, if you have added it, or any satellite basemap). Pan around the box. Do you see buildings in the imagery that are missing from OSM? **(Q6)**
+
+#### Part 5. Fit for use? (7 minutes)
+
+1. Match each measurement you made to a data quality element (Chapter 11). **(Q7)**
+2. Decide whether OSM is fit for each of two uses, and why: a campus wayfinding app, and a count of buildings for a town flood-insurance study. **(Q8)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Which feature did you query? Give its OSM type and ID, and list its tags. Which tags you would expect are missing? *(2 pts)*
+
+**Q2.** How many versions does the feature have, edited by how many users, and when were the first and last edits? What does the history suggest about its quality? *(2 pts)*
+
+**Q3.** How many GNIS summits are in Orange County? How many OSM peaks fall inside Orange County, and on what date did you download them? *(2 pts)*
+
+**Q4.** How many of the GNIS summits did you find in OSM (same name, within 250 m)? What percent is that? Which are missing, and are any OSM peaks absent from GNIS? *(2 pts)*
+
+**Q5.** What was the mean distance between matched GNIS and OSM summits? Did OSM peaks carry a `gnis:feature_id` tag? What does that tell you about whether the two datasets agree independently? *(3 pts)*
+
+**Q6.** Fill in the table for the downtown buildings. *(3 pts)*
+
+| Measure | Count | Percent of buildings |
+|---|---|---|
+| All buildings |   | 100% |
+| With a name |   |   |
+| Tagged only building=yes |   |   |
+| With a house number |   |   |
+| Missing in OSM but visible in imagery (estimate) |   |   |
+
+**Q7.** Which data quality element did each measurement test: (a) the share of GNIS summits found in OSM; (b) the distance between matched summits; (c) the share of buildings with a name; (d) the `gnis:feature_id` tag; (e) the dates in a feature's history? *(2 pts)*
+
+**Q8.** Is OSM fit for (a) a campus wayfinding app and (b) a count of buildings for a town flood-insurance study? Use your measurements. *(2 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Read OSM tags and an object's edit history on openstreetmap.org.
+- Download OSM data for an area with an Overpass Turbo query and convert GeoJSON to features.
+- Compare OSM with an authoritative reference using a nearest-feature join in a projected coordinate system.
+- Measure completeness, positional agreement, and attribute completeness.
+- Judge a dataset's fitness for a stated use with the elements of data quality.
+
+#### Task
+
+You will explore OSM in a web browser, download two OSM layers, and compare OSM summits with GNIS in ArcGIS Pro. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**. Because OSM changes every day, your counts will be your own; what matters is that your method is right and your numbers are consistent.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| peaks.geojson, buildings.geojson | OpenStreetMap summits near Orange County and buildings in downtown Chapel Hill, which you will download with Overpass Turbo in Part 2. OSM data are © OpenStreetMap contributors, under the Open Database License. |
+| nc_gnis_summits.csv | The 2,644 GNIS summits in North Carolina (the same file as the Chapter 6 and 7 labs). |
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset; you need `GU_CountyOrEquivalent`. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch11`.
+2. Download the North Carolina boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+4. Download into the same folder: `nc_gnis_summits.csv`: on this exercise's page on the course website, or at [nc_gnis_summits.csv](../exercises/data/nc_gnis_summits.csv).
+
+::: {.callout-note appearance="simple"}
+Write down the date and time you download the OSM data. Your answers describe OSM on that day.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 10 | Part 1. One feature, its tags, and its history |
+| 10 to 20 | Part 2. Download OSM with Overpass Turbo |
+| 20 to 38 | Part 3. Summits: completeness and position |
+| 38 to 50 | Part 4. Buildings: attribute completeness |
+| 50 to 57 | Part 5. Fit for use? |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. One feature, its tags, and its history (10 minutes)
+
+1. Go to `www.openstreetmap.org` and zoom to the UNC campus. Click the **Query features** button (the arrow with a question mark, on the right), then click on Wilson Library (or another building you know). Choose the building from the list of nearby features.
+2. Read its tags in the left panel. Record the OSM type (node, way, or relation), its ID, and every tag with its value. Which tags would you expect that are missing? **(Q1)**
+3. At the bottom of the panel, click **View History**. Record the number of versions, the number of different users, and the dates of the first and last edits. **(Q2)**
+
+#### Part 2. Download OSM with Overpass Turbo (10 minutes)
+
+1. Go to `overpass-turbo.eu`. Delete the example query on the left and paste this query, which asks for every point tagged as a summit in a box around Orange County: `[out:json][timeout:60]; node["natural"="peak"](35.85,-79.35,36.25,-78.94); out;`
+2. Click **Run**. When it finishes, click **Export**, choose **GeoJSON**, and **download**. Save it as `peaks.geojson` in your lab folder.
+3. Replace the query with this one, for buildings in a box around downtown Chapel Hill: `[out:json][timeout:60]; way["building"](35.905,-79.065,35.920,-79.040); out geom;` Run and export it as `buildings.geojson`.
+4. In Pro, run **JSON To Features** on each file (Input JSON: the .geojson file; Geometry Type: **Point** for peaks and **Polygon** for buildings). Add `GU_CountyOrEquivalent.shp`. Open the attribute tables: each OSM tag became a field.
+
+::: {.callout-note appearance="simple"}
+**Note:** Overpass Turbo is free and needs no account. If it is busy, wait a minute and run again.
+:::
+
+#### Part 3. Summits: completeness and position (18 minutes)
+
+GNIS is the federal reference for names. Here it is the reference dataset: you will ask how many GNIS summits in Orange County OSM has, and how far apart the two datasets put them.
+
+1. Run **XY Table To Point** on `nc_gnis_summits.csv` (X `lon`, Y `lat`, GCS NAD 1983), as in the Chapter 7 lab. Select the Orange County summits with `county_name = 'Orange'` and record the count. **(Q3)**
+2. Select Orange County in the counties layer, then run **Select Layer By Location** on the OSM peaks (relationship **Within**, selecting features: the counties layer with its selection). Record the count. **(Q3)**
+3. Run **Project** on both selections to **NAD 1983 StatePlane North Carolina FIPS 3200 (Meters)**: `gnis_orange` and `osm_orange`.
+4. Run **Spatial Join** with `gnis_orange` as the target, `osm_orange` as the join features, Match Option **Closest**, and Distance Field Name `distance`. Save `gnis_osm`.
+5. In the output, a GNIS summit counts as "found" in OSM if the nearest OSM peak is within 250 m and has the same name. Select `distance <= 250 AND name = feature_name`. Record how many are found, the mean `distance` of those (Statistics), and the names of any that are missing. **(Q4, Q5)**
+6. Look at the OSM peaks' fields. Do any have a `gnis:feature_id` tag (Pro may show it as `gnis_feature_id`)? **(Q5)**
+
+#### Part 4. Buildings: attribute completeness (12 minutes)
+
+1. Open the `buildings` attribute table and record the number of buildings. **(Q6)**
+2. Count the buildings with a name: `name IS NOT NULL`. Count those tagged only `building = 'yes'` (a building of unknown type). Count those with a house number (`addr:housenumber`, which Pro may rename `addr_housenumber`) that is not null. Turn each into a percent. **(Q6)**
+3. Switch the basemap to **Imagery**. Pan around the box. Do you see buildings in the imagery that are missing from OSM? **(Q6)**
+
+#### Part 5. Fit for use? (7 minutes)
+
+1. Match each measurement you made to a data quality element (Chapter 11). **(Q7)**
+2. Decide whether OSM is fit for each of two uses, and why: a campus wayfinding app, and a count of buildings for a town flood-insurance study. **(Q8)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Which feature did you query? Give its OSM type and ID, and list its tags. Which tags you would expect are missing? *(2 pts)*
+
+**Q2.** How many versions does the feature have, edited by how many users, and when were the first and last edits? What does the history suggest about its quality? *(2 pts)*
+
+**Q3.** How many GNIS summits are in Orange County? How many OSM peaks fall inside Orange County, and on what date did you download them? *(2 pts)*
+
+**Q4.** How many of the GNIS summits did you find in OSM (same name, within 250 m)? What percent is that? Which are missing, and are any OSM peaks absent from GNIS? *(2 pts)*
+
+**Q5.** What was the mean distance between matched GNIS and OSM summits? Did OSM peaks carry a `gnis:feature_id` tag? What does that tell you about whether the two datasets agree independently? *(3 pts)*
+
+**Q6.** Fill in the table for the downtown buildings. *(3 pts)*
+
+| Measure | Count | Percent of buildings |
+|---|---|---|
+| All buildings |   | 100% |
+| With a name |   |   |
+| Tagged only building=yes |   |   |
+| With a house number |   |   |
+| Missing in OSM but visible in imagery (estimate) |   |   |
+
+**Q7.** Which data quality element did each measurement test: (a) the share of GNIS summits found in OSM; (b) the distance between matched summits; (c) the share of buildings with a name; (d) the `gnis:feature_id` tag; (e) the dates in a feature's history? *(2 pts)*
+
+**Q8.** Is OSM fit for (a) a campus wayfinding app and (b) a count of buildings for a town flood-insurance study? Use your measurements. *(2 pts)*
+
+:::
