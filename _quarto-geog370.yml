@@ -4,6 +4,8 @@
 format:
   html:
     include-in-header:
+      # Google tag (Google Tag Manager, GTM-PFN96BZ2) on every page.
+      - assets/google-tag.html
       - assets/auth-gate.html
       # Home-screen app: manifest, icons, iPhone tags, offline service worker.
       - assets/pwa-head.html
