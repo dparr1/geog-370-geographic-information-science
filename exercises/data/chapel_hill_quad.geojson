@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "name": "chapel_hill_quad", "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:EPSG::4269"}}, "features": [{"type": "Feature", "properties": {"name": "Chapel Hill 7.5-minute quadrangle"}, "geometry": {"type": "Polygon", "coordinates": [[[-79.125, 35.875], [-79.0, 35.875], [-79.0, 36.0], [-79.125, 36.0], [-79.125, 35.875]]]}}]}

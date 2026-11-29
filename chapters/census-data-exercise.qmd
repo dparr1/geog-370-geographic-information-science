@@ -1,0 +1,287 @@
+# Lab exercise: Mapping Income and Its Margin of Error by Census Tract {.unnumbered}
+
+This lab goes with [Chapter 9, Census Data](census-data.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch9_Census_Data_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch9_Census_Data_ArcGIS_Pro.docx)
+- **Data from this site**: [acs2024_orange_tracts.csv](../exercises/data/acs2024_orange_tracts.csv)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+Orange County has 42 census tracts. In this exercise you will download median household income for each of them from data.census.gov, clean the table, join it to TIGER/Line tract boundaries, and map it. Then you will do what most published maps skip: compute each estimate's coefficient of variation from its margin of error, map how reliable each tract's number is, and decide which differences you can trust. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 9 explains where census numbers come from, how census geography nests, and why American Community Survey (ACS) values are estimates with margins of error. Getting a census table into a GIS, from finding the right table to cleaning its headers to building the join key, is one of the most common tasks in GIS work for planning, health, and policy.
+
+Small areas such as tracts have small samples, so their estimates can be uncertain. Knowing how to check that before you rank or compare places is what separates a careful analyst from someone who maps noise.
+
+**Knowledge you will use and build**
+
+- The decennial census and the American Community Survey (Chapter 9, The U.S. Census).
+- The census geography hierarchy and GEOIDs (Census geography).
+- Tables, variables, estimates, and margins of error (Census products and variables).
+- Getting census data into a GIS (Getting census data into a GIS; Chapter 6, Joining census data).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet, giving estimates with their margins of error (±) where asked.
+- Shows the expression you used for the join key and for the coefficient of variation.
+- Explains the "why" questions in one to three sentences, using terms from Chapter 9 (GEOID, tract, ACS, estimate, margin of error, coefficient of variation, nesting).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | Read a GEOID | 2 |
+| Q2 | Select and check tracts | 2 |
+| Q3 | Clean a census table | 2 |
+| Q4 | Missing values | 2 |
+| Q5 | Highest and lowest tracts | 3 |
+| Q6 | Coefficients of variation | 3 |
+| Q7 | Compare two estimates | 2 |
+| Q8 | Interpret a surprising tract | 2 |
+|   | **Total** | **18** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Read a census GEOID and filter tracts to one county.
+- Find and download an ACS table for tracts from data.census.gov.
+- Clean a census CSV and build an 11-character GEOID join key.
+- Join an ACS table to TIGER/Line tracts and check the join.
+- Calculate a coefficient of variation and classify estimates by reliability.
+
+#### Task
+
+You will download two Census Bureau products, clean and join them in QGIS, map income, and calculate and map its reliability. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| tl_2024_37_tract.zip | TIGER/Line 2024 census tracts for North Carolina (2020 tract boundaries), in NAD83. About 15 MB. |
+| ACSDT5Y2024.B19013-Data.csv | From data.census.gov: ACS 2020 to 2024 5-year table B19013, Median Household Income in the Past 12 Months, for every tract in Orange County. |
+| acs2024_orange_tracts.csv (backup) | The same estimates, already cleaned, with population, households, and more. Use it only if data.census.gov is down. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch9`.
+2. Download the tract boundaries: paste <https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_37_tract.zip> into your browser (or go to the Census Bureau's **TIGER/Line Shapefiles** page, choose **2024 > Census Tracts > North Carolina**). Extract the .zip into your folder.
+3. Download the income table from data.census.gov:
+    - Go to `data.census.gov`, type `B19013` in the search box, and open table **B19013: Median Household Income in the Past 12 Months (in 2024 Inflation-Adjusted Dollars)**.
+    - Above the table, set the product to **ACS 5-Year Estimates Detailed Tables** and the year to **2024**.
+    - Click **Geos** (or **Geography**), choose **Tract > North Carolina > Orange County, North Carolina > All Census Tracts within Orange County**, and close the panel.
+    - Click **Download Table** (or **Excel / CSV**), choose **CSV**, and download. Extract the .zip and keep the file whose name ends in `-Data.csv`.
+4. If data.census.gov is down, download the backup: `acs2024_orange_tracts.csv`: on this exercise's page on the course website, or at [acs2024_orange_tracts.csv](../exercises/data/acs2024_orange_tracts.csv).
+
+::: {.callout-note appearance="simple"}
+Margins of error in the ACS are at the 90% confidence level. A special value such as `-666666666` in an estimate column means "no estimate", and `-222222222` in a margin column means the margin could not be computed. Treat them as missing.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Read GEOIDs and select Orange County's tracts |
+| 8 to 20 | Part 2. Clean the census table |
+| 20 to 32 | Part 3. Join and map income |
+| 32 to 50 | Part 4. How reliable is each estimate? |
+| 50 to 57 | Part 5. Read the map critically |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Read GEOIDs and select Orange County's tracts (8 minutes)
+
+1. Start a new project and add `tl_2024_37_tract.shp`. Open its attribute table and look at `GEOID`, `COUNTYFP`, `TRACTCE`, and `NAMELSAD` for a few rows. **(Q1)**
+2. Select the Orange County tracts with **Select by Expression**: `"COUNTYFP" = '135'`. Record the count. Export the selection as `orange_tracts.gpkg` with CRS **EPSG:32119**. **(Q2)**
+
+#### Part 2. Clean the census table (12 minutes)
+
+1. Open the `-Data.csv` file in Notepad. The first row holds codes (`GEO_ID`, `NAME`, `B19013_001E`, `B19013_001M`) and the second row holds long labels. Delete the second row, and save. **(Q3)**
+2. Add the CSV in QGIS as a **No geometry** table, with **Detect field types** unchecked (so everything reads as text, and the GEOIDs are safe).
+3. Open **Processing > Toolbox > Vector table > Field Calculator** (the Processing tool, which makes a new layer from a read-only table). Make three fields, running the tool three times, each time on the previous output:
+    - `GEOID` (Text, length 11): `right("GEO_ID", 11)`
+    - `inc` (Decimal): `if(to_real("B19013_001E") < 0, NULL, to_real("B19013_001E"))`
+    - `inc_moe` (Decimal): `if(to_real("B19013_001M") < 0, NULL, to_real("B19013_001M"))`
+4. Save the last output as `b19013_clean.csv`. Check one row against the original. Are there any NULL incomes? **(Q3, Q4)**
+
+::: {.callout-note appearance="simple"}
+**Backup:** If you use `acs2024_orange_tracts.csv` instead, it already has `GEOID`, `med_hh_inc`, and `med_hh_inc_moe`. Read `GEOID` as text, and use those names below.
+:::
+
+#### Part 3. Join and map income (12 minutes)
+
+1. Join `b19013_clean` to `orange_tracts` in **Properties > Joins** (`GEOID` to `GEOID`, prefix `acs_`). Check that 41 tracts have an income and one is NULL.
+2. Export the joined layer as `orange_income.gpkg`, and work with it from now on.
+3. Map `acs_inc` with **Graduated** colors, **Natural Breaks**, 5 classes. Record the two highest and the two lowest tracts, with their margins of error. **(Q5)**
+
+#### Part 4. How reliable is each estimate? (18 minutes)
+
+The coefficient of variation (CV) is the standard error divided by the estimate, as a percent. ACS margins of error are at 90% confidence, so the standard error is MOE / 1.645. A common rule: CV up to 12% is high reliability, 12 to 40% medium, and over 40% low.
+
+1. Add a field `cv` (decimal) = `"acs_inc_moe" / 1.645 / "acs_inc" * 100`.
+2. Add a field `rel` (text) = `CASE WHEN "cv" IS NULL THEN 'no estimate' WHEN "cv" <= 12 THEN 'high' WHEN "cv" <= 40 THEN 'medium' ELSE 'low' END`.
+3. Run **Statistics by Categories** on `rel`, or symbolize `rel` with **Categorized** and turn on feature counts. Record how many tracts fall in each class, and the tracts with the highest and lowest CV. **(Q6)**
+4. Make a second map: duplicate the layer, symbolize the copy by `rel`, and set the **medium** class to a semi-transparent gray hatch over the income map, so uncertain tracts look faded.
+
+#### Part 5. Read the map critically (7 minutes)
+
+1. Compare the two highest-income tracts from Q5 using their margins of error: is the first really higher than the second? Chapter 12 gives the test; for now, check whether their 90% ranges (estimate ± MOE) overlap. **(Q7)**
+2. Find tract 37135011602 and tract 37135011601 on the map, near the UNC campus. Look at their population in the backup CSV or on data.census.gov. Why does one have the lowest income in the county and the other no income at all? **(Q8)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Break the GEOID `37135011602` into its parts: state, county, and tract. Write the tract number the way `NAMELSAD` shows it. *(2 pts)*
+
+**Q2.** How many tracts are in Orange County? If you add up the tracts' population (from the backup CSV or table B01003), what do you get, and why does it equal the county's ACS population exactly? *(2 pts)*
+
+**Q3.** Why did you delete the second row of the CSV, and why did you read the table as text? What expression made the join key, and what does it do? *(2 pts)*
+
+**Q4.** Which tract has no income estimate? What did the raw table show for it, and how did you handle that? *(2 pts)*
+
+**Q5.** List the two highest- and two lowest-income tracts, with income ± MOE. *(3 pts)*
+
+|   | Tract GEOID | Income ± MOE |
+|---|---|---|
+| Highest |   |   |
+| Second highest |   |   |
+| Lowest |   |   |
+| Second lowest |   |   |
+
+**Q6.** How many tracts are high, medium, and low reliability, and how many have no estimate? Which tract has the highest CV and which the lowest? Show your CV expression. *(3 pts)*
+
+**Q7.** Do the 90% ranges of the two highest-income tracts overlap? Can you say which tract has the higher median income? *(2 pts)*
+
+**Q8.** Why does tract 37135011602 have the county's lowest income, and 37135011601 no estimate? What does that tell you about using median household income as a measure of poverty near a university? *(2 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Read a census GEOID and filter tracts to one county.
+- Find and download an ACS table for tracts from data.census.gov.
+- Clean a census CSV and build an 11-character GEOID join key.
+- Join an ACS table to TIGER/Line tracts and check the join.
+- Calculate a coefficient of variation and classify estimates by reliability.
+
+#### Task
+
+You will download two Census Bureau products, clean and join them in ArcGIS Pro, map income, and calculate and map its reliability. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| tl_2024_37_tract.zip | TIGER/Line 2024 census tracts for North Carolina (2020 tract boundaries), in NAD83. About 15 MB. |
+| ACSDT5Y2024.B19013-Data.csv | From data.census.gov: ACS 2020 to 2024 5-year table B19013, Median Household Income in the Past 12 Months, for every tract in Orange County. |
+| acs2024_orange_tracts.csv (backup) | The same estimates, already cleaned, with population, households, and more. Use it only if data.census.gov is down. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch9`.
+2. Download the tract boundaries: paste <https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_37_tract.zip> into your browser (or go to the Census Bureau's **TIGER/Line Shapefiles** page, choose **2024 > Census Tracts > North Carolina**). Extract the .zip into your folder.
+3. Download the income table from data.census.gov:
+    - Go to `data.census.gov`, type `B19013` in the search box, and open table **B19013: Median Household Income in the Past 12 Months (in 2024 Inflation-Adjusted Dollars)**.
+    - Above the table, set the product to **ACS 5-Year Estimates Detailed Tables** and the year to **2024**.
+    - Click **Geos** (or **Geography**), choose **Tract > North Carolina > Orange County, North Carolina > All Census Tracts within Orange County**, and close the panel.
+    - Click **Download Table** (or **Excel / CSV**), choose **CSV**, and download. Extract the .zip and keep the file whose name ends in `-Data.csv`.
+4. If data.census.gov is down, download the backup: `acs2024_orange_tracts.csv`: on this exercise's page on the course website, or at [acs2024_orange_tracts.csv](../exercises/data/acs2024_orange_tracts.csv).
+
+::: {.callout-note appearance="simple"}
+Margins of error in the ACS are at the 90% confidence level. A special value such as `-666666666` in an estimate column means "no estimate", and `-222222222` in a margin column means the margin could not be computed. Treat them as missing.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Read GEOIDs and select Orange County's tracts |
+| 8 to 20 | Part 2. Clean the census table |
+| 20 to 32 | Part 3. Join and map income |
+| 32 to 50 | Part 4. How reliable is each estimate? |
+| 50 to 57 | Part 5. Read the map critically |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Read GEOIDs and select Orange County's tracts (8 minutes)
+
+1. Start a new **Map** project and add `tl_2024_37_tract.shp`. Open its attribute table and look at `GEOID`, `COUNTYFP`, `TRACTCE`, and `NAMELSAD` for a few rows. **(Q1)**
+2. Select the Orange County tracts with **Select By Attributes**: `COUNTYFP = '135'`. Record the count. Run **Project** on the layer (only the selection is used) to **NAD 1983 StatePlane North Carolina FIPS 3200 (Meters)**, saving `orange_tracts`. **(Q2)**
+
+#### Part 2. Clean the census table (12 minutes)
+
+1. Open the `-Data.csv` file in Notepad. The first row holds codes (`GEO_ID`, `NAME`, `B19013_001E`, `B19013_001M`) and the second row holds long labels. Delete the second row, and save. **(Q3)**
+2. In Pro, run **Export Table** on the CSV to `b19013` in the project geodatabase, so you can add fields.
+3. Add three fields to `b19013` and calculate them (Python):
+    - `GEOID` (Text, length 11): `!GEO_ID![-11:]`
+    - `inc` (Double): expression `num(!B19013_001E!)`, with this code block, which turns dashes, blanks, and negative codes into NULL: `def num(v):` / `    try: x = float(v)` / `    except: return None` / `    return None if x < 0 else x`
+    - `inc_moe` (Double): `num(!B19013_001M!)` with the same code block
+4. Check one row against the original. Are there any NULL incomes? **(Q3, Q4)**
+
+::: {.callout-note appearance="simple"}
+**Backup:** If you use `acs2024_orange_tracts.csv` instead, it already has `GEOID`, `med_hh_inc`, and `med_hh_inc_moe`. Read `GEOID` as text, and use those names below.
+:::
+
+#### Part 3. Join and map income (12 minutes)
+
+1. Run **Add Join** from `orange_tracts` (`GEOID`) to `b19013` (`GEOID`), with **Keep All Target Features** checked. Use **Validate Join** first.
+2. Export the joined layer as `orange_income` in the project geodatabase, and work with it from now on.
+3. Map `inc` with **Graduated Colors**, **Natural Breaks**, 5 classes. Record the two highest and the two lowest tracts, with their margins of error. **(Q5)**
+
+#### Part 4. How reliable is each estimate? (18 minutes)
+
+The coefficient of variation (CV) is the standard error divided by the estimate, as a percent. ACS margins of error are at 90% confidence, so the standard error is MOE / 1.645. A common rule: CV up to 12% is high reliability, 12 to 40% medium, and over 40% low.
+
+1. Add a field `cv` (Double) = `!inc_moe! / 1.645 / !inc! * 100`. (Calculate Field skips the tract with no estimate and leaves it NULL; if it errors, select `inc IS NOT NULL` first.)
+2. Add a field `rel` (Text) with this Python code block: `def r(cv):` / `    if cv is None: return "no estimate"` / `    if cv <= 12: return "high"` / `    if cv <= 40: return "medium"` / `    return "low"`, and the expression `r(!cv!)`.
+3. Run **Summary Statistics** on `rel` (Case field `rel`, any count statistic), or symbolize by `rel` with **Unique Values** and turn on counts. Record how many tracts fall in each class, and the tracts with the highest and lowest CV. **(Q6)**
+4. Make a second map: copy the layer, symbolize the copy by `rel`, and give the **medium** class a semi-transparent gray hatch over the income map, so uncertain tracts look faded.
+
+#### Part 5. Read the map critically (7 minutes)
+
+1. Compare the two highest-income tracts from Q5 using their margins of error: is the first really higher than the second? Chapter 12 gives the test; for now, check whether their 90% ranges (estimate ± MOE) overlap. **(Q7)**
+2. Find tract 37135011602 and tract 37135011601 on the map, near the UNC campus. Look at their population in the backup CSV or on data.census.gov. Why does one have the lowest income in the county and the other no income at all? **(Q8)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Break the GEOID `37135011602` into its parts: state, county, and tract. Write the tract number the way `NAMELSAD` shows it. *(2 pts)*
+
+**Q2.** How many tracts are in Orange County? If you add up the tracts' population (from the backup CSV or table B01003), what do you get, and why does it equal the county's ACS population exactly? *(2 pts)*
+
+**Q3.** Why did you delete the second row of the CSV, and why did you read the table as text? What expression made the join key, and what does it do? *(2 pts)*
+
+**Q4.** Which tract has no income estimate? What did the raw table show for it, and how did you handle that? *(2 pts)*
+
+**Q5.** List the two highest- and two lowest-income tracts, with income ± MOE. *(3 pts)*
+
+|   | Tract GEOID | Income ± MOE |
+|---|---|---|
+| Highest |   |   |
+| Second highest |   |   |
+| Lowest |   |   |
+| Second lowest |   |   |
+
+**Q6.** How many tracts are high, medium, and low reliability, and how many have no estimate? Which tract has the highest CV and which the lowest? Show your CV expression. *(3 pts)*
+
+**Q7.** Do the 90% ranges of the two highest-income tracts overlap? Can you say which tract has the higher median income? *(2 pts)*
+
+**Q8.** Why does tract 37135011602 have the county's lowest income, and 37135011601 no estimate? What does that tell you about using median household income as a measure of poverty near a university? *(2 pts)*
+
+:::

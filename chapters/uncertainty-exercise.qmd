@@ -1,0 +1,280 @@
+# Lab exercise: Is Wake Really the Richest County? Mapping Uncertainty {.unnumbered}
+
+This lab goes with [Chapter 12, Uncertainty](uncertainty.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch12_Uncertainty_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch12_Uncertainty_ArcGIS_Pro.docx)
+- **Data from this site**: [acs2024_nc_county.csv](../exercises/data/acs2024_nc_county.csv)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+Every American Community Survey number comes with a margin of error, and most maps leave it out. In this exercise you will bring the margins back. You will compute each North Carolina county's 90% confidence interval and coefficient of variation for median household income, test whether pairs of counties really differ, find the counties you cannot tell apart from the state as a whole, and make a map that shows the uncertainty instead of hiding it. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 12 explains that uncertainty enters at every stage of GIS work, from how a concept is defined to how it is measured and analyzed, and that ignoring it leads to confident but wrong conclusions. Sample surveys are one of the clearest cases: two counties can have different estimates and still not be measurably different.
+
+Ranking places ("the poorest county", "the fastest-growing tract") is common in news stories, grant applications, and policy. After this lab you will be able to say when a ranking is real and show uncertainty on a map so readers do not over-read it.
+
+**Knowledge you will use and build**
+
+- Accuracy, precision, and error (Chapter 12, What is uncertainty?).
+- The elements of geospatial data quality (Geospatial data quality).
+- Sources of uncertainty, including sampling (Sources of uncertainty).
+- Visualizing uncertainty (Visualizing uncertainty; Uncertainty in ArcGIS Pro and QGIS).
+- Margins of error and the coefficient of variation (Chapter 9, Census products and variables).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet, showing the formula for each calculation.
+- Reports z statistics to two decimal places and states a conclusion in words for each test.
+- Explains the "why" questions in one to three sentences, using terms from Chapter 12 (uncertainty, accuracy, precision, standard error, confidence interval, coefficient of variation, RMSE).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | Uncertainty measures for one county | 2 |
+| Q2 | Reliability and population | 3 |
+| Q3 | Test differences | 4 |
+| Q4 | Overlapping intervals vs. a test | 2 |
+| Q5 | Indistinguishable from the state | 2 |
+| Q6 | Map uncertainty | 2 |
+| Q7 | RMSE by hand | 2 |
+| Q8 | Reflect | 1 |
+|   | **Total** | **18** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Compute standard errors, 90% confidence intervals, and coefficients of variation in the Field Calculator.
+- Test whether two estimates differ with a z statistic.
+- Find features whose estimates cannot be distinguished from a reference value.
+- Map an estimate and its reliability together.
+- Compute a root mean square error by hand.
+
+#### Task
+
+You will join ACS income estimates and their margins of error to North Carolina's counties, calculate uncertainty measures, test differences, and map reliability in QGIS. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset; you need `GU_CountyOrEquivalent`. |
+| acs2024_nc_county.csv | ACS 2020 to 2024 5-year median household income (`med_hh_inc`) and its 90% margin of error (`med_hh_inc_moe`) for the 100 counties, with `GEO_ID` and `pop_total`. The same file as the Chapter 6 lab. North Carolina as a whole: \$72,388 ± \$324. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch12`.
+2. Download the North Carolina boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+4. Download into the same folder: `acs2024_nc_county.csv`: on this exercise's page on the course website, or at [acs2024_nc_county.csv](../exercises/data/acs2024_nc_county.csv).
+
+::: {.callout-note appearance="simple"}
+If you still have `counties_acs` from the Chapter 6 lab, you can start from it and skip the join in Part 1.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Join the estimates and margins |
+| 8 to 22 | Part 2. Confidence intervals and reliability |
+| 22 to 38 | Part 3. Are two counties different? |
+| 38 to 50 | Part 4. Map the uncertainty |
+| 50 to 57 | Part 5. Positional error by hand |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Join the estimates and margins (8 minutes)
+
+1. Add `GU_CountyOrEquivalent.shp`, and `acs2024_nc_county.csv` as a **No geometry** table.
+2. In the counties' Field Calculator, add a text field `GEO_ID` (length 14) = `'0500000US' || "STCO_FIPSC"`, then join the CSV on `GEO_ID` with prefix `acs_`, as in the Chapter 6 lab.
+3. Export the joined layer as `county_moe.gpkg`, and work with it from now on.
+
+#### Part 2. Confidence intervals and reliability (14 minutes)
+
+ACS margins of error are at 90% confidence. The standard error is SE = MOE / 1.645, the 90% confidence interval is estimate ± MOE, and the coefficient of variation is CV = SE / estimate × 100.
+
+1. Add four decimal fields with the Field Calculator:
+    - `se` = `"acs_med_hh_inc_moe" / 1.645`
+    - `lo90` = `"acs_med_hh_inc" - "acs_med_hh_inc_moe"`
+    - `hi90` = `"acs_med_hh_inc" + "acs_med_hh_inc_moe"`
+    - `cv` = `"se" / "acs_med_hh_inc" * 100`
+2. Record Orange County's values. **(Q1)**
+3. Sort by `cv`. Record the three counties with the highest CV and the three with the lowest. How many counties have CV over 12%? **(Q2)**
+4. Plot CV against population: **Processing > Plots > Vector Layer Scatterplot** with X = `acs_pop_total` and Y = `cv`. Describe the pattern. **(Q2)**
+
+#### Part 3. Are two counties different? (16 minutes)
+
+To test whether two estimates differ, compute z = |estimate₁ − estimate₂| / √(SE₁² + SE₂²). If z is greater than 1.645, the difference is statistically significant at 90% confidence. Use a calculator or the Field Calculator's preview for the pairs below.
+
+1. Compute z for each pair in the Q3 table, using the counties' estimates and `se` values. **(Q3)**
+2. Do Wake's and Union's 90% intervals overlap? Compare with their z. **(Q4)**
+3. Now test every county against the state (\$72,388, SE = 324 / 1.645 = 197.0). Add a field `z_state` = `abs("acs_med_hh_inc" - 72388) / sqrt("se"^2 + 197.0^2)`. Select `"z_state" < 1.645`. How many counties cannot be told apart from the state, and which? **(Q5)**
+
+#### Part 4. Map the uncertainty (12 minutes)
+
+1. Symbolize `county_moe` with **Graduated** colors on `acs_med_hh_inc` (Natural Breaks, 5 classes).
+2. Duplicate the layer. Symbolize the copy with **Rule-based** symbology: one rule `"cv" > 6` with a gray hatched fill at 60% opacity, and no symbol otherwise. Put it above the income layer.
+3. Add a third rule or a label for `"z_state" < 1.645` (for example, the label "≈ state"). Look at the map. Which part of the state is hatched? **(Q6)**
+
+#### Part 5. Positional error by hand (7 minutes)
+
+1. Chapter 12, exercise 1: six test points on a parcel map are off by 1.2, 0.8, 2.5, 1.0, 0.6, and 3.1 m. Compute the root mean square error (RMSE): square each error, take the mean, then the square root. **(Q7)**
+2. Reflect on the lab as a whole. **(Q8)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Give Orange County's estimate, MOE, SE, 90% interval, and CV. *(2 pts)*
+
+**Q2.** Which three counties have the highest CV, and which three the lowest? How many have CV over 12%? Describe and explain the relationship between population and CV. *(3 pts)*
+
+**Q3.** Compute z for each pair and say whether the difference is significant at 90% (z > 1.645). *(4 pts)*
+
+| Pair | z | Significant? |
+|---|---|---|
+| Orange vs. Durham |   |   |
+| Orange vs. Chatham |   |   |
+| Wake vs. Union |   |   |
+| Tyrrell vs. Robeson |   |   |
+
+**Q4.** Do Wake's and Union's 90% intervals overlap? Is Wake really the richest county? What does this pair show about judging differences by overlapping intervals? *(2 pts)*
+
+**Q5.** How many counties' incomes are not significantly different from the state's? Name them. What would you write on a map for these counties instead of "above" or "below" average? *(2 pts)*
+
+**Q6.** Which part of North Carolina is hatched (CV over 6%), and why there? How does the hatching change what a reader takes from the income map? *(2 pts)*
+
+**Q7.** What is the RMSE of the six test points? Which point contributes most, and why does squaring make it count so much? *(2 pts)*
+
+**Q8.** Name one source of uncertainty in this lab other than sampling error, and how it could affect a conclusion. *(1 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Compute standard errors, 90% confidence intervals, and coefficients of variation with Calculate Field.
+- Test whether two estimates differ with a z statistic.
+- Find features whose estimates cannot be distinguished from a reference value.
+- Map an estimate and its reliability together.
+- Compute a root mean square error by hand.
+
+#### Task
+
+You will join ACS income estimates and their margins of error to North Carolina's counties, calculate uncertainty measures, test differences, and map reliability in ArcGIS Pro. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset; you need `GU_CountyOrEquivalent`. |
+| acs2024_nc_county.csv | ACS 2020 to 2024 5-year median household income (`med_hh_inc`) and its 90% margin of error (`med_hh_inc_moe`) for the 100 counties, with `GEO_ID` and `pop_total`. The same file as the Chapter 6 lab. North Carolina as a whole: \$72,388 ± \$324. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch12`.
+2. Download the North Carolina boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+4. Download into the same folder: `acs2024_nc_county.csv`: on this exercise's page on the course website, or at [acs2024_nc_county.csv](../exercises/data/acs2024_nc_county.csv).
+
+::: {.callout-note appearance="simple"}
+If you still have `counties_acs` from the Chapter 6 lab, you can start from it and skip the join in Part 1.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Join the estimates and margins |
+| 8 to 22 | Part 2. Confidence intervals and reliability |
+| 22 to 38 | Part 3. Are two counties different? |
+| 38 to 50 | Part 4. Map the uncertainty |
+| 50 to 57 | Part 5. Positional error by hand |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Join the estimates and margins (8 minutes)
+
+1. Add `GU_CountyOrEquivalent.shp` and `acs2024_nc_county.csv`.
+2. Add a Text field `GEO_ID` (length 14) to the counties, calculate `"0500000US" + !STCO_FIPSC!`, and run **Add Join** on `GEO_ID`, as in the Chapter 6 lab.
+3. Export the joined layer as `county_moe` in the project geodatabase, and work with it from now on. (Use the field names Pro gives the joined fields below.)
+
+#### Part 2. Confidence intervals and reliability (14 minutes)
+
+ACS margins of error are at 90% confidence. The standard error is SE = MOE / 1.645, the 90% confidence interval is estimate ± MOE, and the coefficient of variation is CV = SE / estimate × 100.
+
+1. Add four Double fields and calculate them:
+    - `se` = `!med_hh_inc_moe! / 1.645`
+    - `lo90` = `!med_hh_inc! - !med_hh_inc_moe!`
+    - `hi90` = `!med_hh_inc! + !med_hh_inc_moe!`
+    - `cv` = `!se! / !med_hh_inc! * 100`
+2. Record Orange County's values. **(Q1)**
+3. Sort by `cv`. Record the three counties with the highest CV and the three with the lowest. How many counties have CV over 12%? **(Q2)**
+4. Make a scatter plot: right-click the layer > **Create Chart > Scatter Plot**, with X = `pop_total` and Y = `cv`. Describe the pattern. **(Q2)**
+
+#### Part 3. Are two counties different? (16 minutes)
+
+To test whether two estimates differ, compute z = |estimate₁ − estimate₂| / √(SE₁² + SE₂²). If z is greater than 1.645, the difference is statistically significant at 90% confidence. Use a calculator or the Field Calculator's preview for the pairs below.
+
+1. Compute z for each pair in the Q3 table, using the counties' estimates and `se` values. **(Q3)**
+2. Do Wake's and Union's 90% intervals overlap? Compare with their z. **(Q4)**
+3. Now test every county against the state (\$72,388, SE = 324 / 1.645 = 197.0). Add a Double field `z_state` = `abs(!med_hh_inc! - 72388) / (!se!**2 + 197.0**2) ** 0.5` (Python 3). Select `z_state < 1.645`. How many counties cannot be told apart from the state, and which? **(Q5)**
+
+#### Part 4. Map the uncertainty (12 minutes)
+
+1. Symbolize `county_moe` with **Graduated Colors** on `med_hh_inc` (Natural Breaks, 5 classes).
+2. Copy and paste the layer. Symbolize the copy with **Unique Values** on an expression, or simply select `cv > 6`, make a layer from the selection (right-click > **Selection > Make Layer From Selected Features**), and give it a gray hatched fill at 60% transparency above the income layer.
+3. Label the counties with `z_state < 1.645` (for example, "≈ state") with a label class SQL query. Look at the map. Which part of the state is hatched? **(Q6)**
+
+#### Part 5. Positional error by hand (7 minutes)
+
+1. Chapter 12, exercise 1: six test points on a parcel map are off by 1.2, 0.8, 2.5, 1.0, 0.6, and 3.1 m. Compute the root mean square error (RMSE): square each error, take the mean, then the square root. **(Q7)**
+2. Reflect on the lab as a whole. **(Q8)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Give Orange County's estimate, MOE, SE, 90% interval, and CV. *(2 pts)*
+
+**Q2.** Which three counties have the highest CV, and which three the lowest? How many have CV over 12%? Describe and explain the relationship between population and CV. *(3 pts)*
+
+**Q3.** Compute z for each pair and say whether the difference is significant at 90% (z > 1.645). *(4 pts)*
+
+| Pair | z | Significant? |
+|---|---|---|
+| Orange vs. Durham |   |   |
+| Orange vs. Chatham |   |   |
+| Wake vs. Union |   |   |
+| Tyrrell vs. Robeson |   |   |
+
+**Q4.** Do Wake's and Union's 90% intervals overlap? Is Wake really the richest county? What does this pair show about judging differences by overlapping intervals? *(2 pts)*
+
+**Q5.** How many counties' incomes are not significantly different from the state's? Name them. What would you write on a map for these counties instead of "above" or "below" average? *(2 pts)*
+
+**Q6.** Which part of North Carolina is hatched (CV over 6%), and why there? How does the hatching change what a reader takes from the income map? *(2 pts)*
+
+**Q7.** What is the RMSE of the six test points? Which point contributes most, and why does squaring make it count so much? *(2 pts)*
+
+**Q8.** Name one source of uncertainty in this lab other than sampling error, and how it could affect a conclusion. *(1 pts)*
+
+:::

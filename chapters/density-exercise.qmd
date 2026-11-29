@@ -1,0 +1,242 @@
+# Lab exercise: The Density of Named Places in North Carolina {.unnumbered}
+
+This lab goes with [Chapter 16, Density and Neighborhoods](density.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch16_Density_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch16_Density_ArcGIS_Pro.docx)
+- **Data from this site**: [nc_gnis_populated_places.csv](../exercises/data/nc_gnis_populated_places.csv)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+The USGS Geographic Names Information System lists 6,902 populated places in North Carolina: towns, crossroads communities, mill villages, and suburban neighborhoods. In this exercise you will measure where those names are concentrated in three ways: a count per county, a density per county, and a kernel density surface, and see how much the answer depends on the method. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 16 shows that density is a count divided by an area, and that the area you divide by, whether a county, a hexagon, or a moving kernel, shapes the pattern you see. This is the modifiable areal unit problem in miniature, and it is behind every crime hot-spot map and disease cluster map.
+
+Knowing how a kernel's radius and an areal unit's size change a map lets you choose them deliberately and explain them to the people who will act on the map.
+
+**Knowledge you will use and build**
+
+- Density as a count divided by an area (Chapter 16, Density: things per area).
+- Neighborhoods and Tobler's first law (Neighborhoods).
+- Kernel density estimation: kernel shape, bandwidth, and cell size (Kernel density estimation).
+- Running kernel density and reading its units (Kernel density in a GIS).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet.
+- Includes screenshots of the county density map, the hexagon map, and both kernel density maps (Q4, Q5, Q6).
+- Explains the "why" questions in one to three sentences, using terms from Chapter 16 (density, areal unit, neighborhood, kernel, bandwidth or search radius, cell size).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | The point pattern | 1 |
+| Q2 | Counts by county | 2 |
+| Q3 | Density by county | 3 |
+| Q4 | Count versus density | 2 |
+| Q5 | Hexagons | 2 |
+| Q6 | Kernel density | 3 |
+| Q7 | Which map would you use? | 2 |
+|   | **Total** | **15** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Load points from a table of latitudes and longitudes.
+- Count points in polygons and calculate density per unit area.
+- Compare a count map with a density map.
+- Aggregate points to a hexagon grid.
+- Make a kernel density (heatmap) surface and explain how the radius changes it.
+
+#### Task
+
+You will make four density maps of the same points in QGIS and compare them. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset; you need `GU_CountyOrEquivalent`, which has county areas (`AREASQKM`) and 2020 populations (`POPULATION`). |
+| nc_gnis_populated_places.csv | The 6,902 North Carolina features of class Populated Place in the GNIS Domestic Names file, with `feature_name`, `county_name`, `lat`, and `lon` (NAD83). |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch16`.
+2. Download the North Carolina boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+4. Download into the same folder: `nc_gnis_populated_places.csv`: on this exercise's page on the course website, or at [nc_gnis_populated_places.csv](../exercises/data/nc_gnis_populated_places.csv).
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Map the points |
+| 8 to 22 | Part 2. Count and density by county |
+| 22 to 35 | Part 3. Count by hexagon |
+| 35 to 52 | Part 4. Kernel density |
+| 52 to 57 | Part 5. Compare the maps |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Map the points (8 minutes)
+
+1. Start a new project with the project CRS set to **EPSG:32119**. Add `GU_CountyOrEquivalent.shp`.
+2. Add `nc_gnis_populated_places.csv` with **Add Delimited Text Layer**: X field `lon`, Y field `lat`, Geometry CRS **EPSG:4269**. Then run **Reproject Layer** to EPSG:32119 and save `places.gpkg`. Look at the pattern. **(Q1)**
+
+#### Part 2. Count and density by county (14 minutes)
+
+1. Run **Vector analysis > Count Points in Polygon** with the counties as polygons and `places` as points, count field `n`, saving `county_n.gpkg`. Check that the counts sum to 6,902 (**Statistics** panel). Sort by `n`. **(Q2)**
+2. Add a field `per100` = `"n" / "AREASQKM" * 100` (places per 100 km²) and a field `pop_per` = `"POPULATION" / "n"` (people per place). Sort by `per100`. **(Q3)**
+3. Make two maps side by side (or one after the other): `n` and `per100`, each with 5 quantile classes. Screenshot both. **(Q4)**
+
+#### Part 3. Count by hexagon (13 minutes)
+
+1. Run **Vector creation > Create Grid**: Grid type **Hexagon (Polygon)**, Grid extent from the counties layer, horizontal and vertical spacing `20000` m, CRS EPSG:32119, saving `hex20.gpkg`.
+2. Run **Count Points in Polygon** on `hex20` with `places`. Remove hexagons with a count of zero (Select by Expression `"NUMPOINTS" = 0`, then delete, or filter the layer). Map the count with 5 classes and screenshot it. Where is the highest count? **(Q5)**
+3. Repeat with 40 km hexagons. **(Q5)**
+
+#### Part 4. Kernel density (17 minutes)
+
+1. Run **Interpolation > Heatmap (Kernel Density Estimation)** on `places`: Radius `10000` meters, Pixel size X and Y `2000`, Kernel shape **Quartic**, Output value scaling **Raw**, saving `kde10.tif`.
+2. Style it with a single-band pseudocolor ramp and 50% transparency over the counties. Use the **Identify** tool to find the peak. Which county is it in? **(Q6)**
+3. Repeat with a radius of `25000` m (`kde25.tif`). Screenshot both surfaces. **(Q6)**
+
+#### Part 5. Compare the maps (5 minutes)
+
+1. Lay your county count, county density, hexagon, and kernel maps side by side. Which county "wins" on each, and why do they disagree? **(Q7)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Describe the pattern of populated places in two sentences. Where are they dense, and where sparse? *(1 pts)*
+
+**Q2.** Which three counties have the most populated places, and which three have the fewest? How many does Orange County have? *(2 pts)*
+
+**Q3.** Fill in the table of places per 100 km². Then: what are the statewide density and the median county density, and why do they differ? *(3 pts)*
+
+| Rank | Densest county (per100) | Sparsest county (per100) |
+|---|---|---|
+| 1 |   |   |
+| 2 |   |   |
+| 3 |   |   |
+
+**Q4.** Attach your two county maps. Name one county that looks very different on the count map and the density map, and explain why. Why is `pop_per` (people per place) a poor measure of crowding? *(2 pts)*
+
+**Q5.** Attach your hexagon maps. Where is the highest count at 20 km and at 40 km? How does the hexagon size change the pattern, and how is this the modifiable areal unit problem? *(2 pts)*
+
+**Q6.** Attach your kernel maps. Which county holds the peak at each radius? How does the radius change the surface? Why might the kernel peak and the densest county differ? *(3 pts)*
+
+**Q7.** A state agency wants to locate one new rural fire station "where places are densest". Which of your maps would you show them, with what settings, and what would you warn them about? *(2 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Load points from a table of latitudes and longitudes.
+- Count points in polygons and calculate density per unit area.
+- Compare a count map with a density map.
+- Aggregate points to a hexagon tessellation.
+- Make a kernel density surface and explain how the search radius changes it.
+
+#### Task
+
+You will make four density maps of the same points in ArcGIS Pro, with the Spatial Analyst extension for Part 5. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset; you need `GU_CountyOrEquivalent`, which has county areas (`AREASQKM`) and 2020 populations (`POPULATION`). |
+| nc_gnis_populated_places.csv | The 6,902 North Carolina features of class Populated Place in the GNIS Domestic Names file, with `feature_name`, `county_name`, `lat`, and `lon` (NAD83). |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch16`.
+2. Download the North Carolina boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+4. Download into the same folder: `nc_gnis_populated_places.csv`: on this exercise's page on the course website, or at [nc_gnis_populated_places.csv](../exercises/data/nc_gnis_populated_places.csv).
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Map the points |
+| 8 to 22 | Part 2. Count and density by county |
+| 22 to 35 | Part 3. Count by hexagon |
+| 35 to 52 | Part 4. Kernel density |
+| 52 to 57 | Part 5. Compare the maps |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Map the points (8 minutes)
+
+1. Start a new **Map** project and set the map's coordinate system to **NAD 1983 StatePlane North Carolina FIPS 3200 (Meters)**. Add `GU_CountyOrEquivalent.shp`.
+2. Run **XY Table To Point** on `nc_gnis_populated_places.csv`: X `lon`, Y `lat`, coordinate system **GCS North American 1983**. Then **Project** it to EPSG:32119 as `places`. Look at the pattern. **(Q1)**
+
+#### Part 2. Count and density by county (14 minutes)
+
+1. Run **Summarize Within** with the counties as input polygons and `places` as input summary features, saving `county_n`. The count field is `Point_Count`; check that it sums to 6,902. Sort by it. **(Q2)**
+2. Add a field `per100` = `!Point_Count! / !AREASQKM! * 100` (places per 100 km²) and a field `pop_per` = `!POPULATION! / !Point_Count!` (people per place). Sort by `per100`. **(Q3)**
+3. Make two maps: `Point_Count` and `per100`, each with 5 quantile classes. Screenshot both. **(Q4)**
+
+#### Part 3. Count by hexagon (13 minutes)
+
+1. Run **Generate Tessellation**: Shape Type **Hexagon**, extent from the counties layer, size `346` **Square Kilometers** (a hexagon about 20 km across), spatial reference EPSG:32119, saving `hex20`.
+2. Run **Summarize Within** on `hex20` with `places`, and uncheck **Keep all input polygons**. Map the count with 5 classes and screenshot it. Where is the highest count? **(Q5)**
+3. Repeat with a 1,386 km² hexagon (about 40 km across). **(Q5)**
+
+#### Part 4. Kernel density (17 minutes)
+
+1. Run **Kernel Density** (Spatial Analyst) on `places` with Population field **NONE**, Output cell size `2000`, Search radius `10000`, Area units **Square kilometers**, Output values **Densities**, Method **Planar**, saving `kde10`. In **Environments**, set the Processing Extent to the counties layer.
+2. Symbolize it with a stretched color ramp at 50% transparency over the counties. Find the highest cell (the layer's maximum is in its **Properties > Source > Statistics**). Which county is it in? **(Q6)**
+3. Repeat with a search radius of `25000` (`kde25`). Screenshot both surfaces. **(Q6)**
+
+#### Part 5. Compare the maps (5 minutes)
+
+1. Lay your county count, county density, hexagon, and kernel maps side by side. Which county "wins" on each, and why do they disagree? **(Q7)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Describe the pattern of populated places in two sentences. Where are they dense, and where sparse? *(1 pts)*
+
+**Q2.** Which three counties have the most populated places, and which three have the fewest? How many does Orange County have? *(2 pts)*
+
+**Q3.** Fill in the table of places per 100 km². Then: what are the statewide density and the median county density, and why do they differ? *(3 pts)*
+
+| Rank | Densest county (per100) | Sparsest county (per100) |
+|---|---|---|
+| 1 |   |   |
+| 2 |   |   |
+| 3 |   |   |
+
+**Q4.** Attach your two county maps. Name one county that looks very different on the count map and the density map, and explain why. Why is `pop_per` (people per place) a poor measure of crowding? *(2 pts)*
+
+**Q5.** Attach your hexagon maps. Where is the highest count at 20 km and at 40 km? How does the hexagon size change the pattern, and how is this the modifiable areal unit problem? *(2 pts)*
+
+**Q6.** Attach your kernel maps. Which county holds the peak at each radius? How does the radius change the surface? Why might the kernel peak and the densest county differ? *(3 pts)*
+
+**Q7.** A state agency wants to locate one new rural fire station "where places are densest". Which of your maps would you show them, with what settings, and what would you warn them about? *(2 pts)*
+
+:::

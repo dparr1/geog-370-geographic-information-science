@@ -1,0 +1,271 @@
+# Lab exercise: One Variable, Four Maps {.unnumbered}
+
+This lab goes with [Chapter 8, Data Classing](data-classing.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch8_Data_Classing_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch8_Data_Classing_ArcGIS_Pro.docx)
+- **Data from this site**: [nc_counties_2025.csv](../exercises/data/nc_counties_2025.csv)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+Mecklenburg County has 2,356 people per square mile; Hyde County has 7. In this exercise you will map North Carolina's 2025 population density four ways, with equal-interval, quantile, natural-breaks, and standard-deviation classes, and see how much the same 100 numbers can change their story. You will read a histogram, check where Orange County lands in each map, transform the data with a logarithm, and decide which map you would publish. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 8 argues that a choropleth map is an argument: the classification method, the number of classes, and whether the data are normalized all decide what readers see. Skewed data like population density, where a few urban counties are far denser than the rest, make the choice matter most.
+
+Every map you make in your final project, and every choropleth you read in the news, involves these choices. This lab gives you the experience to make them on purpose and to spot a map that misleads.
+
+**Knowledge you will use and build**
+
+- Choropleth maps and normalization (Chapter 8, Choropleth maps).
+- Choosing the number of classes (How many classes?).
+- Equal interval, quantile, natural breaks, standard deviation, and geometric classes (Where to put the breaks).
+- Goodness of variance fit (Measuring the fit).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet, with class breaks to one decimal place and counts per class.
+- Uses density (people per square mile), not raw population, for every classed map.
+- Explains the "why" questions in one to three sentences, using terms from Chapter 8 (normalize, skew, equal interval, quantile, natural breaks, standard deviation, goodness of variance fit).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | Why normalize | 2 |
+| Q2 | Describe a distribution | 2 |
+| Q3 | Breaks and counts for three methods | 6 |
+| Q4 | Same county, different class | 2 |
+| Q5 | Standard deviation classes | 2 |
+| Q6 | Choose and defend a map (evaluate) | 2 |
+| Q7 | Log transformation | 2 |
+| Q8 | Number of classes | 1 |
+|   | **Total** | **19** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Join a table to counties and calculate a normalized variable.
+- Read a variable's histogram and summary statistics in QGIS.
+- Make graduated maps with equal interval, quantile, natural breaks (Jenks), and standard deviation classes.
+- Record class breaks and counts, and compare how methods place one county.
+- Transform a skewed variable with a logarithm and judge which map to publish.
+
+#### Task
+
+You will join 2025 population estimates to North Carolina's counties, compute density, and make and compare five classed maps in QGIS. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset (about 50 MB). You need `GU_CountyOrEquivalent`. Reuse your copy from an earlier lab. |
+| nc_counties_2025.csv | Census Bureau 2025 population estimates (Vintage 2025) for the 100 counties: `geoid`, `county`, `pop_2025`, and `aland_sqmi` (land area in square miles, from the 2020 Census gazetteer). The same data as the maps in Chapter 8. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch8`.
+2. Download the North Carolina boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+4. Download into the same folder: `nc_counties_2025.csv`: on this exercise's page on the course website, or at [nc_counties_2025.csv](../exercises/data/nc_counties_2025.csv).
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 10 | Part 1. Join and normalize |
+| 10 to 18 | Part 2. Look at the distribution |
+| 18 to 40 | Part 3. Four methods, four maps |
+| 40 to 50 | Part 4. Transform the data |
+| 50 to 57 | Part 5. Choose and defend a map |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Join and normalize (10 minutes)
+
+1. Start a new project and add `GU_CountyOrEquivalent.shp`. Add `nc_counties_2025.csv` with **Layer > Add Layer > Add Delimited Text Layer** as a **No geometry** table, with **Detect field types** checked.
+2. In the counties' **Properties > Joins**, join the CSV with Join field `county` and Target field `COUNTY_NAM`, prefix `c_`. Check that no county has NULL in `c_pop_2025`.
+3. Export the joined layer to `counties_2025.gpkg` (right-click > **Export > Save Features As**) and work with the new layer from now on.
+4. Before normalizing, make a quick map: **Properties > Symbology > Graduated** on `c_pop_2025`, Natural Breaks, 5 classes. Which counties stand out? **(Q1)**
+5. Open the Field Calculator and create `dens` (decimal, 1 decimal place) = `"c_pop_2025" / "c_aland_sqmi"`. Compare a few values with the CSV's `density` column.
+
+#### Part 2. Look at the distribution (8 minutes)
+
+1. Open **View > Statistical Summary** for `dens`. Record the minimum, maximum, mean, median, and standard deviation. **(Q2)**
+2. In **Symbology > Graduated**, choose `dens` and open the **Histogram** tab, then click **Load Values**. Describe the shape. **(Q2)**
+
+#### Part 3. Four methods, four maps (22 minutes)
+
+Use 5 classes and the same color ramp for every map. After each method, write the upper break of each class and the number of counties in it in the Q3 table, and note which class Orange County is in. Save a screenshot of each map for Q6.
+
+1. In **Symbology > Graduated**, set Value to `dens`, Color ramp to a light-to-dark ramp, **Classes** to 5, and **Mode** to **Equal Count (Quantile)**. Click **Classify**. The **Values** column shows each class's range. To see counts, check **Legend > Show feature count** by right-clicking the layer in the Layers panel. **(Q3, Q4)**
+2. Change Mode to **Equal Interval**, then **Natural Breaks (Jenks)**, and record each. **(Q3, Q4)**
+3. Change Mode to **Standard Deviation**, with interval **1.0** standard deviation. Read the class labels. How many counties are more than one standard deviation above the mean? Which are they? **(Q5)**
+
+::: {.callout-note appearance="simple"}
+**Note:** Breaks can differ by a few tenths between QGIS and ArcGIS Pro, and between versions, because each program rounds and places quantile breaks slightly differently. The counts per class should match.
+:::
+
+#### Part 4. Transform the data (10 minutes)
+
+1. Add a field `log_dens` (decimal) = `ln("dens")`. Open its histogram as in Part 2. How has the shape changed? **(Q7)**
+2. Map `log_dens` with **Equal Interval**, 5 classes, and record the count in each class. To read the breaks as densities, take `exp()` of each break (for example, `exp(3.15)` = 23.3 in the Field Calculator's preview). **(Q7)**
+
+#### Part 5. Choose and defend a map (7 minutes)
+
+Chapter 8's goodness of variance fit (GVF) measures how well classes group similar values, from 0 (none) to 1 (perfect). For these data and 5 classes: equal interval 0.90, quantile 0.53, natural breaks 0.96, and standard deviation 0.80.
+
+1. Lay your screenshots side by side. Decide which map you would publish for a general audience, and which for a planner who needs to compare rural counties. **(Q6)**
+2. Switch your favorite map to 3 classes, then 9. Can you still match every shade to the legend at 9? **(Q8)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Which counties stand out on the map of raw population? Why is a choropleth of raw counts misleading, and how does density fix it? *(2 pts)*
+
+**Q2.** Give the minimum, maximum, mean, median, and standard deviation of density. Describe the histogram's shape, and say what the mean being far above the median tells you. *(2 pts)*
+
+**Q3.** For each method, write the upper break of each class (people per square mile) and the number of counties in it, as "break (count)". *(6 pts)*
+
+| Class | Equal interval | Quantile | Natural breaks |
+|---|---|---|---|
+| 1 |   |   |   |
+| 2 |   |   |   |
+| 3 |   |   |   |
+| 4 |   |   |   |
+| 5 |   |   |   |
+
+**Q4.** Orange County has 383.6 people per square mile. Which class (1 to 5) is it in on each map? What would a reader conclude about Orange from each? *(2 pts)*
+
+**Q5.** How many counties are more than one standard deviation above the mean, and which? Are any more than one standard deviation below it? Why or why not? *(2 pts)*
+
+**Q6.** Which map would you publish for a general audience, and which for a planner comparing rural counties? Use the GVF values and what each map hides or shows. *(2 pts)*
+
+**Q7.** How did taking the log change the histogram? Give the five class counts for equal-interval classes of log density, and the breaks converted back to people per square mile. *(2 pts)*
+
+**Q8.** With 9 classes, could you match every shade on the map to the legend? What number of classes would you recommend, and why? *(1 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Join a table to counties and calculate a normalized variable.
+- Read a variable's histogram and summary statistics in ArcGIS Pro.
+- Make graduated maps with equal interval, quantile, natural breaks (Jenks), and standard deviation classes.
+- Record class breaks and counts, and compare how methods place one county.
+- Transform a skewed variable with a logarithm and judge which map to publish.
+
+#### Task
+
+You will join 2025 population estimates to North Carolina's counties, compute density, and make and compare five classed maps in ArcGIS Pro. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset (about 50 MB). You need `GU_CountyOrEquivalent`. Reuse your copy from an earlier lab. |
+| nc_counties_2025.csv | Census Bureau 2025 population estimates (Vintage 2025) for the 100 counties: `geoid`, `county`, `pop_2025`, and `aland_sqmi` (land area in square miles, from the 2020 Census gazetteer). The same data as the maps in Chapter 8. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch8`.
+2. Download the North Carolina boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+4. Download into the same folder: `nc_counties_2025.csv`: on this exercise's page on the course website, or at [nc_counties_2025.csv](../exercises/data/nc_counties_2025.csv).
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 10 | Part 1. Join and normalize |
+| 10 to 18 | Part 2. Look at the distribution |
+| 18 to 40 | Part 3. Four methods, four maps |
+| 40 to 50 | Part 4. Transform the data |
+| 50 to 57 | Part 5. Choose and defend a map |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Join and normalize (10 minutes)
+
+1. Start a new **Map** project and add `GU_CountyOrEquivalent.shp` and `nc_counties_2025.csv`.
+2. Run **Add Join**: Input Field `COUNTY_NAM`, Join Table `nc_counties_2025.csv`, Join Table Field `county`. Click **Validate Join** first and check that all 100 match.
+3. Run **Export Features** on the joined layer to `counties_2025` in the project geodatabase, and work with the new layer from now on.
+4. Before normalizing, make a quick map: **Symbology > Graduated Colors** on `pop_2025`, Natural Breaks, 5 classes. Which counties stand out? **(Q1)**
+5. Add a field `dens` (Double) and calculate `!pop_2025! / !aland_sqmi!`. Compare a few values with the CSV's `density` column.
+
+#### Part 2. Look at the distribution (8 minutes)
+
+1. Right-click `dens` in the attribute table > **Statistics**. Record the minimum, maximum, mean, median, and standard deviation from the statistics panel. **(Q2)**
+2. The chart that opens is a histogram. Describe its shape. **(Q2)**
+
+#### Part 3. Four methods, four maps (22 minutes)
+
+Use 5 classes and the same color ramp for every map. After each method, write the upper break of each class and the number of counties in it in the Q3 table, and note which class Orange County is in. Save a screenshot of each map for Q6.
+
+1. In **Symbology > Graduated Colors**, set Field to `dens`, a light-to-dark color scheme, **Classes** to 5, and **Method** to **Quantile**. The **Histogram** tab shows the breaks; the **Classes** tab lists each upper value. Turn on **Show count** under the More menu of the Classes tab to see counts. **(Q3, Q4)**
+2. Change Method to **Equal Interval**, then **Natural Breaks (Jenks)**, and record each. **(Q3, Q4)**
+3. Change Method to **Standard Deviation**, with Interval Size **1 standard deviation**. Read the class labels. How many counties are more than one standard deviation above the mean? Which are they? **(Q5)**
+
+::: {.callout-note appearance="simple"}
+**Note:** Breaks can differ by a few tenths between QGIS and ArcGIS Pro, and between versions, because each program rounds and places quantile breaks slightly differently. The counts per class should match.
+:::
+
+#### Part 4. Transform the data (10 minutes)
+
+1. Add a field `log_dens` (Double). In **Calculate Field**, set **Expression Type** to **Arcade** and enter `Log($feature.dens)` (the natural log). Open its histogram as in Part 2. How has the shape changed? **(Q7)**
+2. Map `log_dens` with **Equal Interval**, 5 classes, and record the count in each class. To read the breaks as densities, take `exp()` of each break (for example, e^3.15 = 23.3 with any calculator). **(Q7)**
+
+#### Part 5. Choose and defend a map (7 minutes)
+
+Chapter 8's goodness of variance fit (GVF) measures how well classes group similar values, from 0 (none) to 1 (perfect). For these data and 5 classes: equal interval 0.90, quantile 0.53, natural breaks 0.96, and standard deviation 0.80.
+
+1. Lay your screenshots side by side. Decide which map you would publish for a general audience, and which for a planner who needs to compare rural counties. **(Q6)**
+2. Switch your favorite map to 3 classes, then 9. Can you still match every shade to the legend at 9? **(Q8)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Which counties stand out on the map of raw population? Why is a choropleth of raw counts misleading, and how does density fix it? *(2 pts)*
+
+**Q2.** Give the minimum, maximum, mean, median, and standard deviation of density. Describe the histogram's shape, and say what the mean being far above the median tells you. *(2 pts)*
+
+**Q3.** For each method, write the upper break of each class (people per square mile) and the number of counties in it, as "break (count)". *(6 pts)*
+
+| Class | Equal interval | Quantile | Natural breaks |
+|---|---|---|---|
+| 1 |   |   |   |
+| 2 |   |   |   |
+| 3 |   |   |   |
+| 4 |   |   |   |
+| 5 |   |   |   |
+
+**Q4.** Orange County has 383.6 people per square mile. Which class (1 to 5) is it in on each map? What would a reader conclude about Orange from each? *(2 pts)*
+
+**Q5.** How many counties are more than one standard deviation above the mean, and which? Are any more than one standard deviation below it? Why or why not? *(2 pts)*
+
+**Q6.** Which map would you publish for a general audience, and which for a planner comparing rural counties? Use the GVF values and what each map hides or shows. *(2 pts)*
+
+**Q7.** How did taking the log change the histogram? Give the five class counts for equal-interval classes of log density, and the breaks converted back to people per square mile. *(2 pts)*
+
+**Q8.** With 9 classes, could you match every shade on the map to the legend? What number of classes would you recommend, and why? *(1 pts)*
+
+:::

@@ -1,0 +1,239 @@
+# Lab exercise: Interpolating Elevation from Spot Heights {.unnumbered}
+
+This lab goes with [Chapter 18, Spatial Interpolation](interpolation.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch18_Interpolation_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch18_Interpolation_ArcGIS_Pro.docx)
+- **Data from this site**: [check_points.csv](../exercises/data/check_points.csv) · [spot_heights.csv](../exercises/data/spot_heights.csv)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+Before lidar, elevation surfaces were interpolated from a scatter of surveyed spot heights. In this exercise you will get 150 spot heights sampled from the Chapel Hill quadrangle DEM, interpolate a surface from them with Thiessen polygons, a TIN, and inverse distance weighting at three powers, and score each method against 40 check points that you did not use. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 18 explains how interpolation fills in values between sample points, and why every method rests on Tobler's first law: near things are more alike than distant things. The methods differ in how they weigh nearness, and the only honest way to choose among them is to test them against data held back from the interpolation.
+
+Interpolated surfaces of rainfall, temperature, air quality, groundwater, and soil chemistry inform decisions every day. Knowing what a method can and cannot produce, for example that IDW cannot predict a value higher than any sample, keeps you from over-trusting a smooth map.
+
+**Knowledge you will use and build**
+
+- What interpolation is, and exact and inexact interpolators (Chapter 18, What is spatial interpolation?; Step 1).
+- Nearest neighbor and Thiessen polygons, and inverse distance weighting (Step 1: Interpolation methods).
+- The search neighborhood and sampling design (Steps 2 and 3: Neighborhoods and sampling).
+- Cross validation and root mean square error (Step 5: Estimating the error).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet, with RMSE in meters to two decimal places.
+- Includes screenshots of the Thiessen, TIN, and IDW power 1 and power 3 surfaces (Q2, Q3, Q4).
+- Explains the "why" questions in one to three sentences, using terms from Chapter 18 (Tobler's first law, Thiessen polygon, TIN, IDW, power, search neighborhood, check points, RMSE).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | The sample | 2 |
+| Q2 | Thiessen polygons | 1 |
+| Q3 | TIN | 1 |
+| Q4 | IDW power | 2 |
+| Q5 | Validation | 3 |
+| Q6 | Largest error | 1 |
+| Q7 | Choose a method | 2 |
+|   | **Total** | **12** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Load sample points from coordinates and describe their spacing.
+- Interpolate a surface with Voronoi (Thiessen) polygons, a TIN, and IDW.
+- Change the IDW power and explain its effect on the surface.
+- Extract predicted values at check points and compute errors and RMSE.
+- Choose an interpolation method from validation results.
+
+#### Task
+
+You will make five surfaces from the same 150 points in QGIS and test each one at 40 check points. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| spot_heights.csv | 150 points with `id`, `x`, `y` (EPSG:32119 meters), and `elev_m`, sampled at random from the Chapter 13 DEM. |
+| check_points.csv | 40 more points sampled the same way, held back for validation. |
+| dem_ch | Your Chapter 13 DEM of the quadrangle (or rebuild it as in Chapter 17, Part 1). Used to set the extent and cell size, and for comparison. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch18`, and copy `dem_ch` into it.
+2. Download into the folder: `spot_heights.csv`: on this exercise's page on the course website, or at [spot_heights.csv](../exercises/data/spot_heights.csv).
+3. Download into the folder: `check_points.csv`: on this exercise's page on the course website, or at [check_points.csv](../exercises/data/check_points.csv).
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Load and look at the points |
+| 8 to 18 | Part 2. Thiessen polygons |
+| 18 to 28 | Part 3. TIN |
+| 28 to 45 | Part 4. IDW at three powers |
+| 45 to 57 | Part 5. Validate and compare |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Load and look at the points (8 minutes)
+
+1. Start a new project with the project CRS set to **EPSG:32119**. Add `dem_ch`. Add both CSVs with **Add Delimited Text Layer**: X `x`, Y `y`, Geometry CRS **EPSG:32119**. Save each with **Export > Save Features As** to a GeoPackage (`spots.gpkg`, `checks.gpkg`).
+2. Run **Basic Statistics for Fields** on `elev_m` for `spots`, and **Nearest Neighbour Analysis** on `spots`. Record the minimum, maximum, mean, and the observed mean distance. **(Q1)**
+
+#### Part 2. Thiessen polygons (10 minutes)
+
+1. Run **Vector geometry > Voronoi Polygons** on `spots` with a buffer region of `5` %, saving `thiessen.gpkg`. Each polygon keeps its point's `elev_m`. Style it by `elev_m` and screenshot it. **(Q2)**
+2. Run **Join Attributes by Location** to give each check point the `elev_m` of the Thiessen polygon it falls in (the joined field becomes `elev_m_2`). Save `checks_thiessen.gpkg`.
+
+#### Part 3. TIN (10 minutes)
+
+1. Run **Interpolation > TIN Interpolation**: add `spots` with `elev_m` as the interpolation attribute, method **Linear**, extent from `dem_ch`, pixel size `30`, saving `tin.tif`. Screenshot it. **(Q3)**
+
+#### Part 4. IDW at three powers (17 minutes)
+
+1. Run **Interpolation > IDW Interpolation**: add `spots` with `elev_m`, Distance coefficient P `1`, extent from `dem_ch`, pixel size `30`, saving `idw1.tif`. QGIS's IDW uses all 150 points for every cell.
+2. Repeat with P `2` (`idw2.tif`) and P `3` (`idw3.tif`). Style all three with the same color ramp and the same minimum and maximum (70 and 185). Screenshot `idw1` and `idw3`. Record each surface's maximum. **(Q4)**
+
+#### Part 5. Validate and compare (12 minutes)
+
+1. Run **Raster analysis > Sample Raster Values** on `checks_thiessen` with `tin`, then on its output with `idw1`, `idw2`, and `idw3`, using prefixes `tin_`, `i1_`, `i2_`, `i3_`. Each check point is the center of a DEM cell, so it samples one cell exactly.
+2. For each method, add a field of squared error, for example `("i2_1" - "elev_m")^2`. Run **Basic Statistics for Fields** on it; RMSE is the square root of the mean. Note that two check points (ids 14 and 32) fall outside the TIN, so the TIN's RMSE uses 38 points. **(Q5)**
+3. Find the check point with the largest IDW power-2 error. Where is it? **(Q6)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** What are the minimum, maximum, and mean of the 150 spot heights, and the mean distance to the nearest neighbor? The DEM's highest cell is 230.1 m. What does that mean for every surface you make today? *(2 pts)*
+
+**Q2.** Attach your Thiessen map. What does every location inside one polygon get as its predicted value, and why does the surface look like a mosaic? *(1 pts)*
+
+**Q3.** Attach your TIN surface. Why does it have no values around the edges of the quadrangle? *(1 pts)*
+
+**Q4.** Attach your power 1 and power 3 surfaces. How does the power change the surface? What are the three surfaces' maximums and minimums, and why? *(2 pts)*
+
+**Q5.** Fill in the RMSE (m) at the check points. *(3 pts)*
+
+| Method | RMSE (m) |
+|---|---|
+| Thiessen (nearest neighbor) |   |
+| TIN (38 points) |   |
+| IDW power 1 |   |
+| IDW power 2 |   |
+| IDW power 3 |   |
+
+**Q6.** Which check point has the largest IDW power-2 error, how large is it, and why is it there? *(1 pts)*
+
+**Q7.** Which method would you choose for this terrain, and why? Name one thing none of these methods can do that a better sample or a different method could. *(2 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Load sample points from coordinates and describe their spacing.
+- Interpolate a surface with Thiessen polygons, a TIN, and IDW.
+- Change the IDW power and explain its effect on the surface.
+- Extract predicted values at check points and compute errors and RMSE.
+- Choose an interpolation method from validation results.
+
+#### Task
+
+You will make five surfaces from the same 150 points in ArcGIS Pro and test each one at 40 check points. You need the Spatial Analyst and 3D Analyst extensions. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| spot_heights.csv | 150 points with `id`, `x`, `y` (EPSG:32119 meters), and `elev_m`, sampled at random from the Chapter 13 DEM. |
+| check_points.csv | 40 more points sampled the same way, held back for validation. |
+| dem_ch | Your Chapter 13 DEM of the quadrangle (or rebuild it as in Chapter 17, Part 1). Used to set the extent and cell size, and for comparison. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch18`, and copy `dem_ch` into it.
+2. Download into the folder: `spot_heights.csv`: on this exercise's page on the course website, or at [spot_heights.csv](../exercises/data/spot_heights.csv).
+3. Download into the folder: `check_points.csv`: on this exercise's page on the course website, or at [check_points.csv](../exercises/data/check_points.csv).
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Load and look at the points |
+| 8 to 18 | Part 2. Thiessen polygons |
+| 18 to 28 | Part 3. TIN |
+| 28 to 45 | Part 4. IDW at three powers |
+| 45 to 57 | Part 5. Validate and compare |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Load and look at the points (8 minutes)
+
+1. Start a new **Map** project and set the map's coordinate system to **NAD 1983 StatePlane North Carolina FIPS 3200 (Meters)**. Add `dem_ch`. Run **XY Table To Point** on both CSVs (X `x`, Y `y`, coordinate system EPSG:32119), saving `spots` and `checks`.
+2. Open the `elev_m` field's statistics for `spots` (right-click the field > **Statistics**), and run **Average Nearest Neighbor** on `spots`. Record the minimum, maximum, mean, and the observed mean distance. **(Q1)**
+3. Open **Analysis > Environments** and set **Output Coordinates** to EPSG:32119, **Processing Extent** and **Snap Raster** to `dem_ch`, **Cell Size** to `30`, and **Mask** to `dem_ch`. Every surface today will then line up with the DEM.
+
+#### Part 2. Thiessen polygons (10 minutes)
+
+1. Run **Create Thiessen Polygons** on `spots` with **Output Fields: All fields**, saving `thiessen`. Style it by `elev_m` and screenshot it. **(Q2)**
+2. Run **Spatial Join** with `checks` as the target and `thiessen` as the join features (Intersect), saving `checks_thiessen`. The polygon's value is `elev_m_1`.
+
+#### Part 3. TIN (10 minutes)
+
+1. Run **Create TIN** (3D Analyst) with `spots` as input, Height Field `elev_m`, Type **Mass Points**, saving `tin_spots`. Then run **TIN To Raster** with Method **Linear**, Sampling Distance **CELLSIZE** `30`, saving `tin`. Screenshot it. **(Q3)**
+
+#### Part 4. IDW at three powers (17 minutes)
+
+1. Run **IDW** (Spatial Analyst): Input point features `spots`, Z value field `elev_m`, Power `1`, Search radius **Variable** with 12 points, saving `idw1`. Pro's default uses the 12 nearest points for each cell.
+2. Repeat with Power `2` (`idw2`) and `3` (`idw3`). Style all three with the same color ramp and the same minimum and maximum (70 and 185). Screenshot `idw1` and `idw3`. Record each surface's maximum. **(Q4)**
+
+#### Part 5. Validate and compare (12 minutes)
+
+1. Run **Extract Multi Values to Points** on `checks_thiessen` with `tin`, `idw1`, `idw2`, and `idw3`. Each check point is the center of a DEM cell, so it reads one cell exactly.
+2. For each method, add a field of squared error, for example `(!idw2! - !elev_m!)**2`. Use the field's **Statistics** for the mean; RMSE is its square root. Note that two check points (ids 14 and 32) fall outside the TIN and get NoData (−9999 or null); leave them out of the TIN's RMSE. **(Q5)**
+3. Find the check point with the largest IDW power-2 error. Where is it? **(Q6)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** What are the minimum, maximum, and mean of the 150 spot heights, and the mean distance to the nearest neighbor? The DEM's highest cell is 230.1 m. What does that mean for every surface you make today? *(2 pts)*
+
+**Q2.** Attach your Thiessen map. What does every location inside one polygon get as its predicted value, and why does the surface look like a mosaic? *(1 pts)*
+
+**Q3.** Attach your TIN surface. Why does it have no values around the edges of the quadrangle? *(1 pts)*
+
+**Q4.** Attach your power 1 and power 3 surfaces. How does the power change the surface? What are the three surfaces' maximums and minimums, and why? *(2 pts)*
+
+**Q5.** Fill in the RMSE (m) at the check points. *(3 pts)*
+
+| Method | RMSE (m) |
+|---|---|
+| Thiessen (nearest neighbor) |   |
+| TIN (38 points) |   |
+| IDW power 1 |   |
+| IDW power 2 |   |
+| IDW power 3 |   |
+
+**Q6.** Which check point has the largest IDW power-2 error, how large is it, and why is it there? *(1 pts)*
+
+**Q7.** Which method would you choose for this terrain, and why? Name one thing none of these methods can do that a better sample or a different method could. *(2 pts)*
+
+:::

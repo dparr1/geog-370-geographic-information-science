@@ -1,0 +1,264 @@
+# Lab exercise: Stream Buffers in Chapel Hill and Carrboro {.unnumbered}
+
+This lab goes with [Chapter 14, Spatial Analysis: Selection, Buffers, and Overlay](spatial-analysis.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch14_Buffers_and_Overlay_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch14_Buffers_and_Overlay_ArcGIS_Pro.docx)
+- **Data from this site**: [community_sites.csv](../exercises/data/community_sites.csv)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+North Carolina's Jordan Lake rules protect a 50-foot riparian buffer along streams that drain to the lake, and Chapel Hill and Carrboro both drain to it. Carrboro also protects the land around University Lake, its water supply. In this exercise you will select the two towns, find the streams inside them, buffer the streams and the lake, and overlay the buffers on the towns to measure how much land the rules touch. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 14 introduces the core tools of vector spatial analysis: selecting by attribute and by location, buffering, and overlaying layers with clip, intersect, union, and erase. Strung together in a cartographic model, these few tools answer a remarkable range of questions, from "how much of the floodplain is developed?" to "which parcels are within a mile of a school?"
+
+Planning departments, environmental consultants, and utilities run analyses like this one every week. The details matter: the buffer distance and its units, whether buffers are dissolved, and which overlay you choose all change the answer.
+
+**Knowledge you will use and build**
+
+- Cartographic models and spatial scope (Chapter 14, What is spatial analysis?; Spatial scope).
+- Preparing layers: a shared projected CRS and clean selections (Preparing layers).
+- Buffers, distance units, and dissolving (Buffers).
+- Clip, intersect, union, and erase (Overlay).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet, with lengths in km and areas in km² to three decimal places.
+- Includes a cartographic model (a flowchart) of the analysis in Q1.
+- Explains the "why" questions in one to three sentences, using terms from Chapter 14 (select by location, clip, buffer, dissolve, intersect, union, erase or difference).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | Cartographic model | 2 |
+| Q2 | Select, intersect, and measure | 3 |
+| Q3 | Dissolving buffers | 2 |
+| Q4 | Buffer area by town | 3 |
+| Q5 | Difference and union | 2 |
+| Q6 | A buffer around a polygon | 3 |
+| Q7 | Points in a buffer | 2 |
+|   | **Total** | **17** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Draw a cartographic model of an analysis before running it.
+- Select features by attribute and by location, and save selections as layers.
+- Clip lines to polygons and measure their length.
+- Buffer features with and without dissolving, and explain the difference in area.
+- Overlay layers with intersection, difference, and union, and read the outputs.
+
+#### Task
+
+You will run a seven-step analysis in QGIS with town boundaries, NHD streams, and University Lake, and record lengths and areas at each step. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset; you need `GU_IncorporatedPlace`. |
+| NHD_H_03030002_HU8_Shape.zip | USGS National Hydrography Dataset for the Haw River subbasin; you need `NHDFlowline` and `NHDWaterbody`. |
+| community_sites.csv | Three public buildings, located with the Census Geocoder: Chapel Hill Town Hall, the Chapel Hill Public Library, and Carrboro Town Hall. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch14`.
+2. Download the North Carolina boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+4. Download the National Hydrography Dataset for the Haw River subbasin (about 29 MB). Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/HU8/Shape/NHD_H_03030002_HU8_Shape.zip>, or
+    - In The National Map Downloader, check **Hydrography (NHD) and Watersheds (WBD) > National Hydrography Dataset Best Resolution (NHD) - HU-8 Subbasin**, choose **Shapefile**, zoom to Chapel Hill, click **Search Products**, and download the product for HU 03030002.
+5. Extract the NHD .zip too.
+6. Download into the same folder: `community_sites.csv`: on this exercise's page on the course website, or at [community_sites.csv](../exercises/data/community_sites.csv).
+
+::: {.callout-note appearance="simple"}
+The real Jordan Lake buffer rules apply to streams shown on USGS topographic maps or county soil surveys, and measure from the top of the bank. Using NHD centerlines is a reasonable first approximation, not a legal determination.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Plan the analysis |
+| 8 to 20 | Part 2. Select the towns and their streams |
+| 20 to 38 | Part 3. Buffer the streams and overlay |
+| 38 to 50 | Part 4. University Lake's half-mile buffer |
+| 50 to 57 | Part 5. Which buildings are in a buffer? |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Plan the analysis (8 minutes)
+
+1. Read Parts 2 to 4. Then sketch a cartographic model on paper or in PowerPoint: a box for each layer (input, intermediate, and output) and an arrow, labeled with the tool, for each step. Start with `GU_IncorporatedPlace` and `NHDFlowline`, and end with "buffer area in each town". **(Q1)**
+
+#### Part 2. Select the towns and their streams (12 minutes)
+
+1. Start a new project with the project CRS set to **EPSG:32119**. Add `GU_IncorporatedPlace.shp`, `NHDFlowline.shp`, and `NHDWaterbody.shp`.
+2. Select the two towns with **Select by Expression**: `"PLACE_NAME" IN ('Chapel Hill', 'Carrboro')`. Run **Reproject Layer** with **Selected features only** to EPSG:32119, saving `towns.gpkg`. Add a field `area_km2` = `$area / 1000000` (planar, in the layer's meters). **(Q2)**
+3. Reproject `NHDFlowline` to EPSG:32119 as `flow.gpkg` (this takes a minute: it has 21,898 lines).
+4. Run **Select by Location**: select features from `flow` that **intersect** `towns`. Record the count. **(Q2)**
+5. Run **Vector overlay > Intersection** with `flow` (Selected features only) as the input and `towns` as the overlay, saving `town_streams.gpkg`. Each piece now carries its town's name. Add a field `km` = `$length / 1000` and run **Statistics by Categories** (field `km`, category `PLACE_NAME`). **(Q2)**
+
+#### Part 3. Buffer the streams and overlay (18 minutes)
+
+1. Run **Vector geometry > Buffer** on `town_streams` with a distance of `15.24` meters (50 feet), **Dissolve result** unchecked, saving `buf_nodiss.gpkg`. Then run it again with **Dissolve result** checked, saving `buf50.gpkg`. Compare the number of features and the total area (`$area`) of each. **(Q3)**
+2. Run **Vector overlay > Intersection** with `towns` as the input and `buf50` as the overlay, saving `town_buf.gpkg`. Add `buf_km2` = `$area / 1000000`, and compute each town's buffer area and its percent of the town. **(Q4)**
+3. Run **Vector overlay > Difference** with `towns` as the input and `buf50` as the overlay. What does the output represent? Check its areas. **(Q5)**
+4. Run **Vector overlay > Union** of `towns` and `buf50`. How many features does it have, and what do the NULLs in its table mean? **(Q5)**
+5. Repeat the buffer and intersection with 30.48 m (100 feet). **(Q4)**
+
+#### Part 4. University Lake's half-mile buffer (12 minutes)
+
+1. Select University Lake in `NHDWaterbody`: `"gnis_name" = 'University Lake'`. Reproject the selection to EPSG:32119 as `ulake.gpkg`, and record its area. **(Q6)**
+2. Buffer `ulake` by `804.672` m (half a mile), saving `ul_half.gpkg`. Run **Difference** with `ul_half` as the input and `ulake` as the overlay to get the ring of land around the lake. Record its area. **(Q6)**
+3. Intersect `towns` with `ul_half`. Which town does the buffer reach, and how much of it? **(Q6)**
+
+#### Part 5. Which buildings are in a buffer? (7 minutes)
+
+1. Add `community_sites.csv` as points (X `lon`, Y `lat`, EPSG:4269). Use **Select by Location** to find sites within `buf50`. Then run **Join Attributes by Nearest** from the sites to `town_streams` to get each site's distance to the nearest stream (in EPSG:32119). **(Q7)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Draw (or attach) your cartographic model. *(2 pts)*
+
+**Q2.** What are the two towns' areas? How many flowlines intersect the towns? How many kilometers of stream are in each town? *(3 pts)*
+
+**Q3.** How many features and how much total area did the undissolved and dissolved buffers have? Why are the areas different, and which should you use to measure land in a buffer? *(2 pts)*
+
+**Q4.** Fill in the table. *(3 pts)*
+
+| Town | 50 ft buffer (km²) | % of town | 100 ft buffer (km²) |
+|---|---|---|---|
+| Chapel Hill |   |   |   |
+| Carrboro |   |   |   |
+
+**Q5.** What does the Difference (Erase) output represent, and what are its areas? How many features did the Union produce, and what do its NULLs (or −1 values) mean? *(2 pts)*
+
+**Q6.** What is University Lake's area? What is the area of the half-mile ring around it? Which town does the half-mile buffer reach, and how much of that town is in it? *(3 pts)*
+
+**Q7.** Which of the three sites is inside the 50-foot stream buffer, and how far is each site from the nearest stream? What would you check before telling the town? *(2 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Draw a cartographic model of an analysis before running it.
+- Select features by attribute and by location, and save selections as layers.
+- Clip lines to polygons and measure their length.
+- Buffer features with and without dissolving, and explain the difference in area.
+- Overlay layers with Intersect, Erase, and Union, and read the outputs.
+
+#### Task
+
+You will run a seven-step analysis in ArcGIS Pro with town boundaries, NHD streams, and University Lake, and record lengths and areas at each step. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset; you need `GU_IncorporatedPlace`. |
+| NHD_H_03030002_HU8_Shape.zip | USGS National Hydrography Dataset for the Haw River subbasin; you need `NHDFlowline` and `NHDWaterbody`. |
+| community_sites.csv | Three public buildings, located with the Census Geocoder: Chapel Hill Town Hall, the Chapel Hill Public Library, and Carrboro Town Hall. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch14`.
+2. Download the North Carolina boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+4. Download the National Hydrography Dataset for the Haw River subbasin (about 29 MB). Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/HU8/Shape/NHD_H_03030002_HU8_Shape.zip>, or
+    - In The National Map Downloader, check **Hydrography (NHD) and Watersheds (WBD) > National Hydrography Dataset Best Resolution (NHD) - HU-8 Subbasin**, choose **Shapefile**, zoom to Chapel Hill, click **Search Products**, and download the product for HU 03030002.
+5. Extract the NHD .zip too.
+6. Download into the same folder: `community_sites.csv`: on this exercise's page on the course website, or at [community_sites.csv](../exercises/data/community_sites.csv).
+
+::: {.callout-note appearance="simple"}
+The real Jordan Lake buffer rules apply to streams shown on USGS topographic maps or county soil surveys, and measure from the top of the bank. Using NHD centerlines is a reasonable first approximation, not a legal determination.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Plan the analysis |
+| 8 to 20 | Part 2. Select the towns and their streams |
+| 20 to 38 | Part 3. Buffer the streams and overlay |
+| 38 to 50 | Part 4. University Lake's half-mile buffer |
+| 50 to 57 | Part 5. Which buildings are in a buffer? |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Plan the analysis (8 minutes)
+
+1. Read Parts 2 to 4. Then sketch a cartographic model on paper or in PowerPoint: a box for each layer (input, intermediate, and output) and an arrow, labeled with the tool, for each step. Start with `GU_IncorporatedPlace` and `NHDFlowline`, and end with "buffer area in each town". **(Q1)**
+
+#### Part 2. Select the towns and their streams (12 minutes)
+
+1. Start a new **Map** project and set the map's coordinate system to **NAD 1983 StatePlane North Carolina FIPS 3200 (Meters)**. Add `GU_IncorporatedPlace.shp`, `NHDFlowline.shp`, and `NHDWaterbody.shp`.
+2. Select the two towns: `PLACE_NAME IN ('Chapel Hill', 'Carrboro')`. Run **Project** (only the selection is used) to EPSG:32119 as `towns`. Add a field `area_km2` with **Calculate Geometry Attributes** (Area, square kilometers). **(Q2)**
+3. Project `NHDFlowline` to EPSG:32119 as `flow` (this takes a minute: it has 21,898 lines).
+4. Run **Select Layer By Location**: features from `flow` that **Intersect** `towns`. Record the count. **(Q2)**
+5. Run **Intersect** with `flow` (with its selection) and `towns` as inputs, saving `town_streams`. Each piece now carries its town's name. Add a field `km` with **Calculate Geometry Attributes** (Length, kilometers), then run **Summary Statistics** (`km` Sum, Case field `PLACE_NAME`). **(Q2)**
+
+#### Part 3. Buffer the streams and overlay (18 minutes)
+
+1. Run **Buffer** on `town_streams` with a distance of `50` **Feet**, Dissolve Type **No Dissolve**, saving `buf_nodiss`. Then run it again with Dissolve Type **Dissolve all output features into a single feature**, saving `buf50`. Compare the number of features and the total area of each (`Shape_Area` statistics). **(Q3)**
+2. Run **Intersect** with `towns` and `buf50`, saving `town_buf`. Compute each town's buffer area in km² (Calculate Geometry Attributes) and its percent of the town. **(Q4)**
+3. Run **Erase** (or **Pairwise Erase**) with `towns` as the input and `buf50` as the erase features. What does the output represent? Check its areas. **(Q5)**
+4. Run **Union** of `towns` and `buf50`. How many features does it have, and what do the `FID_` values of −1 in its table mean? **(Q5)**
+5. Repeat the buffer and intersect with 100 feet. **(Q4)**
+
+#### Part 4. University Lake's half-mile buffer (12 minutes)
+
+1. Select University Lake in `NHDWaterbody`: `gnis_name = 'University Lake'`. Project the selection to EPSG:32119 as `ulake`, and record its area. **(Q6)**
+2. Buffer `ulake` by `0.5` **Miles**, with **Side Type** set to **Exclude the input polygon from buffer** (Outside only), saving `ul_ring`. Record its area. **(Q6)**
+3. Buffer it again with the default Side Type (`ul_half`), and intersect `towns` with `ul_half`. Which town does the buffer reach, and how much of it? **(Q6)**
+
+#### Part 5. Which buildings are in a buffer? (7 minutes)
+
+1. Run **XY Table To Point** on `community_sites.csv` (X `lon`, Y `lat`, GCS NAD 1983). Use **Select Layer By Location** to find sites that **Intersect** `buf50`. Then run **Near** from the sites to `town_streams` to get each site's distance to the nearest stream (in meters). **(Q7)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Draw (or attach) your cartographic model. *(2 pts)*
+
+**Q2.** What are the two towns' areas? How many flowlines intersect the towns? How many kilometers of stream are in each town? *(3 pts)*
+
+**Q3.** How many features and how much total area did the undissolved and dissolved buffers have? Why are the areas different, and which should you use to measure land in a buffer? *(2 pts)*
+
+**Q4.** Fill in the table. *(3 pts)*
+
+| Town | 50 ft buffer (km²) | % of town | 100 ft buffer (km²) |
+|---|---|---|---|
+| Chapel Hill |   |   |   |
+| Carrboro |   |   |   |
+
+**Q5.** What does the Difference (Erase) output represent, and what are its areas? How many features did the Union produce, and what do its NULLs (or −1 values) mean? *(2 pts)*
+
+**Q6.** What is University Lake's area? What is the area of the half-mile ring around it? Which town does the half-mile buffer reach, and how much of that town is in it? *(3 pts)*
+
+**Q7.** Which of the three sites is inside the 50-foot stream buffer, and how far is each site from the nearest stream? What would you check before telling the town? *(2 pts)*
+
+:::

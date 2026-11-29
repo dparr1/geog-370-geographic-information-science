@@ -71,6 +71,12 @@ Nothing new is needed in Resend, and no new Supabase project. In the
    ```
 6. **Add students** at https://geog370.org/admin/ (or geog215.org/admin/):
    pick **GEOG 370** in the Course picker, then **Add students** with the term.
+7. **Exercise keys:** nothing to run. The private `exercise-keys` Storage
+   bucket and its instructor-only policies come from section 10 of GEOG 215's
+   `supabase/setup.sql`, and they work per course folder, so GEOG 370's keys go
+   in `geog370/`. Upload them on the admin page's **Exercise keys** tab with
+   GEOG 370 picked (select all 40 `.docx` keys at once). A TA whose `courses`
+   is `{geog370}` can see GEOG 370's keys but not GEOG 215's.
 
 ### Test it
 

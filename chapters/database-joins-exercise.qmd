@@ -1,0 +1,307 @@
+# Lab exercise: Joining Census and Place-Name Tables to Counties {.unnumbered}
+
+This lab goes with [Chapter 6, Table Joins](database-joins.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch6_Table_Joins_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch6_Table_Joins_ArcGIS_Pro.docx)
+- **Data from this site**: [acs2024_nc_county.csv](../exercises/data/acs2024_nc_county.csv) · [nc_gnis_summits.csv](../exercises/data/nc_gnis_summits.csv)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+A county layer from The National Map knows each county's boundary and name, but not its income. The Census Bureau's American Community Survey knows each county's income, but has no boundaries. In this exercise you will join the two with a key field, watch a join match nothing because the census writes its key differently, and fix it. Then you will join a table with many rows per county, the 2,644 named summits in the USGS Geographic Names Information System, first the wrong way and then the right way. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 6 explains that a join only works when the keys match exactly, and when you have thought about cardinality: how many rows in one table match each row in the other. Almost every census map, health map, or election map you will ever make starts with a join like this one, and the most common reason a map comes out blank is a key that looks the same to you but not to the computer: a prefix, a lost leading zero, or a number stored as text.
+
+Knowing how to check a join, by counting matches and looking for NULLs, protects you from publishing a map that silently leaves out counties.
+
+**Knowledge you will use and build**
+
+- Tables, primary keys, and foreign keys (Chapter 6, Databases and keys).
+- Inner, left, and right joins (Joining tables).
+- One-to-one, many-to-one, and one-to-many cardinality (Cardinality).
+- GEOIDs, and keeping codes with leading zeros as text (Joining census data in QGIS).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet, with dollars, percents, and counts where asked.
+- Names the key fields and their data types for every join you make.
+- Explains the "why" questions in one to three sentences, using terms from Chapter 6 (primary key, foreign key, cardinality, one-to-many, inner join, left join, NULL).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | Identify the keys | 2 |
+| Q2 | Why the first join failed | 3 |
+| Q3 | Check a join | 2 |
+| Q4 | Read the joined data | 3 |
+| Q5 | Query a joined field | 1 |
+| Q6 | Calculate across tables | 2 |
+| Q7 | One-to-many: the wrong way | 2 |
+| Q8 | One-to-many: summarize, then join | 3 |
+| Q9 | Keep or discard unmatched records | 2 |
+|   | **Total** | **20** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Identify primary and foreign keys and check that their data types match.
+- Build a matching key with a text expression in the Field Calculator.
+- Join a table to a layer in **Layer Properties > Joins**, and check how many records matched.
+- Summarize a one-to-many table with **Statistics by Categories** before joining it.
+- Explain the difference between keeping and discarding unmatched records.
+
+#### Task
+
+You will join median household income from the 2020 to 2024 American Community Survey to North Carolina's counties, map it, compute population change, and then count named summits per county with a one-to-many summary and a second join. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset (about 50 MB). You need `GU_CountyOrEquivalent`, whose `POPULATION` field is the 2020 Census count. Reuse your Chapter 4 or 5 copy. |
+| acs2024_nc_county.csv | ACS 2020 to 2024 5-year estimates for the 100 counties, from Census tables B19013 and B01003, laid out the way data.census.gov exports them: `GEO_ID`, `NAME`, `med_hh_inc` (median household income, dollars), `med_hh_inc_moe` (its 90% margin of error), and `pop_total` (total population). |
+| nc_gnis_summits.csv | Every feature of class Summit in North Carolina from the USGS Geographic Names Information System (GNIS): 2,644 rows with `feature_id`, `feature_name`, `county_name`, and latitude and longitude. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch6`.
+2. Download the North Carolina boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+4. Download into the same folder: `acs2024_nc_county.csv`: on this exercise's page on the course website, or at [acs2024_nc_county.csv](../exercises/data/acs2024_nc_county.csv).
+5. Also download `nc_gnis_summits.csv`: on this exercise's page on the course website, or at [nc_gnis_summits.csv](../exercises/data/nc_gnis_summits.csv).
+
+::: {.callout-note appearance="simple"}
+The ACS population is an estimate for the five years 2020 to 2024 together, not a count for 2024. Comparing it with the 2020 Census count shows roughly how much each county grew in the early 2020s.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 6 | Part 1. Look at the keys |
+| 6 to 18 | Part 2. A join that matches nothing |
+| 18 to 35 | Part 3. Build a matching key, join, and check |
+| 35 to 45 | Part 4. Calculate across the joined tables |
+| 45 to 57 | Part 5. One county, many summits |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Look at the keys (6 minutes)
+
+1. Start a new QGIS project in your lab folder and add `GU_CountyOrEquivalent.shp`.
+2. Open its **Properties > Fields**. Find `STCO_FIPSC` (state and county FIPS code) and record its type and Orange County's value from the attribute table. **(Q1)**
+3. Open `acs2024_nc_county.csv` in Notepad (or any text editor) and look at the first lines. Which column identifies each county, and how is Orange County written there? **(Q1)**
+
+#### Part 2. A join that matches nothing (12 minutes)
+
+1. Open **Layer > Add Layer > Add Delimited Text Layer**. Choose the CSV, set **Geometry definition** to **No geometry (attribute only table)**, and click **Add**. Open it and check the field types in **Properties > Fields**.
+2. Open the counties' **Properties > Joins** and click **+**. Join layer: the CSV; Join field: `GEO_ID`; Target field: `STCO_FIPSC`; **Joined fields prefix**: `acs_`. Click **OK** twice and open the counties' attribute table. Scroll right: how many counties got an income? **(Q2)**
+3. Remove the join (select it in **Joins** and click **−**).
+
+::: {.callout-note appearance="simple"}
+**Look closely:** Compare `GEO_ID` for Orange County with `STCO_FIPSC`. The census puts a "summary level" prefix in front of every GEOID: `0500000US` means a county, and `1400000US` a tract.
+:::
+
+#### Part 3. Build a matching key, join, and check (15 minutes)
+
+You can fix a key on either side. The CSV is read-only, so here you will add a field to the counties that matches the census format.
+
+1. Open the counties' attribute table and the **Field Calculator**. Create a new **Text (string)** field `GEO_ID`, length 14, with the expression `'0500000US' || "STCO_FIPSC"`. Click **OK**, then save your edits and stop editing. Check Orange County's new value. **(Q1)**
+2. Join the CSV again, now with Join field `GEO_ID` and Target field `GEO_ID`, prefix `acs_`.
+3. In the attribute table, filter with `"acs_med_hh_inc" IS NULL` (the ε button). How many counties did not match? Find Orange County and record its income, margin of error, and population. **(Q3)**
+4. Sort by `acs_med_hh_inc` and record the three highest and three lowest counties with their margins of error. **(Q4)**
+5. Symbolize the counties with **Graduated** colors on `acs_med_hh_inc`, 5 classes, **Natural Breaks (Jenks)**. Look at where high and low incomes are.
+
+#### Part 4. Calculate across the joined tables (10 minutes)
+
+A joined field can be used in a query or calculation like any other, but a join is only a link. To keep the result, export the joined layer.
+
+1. Select counties with income above the state median of \$72,388: `"acs_med_hh_inc" > 72388`. Record the count. **(Q5)**
+2. Right-click the counties > **Export > Save Features As**, and save `counties_acs.gpkg`. The new layer holds the joined fields for good. Add it to the map if QGIS has not.
+3. In `counties_acs`, use the Field Calculator to add `pop_chg` (decimal) = `("acs_pop_total" - "POPULATION") / "POPULATION" * 100`, the percent change from the 2020 Census to the 2020 to 2024 estimate. Sort it and record the fastest-growing county and how many counties lost people. **(Q6)**
+
+#### Part 5. One county, many summits (12 minutes)
+
+The GNIS table has one row per summit, and many summits per county. Each summit row has a `county_name`, a foreign key to the counties' `COUNTY_NAM`. That is a one-to-many relationship from counties to summits.
+
+1. Add `nc_gnis_summits.csv` as a **No geometry** table. Join it directly to `counties_acs` on `county_name` = `COUNTY_NAM`. Open the table and look at Orange County: which one summit did it get? Then remove this join. **(Q7)**
+2. Now summarize first. Open **Processing > Toolbox > Vector analysis > Statistics by Categories**. Set:
+    - Input vector layer: `nc_gnis_summits`
+    - Field to calculate statistics on: leave empty (to count rows)
+    - Field(s) with categories: `county_name`
+    - Output: `summit_counts.csv` in your lab folder
+3. Open the output. How many rows (counties with at least one summit) does it have, and which counties have the most? **(Q8)**
+4. Join `summit_counts` to `counties_acs` on `county_name` = `COUNTY_NAM`. How many counties now have NULL in the `count` field? Symbolize the counties by the count. **(Q8, Q9)**
+5. Layer joins in QGIS always keep every county. To drop the unmatched ones, run **Vector general > Join attributes by field value** with `counties_acs` as the input, `summit_counts` as the second layer, the same two fields, and **Discard records which could not be joined** checked. Count the output features. **(Q9)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** What is `STCO_FIPSC`'s data type, and Orange County's value? How is Orange written in the CSV's `GEO_ID`, and in the new `GEO_ID` field you calculated? Which is the primary key, and in which table? *(2 pts)*
+
+**Q2.** How many counties matched when you joined `GEO_ID` to `STCO_FIPSC`, and why? A classmate suggests opening the CSV in Excel and saving it again first. What could go wrong with the codes if this were Alabama (state FIPS 01)? *(3 pts)*
+
+**Q3.** After the fixed join, how many counties failed to match? What are Orange County's income, margin of error, and population? *(2 pts)*
+
+**Q4.** List the three highest- and three lowest-income counties, with their margins of error. *(3 pts)*
+
+| Rank | Highest income (± MOE) | Lowest income (± MOE) |
+|---|---|---|
+| 1 |   |   |
+| 2 |   |   |
+| 3 |   |   |
+
+**Q5.** How many counties have a median household income above the state median of \$72,388? *(1 pts)*
+
+**Q6.** Which county grew fastest (by percent) between the 2020 Census and the 2020 to 2024 ACS estimate, and by how much? How many counties lost people? *(2 pts)*
+
+**Q7.** When you joined the summits table directly to the counties, which summit did Orange County get? Why is that join misleading? *(2 pts)*
+
+**Q8.** How many counties have at least one GNIS summit, and which three have the most? After the join, how many counties had NULL, and what value should NULL really be here? *(3 pts)*
+
+**Q9.** How many counties were left when you discarded unmatched records? Name the kind of join (inner or left) in each case, and say which one you would use to map summits per county. *(2 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Identify primary and foreign keys and check that their data types match.
+- Build a matching key with a text expression in Calculate Field.
+- Join a table to a layer with **Add Join**, and check how many records matched with **Validate Join**.
+- Summarize a one-to-many table with **Summary Statistics** before joining it.
+- Explain the difference between keeping and discarding unmatched records.
+
+#### Task
+
+You will join median household income from the 2020 to 2024 American Community Survey to North Carolina's counties, map it, compute population change, and then count named summits per county with a one-to-many summary and a second join. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset (about 50 MB). You need `GU_CountyOrEquivalent`, whose `POPULATION` field is the 2020 Census count. Reuse your Chapter 4 or 5 copy. |
+| acs2024_nc_county.csv | ACS 2020 to 2024 5-year estimates for the 100 counties, from Census tables B19013 and B01003, laid out the way data.census.gov exports them: `GEO_ID`, `NAME`, `med_hh_inc` (median household income, dollars), `med_hh_inc_moe` (its 90% margin of error), and `pop_total` (total population). |
+| nc_gnis_summits.csv | Every feature of class Summit in North Carolina from the USGS Geographic Names Information System (GNIS): 2,644 rows with `feature_id`, `feature_name`, `county_name`, and latitude and longitude. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch6`.
+2. Download the North Carolina boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+4. Download into the same folder: `acs2024_nc_county.csv`: on this exercise's page on the course website, or at [acs2024_nc_county.csv](../exercises/data/acs2024_nc_county.csv).
+5. Also download `nc_gnis_summits.csv`: on this exercise's page on the course website, or at [nc_gnis_summits.csv](../exercises/data/nc_gnis_summits.csv).
+
+::: {.callout-note appearance="simple"}
+The ACS population is an estimate for the five years 2020 to 2024 together, not a count for 2024. Comparing it with the 2020 Census count shows roughly how much each county grew in the early 2020s.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 6 | Part 1. Look at the keys |
+| 6 to 18 | Part 2. A join that matches nothing |
+| 18 to 35 | Part 3. Build a matching key, join, and check |
+| 35 to 45 | Part 4. Calculate across the joined tables |
+| 45 to 57 | Part 5. One county, many summits |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Look at the keys (6 minutes)
+
+1. Start a new **Map** project in your lab folder and add `GU_CountyOrEquivalent.shp`.
+2. Right-click it > **Data Design > Fields**. Find `STCO_FIPSC` (state and county FIPS code) and record its data type and Orange County's value from the attribute table. **(Q1)**
+3. Open `acs2024_nc_county.csv` in Notepad (or any text editor) and look at the first lines. Which column identifies each county, and how is Orange County written there? **(Q1)**
+
+#### Part 2. A join that matches nothing (12 minutes)
+
+1. Drag `acs2024_nc_county.csv` from the Catalog pane into the **Contents** pane. Open it and check the field types (right-click > **Data Design > Fields**).
+2. Open the **Add Join** tool. Input Table: `GU_CountyOrEquivalent`; Input Field: `STCO_FIPSC`; Join Table: the CSV; Join Table Field: `GEO_ID`. Click **Validate Join** at the top of the tool and read the report: how many records match? **(Q2)**
+3. Close the tool without running it.
+
+::: {.callout-note appearance="simple"}
+**Look closely:** Compare `GEO_ID` for Orange County with `STCO_FIPSC`. The census puts a "summary level" prefix in front of every GEOID: `0500000US` means a county, and `1400000US` a tract.
+:::
+
+#### Part 3. Build a matching key, join, and check (15 minutes)
+
+You can fix a key on either side. The CSV is read-only, so here you will add a field to the counties that matches the census format.
+
+1. Open the counties' attribute table and add a field `GEO_ID` (type **Text**, length 14). Save it. Right-click it > **Calculate Field** with the Python expression `"0500000US" + !STCO_FIPSC!`. Check Orange County's new value. **(Q1)**
+2. Open **Add Join** again: Input Field `GEO_ID`, Join Table Field `GEO_ID`, **Keep All Target Features** checked. Click **Validate Join**: how many records match? Then run the tool. **(Q3)**
+3. Open the attribute table. Find Orange County and record its income, margin of error, and population. **(Q3)**
+4. Sort by `med_hh_inc` and record the three highest and three lowest counties with their margins of error. **(Q4)**
+5. Symbolize the counties with **Graduated Colors** on `med_hh_inc`, 5 classes, **Natural Breaks (Jenks)**. Look at where high and low incomes are.
+
+#### Part 4. Calculate across the joined tables (10 minutes)
+
+A joined field can be used in a query or calculation like any other, but a join is only a link. To keep the result, export the joined layer.
+
+1. Select counties with income above the state median of \$72,388: `med_hh_inc > 72388` (choose the joined field from the list). Record the count. **(Q5)**
+2. Clear the selection. Run **Export Features** on the joined layer and save `counties_acs` in the project geodatabase. The new layer holds the joined fields for good.
+3. Open `counties_acs`. If its field names now start with the table name (such as `acs2024_nc_county_csv_pop_total`), Pro kept the qualified names; use them in the next step.
+4. In `counties_acs`, add a field `pop_chg` (Double) and calculate `(!pop_total! - !POPULATION!) / !POPULATION! * 100`, the percent change from the 2020 Census to the 2020 to 2024 estimate. Sort it and record the fastest-growing county and how many counties lost people. **(Q6)**
+
+#### Part 5. One county, many summits (12 minutes)
+
+The GNIS table has one row per summit, and many summits per county. Each summit row has a `county_name`, a foreign key to the counties' `COUNTY_NAM`. That is a one-to-many relationship from counties to summits.
+
+1. Add `nc_gnis_summits.csv` to the map. Run **Add Join** from `counties_acs` (`COUNTY_NAM`) to the summits (`county_name`) with **Join Operation** set to **Join one to first**. Look at Orange County: which one summit did it get? Then remove the join. **(Q7)**
+2. Now summarize first. Open the **Summary Statistics** tool. Set:
+    - Input Table: `nc_gnis_summits`
+    - Output Table: `summit_counts` in the project geodatabase
+    - Statistics Field: `feature_id`; Statistic Type: **Count**
+    - Case field: `county_name`
+3. Open the output. How many rows (counties with at least one summit) does it have, and which counties have the most? **(Q8)**
+4. Run **Add Join** from `counties_acs` (`COUNTY_NAM`) to `summit_counts` (`county_name`) with **Keep All Target Features** checked. How many counties have NULL in `FREQUENCY`? Symbolize the counties by it. **(Q8, Q9)**
+5. Remove the join and run it again with **Keep All Target Features** unchecked. How many features does the layer show now? **(Q9)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** What is `STCO_FIPSC`'s data type, and Orange County's value? How is Orange written in the CSV's `GEO_ID`, and in the new `GEO_ID` field you calculated? Which is the primary key, and in which table? *(2 pts)*
+
+**Q2.** How many counties matched when you joined `GEO_ID` to `STCO_FIPSC`, and why? A classmate suggests opening the CSV in Excel and saving it again first. What could go wrong with the codes if this were Alabama (state FIPS 01)? *(3 pts)*
+
+**Q3.** After the fixed join, how many counties failed to match? What are Orange County's income, margin of error, and population? *(2 pts)*
+
+**Q4.** List the three highest- and three lowest-income counties, with their margins of error. *(3 pts)*
+
+| Rank | Highest income (± MOE) | Lowest income (± MOE) |
+|---|---|---|
+| 1 |   |   |
+| 2 |   |   |
+| 3 |   |   |
+
+**Q5.** How many counties have a median household income above the state median of \$72,388? *(1 pts)*
+
+**Q6.** Which county grew fastest (by percent) between the 2020 Census and the 2020 to 2024 ACS estimate, and by how much? How many counties lost people? *(2 pts)*
+
+**Q7.** When you joined the summits table directly to the counties, which summit did Orange County get? Why is that join misleading? *(2 pts)*
+
+**Q8.** How many counties have at least one GNIS summit, and which three have the most? After the join, how many counties had NULL, and what value should NULL really be here? *(3 pts)*
+
+**Q9.** How many counties were left when you discarded unmatched records? Name the kind of join (inner or left) in each case, and say which one you would use to map summits per county. *(2 pts)*
+
+:::

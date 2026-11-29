@@ -1,0 +1,405 @@
+# Lab exercise: Coordinates, Precision, and Datums {.unnumbered}
+
+This lab goes with [Chapter 3, Location and Coordinate Systems](location-and-coordinates.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch3_Coordinates_and_Datums_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch3_Coordinates_and_Datums_ArcGIS_Pro.docx)
+- **Data from this site**: [nc_places_dms.csv](../exercises/data/nc_places_dms.csv)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+In this exercise you will put six North Carolina places on the map from their latitude and longitude, from Murphy in the far west to Cape Hatteras on the Outer Banks. The coordinates come from the USGS Geographic Names Information System (GNIS) in degrees, minutes, and seconds. You will convert them to decimal degrees, see what happens when a sign or a decimal place goes missing, and measure how far the same numbers move when they are read in a different datum. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 3 shows that a pair of numbers like 35.91, −79.06 only means something once you know the datum, the units, and the sign convention behind it. In practice, most location errors in GIS are not exotic: a minus sign is dropped, latitude and longitude are swapped, a spreadsheet rounds to two decimals, or old NAD27 data is mixed with new NAD83 data. This lab has you make each of those mistakes on purpose, measure the damage, and learn to recognize it.
+
+These are the same checks a professional makes on every coordinate file that crosses their desk, from field GPS points and survey data to addresses geocoded by a vendor. Being able to say "these points are about 30 meters off because of the datum" is a skill employers notice.
+
+**Knowledge you will use and build**
+
+- Absolute location; latitude, longitude, the equator, and the prime meridian (Chapter 3, Geographic coordinates).
+- Decimal degrees, DMS, and converting between them (Writing degrees; Converting between them).
+- Precision and decimal places (Precision and location).
+- Geodetic datums: NAD27, NAD83, WGS84, and datum shifts (Geodetic datums).
+- How far is a degree, and why plotting latitude and longitude as *x* and *y* distorts the map (From globe to flat map).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet, with units and hemispheres (N, S, E, W) or signs on every coordinate.
+- Shows the arithmetic for the hand conversions in Q1.
+- Reports decimal degrees to six decimal places and distances to one decimal place in meters (or kilometers where the question says so).
+- Explains the "why" questions in one to three sentences, using terms from Chapter 3 (datum, ellipsoid, precision, meridian, parallel, graticule).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | Convert DMS ↔ DD by hand | 3 |
+| Q2 | Field calculation and XY to points | 2 |
+| Q3 | Compare datums of two layers | 2 |
+| Q4 | Recognize sign and axis errors | 2 |
+| Q5 | Precision and decimal places | 3 |
+| Q6 | Choose sensible precision | 1 |
+| Q7 | Measure a datum shift | 3 |
+| Q8 | Explain the datum shift | 2 |
+| Q9 | Length of a degree; Plate Carrée | 3 |
+|   | **Total** | **21** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Convert coordinates between degrees, minutes, and seconds and decimal degrees, by hand and with the field calculator.
+- Turn a table of coordinates into a point layer in QGIS.
+- Recognize the signature of a missing minus sign or swapped coordinates.
+- Measure how rounding a coordinate moves a point.
+- Define points in NAD27 and NAD83, transform between them, and measure the datum shift.
+- Measure geodesic distances and relate them to the length of a degree.
+
+#### Task
+
+You will build point layers from a GNIS coordinate table in QGIS, test what sign errors and rounding do, measure the NAD27 to NAD83 datum shift at each place, and measure the length of a degree of longitude. Work through Parts 1 to 6 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| nc_places_dms.csv | Six North Carolina places with their latitude and longitude in degrees, minutes, and seconds, one number per column. Taken from the USGS GNIS Domestic Names file for North Carolina (NAD83). |
+| ne_110m_admin_0_countries.zip | Natural Earth world country boundaries at 1:110 million scale (WGS 84). Public domain. About 200 KB. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch3`.
+2. Download into the folder: `nc_places_dms.csv`: on this exercise's page on the course website, or at [nc_places_dms.csv](../exercises/data/nc_places_dms.csv).
+3. Go to the Natural Earth 1:110m cultural vectors page (<https://www.naturalearthdata.com/downloads/110m-cultural-vectors/>). Under **Admin 0 – Countries**, click **Download countries**. Move `ne_110m_admin_0_countries.zip` into your folder and extract it (right-click > **Extract All**).
+4. Open `nc_places_dms.csv` in Notepad (not Excel) and look at it. Each row is a place; the columns `lat_deg`, `lat_min`, and `lat_sec` hold the latitude, and `lon_deg`, `lon_min`, and `lon_sec` hold the longitude. The `lon_hem` column says **W**: the numbers themselves have no minus sign.
+
+::: {.callout-note appearance="simple"}
+Where did the CSV come from? GNIS is free from The National Map (Downloadable Data > Geographic Names > Domestic Names, by state). Its `prim_lat_dms` and `prim_long_dms` columns give each place as text such as 355448N and 0790321W. The CSV splits that text into numbers so you can calculate with them.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Convert by hand |
+| 8 to 20 | Part 2. From a table to points |
+| 20 to 25 | Part 3. The missing minus sign |
+| 25 to 35 | Part 4. How many decimal places? |
+| 35 to 50 | Part 5. Same numbers, different datum |
+| 50 to 57 | Part 6. How far is a degree? |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Convert by hand (8 minutes)
+
+Before the software does it for you, do it once yourself. Use the formulas in Chapter 3, Converting between them. A calculator is fine.
+
+1. Convert Chapel Hill's coordinates from the first row of the CSV (35° 54′ 48″ N, 79° 03′ 21″ W) to decimal degrees. Keep six decimal places and remember the sign. **(Q1)**
+2. The Old Well on the UNC campus is at about 35.9121, −79.0512. Convert it to degrees, minutes, and seconds, rounding seconds to two decimal places. **(Q1)**
+
+#### Part 2. From a table to points (12 minutes)
+
+Now let the GIS do the conversion for all six places, then turn the table into a point layer.
+
+1. Start a new project and save it in your lab folder.
+2. Open **Layer > Add Layer > Add Delimited Text Layer**. Set:
+    - File name: `nc_places_dms.csv`
+    - File format: **CSV (comma separated values)**
+    - Geometry definition: **No geometry (attribute only table)**
+3. Click **Add**, then **Close**. The table appears in the Layers panel.
+4. In the Processing Toolbox, open **Vector table > Field calculator**. Set:
+    - Input layer: `nc_places_dms`
+    - Field name: `lat_dd`; Result field type: **Decimal (double)**; Result field length: **12**; Result field precision: **6**
+    - Expression: `"lat_deg" + "lat_min"/60 + "lat_sec"/3600`
+    - Calculated: save to file as `places_dd.gpkg`
+5. Run the **Field calculator** again on `places_dd` to add `lon_dd`, with the expression `-("lon_deg" + "lon_min"/60 + "lon_sec"/3600)`. Save it as `places_dd2.gpkg`. The minus sign makes the longitudes west.
+6. Open **Vector creation > Create points layer from table**. Set:
+    - Input layer: `places_dd2`
+    - X field: `lon_dd`; Y field: `lat_dd`
+    - Target CRS: **EPSG:4269 - NAD83**
+    - Points from table: save to file as `places_nad83.gpkg`
+7. Open the attribute table of `places_nad83` and record the decimal degrees for three places. **(Q2)**
+8. Drag `ne_110m_admin_0_countries.shp` from the Browser panel onto the map, below the points. Check that all six points fall inside North Carolina.
+9. Open **Properties > Information** for the countries layer and for `places_nad83`, and compare their CRS. **(Q3)**
+
+#### Part 3. The missing minus sign (5 minutes)
+
+Two mistakes are so common that you should be able to spot them on sight: forgetting the minus sign on a west longitude, and swapping latitude and longitude.
+
+1. Zoom to the full world: right-click the countries layer and choose **Zoom to Layer(s)**.
+2. In the **Coordinate** box in the status bar at the bottom of the window, type Mount Mitchell's longitude *without* the minus sign, a comma, and its latitude, for example `82.264722,35.764722`, and press Enter. The map centers on that location. Use the **Identify Features** tool on the countries layer at the center of the map to see which country it is in. **(Q4)**
+3. Now try Chapel Hill with latitude and longitude swapped: type `35.913333,-79.055833` and press Enter. Where does it land? **(Q4)**
+
+#### Part 4. How many decimal places? (10 minutes)
+
+Spreadsheets sometimes round coordinates on their own. You will round Chapel Hill's coordinates to 0 through 5 decimal places and measure how far each rounded point is from the original.
+
+1. Open **Project > Properties > General**. Under **Measurements**, set **Ellipsoid** to **GRS 1980** (or **WGS 84**), not **None / Planimetric**, and click **OK**. Distances will now be measured on the ellipsoid, in meters.
+2. Round Chapel Hill's decimal degrees from Q1 to 0, 1, 2, 3, 4, and 5 decimal places and write them in the Q5 table. Round normally: −79.0558 to one place is −79.1.
+3. In Notepad, make a new file with a header line `decimals,lat,lon` and one line for each rounding, such as `2,35.91,-79.06`. Save it in your lab folder as `chapel_hill_rounded.csv` (in the **Save as type** list choose **All files** so Notepad does not add .txt).
+4. Add it with **Add Delimited Text Layer**, using **Point coordinates**, X field `lon`, Y field `lat`, and Geometry CRS **EPSG:4269 - NAD83**.
+5. Open the attribute table of `places_nad83` and select the Chapel Hill row.
+6. Run **Vector analysis > Distance to nearest hub (points)**. Set:
+    - Source points layer: `chapel_hill_rounded`
+    - Destination hubs layer: `places_nad83`, with **Selected features only** checked
+    - Hub layer name attribute: `name`
+    - Measurement unit: **Meters**
+7. Open the output's attribute table. The `HubDist` field is the distance from each rounded point to the original. Record it in the Q5 table. **(Q5, Q6)**
+
+#### Part 5. Same numbers, different datum (15 minutes)
+
+A datum pins the ellipsoid to the Earth. North Carolina maps made before the late 1980s use NAD27; today's federal and state data use NAD83. You will read the *same* six coordinate pairs as NAD27 and as NAD83, convert both to the same projected coordinate system in meters (UTM zone 17N), and measure how far apart they land.
+
+1. Run **Create points layer from table** again on `places_dd2`, with the same X and Y fields but Target CRS **EPSG:4267 - NAD27**. Save it as `places_nad27.gpkg`.
+2. Open **Vector general > Reproject layer**. Set:
+    - Input layer: `places_nad27`
+    - Target CRS: **EPSG:26917 - NAD83 / UTM zone 17N**
+    - Coordinate operation: click the button beside the box and choose the operation that uses the grid **us_noaa_conus.tif** (NADCON, "NAD27 to NAD83 (1)"). Do not choose a "ballpark" operation.
+    - Reprojected: save to file as `places_nad27_utm.gpkg`
+3. Run **Reproject layer** on `places_nad83` with the same target CRS. No datum change is needed, so leave the coordinate operation empty. Save it as `places_nad83_utm.gpkg`.
+4. Open **Vector general > Join attributes by nearest**. Set:
+    - Input layer: `places_nad27_utm`
+    - Input layer 2: `places_nad83_utm`
+    - Layer 2 fields to copy: `name` only
+    - Maximum nearest neighbors: **1**
+    - Joined layer: save to file as `datum_shift.gpkg`
+5. Open the attribute table of `datum_shift`. The `distance` field is the shift in meters between the NAD27 and NAD83 readings of each coordinate pair. Zoom in on one place until you can see both points. **(Q7, Q8)**
+
+::: {.callout-note appearance="simple"}
+**Note:** If QGIS marks the NADCON operation as unavailable, the grid file is not installed. The dialog shows a link to download `us_noaa_conus.tif` (about 1 MB) and an option to install it; do that and run the tool again. If you cannot install it, run the tool anyway and say so in Q8: you will see what happens without a grid.
+:::
+
+#### Part 6. How far is a degree? (7 minutes)
+
+Your map is drawing latitude and longitude as if they were *x* and *y*, the Plate Carrée. On screen, every degree of longitude is the same width. On the ground, it is not.
+
+1. Your project ellipsoid is still set to GRS 1980 from Part 4, so the Measure tool measures on the ellipsoid.
+2. Turn on **View > Decorations > Grid** (or add a graticule some other way), or watch the coordinates in the status bar as you move the mouse.
+3. Open **View > Measure > Measure Line** (Ctrl+Shift+M). Click at 80° W, 36° N, then at 79° W, 36° N (watch the status bar), and right-click to finish. Record the distance in kilometers. **(Q9)**
+4. Measure 1° of longitude along the equator the same way, for example from 10° E to 11° E. **(Q9)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Show your work. (a) Convert Chapel Hill, 35° 54′ 48″ N, 79° 03′ 21″ W, to decimal degrees. (b) Convert the Old Well, 35.9121, −79.0512, to degrees, minutes, and seconds. *(3 pts)*
+
+**Q2.** Record the decimal degrees your GIS calculated (six decimal places). *(2 pts)*
+
+| Place | Latitude (DD) | Longitude (DD) |
+|---|---|---|
+| Mount Mitchell |   |   |
+| Jockeys Ridge |   |   |
+| Murphy |   |   |
+
+**Q3.** What coordinate reference system (name and EPSG code) is the countries layer in? What is `places_nad83` in? Both are in degrees on nearly the same ellipsoid. Does the difference matter on this world map? When would it matter? *(2 pts)*
+
+**Q4.** Where did Mount Mitchell land without its minus sign? Where did Chapel Hill land with latitude and longitude swapped? Write one rule that would help you catch each mistake in a North Carolina dataset. *(2 pts)*
+
+**Q5.** Fill in the table for Chapel Hill (35.913333, −79.055833). *(3 pts)*
+
+| Decimal places | Rounded latitude | Rounded longitude | Distance from original (m) |
+|---|---|---|---|
+| 0 |   |   |   |
+| 1 |   |   |   |
+| 2 |   |   |   |
+| 3 |   |   |   |
+| 4 |   |   |   |
+| 5 |   |   |   |
+
+**Q6.** A classmate records tree locations with a phone (accurate to about 3 to 5 m) and stores them to ten decimal places. Using your table, how many decimal places would you keep, and why? *(1 pts)*
+
+**Q7.** Record the shift between the NAD27 and NAD83 readings of the same coordinates. *(3 pts)*
+
+| Place | Shift (m) |
+|---|---|
+| Murphy (far west) |   |
+| Mount Mitchell |   |
+| Chapel Hill |   |
+| Cape Hatteras (far east) |   |
+
+**Q8.** How does the shift change from west to east across the state? Why do the same numbers land in different places? A county gives you a 1975 map of wells in NAD27 and you want to overlay it on today's NAD83 parcels. What must you do, and what would happen if you skipped it? *(2 pts)*
+
+**Q9.** What did you measure for 1° of longitude at 36° N and at the equator? Check the 36° N value with the rule *length ≈ 111.3 km × cos(latitude)*, and use the rule to find the length at 60° N. On your map, every degree of longitude is drawn the same width. How many times too wide is the map at 60° N, compared with the equator? *(3 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Convert coordinates between degrees, minutes, and seconds and decimal degrees, by hand and with Calculate Field.
+- Turn a table of coordinates into a point layer in ArcGIS Pro.
+- Recognize the signature of a missing minus sign or swapped coordinates.
+- Measure how rounding a coordinate moves a point.
+- Define points in NAD27 and NAD83, transform between them, and measure the datum shift.
+- Measure geodesic distances and relate them to the length of a degree.
+
+#### Task
+
+You will build point layers from a GNIS coordinate table in ArcGIS Pro, test what sign errors and rounding do, measure the NAD27 to NAD83 datum shift at each place, and measure the length of a degree of longitude. Work through Parts 1 to 6 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| nc_places_dms.csv | Six North Carolina places with their latitude and longitude in degrees, minutes, and seconds, one number per column. Taken from the USGS GNIS Domestic Names file for North Carolina (NAD83). |
+| ne_110m_admin_0_countries.zip | Natural Earth world country boundaries at 1:110 million scale (WGS 84). Public domain. About 200 KB. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch3`.
+2. Download into the folder: `nc_places_dms.csv`: on this exercise's page on the course website, or at [nc_places_dms.csv](../exercises/data/nc_places_dms.csv).
+3. Go to the Natural Earth 1:110m cultural vectors page (<https://www.naturalearthdata.com/downloads/110m-cultural-vectors/>). Under **Admin 0 – Countries**, click **Download countries**. Move `ne_110m_admin_0_countries.zip` into your folder and extract it (right-click > **Extract All**).
+4. Open `nc_places_dms.csv` in Notepad (not Excel) and look at it. Each row is a place; the columns `lat_deg`, `lat_min`, and `lat_sec` hold the latitude, and `lon_deg`, `lon_min`, and `lon_sec` hold the longitude. The `lon_hem` column says **W**: the numbers themselves have no minus sign.
+
+::: {.callout-note appearance="simple"}
+Where did the CSV come from? GNIS is free from The National Map (Downloadable Data > Geographic Names > Domestic Names, by state). Its `prim_lat_dms` and `prim_long_dms` columns give each place as text such as 355448N and 0790321W. The CSV splits that text into numbers so you can calculate with them.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Convert by hand |
+| 8 to 20 | Part 2. From a table to points |
+| 20 to 25 | Part 3. The missing minus sign |
+| 25 to 35 | Part 4. How many decimal places? |
+| 35 to 50 | Part 5. Same numbers, different datum |
+| 50 to 57 | Part 6. How far is a degree? |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Convert by hand (8 minutes)
+
+Before the software does it for you, do it once yourself. Use the formulas in Chapter 3, Converting between them. A calculator is fine.
+
+1. Convert Chapel Hill's coordinates from the first row of the CSV (35° 54′ 48″ N, 79° 03′ 21″ W) to decimal degrees. Keep six decimal places and remember the sign. **(Q1)**
+2. The Old Well on the UNC campus is at about 35.9121, −79.0512. Convert it to degrees, minutes, and seconds, rounding seconds to two decimal places. **(Q1)**
+
+#### Part 2. From a table to points (12 minutes)
+
+Now let the GIS do the conversion for all six places, then turn the table into a point layer.
+
+1. Start ArcGIS Pro with a new **Map** project saved in your lab folder. In the Catalog pane, add a folder connection to your lab folder.
+2. Drag `nc_places_dms.csv` onto the map. It appears under **Standalone Tables**. A CSV cannot be edited, so make a copy: right-click it, choose **Data > Export Table**, and save it as `places_dd` in the project geodatabase (the default output location).
+3. Open the attribute table of `places_dd`. Click **Add** (the Add Field button) and add a field named `lat_dd` with data type **Double**. Add a second Double field named `lon_dd`. Click **Save** on the **Fields** tab of the ribbon and close the Fields view.
+4. In the table, right-click the `lat_dd` header and choose **Calculate Field**. With **Python** as the expression type, enter `!lat_deg! + !lat_min!/60 + !lat_sec!/3600` and click **OK**.
+5. Calculate `lon_dd` the same way with `-(!lon_deg! + !lon_min!/60 + !lon_sec!/3600)`. The minus sign makes the longitudes west.
+6. Open the **XY Table To Point** tool. Set:
+    - Input Table: `places_dd`
+    - Output Feature Class: `places_nad83`
+    - X Field: `lon_dd`; Y Field: `lat_dd`
+    - Coordinate System: **GCS North American 1983** (type `4269` in the search box)
+7. Run it, then open the attribute table of `places_nad83` and record the decimal degrees for three places. **(Q2)**
+8. Drag `ne_110m_admin_0_countries.shp` from the Catalog pane onto the map, below the points. Check that all six points fall inside North Carolina.
+9. Open **Properties > Source** for the countries layer and for `places_nad83`, and compare their spatial references. **(Q3)**
+
+#### Part 3. The missing minus sign (5 minutes)
+
+Two mistakes are so common that you should be able to spot them on sight: forgetting the minus sign on a west longitude, and swapping latitude and longitude.
+
+1. Zoom to the full world: right-click the countries layer and choose **Zoom To Layer**.
+2. On the **Map** tab, click **Go To XY**. Set the units to **Decimal Degrees**, type Mount Mitchell's longitude *without* the minus sign (`82.264722`) and its latitude (`35.764722`), then click **Pan To** and **Flash**. Use the **Explore** tool on the flashed spot to see which country it is in. **(Q4)**
+3. Now try Chapel Hill with latitude and longitude swapped: longitude `35.913333`, latitude `-79.055833`. Where does it land? **(Q4)**
+
+#### Part 4. How many decimal places? (10 minutes)
+
+Spreadsheets sometimes round coordinates on their own. You will round Chapel Hill's coordinates to 0 through 5 decimal places and measure how far each rounded point is from the original.
+
+1. Round Chapel Hill's decimal degrees from Q1 to 0, 1, 2, 3, 4, and 5 decimal places and write them in the Q5 table. Round normally: −79.0558 to one place is −79.1.
+2. In Notepad, make a new file with a header line `decimals,lat,lon` and one line for each rounding, such as `2,35.91,-79.06`. Save it in your lab folder as `chapel_hill_rounded.csv` (in the **Save as type** list choose **All files** so Notepad does not add .txt).
+3. Run **XY Table To Point** on it with X Field `lon`, Y Field `lat`, and **GCS North American 1983**. Name the output `chapel_hill_rounded`.
+4. Open the attribute table of `places_nad83` and select the Chapel Hill row.
+5. Open the **Near** tool. Set:
+    - Input Features: `chapel_hill_rounded`
+    - Near Features: `places_nad83` (only the selected Chapel Hill point is used)
+    - Method: **Geodesic**
+    - Distance Unit: **Meters**
+6. Run it and open the attribute table of `chapel_hill_rounded`. The new `NEAR_DIST` field is the distance from each rounded point to the original. Record it in the Q5 table. **(Q5, Q6)**
+
+#### Part 5. Same numbers, different datum (15 minutes)
+
+A datum pins the ellipsoid to the Earth. North Carolina maps made before the late 1980s use NAD27; today's federal and state data use NAD83. You will read the *same* six coordinate pairs as NAD27 and as NAD83, convert both to the same projected coordinate system in meters (UTM zone 17N), and measure how far apart they land.
+
+1. Run **XY Table To Point** again on `places_dd`, with the same X and Y fields but Coordinate System **GCS North American 1927** (type `4267`). Name the output `places_nad27`.
+2. Open the **Project** tool. Set:
+    - Input Dataset or Feature Class: `places_nad27`
+    - Output Dataset or Feature Class: `places_nad27_utm`
+    - Output Coordinate System: **NAD 1983 UTM Zone 17N** (type `26917`)
+    - Geographic Transformation: **NAD_1927_To_NAD_1983_NADCON**
+3. Run **Project** on `places_nad83` with the same output coordinate system and name it `places_nad83_utm`. No transformation is needed.
+4. Open the **Near** tool. Set:
+    - Input Features: `places_nad27_utm`
+    - Near Features: `places_nad83_utm`
+    - Method: **Planar**; Distance Unit: **Meters**
+5. Open the attribute table of `places_nad27_utm`. `NEAR_DIST` is the shift in meters between the NAD27 and NAD83 readings of each coordinate pair. Zoom in on one place until you can see both points. **(Q7, Q8)**
+
+::: {.callout-note appearance="simple"}
+**Note:** ArcGIS Pro includes the NADCON grids, so the transformation should always be in the list. If it is not, type `NADCON` in the transformation box to filter the list.
+:::
+
+#### Part 6. How far is a degree? (7 minutes)
+
+Your map is drawing latitude and longitude as if they were *x* and *y*, the Plate Carrée. On screen, every degree of longitude is the same width. On the ground, it is not.
+
+1. On the **Map** tab, click **Measure > Measure Distance**. In the Measure window, set the mode to **Geodesic** and the units to **Kilometers**.
+2. Watch the coordinates at the bottom of the map as you move the mouse. Click at 80° W, 36° N, then double-click at 79° W, 36° N. Record the distance. **(Q9)**
+3. Measure 1° of longitude along the equator the same way, for example from 10° E to 11° E. **(Q9)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Show your work. (a) Convert Chapel Hill, 35° 54′ 48″ N, 79° 03′ 21″ W, to decimal degrees. (b) Convert the Old Well, 35.9121, −79.0512, to degrees, minutes, and seconds. *(3 pts)*
+
+**Q2.** Record the decimal degrees your GIS calculated (six decimal places). *(2 pts)*
+
+| Place | Latitude (DD) | Longitude (DD) |
+|---|---|---|
+| Mount Mitchell |   |   |
+| Jockeys Ridge |   |   |
+| Murphy |   |   |
+
+**Q3.** What coordinate reference system (name and EPSG code) is the countries layer in? What is `places_nad83` in? Both are in degrees on nearly the same ellipsoid. Does the difference matter on this world map? When would it matter? *(2 pts)*
+
+**Q4.** Where did Mount Mitchell land without its minus sign? Where did Chapel Hill land with latitude and longitude swapped? Write one rule that would help you catch each mistake in a North Carolina dataset. *(2 pts)*
+
+**Q5.** Fill in the table for Chapel Hill (35.913333, −79.055833). *(3 pts)*
+
+| Decimal places | Rounded latitude | Rounded longitude | Distance from original (m) |
+|---|---|---|---|
+| 0 |   |   |   |
+| 1 |   |   |   |
+| 2 |   |   |   |
+| 3 |   |   |   |
+| 4 |   |   |   |
+| 5 |   |   |   |
+
+**Q6.** A classmate records tree locations with a phone (accurate to about 3 to 5 m) and stores them to ten decimal places. Using your table, how many decimal places would you keep, and why? *(1 pts)*
+
+**Q7.** Record the shift between the NAD27 and NAD83 readings of the same coordinates. *(3 pts)*
+
+| Place | Shift (m) |
+|---|---|
+| Murphy (far west) |   |
+| Mount Mitchell |   |
+| Chapel Hill |   |
+| Cape Hatteras (far east) |   |
+
+**Q8.** How does the shift change from west to east across the state? Why do the same numbers land in different places? A county gives you a 1975 map of wells in NAD27 and you want to overlay it on today's NAD83 parcels. What must you do, and what would happen if you skipped it? *(2 pts)*
+
+**Q9.** What did you measure for 1° of longitude at 36° N and at the equator? Check the 36° N value with the rule *length ≈ 111.3 km × cos(latitude)*, and use the rule to find the length at 60° N. On your map, every degree of longitude is drawn the same width. How many times too wide is the map at 60° N, compared with the equator? *(3 pts)*
+
+:::

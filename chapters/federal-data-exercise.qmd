@@ -1,0 +1,283 @@
+# Lab exercise: Water and Elevation from The National Map {.unnumbered}
+
+This lab goes with [Chapter 10, Federal Data](federal-data.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch10_Federal_Data_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch10_Federal_Data_ArcGIS_Pro.docx)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+Chapel Hill drains to Jordan Lake, the drinking-water reservoir for much of the Triangle, through creeks mapped by the U.S. Geological Survey. In this exercise you will use two federal datasets, the National Hydrography Dataset (NHD) with its Watershed Boundary Dataset (WBD), and the 3D Elevation Program (3DEP) elevation model, to describe the watershed Chapel Hill's Town Hall sits in. You will read the metadata, navigate the watershed hierarchy, measure streams by type, catch a stale length field, and summarize elevation for a watershed. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 10 introduces the federal data you will reach for first: free, documented, national in coverage, and maintained by agencies such as the USGS, NASA, NOAA, and FEMA. Using it well means asking five questions of every dataset (who made it, what it measures, its resolution, how current it is, and where to get it) and reading its codes and metadata before you trust it.
+
+Watershed and stream analysis is routine in environmental consulting, water utilities, and planning. The habits here (check the metadata, decode the attribute codes, and recalculate anything a tool may have made stale) carry over to every dataset you will use.
+
+**Knowledge you will use and build**
+
+- Why start with federal data, and the five questions (Chapter 10, Why start with federal data?; Choosing and using federal data).
+- The NHD, WBD, and hydrologic unit codes (Elevation and water).
+- The 3D Elevation Program and its resolutions (Elevation and water; Chapter 13).
+- Matching data to a question (Choosing and using federal data).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet, with units (km, km², m) where asked.
+- Cites the metadata or attribute field each fact came from.
+- Explains the "why" questions in one to three sentences, using terms from Chapter 10 (metadata, resolution, hydrologic unit, NHD, WBD, 3DEP).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | Five questions from metadata | 3 |
+| Q2 | Hydrologic unit hierarchy | 2 |
+| Q3 | Locate a point in the hierarchy | 2 |
+| Q4 | Summarize flowlines by type | 3 |
+| Q5 | Clip, and catch a stale field | 3 |
+| Q6 | Waterbodies and artificial paths | 2 |
+| Q7 | Zonal statistics on a DEM | 2 |
+| Q8 | Choose federal data (evaluate) | 2 |
+|   | **Total** | **19** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Answer the five questions for a federal dataset from its metadata.
+- Navigate the hydrologic unit hierarchy from HU-8 to HU-12 and locate a point in it.
+- Decode NHD feature types and codes, and summarize stream length by type.
+- Clip lines to a polygon and recalculate a length field.
+- Summarize a DEM inside a watershed with **Zonal Statistics**.
+
+#### Task
+
+You will download the NHD for the Haw River subbasin and a 3DEP elevation model, then use QGIS to answer questions about Chapel Hill's watershed. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| NHD_H_03030002_HU8_Shape.zip | USGS National Hydrography Dataset, best resolution, for the Haw River subbasin (HU-8 03030002), with the Watershed Boundary Dataset (WBD) layers, in shapefile format. About 29 MB. The same file as the Chapter 2 lab. |
+| USGS_1_n36w080.tif | USGS 3DEP 1 arc-second elevation model for 35° to 36° N, 79° to 80° W. About 57 MB. The same file as the Chapter 2 lab. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch10`.
+2. Download the National Hydrography Dataset for the Haw River subbasin (about 29 MB). Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/HU8/Shape/NHD_H_03030002_HU8_Shape.zip>, or
+    - In The National Map Downloader, check **Hydrography (NHD) and Watersheds (WBD) > National Hydrography Dataset Best Resolution (NHD) - HU-8 Subbasin**, choose **Shapefile**, zoom to Chapel Hill, click **Search Products**, and download the product for HU 03030002.
+3. Download the 1 arc-second elevation model that covers Chapel Hill (about 57 MB; you may still have it from the Chapter 2 lab). Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w080/USGS_1_n36w080.tif>, or
+    - In The National Map Downloader, check **Elevation Products (3DEP) > 1 arc-second DEM**, format **GeoTIFF**, search around Chapel Hill, and download the product named **n36w080**.
+4. Extract the NHD .zip into your folder. The layers are in its `Shape` folder; the metadata is the .xml file next to it.
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 10 | Part 1. Five questions from the metadata |
+| 10 to 20 | Part 2. Climb down the watershed hierarchy |
+| 20 to 35 | Part 3. Streams by type |
+| 35 to 47 | Part 4. Streams in Chapel Hill's watershed |
+| 47 to 57 | Part 5. Elevation in the watershed |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Five questions from the metadata (10 minutes)
+
+1. Open `NHD_H_03030002_HU8_Shape.xml` in a web browser (drag it into a browser window), or open the `.jpg` next to it for a preview. Find the title, the publication date, the originator, the source scale (search the page for `srcscale`), and the horizontal datum (`horizdn`). **(Q1)**
+
+#### Part 2. Climb down the watershed hierarchy (10 minutes)
+
+1. Start a new project in your lab folder and add `WBDHU8.shp`, `WBDHU10.shp`, and `WBDHU12.shp` from the `Shape` folder.
+2. In `WBDHU8`, find the Haw (`huc8` = 03030002) and record its area (`areasqkm`). Count the HU-10s and HU-12s whose code starts with 03030002: **Select by Expression** with `"huc10" LIKE '03030002%'` and `"huc12" LIKE '03030002%'`. **(Q2)**
+3. Find which HU-12 contains Chapel Hill Town Hall, at 35.917072° N, 79.056716° W: right-click the map, or use the **Locator** bar (bottom left), type `35.917072,-79.056716`, and press Enter. Click the HU-12 there with **Identify Features**. Record its code, name, area, and `tohuc` (the HU-12 it drains to). **(Q3)**
+
+#### Part 3. Streams by type (15 minutes)
+
+NHD flowlines carry two codes: `ftype` (the kind of feature) and `fcode` (the kind plus a characteristic). For this basin: ftype 460 = StreamRiver, 558 = ArtificialPath, 334 = Connector; fcode 46003 = intermittent stream, 46006 = perennial stream.
+
+1. Add `NHDFlowline.shp`. Record the number of features.
+2. Run **Vector analysis > Statistics by Categories** on `NHDFlowline` with `lengthkm` as the field to calculate statistics on and `ftype` as the category. Read the count and sum for each type. Repeat with `fcode`. **(Q4)**
+3. Add `NHDWaterbody.shp` and sort by `areasqkm`. Record the largest waterbody and its area. Zoom to it with the flowlines turned on: what are the artificial paths? **(Q6)**
+
+#### Part 4. Streams in Chapel Hill's watershed (12 minutes)
+
+1. Select the HU-12 you found in Q3 (`"huc12" = '030300020603'` if your answer matches). Run **Vector overlay > Clip** with `NHDFlowline` as the input and `WBDHU12` as the overlay, checking **Selected features only** for the overlay. Save `flow_hu12.gpkg`.
+2. Sum the clipped layer's `lengthkm` with **Statistical Summary**. Then add a field `len_km` = `$length / 1000` (with the project ellipsoid set to GRS 1980 in **Project > Properties > General**) and sum it. Which number is right, and why do they differ? **(Q5)**
+3. List the named streams: run **Statistics by Categories** on `gnis_name`. **(Q5)**
+
+#### Part 5. Elevation in the watershed (10 minutes)
+
+1. Add `USGS_1_n36w080.tif`. Open its **Properties > Information** and record its cell size and CRS.
+2. Run **Raster analysis > Zonal Statistics** with:
+    - Input layer: `WBDHU12` (selected feature only: run it on a layer exported from your selection, or check the selected-only box next to the input)
+    - Raster layer: `USGS_1_n36w080`; Statistics: **Minimum, Maximum, Mean**
+3. Record the minimum, maximum, and mean elevation of the HU-12. **(Q7)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Answer the five questions for this NHD download from its metadata and attributes. *(3 pts)*
+
+| Question | Answer |
+|---|---|
+| Who made it? |   |
+| What does it measure? |   |
+| Resolution (source scale)? |   |
+| How current (publication date)? |   |
+| Datum? |   |
+
+**Q2.** What is the Haw subbasin's area? How many HU-10s and HU-12s does it contain? How do the codes show nesting? *(2 pts)*
+
+**Q3.** Which HU-12 contains Chapel Hill Town Hall? Give its code, name, area, and the HU-12 it drains to. *(2 pts)*
+
+**Q4.** Fill in the table for the whole subbasin. *(3 pts)*
+
+| Type | Count | Total length (km) |
+|---|---|---|
+| StreamRiver (460) |   |   |
+| ArtificialPath (558) |   |   |
+| Connector (334) |   |   |
+| Intermittent (46003) |   |   |
+| Perennial (46006) |   |   |
+| All flowlines |   |   |
+
+**Q5.** What total length did you get from the clipped `lengthkm` field, and from the recalculated length? Which is right, and why? Name three named streams in the HU-12. *(3 pts)*
+
+**Q6.** What is the largest waterbody in the subbasin, and its area? What are artificial paths, and why does the NHD draw them? *(2 pts)*
+
+**Q7.** What are the DEM's cell size and CRS? What are the minimum, maximum, and mean elevations in the HU-12? Where is the highest ground? *(2 pts)*
+
+**Q8.** OWASA, the local water utility, wants to know how much of the Little Creek HU-12 is covered by pavement and roofs, and how that has changed since 2000. Which federal dataset from Chapter 10 would you use, and why? What would a 1-meter dataset add, and what would it cost you? *(2 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Answer the five questions for a federal dataset from its metadata.
+- Navigate the hydrologic unit hierarchy from HU-8 to HU-12 and locate a point in it.
+- Decode NHD feature types and codes, and summarize stream length by type.
+- Clip lines to a polygon and recalculate a length field.
+- Summarize a DEM inside a watershed with **Zonal Statistics as Table**.
+
+#### Task
+
+You will download the NHD for the Haw River subbasin and a 3DEP elevation model, then use ArcGIS Pro to answer questions about Chapel Hill's watershed. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| NHD_H_03030002_HU8_Shape.zip | USGS National Hydrography Dataset, best resolution, for the Haw River subbasin (HU-8 03030002), with the Watershed Boundary Dataset (WBD) layers, in shapefile format. About 29 MB. The same file as the Chapter 2 lab. |
+| USGS_1_n36w080.tif | USGS 3DEP 1 arc-second elevation model for 35° to 36° N, 79° to 80° W. About 57 MB. The same file as the Chapter 2 lab. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch10`.
+2. Download the National Hydrography Dataset for the Haw River subbasin (about 29 MB). Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/HU8/Shape/NHD_H_03030002_HU8_Shape.zip>, or
+    - In The National Map Downloader, check **Hydrography (NHD) and Watersheds (WBD) > National Hydrography Dataset Best Resolution (NHD) - HU-8 Subbasin**, choose **Shapefile**, zoom to Chapel Hill, click **Search Products**, and download the product for HU 03030002.
+3. Download the 1 arc-second elevation model that covers Chapel Hill (about 57 MB; you may still have it from the Chapter 2 lab). Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w080/USGS_1_n36w080.tif>, or
+    - In The National Map Downloader, check **Elevation Products (3DEP) > 1 arc-second DEM**, format **GeoTIFF**, search around Chapel Hill, and download the product named **n36w080**.
+4. Extract the NHD .zip into your folder. The layers are in its `Shape` folder; the metadata is the .xml file next to it.
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 10 | Part 1. Five questions from the metadata |
+| 10 to 20 | Part 2. Climb down the watershed hierarchy |
+| 20 to 35 | Part 3. Streams by type |
+| 35 to 47 | Part 4. Streams in Chapel Hill's watershed |
+| 47 to 57 | Part 5. Elevation in the watershed |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Five questions from the metadata (10 minutes)
+
+1. Open `NHD_H_03030002_HU8_Shape.xml` in a web browser (drag it into a browser window), or open the `.jpg` next to it for a preview. Find the title, the publication date, the originator, the source scale (search the page for `srcscale`), and the horizontal datum (`horizdn`). **(Q1)**
+
+#### Part 2. Climb down the watershed hierarchy (10 minutes)
+
+1. Start a new **Map** project in your lab folder and add `WBDHU8.shp`, `WBDHU10.shp`, and `WBDHU12.shp` from the `Shape` folder.
+2. In `WBDHU8`, find the Haw (`huc8` = 03030002) and record its area (`areasqkm`). Count the HU-10s and HU-12s whose code starts with 03030002: **Select By Attributes** with `huc10 LIKE '03030002%'` and `huc12 LIKE '03030002%'`. **(Q2)**
+3. Find which HU-12 contains Chapel Hill Town Hall, at 35.917072° N, 79.056716° W: on the **Map** tab, click **Go To XY**, enter longitude −79.056716 and latitude 35.917072 in decimal degrees, and pan there. Click the HU-12 there to open its pop-up. Record its code, name, area, and `tohuc` (the HU-12 it drains to). **(Q3)**
+
+#### Part 3. Streams by type (15 minutes)
+
+NHD flowlines carry two codes: `ftype` (the kind of feature) and `fcode` (the kind plus a characteristic). For this basin: ftype 460 = StreamRiver, 558 = ArtificialPath, 334 = Connector; fcode 46003 = intermittent stream, 46006 = perennial stream.
+
+1. Add `NHDFlowline.shp`. Record the number of features.
+2. Run **Summary Statistics** on `NHDFlowline` with Statistics Field `lengthkm` (**Sum**) and Case field `ftype`. Read `FREQUENCY` and `SUM_lengthkm` for each type. Repeat with Case field `fcode`. **(Q4)**
+3. Add `NHDWaterbody.shp` and sort by `areasqkm`. Record the largest waterbody and its area. Zoom to it with the flowlines turned on: what are the artificial paths? **(Q6)**
+
+#### Part 4. Streams in Chapel Hill's watershed (12 minutes)
+
+1. Select the HU-12 you found in Q3 (`huc12 = '030300020603'` if your answer matches). Run **Clip** with `NHDFlowline` as the input features and `WBDHU12` (with its selection) as the clip features. Save `flow_hu12`.
+2. Sum the clipped layer's `lengthkm` (right-click the field > **Statistics**). Then run **Calculate Geometry Attributes** to add `len_km` with Property **Length (geodesic)** in **Kilometers**, and sum it. Which number is right, and why do they differ? **(Q5)**
+3. List the named streams: run **Summary Statistics** with Case field `gnis_name`. **(Q5)**
+
+#### Part 5. Elevation in the watershed (10 minutes)
+
+1. Add `USGS_1_n36w080.tif`. Open its **Properties > Source** and record its cell size and spatial reference.
+2. Run **Zonal Statistics as Table** with:
+    - Input raster or feature zone data: `WBDHU12` (with only your HU-12 selected)
+    - Zone field: `huc12`; Input value raster: `USGS_1_n36w080`
+    - Statistics type: **All**
+3. Record the minimum, maximum, and mean elevation of the HU-12. **(Q7)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Answer the five questions for this NHD download from its metadata and attributes. *(3 pts)*
+
+| Question | Answer |
+|---|---|
+| Who made it? |   |
+| What does it measure? |   |
+| Resolution (source scale)? |   |
+| How current (publication date)? |   |
+| Datum? |   |
+
+**Q2.** What is the Haw subbasin's area? How many HU-10s and HU-12s does it contain? How do the codes show nesting? *(2 pts)*
+
+**Q3.** Which HU-12 contains Chapel Hill Town Hall? Give its code, name, area, and the HU-12 it drains to. *(2 pts)*
+
+**Q4.** Fill in the table for the whole subbasin. *(3 pts)*
+
+| Type | Count | Total length (km) |
+|---|---|---|
+| StreamRiver (460) |   |   |
+| ArtificialPath (558) |   |   |
+| Connector (334) |   |   |
+| Intermittent (46003) |   |   |
+| Perennial (46006) |   |   |
+| All flowlines |   |   |
+
+**Q5.** What total length did you get from the clipped `lengthkm` field, and from the recalculated length? Which is right, and why? Name three named streams in the HU-12. *(3 pts)*
+
+**Q6.** What is the largest waterbody in the subbasin, and its area? What are artificial paths, and why does the NHD draw them? *(2 pts)*
+
+**Q7.** What are the DEM's cell size and CRS? What are the minimum, maximum, and mean elevations in the HU-12? Where is the highest ground? *(2 pts)*
+
+**Q8.** OWASA, the local water utility, wants to know how much of the Little Creek HU-12 is covered by pavement and roofs, and how that has changed since 2000. Which federal dataset from Chapter 10 would you use, and why? What would a 1-meter dataset add, and what would it cost you? *(2 pts)*
+
+:::

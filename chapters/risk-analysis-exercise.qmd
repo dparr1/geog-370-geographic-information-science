@@ -1,0 +1,263 @@
+# Lab exercise: A Flood Risk Index for Orange County Census Tracts {.unnumbered}
+
+This lab goes with [Chapter 21, Risk Analysis](risk-analysis.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch21_Risk_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch21_Risk_ArcGIS_Pro.docx)
+- **Data from this site**: [acs2024_orange_tracts.csv](../exercises/data/acs2024_orange_tracts.csv)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+Risk is often written as hazard × exposure × vulnerability: a flood is a disaster only where people live and only as bad as their ability to cope. In this exercise you will build a simple flood risk index for Orange County's census tracts from three parts: the share of each tract near a named stream (hazard), population density (exposure), and older adults, households without a car, and lower incomes (vulnerability). You will weight the parts with a pairwise comparison and test how the ranking changes when you combine them differently. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 21 brings the course together: overlay, buffers, census data, uncertainty, and weighting all feed a risk assessment. It also shows that an index is a set of choices, of indicators, scaling, weights, and how to combine them, and that different defensible choices can rank places differently.
+
+Emergency managers, the CDC's Social Vulnerability Index, and FEMA's National Risk Index use this logic to direct money and attention. Knowing how such an index is built lets you use it well and question it when it matters.
+
+**Knowledge you will use and build**
+
+- Hazard, exposure, and vulnerability, and calculating risk (Chapter 21, What is risk?).
+- Resilience and coping capacity (Resilience and coping capacity).
+- Weighted linear combination and the analytic hierarchy process (Setting the weights: AHP and WLC).
+- Calculating risk and its limitations (Step 3: calculating risk).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet.
+- Includes screenshots of the hazard map and the risk index map (Q2, Q5).
+- Shows your AHP weight calculation (Q4).
+- Explains the "why" questions in one to three sentences, using terms from Chapter 21 (hazard, exposure, vulnerability, risk, indicator, normalization, weight, AHP, sensitivity).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | Tracts and the missing estimate | 2 |
+| Q2 | Hazard | 3 |
+| Q3 | Components | 2 |
+| Q4 | AHP weights | 2 |
+| Q5 | The index | 3 |
+| Q6 | Sensitivity | 2 |
+| Q7 | Critique the index | 2 |
+|   | **Total** | **16** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Measure a hazard by overlaying a buffer on areal units.
+- Join census data to tracts and compute exposure and vulnerability indicators.
+- Rescale indicators to 0 to 1 with min-max normalization.
+- Derive weights from a pairwise comparison matrix (AHP).
+- Combine components into an index, map it, and test the ranking's sensitivity.
+
+#### Task
+
+You will assemble three components from three data sources in QGIS and combine them into an index. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| tl_2024_37_tract.zip | Census TIGER/Line 2024 tracts for North Carolina (the Chapter 9 file), with `GEOID` and `ALAND` (land area, m²). |
+| acs2024_orange_tracts.csv | ACS 2020–2024 five-year estimates for Orange County tracts: `GEOID`, median household income and its MOE, total population, population 65 and over, households, and households with no vehicle. |
+| NHD_H_03030002_HU8_Shape.zip and NHD_H_03020201_HU8_Shape.zip | USGS NHD for the Haw River and Upper Neuse subbasins. Orange County drains to both: the south to the Haw and Jordan Lake, the north to the Eno and Falls Lake. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch21`.
+2. Download the North Carolina tracts (you may still have them from Chapter 9): <https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_37_tract.zip>
+3. Download into the folder: `acs2024_orange_tracts.csv`: on this exercise's page on the course website, or at [acs2024_orange_tracts.csv](../exercises/data/acs2024_orange_tracts.csv).
+4. Download both NHD subbasins (about 29 MB and 25 MB): <https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/HU8/Shape/NHD_H_03030002_HU8_Shape.zip> and <https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/HU8/Shape/NHD_H_03020201_HU8_Shape.zip>. You may have the first from earlier labs. In The National Map Downloader, they are the NHD HU-8 products for 03030002 and 03020201.
+5. Extract all three .zip files.
+
+::: {.callout-note appearance="simple"}
+This index is a teaching model. It uses distance to named streams as a stand-in for flood hazard; a real study would use FEMA flood zones, rainfall, and building locations.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 12 | Part 1. Tracts and census data |
+| 12 to 28 | Part 2. Hazard: land near named streams |
+| 28 to 38 | Part 3. Rescale the indicators |
+| 38 to 50 | Part 4. Weight and combine |
+| 50 to 57 | Part 5. Sensitivity |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Tracts and census data (12 minutes)
+
+1. Start a new project with the project CRS set to **EPSG:32119**. Add `tl_2024_37_tract.shp`, select `"COUNTYFP" = '135'`, and reproject the selection to EPSG:32119 as `orange_tracts.gpkg`. How many tracts? **(Q1)**
+2. Add `acs2024_orange_tracts.csv` (No geometry) and join it to `orange_tracts` on `GEOID` (**Properties > Joins**, no prefix). Then save the joined layer as `tracts.gpkg` so the fields are permanent.
+3. Add three fields:
+    - `dens` = `"pop_total" / ("ALAND" / 1000000)` (people per km² of land)
+    - `p65` = `100 * "pop_65plus" / "pop_total"`
+    - `noveh` = `100 * "hh_no_vehicle" / "households"`
+4. One tract has no income estimate. Which, and why? Delete it from `tracts` for the rest of the lab, so 41 remain. **(Q1)**
+
+#### Part 2. Hazard: land near named streams (16 minutes)
+
+1. Add both `NHDFlowline.shp` files and run **Vector general > Merge Vector Layers** with destination CRS EPSG:32119, saving `flow_all.gpkg`.
+2. Select `"gnis_name" IS NOT NULL`, then **Select by Location** with **within current selection**: features that intersect `orange_tracts`. Save the selection as `named.gpkg`. How many lines, and how many distinct names (**List Unique Values**)? **(Q2)**
+3. Buffer `named` by `100` m with **Dissolve result** checked, saving `hazard.gpkg`.
+4. Run **Intersection** with `tracts` as input and `hazard` as overlay, add `haz_km2` = `$area / 1000000`, and join it back to `tracts` by `GEOID` (**Join Attributes by Field Value**). Add `area_km2` = `$area / 1000000` and `haz_pct` = `100 * coalesce("haz_km2", 0) / "area_km2"`. Map `haz_pct` and screenshot it. **(Q2)**
+
+#### Part 3. Rescale the indicators (10 minutes)
+
+To combine indicators with different units, rescale each to run from 0 (lowest tract) to 1 (highest): (x − min) ÷ (max − min). Income is inverted, because lower income means more vulnerability.
+
+1. Add these fields with the Field Calculator, using QGIS's aggregate functions:
+    - `H` = `("haz_pct" - minimum("haz_pct")) / (maximum("haz_pct") - minimum("haz_pct"))`
+    - `E`: the same for `dens`
+    - `v65`, `vveh`: the same for `p65` and `noveh`
+    - `vinc` = `1 - ("med_hh_inc" - minimum("med_hh_inc")) / (maximum("med_hh_inc") - minimum("med_hh_inc"))`
+    - `V` = `("v65" + "vveh" + "vinc") / 3`
+2. Sort by `H`, `E`, and `V` in turn. Which tract is highest on each? **(Q3)**
+
+#### Part 4. Weight and combine (12 minutes)
+
+1. Weight the components with a pairwise comparison. Suppose the county emergency manager judges hazard and vulnerability equally important, and each twice as important as exposure. That gives this matrix (row compared with column):
+    - H: 1, 2, 1. E: ½, 1, ½. V: 1, 2, 1.
+2. Compute the weights by the geometric-mean method: for each row, multiply its three entries and take the cube root; then divide each row's result by the sum of all three. Show your work. **(Q4)**
+3. Add a field `R` = w_H × `H` + w_E × `E` + w_V × `V` with your weights. Map it with 5 quantile classes and screenshot it. Sort by `R`: list the top five tracts and the lowest three. **(Q5)**
+
+#### Part 5. Sensitivity (7 minutes)
+
+1. Add `R_eq` = `(H + E + V) / 3` (equal weights) and `R_mult` = `H * E * V` (multiplicative: a tract needs all three to score high). List the top five on each. **(Q6)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** How many tracts does Orange County have? Which tract has no median income estimate, and why? *(2 pts)*
+
+**Q2.** How many named flowlines (and distinct names) did you select? What share of the county is within 100 m of a named stream? Which three tracts have the highest share, and which have none? Attach your map. *(3 pts)*
+
+**Q3.** Which tract is highest on H, on E, and on V? *(2 pts)*
+
+**Q4.** Show your calculation of the weights. *(2 pts)*
+
+**Q5.** List the five highest-risk and three lowest-risk tracts, with their R values. Attach your map. Why is the top tract first? *(3 pts)*
+
+**Q6.** List the top five tracts with equal weights and with the multiplicative index. Which tracts are in all three top fives? What does that tell you? *(2 pts)*
+
+**Q7.** Name two weaknesses of this index and how you would fix each. Consider the hazard indicator, the census data's margins of error (Chapter 12), and the areal units (Chapter 16). *(2 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Measure a hazard by overlaying a buffer on areal units.
+- Join census data to tracts and compute exposure and vulnerability indicators.
+- Rescale indicators to 0 to 1 with min-max normalization.
+- Derive weights from a pairwise comparison matrix (AHP).
+- Combine components into an index, map it, and test the ranking's sensitivity.
+
+#### Task
+
+You will assemble three components from three data sources in ArcGIS Pro and combine them into an index. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| tl_2024_37_tract.zip | Census TIGER/Line 2024 tracts for North Carolina (the Chapter 9 file), with `GEOID` and `ALAND` (land area, m²). |
+| acs2024_orange_tracts.csv | ACS 2020–2024 five-year estimates for Orange County tracts: `GEOID`, median household income and its MOE, total population, population 65 and over, households, and households with no vehicle. |
+| NHD_H_03030002_HU8_Shape.zip and NHD_H_03020201_HU8_Shape.zip | USGS NHD for the Haw River and Upper Neuse subbasins. Orange County drains to both: the south to the Haw and Jordan Lake, the north to the Eno and Falls Lake. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch21`.
+2. Download the North Carolina tracts (you may still have them from Chapter 9): <https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_37_tract.zip>
+3. Download into the folder: `acs2024_orange_tracts.csv`: on this exercise's page on the course website, or at [acs2024_orange_tracts.csv](../exercises/data/acs2024_orange_tracts.csv).
+4. Download both NHD subbasins (about 29 MB and 25 MB): <https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/HU8/Shape/NHD_H_03030002_HU8_Shape.zip> and <https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/HU8/Shape/NHD_H_03020201_HU8_Shape.zip>. You may have the first from earlier labs. In The National Map Downloader, they are the NHD HU-8 products for 03030002 and 03020201.
+5. Extract all three .zip files.
+
+::: {.callout-note appearance="simple"}
+This index is a teaching model. It uses distance to named streams as a stand-in for flood hazard; a real study would use FEMA flood zones, rainfall, and building locations.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 12 | Part 1. Tracts and census data |
+| 12 to 28 | Part 2. Hazard: land near named streams |
+| 28 to 38 | Part 3. Rescale the indicators |
+| 38 to 50 | Part 4. Weight and combine |
+| 50 to 57 | Part 5. Sensitivity |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Tracts and census data (12 minutes)
+
+1. Start a new **Map** project with the map's coordinate system set to **NAD 1983 StatePlane North Carolina FIPS 3200 (Meters)**. Add `tl_2024_37_tract.shp`, select `COUNTYFP = '135'`, and **Project** the selection to EPSG:32119 as `tracts`. How many tracts? **(Q1)**
+2. Pro reads the CSV's `GEOID` as a number, so it will not join to the text `GEOID` in `tracts`. Add a field `geoid_n` (Double) to `tracts` = `float(!GEOID!)`, then run **Join Field** from `tracts` (`geoid_n`) to `acs2024_orange_tracts.csv` (`GEOID`), transferring all fields.
+3. Add three fields (Double):
+    - `dens` = `!pop_total! / (!ALAND! / 1000000)` (people per km² of land)
+    - `p65` = `100 * !pop_65plus! / !pop_total!`
+    - `noveh` = `100 * !hh_no_vehicle! / !households!`
+4. One tract has no income estimate. Which, and why? Delete it from `tracts` for the rest of the lab, so 41 remain. **(Q1)**
+
+#### Part 2. Hazard: land near named streams (16 minutes)
+
+1. Run **Merge** on both `NHDFlowline.shp` files, then **Project** to EPSG:32119 as `flow_all`.
+2. Select `gnis_name IS NOT NULL`, then **Select Layer By Location** with **Select subset from the current selection**: features that intersect `tracts`. Export as `named`. How many lines, and how many distinct names (**Summary Statistics** with Case field `gnis_name`)? **(Q2)**
+3. Run **Pairwise Buffer** on `named` by `100` meters, Dissolve **all**, saving `hazard`.
+4. Run **Tabulate Intersection** with `tracts` as zones (zone field `GEOID`) and `hazard` as the class features, saving `haz_tab`; its `PERCENTAGE` field is the percent of each tract within 100 m of a named stream. **Join Field** it to `tracts` as `haz_pct` (tracts with no row get 0). Map `haz_pct` and screenshot it. **(Q2)**
+
+#### Part 3. Rescale the indicators (10 minutes)
+
+To combine indicators with different units, rescale each to run from 0 (lowest tract) to 1 (highest): (x − min) ÷ (max − min). Income is inverted, because lower income means more vulnerability.
+
+1. Run **Standardize Field** on `tracts` with fields `haz_pct`, `dens`, `p65`, `noveh`, and `med_hh_inc`, Method **Min-maximum**, minimum 0 and maximum 1. It adds a `_MIN_MAX` field for each.
+2. Add these fields (Double):
+    - `H` = `!haz_pct_MIN_MAX!`, `E` = `!dens_MIN_MAX!`
+    - `V` = `(!p65_MIN_MAX! + !noveh_MIN_MAX! + (1 - !med_hh_inc_MIN_MAX!)) / 3`
+3. Sort by `H`, `E`, and `V` in turn. Which tract is highest on each? **(Q3)**
+
+#### Part 4. Weight and combine (12 minutes)
+
+1. Weight the components with a pairwise comparison. Suppose the county emergency manager judges hazard and vulnerability equally important, and each twice as important as exposure. That gives this matrix (row compared with column):
+    - H: 1, 2, 1. E: ½, 1, ½. V: 1, 2, 1.
+2. Compute the weights by the geometric-mean method: for each row, multiply its three entries and take the cube root; then divide each row's result by the sum of all three. Show your work. **(Q4)**
+3. Add a field `R` = w_H × `H` + w_E × `E` + w_V × `V` with your weights. Map it with 5 quantile classes and screenshot it. Sort by `R`: list the top five tracts and the lowest three. **(Q5)**
+
+#### Part 5. Sensitivity (7 minutes)
+
+1. Add `R_eq` = `(H + E + V) / 3` (equal weights) and `R_mult` = `H * E * V` (multiplicative: a tract needs all three to score high). List the top five on each. **(Q6)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** How many tracts does Orange County have? Which tract has no median income estimate, and why? *(2 pts)*
+
+**Q2.** How many named flowlines (and distinct names) did you select? What share of the county is within 100 m of a named stream? Which three tracts have the highest share, and which have none? Attach your map. *(3 pts)*
+
+**Q3.** Which tract is highest on H, on E, and on V? *(2 pts)*
+
+**Q4.** Show your calculation of the weights. *(2 pts)*
+
+**Q5.** List the five highest-risk and three lowest-risk tracts, with their R values. Attach your map. Why is the top tract first? *(3 pts)*
+
+**Q6.** List the top five tracts with equal weights and with the multiplicative index. Which tracts are in all three top fives? What does that tell you? *(2 pts)*
+
+**Q7.** Name two weaknesses of this index and how you would fix each. Consider the hazard indicator, the census data's margins of error (Chapter 12), and the areal units (Chapter 16). *(2 pts)*
+
+:::

@@ -1,0 +1,294 @@
+# Lab exercise: Siting a Community Garden near Chapel Hill and Carrboro {.unnumbered}
+
+This lab goes with [Chapter 20, Suitability Modeling](suitability-modeling.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch20_Suitability_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch20_Suitability_ArcGIS_Pro.docx)
+- **Data from this site**: [chapel_hill_quad.geojson](../exercises/data/chapel_hill_quad.geojson) · [community_sites.csv](../exercises/data/community_sites.csv)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+Suppose the towns want a new community garden. It should be on gentle ground, face south for sun, stay out of the 50-foot riparian buffers and open water, and be close to one of the town's public buildings. In this exercise you will turn those criteria into rasters, combine them first as a Boolean (yes or no) model and then as a weighted index, and test how much the answer depends on the weights. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 20 shows how suitability analysis turns a planning question into criteria, constraints, and factors, scores each one on a common scale, and combines them with map algebra. The two big choices, Boolean or weighted overlay, and which weights, are value judgments, and the analyst's job is to make them visible.
+
+Planners, conservation groups, and utilities use exactly this workflow to site parks, solar farms, landfills, and wildlife corridors, and the results are often debated in public meetings. Being able to show how the map changes with the weights is what makes it defensible.
+
+**Knowledge you will use and build**
+
+- Cartographic models and flowcharts (Chapter 20, Models and flowcharts).
+- Criteria, thresholds, and suitability layers (Steps 1 and 2: criteria and data; Step 3: rank each criterion).
+- Weighting layers (Step 4: weight each layer).
+- Pass/fail, ranking, and rating with weighted linear combination (Step 5: combine the layers).
+- Choosing weights and checking results (Choosing weights and checking results).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet, with areas in km² and shares of the quadrangle's 173,703 cells.
+- Includes a model diagram (Q1) and screenshots of the Boolean result and the weighted index (Q3, Q5).
+- Explains the "why" questions in one to three sentences, using terms from Chapter 20 (criterion, threshold, pass/fail, ranking, reclassify, weight, weighted linear combination, sensitivity).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | Constraints and factors | 2 |
+| Q2 | The criteria | 3 |
+| Q3 | Boolean result | 2 |
+| Q4 | Patches | 2 |
+| Q5 | Weighted index | 3 |
+| Q6 | Sensitivity | 2 |
+| Q7 | Make a recommendation | 2 |
+|   | **Total** | **16** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Translate a siting goal into constraints and factors, and draw the model.
+- Turn vector criteria into rasters aligned to a DEM, and compute distance to features.
+- Combine criteria in a Boolean overlay and count suitable patches.
+- Reclassify factors to a common scale and combine them in a weighted index.
+- Test the sensitivity of the result to the weights.
+
+#### Task
+
+You will build a five-criterion suitability model in QGIS. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| dem_ch, slope_ch, aspect_ch | Your Chapter 13 DEM, slope (degrees), and aspect rasters of the Chapel Hill quadrangle (EPSG:32119, 30 m). Rebuild them as in Chapter 17, Part 1 if needed; aspect comes from **Aspect** on `dem_ch`. |
+| chapel_hill_quad.geojson | The quadrangle boundary. |
+| NHD_H_03030002_HU8_Shape.zip | USGS NHD for the Haw River subbasin: `NHDFlowline` and `NHDWaterbody`. |
+| community_sites.csv | Chapel Hill Town Hall, the Chapel Hill Public Library, and Carrboro Town Hall, from the Chapter 14 lab. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch20`, and copy `dem_ch`, `slope_ch`, and `aspect_ch` into it.
+2. Download the National Hydrography Dataset for the Haw River subbasin (about 29 MB). Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/HU8/Shape/NHD_H_03030002_HU8_Shape.zip>, or
+    - In The National Map Downloader, check **Hydrography (NHD) and Watersheds (WBD) > National Hydrography Dataset Best Resolution (NHD) - HU-8 Subbasin**, choose **Shapefile**, zoom to Chapel Hill, click **Search Products**, and download the product for HU 03030002.
+3. Extract the NHD .zip.
+4. Download into the folder: `chapel_hill_quad.geojson`: on this exercise's page on the course website, or at [chapel_hill_quad.geojson](../exercises/data/chapel_hill_quad.geojson).
+5. Download into the folder: `community_sites.csv`: on this exercise's page on the course website, or at [community_sites.csv](../exercises/data/community_sites.csv).
+
+::: {.callout-note appearance="simple"}
+This is a teaching model. A real siting study would add land ownership, zoning, soils, and existing tree canopy, and would involve the people who will garden there.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 6 | Part 1. Frame the model |
+| 6 to 24 | Part 2. Build the criterion rasters |
+| 24 to 36 | Part 3. Boolean overlay |
+| 36 to 50 | Part 4. Weighted index |
+| 50 to 57 | Part 5. Sensitivity |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Frame the model (6 minutes)
+
+1. Read the five criteria and label each as a **constraint** (a cell either may or may not be used) or a **factor** (a cell can be more or less suitable). Then sketch a flowchart from the input layers to "suitable sites". **(Q1)**
+    - Slope 5° or less
+    - Facing south: aspect from 112.5° to 247.5° (SE, S, or SW)
+    - Not within 50 ft (15.24 m) of a stream; for this model, use 50 m to allow for mapping error
+    - Not open water
+    - Within 3 km of a community site
+
+#### Part 2. Build the criterion rasters (18 minutes)
+
+Every raster must line up cell for cell with `dem_ch`: same CRS (EPSG:32119), cell size (30 m), and extent.
+
+1. Start a new project with the project CRS set to **EPSG:32119**. Add `dem_ch`, `slope_ch`, `aspect_ch`, `chapel_hill_quad`, `NHDFlowline`, and `NHDWaterbody`.
+2. Select the flowlines that intersect `chapel_hill_quad` (**Select by Location**) and reproject the selection to EPSG:32119 as `flow_q.gpkg`. How many are there? Do the same for waterbodies (`water_q.gpkg`). **(Q2)**
+3. Buffer `flow_q` by `50` m with **Dissolve result** checked, saving `streambuf.gpkg`.
+4. Run **Raster > Conversion > Rasterize (Vector to Raster)** on `streambuf`. Set:
+    - A fixed value to burn: `1`; Output raster size units: **Georeferenced units**; width and height `30`
+    - Output extent: **Calculate from layer > dem_ch**; Assign a specified NoData value: leave blank; Pre-initialize with value `0`
+    - Rasterized: `r_stream.tif`
+5. Rasterize `water_q` the same way as `r_water.tif`.
+6. Add `community_sites.csv` (X `lon`, Y `lat`, EPSG:4269) and reproject it to EPSG:32119 as `sites.gpkg`. Rasterize it the same way (`r_sites.tif`), then run **Raster > Analysis > Proximity (Raster Distance)** on `r_sites` with target value `1` and distance units **Georeferenced coordinates**, saving `dist.tif`.
+7. Run **Raster Layer Unique Values Report** on `r_stream` and `r_water`, and use the Raster Calculator for the share of cells with slope ≤ 5, south-facing aspect, and distance ≤ 3000 (clip each result to `dem_ch` by multiplying by `("dem_ch@1" > 0)`). **(Q2)**
+
+#### Part 3. Boolean overlay (12 minutes)
+
+1. In the Raster Calculator, compute this, saving `boolean.tif`:
+    - `("slope_ch@1" <= 5) * ("aspect_ch@1" >= 112.5) * ("aspect_ch@1" <= 247.5) * ("r_stream@1" = 0) * ("r_water@1" = 0) * ("dist@1" <= 3000) * ("dem_ch@1" > 0)`
+2. Run **Raster Layer Unique Values Report** on `boolean`. Style it with 1 in green and 0 transparent over an OpenStreetMap basemap, and screenshot it. **(Q3)**
+3. Run **Raster > Conversion > Polygonize** on `boolean` (leave **Use 8-connectedness** unchecked), saving `patches.gpkg`. Delete the polygons with value 0, add `ha` = `$area / 10000`, and count the patches, the largest, and those of 1 ha or more. **(Q4)**
+
+#### Part 4. Weighted index (14 minutes)
+
+Treat slope, aspect, and distance as factors scored 0 to 3, and keep streams and water as constraints.
+
+1. Reclassify each factor with **Reclassify by Table** (Range boundaries **min < value <= max**):
+    - Slope: −1 to 3 → 3; 3 to 6 → 2; 6 to 10 → 1; 10 to 90 → 0. Save `s_score.tif`.
+    - Aspect: −2 to 67.5 → 0; 67.5 to 112.5 → 1 (E); 112.5 to 157.5 → 2 (SE); 157.5 to 202.5 → 3 (S); 202.5 to 247.5 → 2 (SW); 247.5 to 292.5 → 1 (W); 292.5 to 360 → 0. Flat cells, if your aspect raster marks them −1, score 0. Save `a_score.tif`.
+    - Distance: −1 to 1000 → 3; 1000 to 2000 → 2; 2000 to 3000 → 1; 3000 to 100000 → 0. Save `d_score.tif`.
+2. In the Raster Calculator, compute `(2 * "s_score@1" + "a_score@1" + 2 * "d_score@1") * ("r_stream@1" = 0) * ("r_water@1" = 0)`, saving `index.tif`. Scores run from 0 to 15. Style it and screenshot it. Run the Unique Values Report. **(Q5)**
+
+#### Part 5. Sensitivity (7 minutes)
+
+1. Swap the weights of slope and aspect: compute `("s_score@1" + 2 * "a_score@1" + 2 * "d_score@1") * ("r_stream@1" = 0) * ("r_water@1" = 0)`, saving `index2.tif`. Count the cells scoring 13 or more in each index, and the cells that score 13 or more in both: `("index@1" >= 13) * ("index2@1" >= 13)`. **(Q6)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Label each criterion as a constraint or a factor, and attach your model diagram. *(2 pts)*
+
+**Q2.** How many flowlines and waterbodies did you select? Fill in the share of the quadrangle meeting each criterion. *(3 pts)*
+
+| Criterion | % of quadrangle |
+|---|---|
+| Slope ≤ 5° |   |
+| Facing SE, S, or SW |   |
+| In the 50 m stream buffer |   |
+| Open water |   |
+| Within 3 km of a site |   |
+
+**Q3.** How many cells are suitable in the Boolean model, and what area and share of the quadrangle is that? Attach your map. *(2 pts)*
+
+**Q4.** How many separate suitable patches are there, how large is the largest, and how many are at least 1 ha? What does the patch count tell you that the total area does not? *(2 pts)*
+
+**Q5.** How many cells score 15, 14, and 13, and what area scores 13 or more? Attach your map. How does the weighted map differ from the Boolean map? *(3 pts)*
+
+**Q6.** How many cells score 13 or more with the swapped weights, and how many score 13 or more in both? Is the result sensitive to the weights? *(2 pts)*
+
+**Q7.** Using your maps, recommend one area for a site visit, and name two things the model does not know that the town would need to check. *(2 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Translate a siting goal into constraints and factors, and draw the model.
+- Turn vector criteria into rasters aligned to a DEM, and compute distance to features.
+- Combine criteria in a Boolean overlay and count suitable patches.
+- Reclassify factors to a common scale and combine them in a weighted overlay.
+- Test the sensitivity of the result to the weights.
+
+#### Task
+
+You will build a five-criterion suitability model in ArcGIS Pro, with the Spatial Analyst extension. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| dem_ch, slope_ch, aspect_ch | Your Chapter 13 DEM, slope (degrees), and aspect rasters of the Chapel Hill quadrangle (EPSG:32119, 30 m). Rebuild them as in Chapter 17, Part 1 if needed; aspect comes from **Aspect** on `dem_ch`. |
+| chapel_hill_quad.geojson | The quadrangle boundary. |
+| NHD_H_03030002_HU8_Shape.zip | USGS NHD for the Haw River subbasin: `NHDFlowline` and `NHDWaterbody`. |
+| community_sites.csv | Chapel Hill Town Hall, the Chapel Hill Public Library, and Carrboro Town Hall, from the Chapter 14 lab. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch20`, and copy `dem_ch`, `slope_ch`, and `aspect_ch` into it.
+2. Download the National Hydrography Dataset for the Haw River subbasin (about 29 MB). Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/HU8/Shape/NHD_H_03030002_HU8_Shape.zip>, or
+    - In The National Map Downloader, check **Hydrography (NHD) and Watersheds (WBD) > National Hydrography Dataset Best Resolution (NHD) - HU-8 Subbasin**, choose **Shapefile**, zoom to Chapel Hill, click **Search Products**, and download the product for HU 03030002.
+3. Extract the NHD .zip.
+4. Download into the folder: `chapel_hill_quad.geojson`: on this exercise's page on the course website, or at [chapel_hill_quad.geojson](../exercises/data/chapel_hill_quad.geojson).
+5. Download into the folder: `community_sites.csv`: on this exercise's page on the course website, or at [community_sites.csv](../exercises/data/community_sites.csv).
+
+::: {.callout-note appearance="simple"}
+This is a teaching model. A real siting study would add land ownership, zoning, soils, and existing tree canopy, and would involve the people who will garden there.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 6 | Part 1. Frame the model |
+| 6 to 24 | Part 2. Build the criterion rasters |
+| 24 to 36 | Part 3. Boolean overlay |
+| 36 to 50 | Part 4. Weighted index |
+| 50 to 57 | Part 5. Sensitivity |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Frame the model (6 minutes)
+
+1. Read the five criteria and label each as a **constraint** (a cell either may or may not be used) or a **factor** (a cell can be more or less suitable). Then sketch a flowchart from the input layers to "suitable sites". **(Q1)**
+    - Slope 5° or less
+    - Facing south: aspect from 112.5° to 247.5° (SE, S, or SW)
+    - Not within 50 ft (15.24 m) of a stream; for this model, use 50 m to allow for mapping error
+    - Not open water
+    - Within 3 km of a community site
+
+#### Part 2. Build the criterion rasters (18 minutes)
+
+Every raster must line up cell for cell with `dem_ch`: same CRS (EPSG:32119), cell size (30 m), and extent.
+
+1. Start a new **Map** project with the map's coordinate system set to **NAD 1983 StatePlane North Carolina FIPS 3200 (Meters)**. Add `dem_ch`, `slope_ch`, `aspect_ch`, `NHDFlowline`, and `NHDWaterbody`, and run **JSON To Features** on `chapel_hill_quad.geojson` (`quad`).
+2. In **Analysis > Environments**, set Output Coordinates to EPSG:32119, **Processing Extent**, **Snap Raster**, and **Mask** to `dem_ch`, and **Cell Size** to `30`.
+3. Select the flowlines that intersect `quad` and **Project** them to EPSG:32119 as `flow_q`. How many are there? Do the same for waterbodies (`water_q`). **(Q2)**
+4. Run **Pairwise Buffer** on `flow_q` by `50` meters, Dissolve **all**, saving `streambuf`. Add a short integer field `v` = 1 to `streambuf` and to `water_q`.
+5. Run **Polygon to Raster** on `streambuf` (Value field `v`, Cell assignment **Cell center**, cell size 30), saving `r_stream0`, and then **Is Null** and **Con** to make cells outside the buffer 0: in Raster Calculator, `Con(IsNull("r_stream0"), 0, 1)` saved as `r_stream`. Do the same for `water_q` (`r_water`).
+6. Run **XY Table To Point** on `community_sites.csv` (X `lon`, Y `lat`, GCS North American 1983), then **Distance Accumulation** (or **Euclidean Distance**) with the sites as the source, saving `dist`.
+7. Open each raster's attribute table or use Raster Calculator to find the share of cells in the stream buffer, in water, with slope ≤ 5, facing south, and within 3,000 m. **(Q2)**
+
+#### Part 3. Boolean overlay (12 minutes)
+
+1. In Raster Calculator, compute this, saving `boolean`:
+    - `("slope_ch" <= 5) & ("aspect_ch" >= 112.5) & ("aspect_ch" <= 247.5) & ("r_stream" == 0) & ("r_water" == 0) & ("dist" <= 3000)`
+2. Open the attribute table of `boolean` for the count of 1s. Style it with 1 in green and 0 with no color over the **Imagery** basemap, and screenshot it. **(Q3)**
+3. Run **Set Null** to make the 0 cells NoData (`Value = 0`), then **Region Group** (Number of neighbors **Four**, Zone grouping **Within**), saving `patches`. Its attribute table has one row per patch with a cell `Count` (each cell is 0.09 ha). Count the patches, the largest, and those of 1 ha (12 cells) or more. **(Q4)**
+
+#### Part 4. Weighted index (14 minutes)
+
+Treat slope, aspect, and distance as factors scored 0 to 3, and keep streams and water as constraints.
+
+1. Reclassify each factor with **Reclassify** (Pro's ranges include the upper value):
+    - Slope: −1 to 3 → 3; 3 to 6 → 2; 6 to 10 → 1; 10 to 90 → 0. Save `s_score`.
+    - Aspect: −2 to 67.5 → 0; 67.5 to 112.5 → 1 (E); 112.5 to 157.5 → 2 (SE); 157.5 to 202.5 → 3 (S); 202.5 to 247.5 → 2 (SW); 247.5 to 292.5 → 1 (W); 292.5 to 360 → 0. Flat cells, if your aspect raster marks them −1, score 0. Save `a_score`.
+    - Distance: −1 to 1000 → 3; 1000 to 2000 → 2; 2000 to 3000 → 1; 3000 to 100000 → 0. Save `d_score`.
+2. In Raster Calculator, compute `(2 * "s_score" + "a_score" + 2 * "d_score") * ("r_stream" == 0) * ("r_water" == 0)`, saving `index`. Scores run from 0 to 15. Style it and screenshot it. Open its attribute table. **(Q5)**
+
+#### Part 5. Sensitivity (7 minutes)
+
+1. Swap the weights of slope and aspect: compute `("s_score" + 2 * "a_score" + 2 * "d_score") * ("r_stream" == 0) * ("r_water" == 0)`, saving `index2`. Count the cells scoring 13 or more in each index, and the cells that score 13 or more in both: `("index" >= 13) & ("index2" >= 13)`. **(Q6)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Label each criterion as a constraint or a factor, and attach your model diagram. *(2 pts)*
+
+**Q2.** How many flowlines and waterbodies did you select? Fill in the share of the quadrangle meeting each criterion. *(3 pts)*
+
+| Criterion | % of quadrangle |
+|---|---|
+| Slope ≤ 5° |   |
+| Facing SE, S, or SW |   |
+| In the 50 m stream buffer |   |
+| Open water |   |
+| Within 3 km of a site |   |
+
+**Q3.** How many cells are suitable in the Boolean model, and what area and share of the quadrangle is that? Attach your map. *(2 pts)*
+
+**Q4.** How many separate suitable patches are there, how large is the largest, and how many are at least 1 ha? What does the patch count tell you that the total area does not? *(2 pts)*
+
+**Q5.** How many cells score 15, 14, and 13, and what area scores 13 or more? Attach your map. How does the weighted map differ from the Boolean map? *(3 pts)*
+
+**Q6.** How many cells score 13 or more with the swapped weights, and how many score 13 or more in both? Is the result sensitive to the weights? *(2 pts)*
+
+**Q7.** Using your maps, recommend one area for a site visit, and name two things the model does not know that the town would need to check. *(2 pts)*
+
+:::

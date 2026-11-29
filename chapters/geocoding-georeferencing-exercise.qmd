@@ -1,0 +1,256 @@
+# Lab exercise: Geocoding Addresses and Georeferencing a 1946 Topographic Map {.unnumbered}
+
+This lab goes with [Chapter 15, Geocoding and Georeferencing](geocoding-georeferencing.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch15_Geocoding_and_Georeferencing_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch15_Geocoding_and_Georeferencing_ArcGIS_Pro.docx)
+- **Data from this site**: [chapel_hill_1946.jpg](../exercises/data/chapel_hill_1946.jpg) · [chapel_hill_addresses.csv](../exercises/data/chapel_hill_addresses.csv)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+Two of the most common ways data get onto a map are turning addresses into points and fitting a scanned map to real-world coordinates. In this exercise you will geocode 20 Chapel Hill and Carrboro addresses with the U.S. Census Geocoder, diagnose the ones that fail, and then georeference a scan of the 1946 USGS Chapel Hill topographic map so you can lay today's points over the town of 80 years ago. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 15 explains how a geocoder matches an address to a street segment and interpolates a position along it, and how georeferencing uses ground control points and a transformation to place an image. Both produce locations with errors you can measure and explain, and both are only as good as their inputs.
+
+Health departments geocode case addresses, police departments geocode incidents, and historians and ecologists georeference old maps to see how land use has changed. Knowing why a match fails or a map warps is what lets you trust, or fix, the result.
+
+**Knowledge you will use and build**
+
+- How U.S. addresses are structured and what reference files hold (Chapter 15, Geocoding and address matching).
+- Linear interpolation along a street, and geocoding in practice (Linear interpolation along a street; Geocoding in practice).
+- Ground control points and transformations (Georeferencing: Ground control points; Transformations).
+- Residuals and RMSE (Residuals and RMSE; also Chapter 12).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet.
+- Includes a screenshot of the geocoded points over the georeferenced 1946 map (Q7).
+- Reports your control-point residuals and RMSE, with units (Q5).
+- Explains the "why" questions in one to three sentences, using terms from Chapter 15 (reference data, address range, interpolation, match type, control point, transformation, residual, RMSE).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | Read the addresses first | 1 |
+| Q2 | Match report | 2 |
+| Q3 | Why matches fail | 3 |
+| Q4 | Where the point lands | 2 |
+| Q5 | Residuals and RMSE | 3 |
+| Q6 | Coordinate systems | 2 |
+| Q7 | Then and now | 2 |
+|   | **Total** | **15** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Prepare an address table for a batch geocoder and read its match report.
+- Explain exact, non-exact, and failed matches, and fix addresses that fail.
+- Load geocoded coordinates as points.
+- Georeference a scanned map with ground control points in the QGIS Georeferencer.
+- Read and interpret the residuals and RMSE of a transformation.
+
+#### Task
+
+You will geocode a table of addresses with the Census Geocoder, map them in QGIS, and georeference a historical map in the QGIS Georeferencer. Work through Parts 1 to 4 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| chapel_hill_addresses.csv | 20 addresses in the Census Geocoder's batch format (id, street, city, state, ZIP; no header). Several are deliberately flawed. |
+| chapel_hill_1946.jpg | A scan of the USGS Chapel Hill, N.C. 7.5-minute quadrangle, 1946, from the USGS Historical Topographic Map Collection (public domain). Its coordinates have been removed. About 3.6 MB. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch15`.
+2. Download into the folder: `chapel_hill_addresses.csv`: on this exercise's page on the course website, or at [chapel_hill_addresses.csv](../exercises/data/chapel_hill_addresses.csv).
+3. Download into the folder: `chapel_hill_1946.jpg`: on this exercise's page on the course website, or at [chapel_hill_1946.jpg](../exercises/data/chapel_hill_1946.jpg).
+
+::: {.callout-note appearance="simple"}
+The Census Geocoder is free and needs no account. It matches against the Census Bureau's TIGER street network, so it places points along streets, not on rooftops.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 15 | Part 1. Batch geocode the addresses |
+| 15 to 25 | Part 2. Diagnose the matches and map them |
+| 25 to 50 | Part 3. Georeference the 1946 map |
+| 50 to 57 | Part 4. Compare 1946 and today |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Batch geocode the addresses (15 minutes)
+
+1. Open `chapel_hill_addresses.csv` in a text editor (Notepad or TextEdit), not Excel, and read it. Note which addresses look incomplete or unusual before you geocode. **(Q1)**
+2. Go to the Census Geocoder at `geocoding.geo.census.gov`, choose **Find Locations Using... > Address Batch**, set **Benchmark** to **Public_AR_Current**, choose the file, and click **Get Results**. Save the result as `geocoded.csv` in your folder.
+3. Open `geocoded.csv` in Excel. It has no header. Insert a first row with the names `id, input, match, type, matched, coords, tiger_id, side`. Sort by `id`. Count the matches of each type. **(Q2)**
+4. The `coords` column holds "longitude,latitude" in one cell. Select it and use **Data > Text to Columns** (Delimited, comma) to split it into two columns, and name them `lon` and `lat`. Save as CSV (comma delimited).
+
+#### Part 2. Diagnose the matches and map them (10 minutes)
+
+1. For each **Non_Exact** and **No_Match** row, compare `input` and `matched`, and decide what was wrong. **(Q3)**
+2. In QGIS, start a new project with the project CRS set to **EPSG:32119**. Add `geocoded.csv` with **Layer > Add Layer > Add Delimited Text Layer**: X field `lon`, Y field `lat`, Geometry CRS **EPSG:4269** (NAD83). Rows with no coordinates are skipped.
+3. Add an OpenStreetMap basemap (**Browser > XYZ Tiles > OpenStreetMap**) and zoom to Town Hall (id 1). Is the point on the building or on the street? Look at `side` too. **(Q4)**
+
+#### Part 3. Georeference the 1946 map (25 minutes)
+
+1. Open **Layer > Georeferencer** and open `chapel_hill_1946.jpg`. If QGIS asks for a CRS, choose **EPSG:4267** (NAD27): in 1946 the USGS printed coordinates in the North American Datum of 1927.
+2. In **Settings > Transformation Settings**, choose **Transformation type: Linear** at first, **Target CRS: EPSG:32119**, **Resampling: Nearest neighbour**, and an output file `chapel_hill_1946_geo.tif`. Check **Load in project when done**.
+3. Zoom to the upper-left corner of the map border. Click **Add Point** and click exactly on the corner. In the dialog, type the coordinates instead of clicking **From Map Canvas**. Change the CRS in the dialog to **EPSG:4267** and enter X `-79.125` and Y `36.0` (79° 07′ 30″ W, 36° 00′ N).
+4. Add the other three corners: upper right (−79.0, 36.0), lower left (−79.125, 35.875), lower right (−79.0, 35.875). Then add at least two interior control points where the 2½-minute tick marks cross (for example −79.0625, 35.9375, which is 79° 03′ 45″ W, 35° 56′ 15″ N).
+5. Open **View > Panels > GCP table** and read each point's **Residual** and the transformation's mean error at the bottom of the window. Switch the transformation to **Polynomial 1** and compare. If a residual is much larger than the others, delete and redo that point. **(Q5)**
+6. Click **Start Georeferencing** (the green triangle). **(Q6)**
+
+#### Part 4. Compare 1946 and today (7 minutes)
+
+1. Draw the geocoded points over the georeferenced map, at about 50% transparency for the map. Find three places on the 1946 map that are still there today and check whether today's points land on them. Make a screenshot. **(Q7)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Before geocoding, which addresses did you expect to cause trouble, and why? *(1 pts)*
+
+**Q2.** How many addresses matched exactly, how many matched non-exactly, and how many did not match? *(2 pts)*
+
+| Exact | Non_Exact | No_Match |
+|---|---|---|
+|   |   |   |
+
+**Q3.** For each Non_Exact and No_Match address, say what the geocoder changed or why it failed, and how you would fix the input. *(3 pts)*
+
+**Q4.** Where did Town Hall's point land relative to the building? What do `side` and `tiger_id` tell you about how the geocoder placed it? *(2 pts)*
+
+**Q5.** Fill in the table for your control points, with units, and answer: which transformation did you keep, and why? *(3 pts)*
+
+| Point | Residual |
+|---|---|
+| UL corner |   |
+| UR corner |   |
+| LL corner |   |
+| LR corner |   |
+| Interior 1 |   |
+| Interior 2 |   |
+| RMSE |   |
+
+**Q6.** Why did you enter the control points in NAD27 rather than NAD83? About how far apart are NAD27 and NAD83 in Chapel Hill, and would it matter at this scale? *(2 pts)*
+
+**Q7.** Attach your screenshot. Name three features on the 1946 map that are still there today, and say whether today's points line up with them. What has changed most? *(2 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Prepare an address table for a batch geocoder and read its match report.
+- Explain exact, non-exact, and failed matches, and fix addresses that fail.
+- Load geocoded coordinates as points.
+- Georeference a scanned map with control points on the Georeference tab.
+- Read and interpret the residuals and RMSE of a transformation.
+
+#### Task
+
+You will geocode a table of addresses with the Census Geocoder, map them in ArcGIS Pro, and georeference a historical map with Pro's Georeference tools. Work through Parts 1 to 4 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| chapel_hill_addresses.csv | 20 addresses in the Census Geocoder's batch format (id, street, city, state, ZIP; no header). Several are deliberately flawed. |
+| chapel_hill_1946.jpg | A scan of the USGS Chapel Hill, N.C. 7.5-minute quadrangle, 1946, from the USGS Historical Topographic Map Collection (public domain). Its coordinates have been removed. About 3.6 MB. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch15`.
+2. Download into the folder: `chapel_hill_addresses.csv`: on this exercise's page on the course website, or at [chapel_hill_addresses.csv](../exercises/data/chapel_hill_addresses.csv).
+3. Download into the folder: `chapel_hill_1946.jpg`: on this exercise's page on the course website, or at [chapel_hill_1946.jpg](../exercises/data/chapel_hill_1946.jpg).
+
+::: {.callout-note appearance="simple"}
+The Census Geocoder is free and needs no account. It matches against the Census Bureau's TIGER street network, so it places points along streets, not on rooftops.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 15 | Part 1. Batch geocode the addresses |
+| 15 to 25 | Part 2. Diagnose the matches and map them |
+| 25 to 50 | Part 3. Georeference the 1946 map |
+| 50 to 57 | Part 4. Compare 1946 and today |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Batch geocode the addresses (15 minutes)
+
+1. Open `chapel_hill_addresses.csv` in a text editor (Notepad or TextEdit), not Excel, and read it. Note which addresses look incomplete or unusual before you geocode. **(Q1)**
+2. Go to the Census Geocoder at `geocoding.geo.census.gov`, choose **Find Locations Using... > Address Batch**, set **Benchmark** to **Public_AR_Current**, choose the file, and click **Get Results**. Save the result as `geocoded.csv` in your folder.
+3. Open `geocoded.csv` in Excel. It has no header. Insert a first row with the names `id, input, match, type, matched, coords, tiger_id, side`. Sort by `id`. Count the matches of each type. **(Q2)**
+4. The `coords` column holds "longitude,latitude" in one cell. Select it and use **Data > Text to Columns** (Delimited, comma) to split it into two columns, and name them `lon` and `lat`. Save as CSV (comma delimited).
+
+#### Part 2. Diagnose the matches and map them (10 minutes)
+
+1. For each **Non_Exact** and **No_Match** row, compare `input` and `matched`, and decide what was wrong. **(Q3)**
+2. In ArcGIS Pro, start a new **Map** project and set the map's coordinate system to **NAD 1983 StatePlane North Carolina FIPS 3200 (Meters)**. Run **XY Table To Point** on `geocoded.csv`: X field `lon`, Y field `lat`, coordinate system **GCS North American 1983**. Save it as `geocoded_pts`. Rows with no coordinates get empty geometry.
+3. Turn on the **Imagery** basemap and zoom to Town Hall (id 1). Is the point on the building or on the street? Look at `side` too. **(Q4)**
+
+#### Part 3. Georeference the 1946 map (25 minutes)
+
+1. Add `chapel_hill_1946.jpg` to the map. Pro will warn that it has no spatial reference; that is expected. Select it in the **Contents** pane and open **Imagery > Georeference**.
+2. Click **Fit to Display** to drop the image into view. Then click **Add Control Points**. For each point, click exactly on a map corner in the image, then right-click and choose **Input X and Y**. Pro expects coordinates in the map's coordinate system, so first convert each corner with the **Convert Coordinate Notation** tool, or set the map's coordinate system temporarily to **GCS North American 1927** and enter degrees: upper left (−79.125, 36.0), upper right (−79.0, 36.0), lower left (−79.125, 35.875), lower right (−79.0, 35.875).
+3. Add at least two interior control points where the 2½-minute tick marks cross (for example −79.0625, 35.9375, which is 79° 03′ 45″ W, 35° 56′ 15″ N).
+4. Open the **Control Point Table** and read each point's residual and the total RMS error. Change the transformation between **1st Order Polynomial (Affine)** and **Similarity** and compare. If a residual is much larger than the others, delete and redo that point. **(Q5)**
+5. Click **Save as New** to write `chapel_hill_1946_geo.tif`, then **Close Georeference** and set the map back to EPSG:32119. **(Q6)**
+
+#### Part 4. Compare 1946 and today (7 minutes)
+
+1. Draw the geocoded points over the georeferenced map, at about 50% transparency for the map. Find three places on the 1946 map that are still there today and check whether today's points land on them. Make a screenshot. **(Q7)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** Before geocoding, which addresses did you expect to cause trouble, and why? *(1 pts)*
+
+**Q2.** How many addresses matched exactly, how many matched non-exactly, and how many did not match? *(2 pts)*
+
+| Exact | Non_Exact | No_Match |
+|---|---|---|
+|   |   |   |
+
+**Q3.** For each Non_Exact and No_Match address, say what the geocoder changed or why it failed, and how you would fix the input. *(3 pts)*
+
+**Q4.** Where did Town Hall's point land relative to the building? What do `side` and `tiger_id` tell you about how the geocoder placed it? *(2 pts)*
+
+**Q5.** Fill in the table for your control points, with units, and answer: which transformation did you keep, and why? *(3 pts)*
+
+| Point | Residual |
+|---|---|
+| UL corner |   |
+| UR corner |   |
+| LL corner |   |
+| LR corner |   |
+| Interior 1 |   |
+| Interior 2 |   |
+| RMSE |   |
+
+**Q6.** Why did you enter the control points in NAD27 rather than NAD83? About how far apart are NAD27 and NAD83 in Chapel Hill, and would it matter at this scale? *(2 pts)*
+
+**Q7.** Attach your screenshot. Name three features on the 1946 map that are still there today, and say whether today's points line up with them. What has changed most? *(2 pts)*
+
+:::

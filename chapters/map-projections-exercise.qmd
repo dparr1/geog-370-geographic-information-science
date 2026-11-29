@@ -1,0 +1,334 @@
+# Lab exercise: Measuring North Carolina in Different Projections {.unnumbered}
+
+This lab goes with [Chapter 4, Map Projections](map-projections.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch4_Map_Projections_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch4_Map_Projections_ArcGIS_Pro.docx)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+North Carolina is 139,389 km² (53,819 square miles) including its sounds. In this exercise you will see how many square kilometers your GIS says it is when you draw and measure the same 100 county boundaries in five different coordinate reference systems. Then you will break a shapefile on purpose by deleting its projection file, define it wrong, and define it right. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 4 makes a strong claim: every flat map distorts shape, area, distance, or direction, and the coordinate reference system you choose decides which. This lab tests that claim with real numbers for counties you know. You will see Web Mercator, the projection behind Google Maps, inflate every county by about half, and see an equal-area projection get the area right to the square kilometer.
+
+Choosing a coordinate system, projecting data before measuring, and fixing data with a missing or wrong CRS are among the most common tasks in any GIS job, and mistakes here quietly corrupt every result that follows. After this lab you should be able to pick a sensible CRS for a North Carolina project and defend your choice.
+
+**Knowledge you will use and build**
+
+- Map projections and the four properties: shape, area, distance, and direction (Chapter 4, Every projection distorts something).
+- Mercator and Web Mercator: for display, not measurement (Mercator and reality; Web Mercator).
+- Developable surfaces, standard lines, and scale error (How projections are made).
+- Lambert Conformal Conic, UTM, and State Plane in North Carolina (Projections for the United States).
+- CRSs and EPSG codes; defining vs. projecting (Coordinate reference systems; Projections in QGIS and ArcGIS Pro).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet, with units (km², m, degrees) and EPSG codes where asked.
+- Reports areas to one decimal place in km², and percent differences to one decimal place.
+- Explains the "why" questions in one to three sentences, using terms from Chapter 4 (conformal, equal-area, standard line, scale factor, define, project).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | Read a CRS; why not measure in degrees | 2 |
+| Q2 | Geographic vs projected CRSs | 3 |
+| Q3 | On-the-fly display vs. the data | 2 |
+| Q4 | Area in three projections | 4 |
+| Q5 | Explain area distortion | 3 |
+| Q6 | Diagnose a missing CRS | 2 |
+| Q7 | Define vs. project | 3 |
+| Q8 | Choose a CRS (create/evaluate) | 2 |
+|   | **Total** | **21** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Read a layer's coordinate reference system and its units in QGIS.
+- Change the project CRS and describe what changes on screen and what does not.
+- Reproject a layer and calculate planar and ellipsoidal areas with the field calculator.
+- Compare areas across CRSs and explain the differences with distortion and scale error.
+- Tell defining a CRS from projecting a layer, and repair a layer with a missing CRS.
+
+#### Task
+
+You will download North Carolina county boundaries from The National Map, view them in five CRSs, reproject them into three, calculate each county's area in each, and repair a shapefile with a missing .prj file. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset for North Carolina, in shapefile format. About 50 MB. We use one layer, `GU_CountyOrEquivalent`: 100 county polygons in NAD83 latitude and longitude, built from Census TIGER/Line boundaries, with an `AREASQKM` attribute. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch4`.
+2. Download the boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+
+::: {.callout-note appearance="simple"}
+`AREASQKM` was calculated by the data producer on the ellipsoid, without a map projection. Treat it as the true area of each county for this lab.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Open the counties and check their CRS |
+| 8 to 18 | Part 2. One state, five maps |
+| 18 to 38 | Part 3. Project and measure |
+| 38 to 50 | Part 4. Define or project? Repair a broken shapefile |
+| 50 to 57 | Part 5. Choose a projection |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Open the counties and check their CRS (8 minutes)
+
+1. Start a new project and save it in your lab folder.
+2. Drag `GU_CountyOrEquivalent.shp` from the Browser panel onto the map. The project takes the layer's CRS, shown in the lower-right corner of the window.
+3. Open **Properties > Information**. Record the CRS name, its EPSG code, and its units. **(Q1)**
+4. Open the attribute table and find Orange County. Open the **Field Calculator** (the abacus button in the table), check **Create a new field**, name it `sq_deg`, type **Decimal number (real)**, and enter `area($geometry)`. This is the area in the layer's own units. Record it for Orange County, then click the **Toggle editing** pencil and **discard** the changes. **(Q1)**
+
+#### Part 2. One state, five maps (10 minutes)
+
+Your software reprojects layers *on the fly*: the layer keeps its own coordinates, and the map redraws them in whatever CRS you choose. Change only the map's CRS in this part.
+
+1. Click the CRS button in the lower-right corner (it reads **EPSG:4269**). In the filter box, type each code in turn: `3857`, `5070`, `32119`, and `26917`. Click **OK** after each, then right-click the layer and choose **Zoom to Layer(s)**.
+2. For each CRS, look at North Carolina's outline: its width compared with its height, whether it tilts, and how the coastline looks. Fill in the type and units columns of the Q2 table from the CRS dialog (the **Selected CRS** box describes each one). **(Q2, Q3)**
+3. Open the counties layer's **Properties > Information** again. Has its CRS changed? **(Q3)**
+4. Set the project CRS back to **EPSG:4269**.
+
+#### Part 3. Project and measure (20 minutes)
+
+To measure, you need coordinates in meters. Now you will *project* the counties, making three new layers whose coordinates really are in each CRS, and calculate every county's area in each.
+
+1. Open **Vector general > Reproject layer**. Set:
+    - Input layer: `GU_CountyOrEquivalent`
+    - Target CRS: **EPSG:3857 - WGS 84 / Pseudo-Mercator**
+    - Reprojected: save to file as `counties_3857.gpkg`
+2. Run it again with **EPSG:32119 - NAD83 / North Carolina** (`counties_32119.gpkg`) and with **EPSG:5070 - NAD83 / Conus Albers** (`counties_5070.gpkg`). If QGIS asks which transformation to use for 3857, accept the default.
+3. For each of the three new layers, open the **Field Calculator** from its attribute table. Set:
+    - Create a new field: `area_km2`, type **Decimal number (real)**
+    - Expression: `area($geometry) / 1000000`
+4. Click **OK**, then click the pencil to stop editing and **Save**. `area($geometry)` is the planar area in the layer's own coordinates, so each layer gives a different answer.
+5. Now the ellipsoidal area. Open **Project > Properties > General** and set **Ellipsoid** to **GRS 1980** and **Units for area calculation** to **Square Meters**. In `GU_CountyOrEquivalent`, add a field `geo_km2` with `$area / 1000000`. (`$area` measures on the ellipsoid, using the project settings.) Save your edits.
+6. Record the areas of the four counties in the Q4 table. Use the search box at the bottom-left of the attribute table, or sort by `COUNTY_NAM`.
+7. For the statewide totals, open **View > Statistical Summary** (or run **Vector analysis > Basic statistics for fields**), choose each layer and its area field, and read the **Sum**. **(Q4, Q5)**
+
+::: {.callout-note appearance="simple"}
+**Note:** The four counties span the state: Cherokee in the far west, Orange in the Piedmont, Brunswick on the southern coast near 34° N, and Currituck on the Virginia line near 36.4° N.
+:::
+
+#### Part 4. Define or project? Repair a broken shapefile (12 minutes)
+
+A shapefile that has lost its .prj file still has its coordinates, but the software no longer knows what they mean. You will make one, then *define* its CRS, first wrong and then right.
+
+1. Right-click `counties_32119` and choose **Export > Save Features As**. Set **Format** to **ESRI Shapefile**, **File name** to `mystery.shp` in your lab folder, and **CRS** to **EPSG:32119**. Uncheck **Add saved file to map**. Click **OK**.
+2. In File Explorer, find `mystery.prj` in your lab folder and delete it.
+3. Back in QGIS, add `mystery.shp` with **Layer > Add Layer > Add Vector Layer**. A warning icon beside it says it has no CRS. Right-click it > **Zoom to Layer(s)** and look at the coordinates in the status bar and at **Properties > Information > Extent**. **(Q6)**
+4. Define it *wrong*: open **Properties > Source**, set **Assigned Coordinate Reference System** to **EPSG:2264 - NAD83 / North Carolina (ftUS)**, the same projection in U.S. survey feet, and click **OK**. Zoom to the counties layer and find `mystery`. Where is it, and how big is it? **(Q7)**
+5. Define it *right*: set the assigned CRS to **EPSG:32119**. Check that it lines up with `GU_CountyOrEquivalent`. Open **Properties > Information**: did the extent numbers change at any point? **(Q7)**
+
+::: {.callout-note appearance="simple"}
+**Remember:** Defining tells the software what the coordinates *already are*; it never changes them. Projecting converts the coordinates into a new CRS and saves new data.
+:::
+
+#### Part 5. Choose a projection (7 minutes)
+
+Use your Q4 and Q5 results and Chapter 4, Choosing a projection, to answer Q8. You do not need to run any more tools.
+
+1. Look again at Dare County, on the Outer Banks east of 78° W. In UTM zone 17N (EPSG:26917) its planar area is 4,012.7 km², against 3,993.1 km² on the ellipsoid. In UTM zone 18N (EPSG:26918) it is 3,990.3 km². **(Q8)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** What CRS (name and EPSG code) are the counties in, and what are its units? What was `area($geometry)` for Orange County, and in what units? Why is that number useless for comparing county sizes? *(2 pts)*
+
+**Q2.** Fill in the table. For "Preserves", write conformal, equal-area, or neither (Chapter 4). *(3 pts)*
+
+| CRS | Geographic or projected? | Units | Preserves |
+|---|---|---|---|
+| EPSG:4269 NAD83 |   |   |   |
+| EPSG:3857 Web Mercator |   |   |   |
+| EPSG:5070 Conus Albers |   |   |   |
+| EPSG:32119 NC State Plane |   |   |   |
+| EPSG:26917 UTM zone 17N |   |   |   |
+
+**Q3.** Describe how North Carolina's outline looked in EPSG:4269 compared with EPSG:32119, and in EPSG:5070 compared with EPSG:32119. When you changed the map's CRS, did the layer's own CRS change? What does that tell you? *(2 pts)*
+
+**Q4.** Fill in the areas in km² (one decimal place). *(4 pts)*
+
+| County | AREASQKM | Ellipsoidal / geodesic | 3857 Web Mercator | 32119 State Plane | 5070 Albers |
+|---|---|---|---|---|---|
+| Cherokee |   |   |   |   |   |
+| Orange |   |   |   |   |   |
+| Brunswick |   |   |   |   |   |
+| Currituck |   |   |   |   |   |
+| Statewide sum |   |   |   |   |   |
+
+**Q5.** By what percent does Web Mercator overstate the statewide area? Compare the percent for Brunswick and for Currituck: which is more inflated, and why? Which projected CRS matched the ellipsoidal areas best, and why? What is the largest error State Plane makes for any of the four counties? *(3 pts)*
+
+**Q6.** What extent did `mystery` report before you defined it (minimum and maximum *x* and *y*)? What units do those numbers look like, and how could you guess which CRS they are in? *(2 pts)*
+
+**Q7.** Where did `mystery` appear when you defined it as EPSG:2264 (feet), and how big was it? Why? Did the coordinate values in the layer change when you defined it? Explain the difference between *defining* a CRS and *projecting* a layer, and say when you would use each. *(3 pts)*
+
+**Q8.** Why is Dare County's area 0.5% too large in UTM zone 17N but close in zone 18N? A state agency asks you to (a) map and measure wetland area in every North Carolina county and (b) make a statewide map for a website with a Google-style basemap. Which CRS would you use for each, and why? *(2 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Read a layer's coordinate reference system and its units in ArcGIS Pro.
+- Change the map's coordinate system and describe what changes on screen and what does not.
+- Project a layer and calculate planar and geodesic areas with Calculate Geometry Attributes.
+- Compare areas across CRSs and explain the differences with distortion and scale error.
+- Tell defining a CRS from projecting a layer, and repair a layer with a missing CRS.
+
+#### Task
+
+You will download North Carolina county boundaries from The National Map, view them in five coordinate systems, project them into three, calculate each county's area in each, and repair a shapefile with a missing .prj file. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset for North Carolina, in shapefile format. About 50 MB. We use one layer, `GU_CountyOrEquivalent`: 100 county polygons in NAD83 latitude and longitude, built from Census TIGER/Line boundaries, with an `AREASQKM` attribute. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch4`.
+2. Download the boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+
+::: {.callout-note appearance="simple"}
+`AREASQKM` was calculated by the data producer on the ellipsoid, without a map projection. Treat it as the true area of each county for this lab.
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Open the counties and check their CRS |
+| 8 to 18 | Part 2. One state, five maps |
+| 18 to 38 | Part 3. Project and measure |
+| 38 to 50 | Part 4. Define or project? Repair a broken shapefile |
+| 50 to 57 | Part 5. Choose a projection |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Open the counties and check their CRS (8 minutes)
+
+1. Start ArcGIS Pro with a new **Map** project saved in your lab folder, and add a folder connection to your lab folder.
+2. Drag `GU_CountyOrEquivalent.shp` onto the map. **Note:** the Map template starts in Web Mercator, the coordinate system of the basemap. Right-click **Map** in the Contents pane, choose **Properties > Coordinate Systems**, and set it to **GCS North American 1983** (type `4269`).
+3. Right-click the counties layer, open **Properties > Source**, and expand **Spatial Reference**. Record the coordinate system name, its WKID (the same number as the EPSG code), and its angular unit. **(Q1)**
+4. Open the attribute table, click **Add** to add a field named `sq_deg` (type **Double**), and save it. Right-click the new field > **Calculate Field**, and enter `!shape.area!` with the Python expression type. This is the area in the layer's own units. Record it for Orange County. **(Q1)**
+
+#### Part 2. One state, five maps (10 minutes)
+
+Your software reprojects layers *on the fly*: the layer keeps its own coordinates, and the map redraws them in whatever CRS you choose. Change only the map's CRS in this part.
+
+1. Right-click **Map** > **Properties > Coordinate Systems**. In the search box, type each code in turn: `3857`, `5070`, `32119`, and `26917`. Select it and click **OK**, then right-click the layer and choose **Zoom To Layer**.
+2. For each one, look at North Carolina's outline: its width compared with its height, whether it tilts, and how the coastline looks. Fill in the type and units columns of the Q2 table from the **Current XY** details in the dialog. **(Q2, Q3)**
+3. Open the layer's **Properties > Source > Spatial Reference** again. Has it changed? **(Q3)**
+4. Set the map back to **GCS North American 1983**.
+
+#### Part 3. Project and measure (20 minutes)
+
+To measure, you need coordinates in meters. Now you will *project* the counties, making three new layers whose coordinates really are in each CRS, and calculate every county's area in each.
+
+1. Open the **Project** tool. Set:
+    - Input Dataset or Feature Class: `GU_CountyOrEquivalent`
+    - Output Dataset or Feature Class: `counties_3857` (in the project geodatabase)
+    - Output Coordinate System: **WGS 1984 Web Mercator (auxiliary sphere)** (type `3857`)
+    - Geographic Transformation: accept the default that Pro fills in
+2. Run it again with **NAD 1983 StatePlane North Carolina FIPS 3200 (Meters)** (`32119`), naming the output `counties_32119`, and with **NAD 1983 Contiguous USA Albers** (`5070`), naming it `counties_5070`. No transformation is needed for these two.
+3. For each of the three new layers, open the **Calculate Geometry Attributes** tool. Set:
+    - Input Features: the projected layer
+    - Target Field: type a new name, `area_km2`; Property: **Area**
+    - Area Unit: **Square kilometers**
+    - Coordinate System: the layer's own coordinate system (choose the layer from the drop-down)
+4. **Area** is the planar area in the layer's own coordinates, so each layer gives a different answer.
+5. Now the geodesic area. Run **Calculate Geometry Attributes** on `GU_CountyOrEquivalent` with a new field `geo_km2`, Property **Area (geodesic)**, and Area Unit **Square kilometers**.
+6. Record the areas of the four counties in the Q4 table. In each table, right-click `COUNTY_NAM` and sort it to find them.
+7. For the statewide totals, right-click each area field's header and choose **Statistics**. Read the **Sum** in the chart's statistics panel. **(Q4, Q5)**
+
+::: {.callout-note appearance="simple"}
+**Note:** The four counties span the state: Cherokee in the far west, Orange in the Piedmont, Brunswick on the southern coast near 34° N, and Currituck on the Virginia line near 36.4° N.
+:::
+
+#### Part 4. Define or project? Repair a broken shapefile (12 minutes)
+
+A shapefile that has lost its .prj file still has its coordinates, but the software no longer knows what they mean. You will make one, then *define* its CRS, first wrong and then right.
+
+1. Right-click `counties_32119` and choose **Data > Export Features**. Save the output as `mystery.shp` in your lab folder (not the geodatabase), and run it. Remove `mystery` from the map.
+2. In File Explorer, find `mystery.prj` in your lab folder and delete it.
+3. Back in Pro, refresh the folder in the Catalog pane and drag `mystery.shp` onto the map. Pro warns that its coordinate system is unknown. Open **Properties > Source** and record the **Extent** values and the **Spatial Reference**. Right-click it > **Zoom To Layer** and see what happens. **(Q6)**
+4. Define it *wrong*: open the **Define Projection** tool, set Input Dataset to `mystery`, and choose **NAD 1983 StatePlane North Carolina FIPS 3200 (US Feet)** (type `2264`). Run it, remove `mystery` from the map, and add it again. Zoom to the counties layer and find `mystery`. Where is it, and how big is it? **(Q7)**
+5. Define it *right*: run **Define Projection** again with **NAD 1983 StatePlane North Carolina FIPS 3200 (Meters)** (`32119`). Remove and re-add the layer, and check that it lines up with `GU_CountyOrEquivalent`. Did the extent numbers change at any point? **(Q7)**
+
+::: {.callout-note appearance="simple"}
+**Remember:** Defining tells the software what the coordinates *already are*; it never changes them. Projecting converts the coordinates into a new CRS and saves new data.
+:::
+
+#### Part 5. Choose a projection (7 minutes)
+
+Use your Q4 and Q5 results and Chapter 4, Choosing a projection, to answer Q8. You do not need to run any more tools.
+
+1. Look again at Dare County, on the Outer Banks east of 78° W. In UTM zone 17N (EPSG:26917) its planar area is 4,012.7 km², against 3,993.1 km² on the ellipsoid. In UTM zone 18N (EPSG:26918) it is 3,990.3 km². **(Q8)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** What coordinate system (name and WKID/EPSG code) are the counties in, and what are its units? What was `!shape.area!` for Orange County, and in what units? Why is that number useless for comparing county sizes? *(2 pts)*
+
+**Q2.** Fill in the table. For "Preserves", write conformal, equal-area, or neither (Chapter 4). *(3 pts)*
+
+| CRS | Geographic or projected? | Units | Preserves |
+|---|---|---|---|
+| EPSG:4269 NAD83 |   |   |   |
+| EPSG:3857 Web Mercator |   |   |   |
+| EPSG:5070 Conus Albers |   |   |   |
+| EPSG:32119 NC State Plane |   |   |   |
+| EPSG:26917 UTM zone 17N |   |   |   |
+
+**Q3.** Describe how North Carolina's outline looked in EPSG:4269 compared with EPSG:32119, and in EPSG:5070 compared with EPSG:32119. When you changed the map's CRS, did the layer's own CRS change? What does that tell you? *(2 pts)*
+
+**Q4.** Fill in the areas in km² (one decimal place). *(4 pts)*
+
+| County | AREASQKM | Ellipsoidal / geodesic | 3857 Web Mercator | 32119 State Plane | 5070 Albers |
+|---|---|---|---|---|---|
+| Cherokee |   |   |   |   |   |
+| Orange |   |   |   |   |   |
+| Brunswick |   |   |   |   |   |
+| Currituck |   |   |   |   |   |
+| Statewide sum |   |   |   |   |   |
+
+**Q5.** By what percent does Web Mercator overstate the statewide area? Compare the percent for Brunswick and for Currituck: which is more inflated, and why? Which projected CRS matched the ellipsoidal areas best, and why? What is the largest error State Plane makes for any of the four counties? *(3 pts)*
+
+**Q6.** What extent did `mystery` report before you defined it (minimum and maximum *x* and *y*)? What units do those numbers look like, and how could you guess which CRS they are in? *(2 pts)*
+
+**Q7.** Where did `mystery` appear when you defined it as EPSG:2264 (feet), and how big was it? Why? Did the coordinate values in the layer change when you defined it? Explain the difference between *defining* a CRS and *projecting* a layer, and say when you would use each. *(3 pts)*
+
+**Q8.** Why is Dare County's area 0.5% too large in UTM zone 17N but close in zone 18N? A state agency asks you to (a) map and measure wetland area in every North Carolina county and (b) make a statewide map for a website with a Google-style basemap. Which CRS would you use for each, and why? *(2 pts)*
+
+:::

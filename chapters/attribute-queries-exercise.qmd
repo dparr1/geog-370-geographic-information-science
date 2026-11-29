@@ -1,0 +1,324 @@
+# Lab exercise: Asking Questions of a Table {.unnumbered}
+
+This lab goes with [Chapter 5, Attribute Queries](attribute-queries.qmd). It takes about an hour, and there are two versions: one for QGIS and one for ArcGIS Pro. Do the one for the software you use. The steps are below, and the handout has the same steps plus the answer sheet you turn in.
+
+::: {.callout-tip appearance="simple"}
+## Handouts and data
+
+- **Handout and answer sheet** (Word): [QGIS](../exercises/GEOG370_Ch5_Attribute_Queries_QGIS.docx) · [ArcGIS Pro](../exercises/GEOG370_Ch5_Attribute_Queries_ArcGIS_Pro.docx)
+- Other downloads (USGS, Census, and so on) are linked in **Get the data** below.
+:::
+
+North Carolina has 552 incorporated cities, towns, and villages, from Charlotte (874,579 people) to places with fewer residents than a lecture hall. In this exercise you will open their attribute table, read its fields, sort it, and write queries with comparison operators, AND, OR, NOT, LIKE, and IS NULL. You will predict each answer before you run it, find a field that is empty for every record, and save the result of a query so that it survives clearing the selection. Fill in the answer sheet at the end as you go.
+
+## Purpose
+
+Chapter 5 shows that most questions you ask a GIS start as questions about its attribute table: which features meet a condition, how many there are, and what they add up to. Writing a query that says exactly what you mean, and checking that the result makes sense, is a basic skill for every later chapter, from joins (Chapter 6) to suitability models (Chapter 20).
+
+Real tables are messy. In this one, two fields that look useful are never filled in. Learning to notice that, instead of trusting a query that returns zero records, is the habit this lab is really about.
+
+**Knowledge you will use and build**
+
+- Records, fields, data types, and levels of measurement (Chapter 5, Attribute data).
+- Selection with comparison and Boolean operators (Querying a table).
+- AND, OR, and NOT as intersections, unions, and complements of sets (Thinking in sets).
+- NULL is not zero, and `= NULL` never matches (Null values and missing data).
+
+## Criteria for success
+
+A complete, successful submission:
+
+- Answers every question on the answer sheet, and writes out each query exactly as you typed it.
+- Gives a prediction before each query result in Q4, even when the prediction was wrong.
+- Explains the "why" questions in one to three sentences, using terms from Chapter 5 (field, record, data type, level of measurement, AND, OR, NOT, NULL, selection).
+- Is turned in on Canvas by the due date. Partial credit is given for clear reasoning even when a number is off.
+
+| Question | What it checks | Points |
+|---|---|---|
+| Q1 | Records in a table | 1 |
+| Q2 | Data types and levels of measurement | 3 |
+| Q3 | Sort and summarize | 3 |
+| Q4 | Predict and run six queries | 4 |
+| Q5 | Read a query result | 2 |
+| Q6 | Find and fix an OR mistake | 2 |
+| Q7 | An empty field is not a negative answer | 2 |
+| Q8 | IS NULL vs. = 0 | 1 |
+| Q9 | Calculate a field and combine queries | 1 |
+| Q10 | Selections vs. saved results | 1 |
+|   | **Total** | **20** |
+
+## Instructions
+
+Choose your software.
+
+::: {.panel-tabset group="gis-software"}
+
+### QGIS
+
+#### Skills you will practice
+
+- Read field names, data types, and levels of measurement in an attribute table.
+- Sort a table and use the statistics panel to summarize a field.
+- Write expressions in **Select by Expression** with =, <, >, AND, OR, NOT, LIKE, and IS NULL.
+- Predict the result of a query, and check a surprising result against the data.
+- Save a selection as a new layer and calculate a new field from a query.
+
+#### Task
+
+You will download North Carolina's incorporated places and counties from The National Map, explore the places table, write eight queries in QGIS, and save one result as a new layer. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset for North Carolina (about 50 MB). You will use two layers: `GU_IncorporatedPlace` (552 cities, towns, and villages, with their 2020 Census population) and `GU_CountyOrEquivalent` (100 counties). If you kept it from the Chapter 4 lab, use that copy. |
+
+You need QGIS 3.34 LTR or newer. No plugins are needed: every tool is in the menus or the **Processing Toolbox** (open it with **Processing > Toolbox**, or Ctrl+Alt+T). Use the search box at the top of the toolbox to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch5`.
+2. Download the North Carolina boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+
+::: {.callout-note appearance="simple"}
+The `FCODE` field holds a USGS feature code for the kind of place: **61403** is a city, **61414** a town, and **61415** a village. In North Carolina these are legal names chosen by each place; a "town" can be larger than a "city".
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Open the places table and read its fields |
+| 8 to 18 | Part 2. Sort and summarize |
+| 18 to 38 | Part 3. Predict, then query |
+| 38 to 48 | Part 4. Missing values and empty fields |
+| 48 to 57 | Part 5. Keep the answer |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Open the places table and read its fields (8 minutes)
+
+1. Start a new QGIS project and save it in your lab folder. Drag `GU_IncorporatedPlace.shp` from the Browser panel onto the map.
+2. Right-click the layer and choose **Open Attribute Table**. The title bar shows the number of features. Record it. **(Q1)**
+3. Open the layer's **Properties > Fields**. For `PLACE_FIPS`, `PLACE_NAME`, `POPULATION`, `AREASQKM`, and `FCODE`, read the **Type name** column. Then decide each field's level of measurement (nominal, ordinal, interval, or ratio). **(Q2)**
+
+#### Part 2. Sort and summarize (10 minutes)
+
+1. In the attribute table, click the `POPULATION` header once to sort ascending and again to sort descending. Record the five largest places and their populations. **(Q3)**
+2. Sort ascending. Which place has the smallest population? Look at it on the map (select the row and press Ctrl+J to zoom to it). **(Q3)**
+3. Open **View > Statistical Summary**, choose `GU_IncorporatedPlace` and the `POPULATION` field, and record the **Sum**. Compare it with North Carolina's 2020 population, 10,439,388. **(Q3)**
+
+#### Part 3. Predict, then query (20 minutes)
+
+For each query in the Q4 table, first write your prediction of how many places it will select. Then run it and record the real count. Type field names in double quotes and text values in single quotes. Clear the selection between queries.
+
+1. Open **Select Features by Expression** (the ε button on the attribute table, or Ctrl+F3 on the map).
+2. Type each query in the expression box and click **Select Features**. The table's title bar shows how many are selected. **(Q4)**
+    - (a) `"POPULATION" > 50000`
+    - (b) `"FCODE" = 61414 AND "POPULATION" > 50000` (towns with more than 50,000 people)
+    - (c) `"FCODE" = 61403 AND "POPULATION" < 1000` (cities with fewer than 1,000 people)
+    - (d) `"POPULATION" >= 10000 AND "POPULATION" <= 50000`
+    - (e) `"PLACE_NAME" LIKE '%Beach%'`
+    - (f) `NOT ("FCODE" = 61414)`
+3. For (b) and (c), list the places selected. Why might a town be larger than most cities? **(Q5)**
+4. Now test a broken query from Chapter 5: `"POPULATION" > 1000 OR "POPULATION" < 5000`. How many places does it select, and why? Fix it so it selects places with populations between 1,000 and 5,000. **(Q6)**
+
+::: {.callout-note appearance="simple"}
+**Tip:** In QGIS, double quotes mean a field and single quotes mean text. `"PLACE_NAME" = Durham` fails because QGIS looks for a field called Durham.
+:::
+
+#### Part 4. Missing values and empty fields (10 minutes)
+
+1. The layer has a field `ISCOUNTYSE` (is the place a county seat?) and a field `ISCAPITALC` (is it the state capital?). Raleigh is the capital and Hillsborough is Orange County's seat. Predict how many places `"ISCOUNTYSE" = 1` will select, then run it. Run `"ISCAPITALC" = 1` too. **(Q7)**
+2. Look at the two fields for Raleigh and Hillsborough in the table, and open **Statistical Summary** for each field. What values do they hold? **(Q7)**
+3. Run `"POPULATION" IS NULL` and `"POPULATION" = 0`. Then try `"POPULATION" = NULL`. Compare the three counts. **(Q8)**
+
+#### Part 5. Keep the answer (9 minutes)
+
+A selection disappears when you clear it. Here you will save one in two ways.
+
+1. Add `GU_CountyOrEquivalent.shp` to the map and open its attribute table.
+2. Select the counties with more than 100,000 people: `"POPULATION" > 100000`. Record the count. **(Q9)**
+3. Right-click the layer > **Export > Save Selected Features As**, save `big_counties.gpkg` in your lab folder, and keep **Save only selected features** checked.
+4. Now, in the counties table, open the **Field Calculator**, create a new whole-number field `Big` with the expression `if("POPULATION" > 100000, 1, 0)`, and save your edits.
+5. Add a density field the same way: `dens` (decimal) = `"POPULATION" / "AREASQKM"`. Then select `"Big" = 1 AND "dens" < 100`: large counties that are still mostly rural. Record the count and names. **(Q9)**
+6. Click **Deselect All**. Which of your two results survived: the exported layer, the `Big` field, or both? **(Q10)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** How many records (places) does `GU_IncorporatedPlace` have? *(1 pts)*
+
+**Q2.** Fill in the table. *(3 pts)*
+
+| Field | Data type | Level of measurement | Could you average it? |
+|---|---|---|---|
+| PLACE_FIPS |   |   |   |
+| PLACE_NAME |   |   |   |
+| POPULATION |   |   |   |
+| AREASQKM |   |   |   |
+| FCODE |   |   |   |
+
+**Q3.** List the five largest places and their populations. Which place has the smallest population? What is the sum of `POPULATION`, and why is it so much less than the state's 10,439,388? *(3 pts)*
+
+**Q4.** For each query in Part 3, write your prediction first, then the count you got. *(4 pts)*
+
+| Query | Prediction | Count |
+|---|---|---|
+| (a) POPULATION > 50000 |   |   |
+| (b) towns > 50,000 |   |   |
+| (c) cities < 1,000 |   |   |
+| (d) 10,000 to 50,000 |   |   |
+| (e) LIKE '%Beach%' |   |   |
+| (f) NOT town |   |   |
+
+**Q5.** Which places did queries (b) and (c) select? Why might a town be larger than most cities? *(2 pts)*
+
+**Q6.** How many places did the broken query select, and why? Write your fixed query and its count. *(2 pts)*
+
+**Q7.** How many places did `ISCOUNTYSE = 1` and `ISCAPITALC = 1` select? What do the two fields hold for every record? What would you conclude if you trusted the query, and what should you do instead? *(2 pts)*
+
+**Q8.** What counts did `IS NULL` and `= 0` give (and `= NULL`, in QGIS)? Why are they different? *(1 pts)*
+
+**Q9.** How many counties have more than 100,000 people? How many of them have fewer than 100 people per km², and which are they? *(1 pts)*
+
+**Q10.** After you cleared the selection, which results survived? When would you use each way of saving a query? *(1 pts)*
+
+### ArcGIS Pro
+
+#### Skills you will practice
+
+- Read field names, data types, and levels of measurement in an attribute table.
+- Sort a table and use the Statistics chart to summarize a field.
+- Write queries in **Select Layer By Attribute** with =, <, >, AND, OR, NOT, LIKE, and IS NULL.
+- Predict the result of a query, and check a surprising result against the data.
+- Export a selection as a new layer and calculate a new field from a query.
+
+#### Task
+
+You will download North Carolina's incorporated places and counties from The National Map, explore the places table, write eight queries in ArcGIS Pro, and save one result as a new layer. Work through Parts 1 to 5 in order. Each step that feeds the answer sheet is marked with its question number, such as **(Q3)**.
+
+#### What you need
+
+| File | What it is |
+|---|---|
+| GOVTUNIT_North_Carolina_State_Shape.zip | USGS National Boundary Dataset for North Carolina (about 50 MB). You will use two layers: `GU_IncorporatedPlace` (552 cities, towns, and villages, with their 2020 Census population) and `GU_CountyOrEquivalent` (100 counties). If you kept it from the Chapter 4 lab, use that copy. |
+
+You need ArcGIS Pro 3.x, signed in with your UNC license. Every tool is in the ribbon or the **Geoprocessing** pane (open it with **Analysis > Tools**). Use the search box at the top of the pane to find tools by name.
+
+#### Get the data
+
+1. Make a new folder for this lab, such as `GEOG370_Ch5`.
+2. Download the North Carolina boundaries. Either:
+    - Paste this link into your browser: <https://prd-tnm.s3.amazonaws.com/StagedProducts/GovtUnit/Shape/GOVTUNIT_North_Carolina_State_Shape.zip>, or
+    - Go to The National Map Downloader (`apps.nationalmap.gov/downloader`). Under **Data**, check **Boundaries - National Boundary Dataset**, choose **State** extent and **Shapefile** format, zoom to North Carolina, and click **Search Products**. Download **GOVTUNIT North Carolina State Shape**.
+3. Move the .zip into your folder and extract it (right-click > **Extract All**). The layers are in the `Shape` folder.
+
+::: {.callout-note appearance="simple"}
+The `FCODE` field holds a USGS feature code for the kind of place: **61403** is a city, **61414** a town, and **61415** a village. In North Carolina these are legal names chosen by each place; a "town" can be larger than a "city".
+:::
+
+#### Plan for the hour
+
+| Minutes | Part |
+|---|---|
+| 0 to 8 | Part 1. Open the places table and read its fields |
+| 8 to 18 | Part 2. Sort and summarize |
+| 18 to 38 | Part 3. Predict, then query |
+| 38 to 48 | Part 4. Missing values and empty fields |
+| 48 to 57 | Part 5. Keep the answer |
+| 57 to 60 | Finish and submit the answer sheet |
+
+#### Part 1. Open the places table and read its fields (8 minutes)
+
+1. Start ArcGIS Pro with a new **Map** project saved in your lab folder, and add a folder connection to your lab folder. Drag `GU_IncorporatedPlace.shp` onto the map.
+2. Right-click the layer and choose **Attribute Table**. The bottom of the table shows how many records there are. Record it. **(Q1)**
+3. Right-click the layer > **Data Design > Fields**. For `PLACE_FIPS`, `PLACE_NAME`, `POPULATION`, `AREASQKM`, and `FCODE`, read the **Data Type** column. Then decide each field's level of measurement (nominal, ordinal, interval, or ratio). Close the Fields view without saving. **(Q2)**
+
+#### Part 2. Sort and summarize (10 minutes)
+
+1. In the attribute table, double-click the `POPULATION` header to sort ascending, and again to sort descending. Record the five largest places and their populations. **(Q3)**
+2. Sort ascending. Which place has the smallest population? Look at it on the map (right-click the row > **Zoom To**). **(Q3)**
+3. Right-click the `POPULATION` header and choose **Statistics**. Read the **Sum** in the chart's statistics panel, and compare it with North Carolina's 2020 population, 10,439,388. **(Q3)**
+
+#### Part 3. Predict, then query (20 minutes)
+
+For each query in the Q4 table, first write your prediction of how many places it will select. Then run it and record the real count. Type field names in double quotes and text values in single quotes. Clear the selection between queries.
+
+1. Open **Select By Attributes** (on the **Map** tab, or the button at the top of the attribute table). Click the **SQL** toggle so you can type queries directly.
+2. Type each query and click **Apply**. The bottom of the table shows how many are selected. **(Q4)**
+    - (a) `POPULATION > 50000`
+    - (b) `FCODE = 61414 AND POPULATION > 50000` (towns with more than 50,000 people)
+    - (c) `FCODE = 61403 AND POPULATION < 1000` (cities with fewer than 1,000 people)
+    - (d) `POPULATION >= 10000 AND POPULATION <= 50000`
+    - (e) `PLACE_NAME LIKE '%Beach%'`
+    - (f) `NOT FCODE = 61414`
+3. For (b) and (c), list the places selected. Why might a town be larger than most cities? **(Q5)**
+4. Now test a broken query from Chapter 5: `POPULATION > 1000 OR POPULATION < 5000`. How many places does it select, and why? Fix it so it selects places with populations between 1,000 and 5,000. **(Q6)**
+
+::: {.callout-note appearance="simple"}
+**Tip:** Shapefile field names do not need quotes in Pro's SQL, but text values always need single quotes: `PLACE_NAME = 'Durham'`, never `PLACE_NAME = Durham`.
+:::
+
+#### Part 4. Missing values and empty fields (10 minutes)
+
+1. The layer has a field `ISCOUNTYSE` (is the place a county seat?) and a field `ISCAPITALC` (is it the state capital?). Raleigh is the capital and Hillsborough is Orange County's seat. Predict how many places `ISCOUNTYSE = 1` will select, then run it. Run `ISCAPITALC = 1` too. **(Q7)**
+2. Look at the two fields for Raleigh and Hillsborough in the table, and open **Statistics** for each field. What values do they hold? **(Q7)**
+3. In Select By Attributes, build `POPULATION is null` with the **is null** operator, then run `POPULATION = 0`. Compare the counts. (Pro's builder does not offer `= NULL`, for the reason in Chapter 5.) **(Q8)**
+
+#### Part 5. Keep the answer (9 minutes)
+
+A selection disappears when you clear it. Here you will save one in two ways.
+
+1. Add `GU_CountyOrEquivalent.shp` to the map and open its attribute table.
+2. Select the counties with more than 100,000 people: `POPULATION > 100000`. Record the count. **(Q9)**
+3. Right-click the layer > **Data > Export Features**. Pro exports only the selected features. Save the output as `big_counties` in the project geodatabase.
+4. Now add a field `Big` (type **Short**) to `GU_CountyOrEquivalent` and save it. Right-click it > **Calculate Field**, check that **Use the selected records** is off so every county is calculated, and use the Python expression `1 if !POPULATION! > 100000 else 0`.
+5. Add a field `dens` (type **Double**) = `!POPULATION! / !AREASQKM!`. Then select `Big = 1 AND dens < 100`: large counties that are still mostly rural. Record the count and names. **(Q9)**
+6. Click **Clear** to clear the selection. Which of your two results survived: the exported layer, the `Big` field, or both? **(Q10)**
+
+#### Questions
+
+Answer these on the answer sheet at the end of the handout.
+
+**Q1.** How many records (places) does `GU_IncorporatedPlace` have? *(1 pts)*
+
+**Q2.** Fill in the table. *(3 pts)*
+
+| Field | Data type | Level of measurement | Could you average it? |
+|---|---|---|---|
+| PLACE_FIPS |   |   |   |
+| PLACE_NAME |   |   |   |
+| POPULATION |   |   |   |
+| AREASQKM |   |   |   |
+| FCODE |   |   |   |
+
+**Q3.** List the five largest places and their populations. Which place has the smallest population? What is the sum of `POPULATION`, and why is it so much less than the state's 10,439,388? *(3 pts)*
+
+**Q4.** For each query in Part 3, write your prediction first, then the count you got. *(4 pts)*
+
+| Query | Prediction | Count |
+|---|---|---|
+| (a) POPULATION > 50000 |   |   |
+| (b) towns > 50,000 |   |   |
+| (c) cities < 1,000 |   |   |
+| (d) 10,000 to 50,000 |   |   |
+| (e) LIKE '%Beach%' |   |   |
+| (f) NOT town |   |   |
+
+**Q5.** Which places did queries (b) and (c) select? Why might a town be larger than most cities? *(2 pts)*
+
+**Q6.** How many places did the broken query select, and why? Write your fixed query and its count. *(2 pts)*
+
+**Q7.** How many places did `ISCOUNTYSE = 1` and `ISCAPITALC = 1` select? What do the two fields hold for every record? What would you conclude if you trusted the query, and what should you do instead? *(2 pts)*
+
+**Q8.** What counts did `IS NULL` and `= 0` give (and `= NULL`, in QGIS)? Why are they different? *(1 pts)*
+
+**Q9.** How many counties have more than 100,000 people? How many of them have fewer than 100 people per km², and which are they? *(1 pts)*
+
+**Q10.** After you cleared the selection, which results survived? When would you use each way of saving a query? *(1 pts)*
+
+:::
