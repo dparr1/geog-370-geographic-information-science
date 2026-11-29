@@ -397,8 +397,8 @@
              aria-valuenow="${done}" aria-label="Questions answered correctly">
           <span style="width:${pct}%"></span></div>
         <div class="sds-q-count">${done} / ${this.items.length}</div>
-        <div class="sds-q-score" title="Your score for this quiz"
-             aria-label="Score ${fmtScore(this.stats.score)}${this.stats.streak > 1 ? ", " + this.stats.streak + " in a row" : ""}">
+        <div class="sds-q-score" title="Your score for this quiz">
+          <span class="visually-hidden">Score ${fmtScore(this.stats.score)}${this.stats.streak > 1 ? ", " + this.stats.streak + " in a row" : ""}</span>
           ${this.stats.streak > 1 ? `<span class="sds-q-streak" aria-hidden="true">\u{1F525}${this.stats.streak}</span>` : ""}
           <span aria-hidden="true">${fmtScore(this.stats.score)}</span></div>`;
       const btn = el("button", { type: "button", class: "sds-q-sound" });
@@ -467,22 +467,27 @@
       const options = order
         ? order.map((i) => ({ label: q.choices[i], right: i === q.answer }))
         : [{ label: "True", right: q.answer === true }, { label: "False", right: q.answer === false }];
-      const list = el("div", { class: "sds-q-choices", role: "radiogroup", "aria-label": "Answers" });
+      // Plain toggle buttons (aria-pressed), each its own Tab stop. (Radio
+      // roles would promise arrow-key behavior these don't have.)
+      const list = el("div", { class: "sds-q-choices", role: "group", "aria-label": "Answers" });
       let picked = null;
       const buttons = options.map((opt, n) => {
-        const b = el("button", { type: "button", class: "sds-q-choice", role: "radio", "aria-checked": "false" },
+        const b = el("button", { type: "button", class: "sds-q-choice", "aria-pressed": "false" },
           `<span class="sds-q-key">${n + 1}</span><span>${md(opt.label)}</span>`);
         b.addEventListener("click", () => {
           picked = opt;
-          buttons.forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+          buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
           ready(true);
         });
         list.appendChild(b);
         return b;
       });
       body.appendChild(list);
-      // Number keys pick an answer; Enter checks it.
+      // Number keys pick an answer; Enter checks it. Only while focus is in
+      // the quiz, so the single-key shortcuts can't fire from elsewhere on
+      // the page (WCAG 2.1.4).
       const onKey = (e) => {
+        if (!list.isConnected || !list.closest(".sds-quiz").contains(document.activeElement)) return;
         if (e.target.closest && e.target.closest("input, textarea")) return;
         const n = Number(e.key);
         if (n >= 1 && n <= buttons.length && !buttons[0].disabled) buttons[n - 1].click();
@@ -535,24 +540,35 @@
 
     // Tiles: tap one in the bank to add it to your answer, tap it again to take it back.
     renderOrder(q, body, ready) {
-      const answerLine = el("div", { class: "sds-q-line", "aria-label": "Your answer" });
-      const bank = el("div", { class: "sds-q-bank", "aria-label": "Tiles" });
+      const answerLine = el("div", { class: "sds-q-line", role: "group", "aria-label": "Your answer, in order" });
+      const bank = el("div", { class: "sds-q-bank", role: "group", "aria-label": "Tiles to choose from" });
+      // Says what was added or taken back, and the answer so far.
+      const live = el("div", { class: "visually-hidden", "aria-live": "polite" });
       const placeholder = el("span", { class: "sds-q-line-hint" }, "Tap the tiles in order");
       answerLine.appendChild(placeholder);
       const tiles = shuffle(q.answer.concat(q.extra || [])).map((text) => {
         const t = el("button", { type: "button", class: "sds-q-tile" }, esc(text));
         t.dataset.text = text;
         t.addEventListener("click", () => {
-          (t.parentElement === bank ? answerLine : bank).appendChild(t);
+          const adding = t.parentElement === bank;
+          // Moving a button drops keyboard focus, so put it back: on the next
+          // tile still in the bank, or on this tile if there is none.
+          const hadFocus = document.activeElement === t;
+          (adding ? answerLine : bank).appendChild(t);
           const any = answerLine.querySelector(".sds-q-tile") !== null;
           placeholder.hidden = any;
           ready(any);
+          if (hadFocus) (bank.querySelector(".sds-q-tile:not(:disabled)") || t).focus();
+          const sofar = chosen();
+          live.textContent = (adding ? "Added " : "Took back ") + text + ". " +
+            (sofar.length ? "Your answer: " + sofar.join(", ") + "." : "Your answer is empty.");
         });
         bank.appendChild(t);
         return t;
       });
       body.appendChild(answerLine);
       body.appendChild(bank);
+      body.appendChild(live);
       const chosen = () => Array.from(answerLine.querySelectorAll(".sds-q-tile"), (t) => t.dataset.text);
       return {
         check: async () => ({ correct: chosen().join("\u0000") === q.answer.join("\u0000") }),
@@ -592,7 +608,11 @@
 
       const right = !!result.correct;
       playSound(right ? "right" : "wrong");
-      const sheet = el("div", { class: "sds-q-sheet " + (right ? "is-right" : "is-wrong"), role: "status" });
+      // Focus moves to Continue, which is described by this sheet, so screen
+      // readers read the feedback with the button. (A role="status" region
+      // added already filled is often not announced.)
+      const sheetId = "sds-q-sheet-" + Math.random().toString(36).slice(2);
+      const sheet = el("div", { class: "sds-q-sheet " + (right ? "is-right" : "is-wrong"), id: sheetId });
       const bonus = earned - QUIZ_POINTS.right;
       const pts = right
         ? `+${earned} points` + (bonus > 0 ? ` (${this.stats.streak} in a row: +${bonus} bonus)` : "")
@@ -614,7 +634,8 @@
       if (!right) html += `<p class="sds-q-later">This one will come back at the end.</p>`;
       sheet.innerHTML = html;
 
-      const cont = el("button", { type: "button", class: "sds-q-btn " + (right ? "sds-q-go" : "sds-q-danger") }, "Continue");
+      const cont = el("button", { type: "button", class: "sds-q-btn " + (right ? "sds-q-go" : "sds-q-danger"),
+        "aria-describedby": sheetId }, "Continue");
       cont.addEventListener("click", () => this.next());
       footer.replaceChildren(sheet, cont);
       footer.prepend(coach(right ? "happy" : "sad"));

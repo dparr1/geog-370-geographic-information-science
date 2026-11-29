@@ -47,7 +47,7 @@ A complete, successful submission:
 
 ## Instructions
 
-Choose your software.
+### Choose your software
 
 ::: {.panel-tabset group="gis-software"}
 

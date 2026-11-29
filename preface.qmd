@@ -118,6 +118,10 @@ Text size goes from one step smaller than normal to three steps larger. Your cho
 This PDF is set in **Ubuntu**, a clear sans-serif font designed by Dalton Maag and free to use. A font that is easy for one reader can be hard for another. The online version of this book, at <https://daveparr.com/geographic-information-science/>, lets you change the font and text size with the **Aa** button beside the search box. The choices include Lexend, designed to reduce visual stress, and OpenDyslexic, which some readers with dyslexia find easier to read.
 :::
 
+## Screen readers and the PDF {#sec-accessibility}
+
+The online version of this book is the accessible version. It works with screen readers and the keyboard, every figure has a text description, and math is read aloud by MathJax. The PDF is meant for printing and offline reading: it does not yet carry the tags that screen readers use to find headings, tables, and figure descriptions. If you use a screen reader, read the book online, at <https://daveparr.com/geographic-information-science/>. If something in the book doesn't work with your screen reader, keyboard, or other assistive technology, tell your instructor.
+
 ## Acknowledgments
 
 <!-- Add acknowledgments here (colleagues, teaching assistants, learning assistants, students). -->
