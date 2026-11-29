@@ -2,6 +2,8 @@
 title: "What's Next in GIS"
 ---
 
+*Estimated reading time: about 23 minutes.*
+
 ::: {.callout-note appearance="simple"}
 ## Learning objectives
 

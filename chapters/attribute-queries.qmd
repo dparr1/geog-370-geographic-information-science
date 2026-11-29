@@ -2,6 +2,8 @@
 title: "Attribute Data and Queries"
 ---
 
+*Estimated reading time: about 24 minutes.*
+
 ::: {.callout-note appearance="simple"}
 ## Learning objectives
 

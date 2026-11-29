@@ -2,6 +2,8 @@
 title: "Digital Elevation Models"
 ---
 
+*Estimated reading time: about 32 minutes.*
+
 ::: {.callout-note appearance="simple"}
 ## Learning objectives
 

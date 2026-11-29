@@ -2,6 +2,8 @@
 title: "Federal Spatial Data Sets"
 ---
 
+*Estimated reading time: about 34 minutes.*
+
 ::: {.callout-note appearance="simple"}
 ## Learning objectives
 

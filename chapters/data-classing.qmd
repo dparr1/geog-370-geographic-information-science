@@ -2,6 +2,8 @@
 title: "Data Classing and Choropleth Maps"
 ---
 
+*Estimated reading time: about 20 minutes.*
+
 ::: {.callout-note appearance="simple"}
 ## Learning objectives
 

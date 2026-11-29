@@ -2,6 +2,8 @@
 title: "Spatial Interpolation"
 ---
 
+*Estimated reading time: about 18 minutes.*
+
 ::: {.callout-note appearance="simple"}
 ## Learning objectives
 

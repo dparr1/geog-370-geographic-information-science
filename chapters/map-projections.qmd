@@ -2,6 +2,8 @@
 title: "Map Projections"
 ---
 
+*Estimated reading time: about 25 minutes.*
+
 ::: {.callout-note appearance="simple"}
 ## Learning objectives
 
