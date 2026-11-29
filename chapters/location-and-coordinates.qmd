@@ -2,6 +2,8 @@
 title: "Location and Coordinate Systems"
 ---
 
+*Estimated reading time: about 29 minutes.*
+
 ::: {.callout-note appearance="simple"}
 ## Learning objectives
 

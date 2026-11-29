@@ -2,6 +2,8 @@
 title: "What Is GIS?"
 ---
 
+*Estimated reading time: about 31 minutes.*
+
 ::: {.callout-note appearance="simple"}
 ## Learning objectives
 

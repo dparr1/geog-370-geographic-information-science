@@ -2,6 +2,8 @@
 title: "What Is Geographic Data?"
 ---
 
+*Estimated reading time: about 27 minutes.*
+
 ::: {.callout-note appearance="simple"}
 ## Learning objectives
 

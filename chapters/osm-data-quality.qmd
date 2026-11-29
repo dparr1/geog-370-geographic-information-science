@@ -2,6 +2,8 @@
 title: "OpenStreetMap and Data Quality"
 ---
 
+*Estimated reading time: about 21 minutes.*
+
 ::: {.callout-note appearance="simple"}
 ## Learning objectives
 

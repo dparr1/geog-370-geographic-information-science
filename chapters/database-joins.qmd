@@ -2,6 +2,8 @@
 title: "Databases and Table Joins"
 ---
 
+*Estimated reading time: about 27 minutes.*
+
 ::: {.callout-note appearance="simple"}
 ## Learning objectives
 

@@ -2,6 +2,8 @@
 title: "Geocoding and Georeferencing"
 ---
 
+*Estimated reading time: about 22 minutes.*
+
 ::: {.callout-note appearance="simple"}
 ## Learning objectives
 

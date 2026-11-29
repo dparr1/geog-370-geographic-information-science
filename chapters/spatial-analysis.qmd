@@ -2,6 +2,8 @@
 title: "Spatial Analysis: Selection, Buffers, and Overlay"
 ---
 
+*Estimated reading time: about 17 minutes.*
+
 ::: {.callout-note appearance="simple"}
 ## Learning objectives
 
