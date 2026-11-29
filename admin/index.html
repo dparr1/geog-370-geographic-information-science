@@ -224,7 +224,7 @@
 <body>
 
 <!-- Sign-in -->
-<section id="login" class="center" hidden>
+<section id="login" class="center" role="main" hidden>
   <div class="card">
     <h1>GEOG 370 admin</h1>
     <form id="login-form">
@@ -249,7 +249,7 @@
 </section>
 
 <!-- Signed in, but not an instructor -->
-<section id="not-instructor" class="center" hidden>
+<section id="not-instructor" class="center" role="main" hidden>
   <div class="card">
     <h1>Not an instructor account</h1>
     <p id="not-instructor-text"></p>
@@ -288,7 +288,7 @@
       <div class="stat"><div class="n" id="stat-locked">–</div><div class="l">Locked out</div></div>
     </div>
 
-    <div class="tabs" role="tablist">
+    <div class="tabs" role="tablist" aria-label="Admin sections">
       <button role="tab" data-tab="students" aria-selected="true">Students</button>
       <button role="tab" data-tab="questions" aria-selected="false">Questions<span class="count" id="questions-count" hidden></span></button>
       <button role="tab" data-tab="polls" aria-selected="false">Polls<span class="count info" id="polls-count" hidden></span></button>
@@ -1682,18 +1682,18 @@
           <button class="btn secondary small" type="button" data-pq="down"${i === editing.questions.length - 1 ? " disabled" : ""} title="Move down">&darr;</button>
           <button class="btn danger small" type="button" data-pq="remove" title="Remove this question">Remove</button>
         </div>
-        <div class="field"><label>Question</label><input data-f="prompt" maxlength="1000" value="${esc(q.prompt || "")}"></div>
+        <div class="field"><label>Question</label><input data-f="prompt" aria-label="Question" maxlength="1000" value="${esc(q.prompt || "")}"></div>
         <div class="field"><label>Help text (optional, shown under the question)</label>
-          <input data-f="help" maxlength="1000" value="${esc(q.help || "")}"></div>
+          <input data-f="help" aria-label="Help text (optional, shown under the question)" maxlength="1000" value="${esc(q.help || "")}"></div>
         ${q.kind === "single" || q.kind === "multi" ? `
         <div class="field"><label>Choices, one per line</label>
-          <textarea data-f="options">${esc((q.options || []).join("\n"))}</textarea></div>` : ""}
+          <textarea data-f="options" aria-label="Choices, one per line">${esc((q.options || []).join("\n"))}</textarea></div>` : ""}
         ${q.kind === "scale" ? `
         <div class="scale-row field">
-          <div><label>From</label><input data-f="scale_min" type="number" min="0" max="9" value="${esc(q.scale_min ?? 1)}"></div>
-          <div><label>To</label><input data-f="scale_max" type="number" min="1" max="10" value="${esc(q.scale_max ?? 5)}"></div>
-          <div><label>Low end label</label><input data-f="min_label" maxlength="100" value="${esc(q.min_label || "")}" placeholder="e.g. Not at all"></div>
-          <div><label>High end label</label><input data-f="max_label" maxlength="100" value="${esc(q.max_label || "")}" placeholder="e.g. Very"></div>
+          <div><label>From</label><input data-f="scale_min" aria-label="From" type="number" min="0" max="9" value="${esc(q.scale_min ?? 1)}"></div>
+          <div><label>To</label><input data-f="scale_max" aria-label="To" type="number" min="1" max="10" value="${esc(q.scale_max ?? 5)}"></div>
+          <div><label>Low end label</label><input data-f="min_label" aria-label="Low end label" maxlength="100" value="${esc(q.min_label || "")}" placeholder="e.g. Not at all"></div>
+          <div><label>High end label</label><input data-f="max_label" aria-label="High end label" maxlength="100" value="${esc(q.max_label || "")}" placeholder="e.g. Very"></div>
         </div>` : ""}
         <div class="checks">
           <label><input type="checkbox" data-f="required"${q.required ? " checked" : ""}> Required</label>
@@ -2654,9 +2654,38 @@
 
   // ---- Tabs ----------------------------------------------------------------
   function selectTab(tab) {
-    document.querySelectorAll(".tabs button").forEach((b) =>
-      b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+    document.querySelectorAll(".tabs button").forEach((b) => {
+      b.setAttribute("aria-selected", String(b.dataset.tab === tab));
+      // Roving tabindex: only the selected tab is a Tab stop; arrows move.
+      b.tabIndex = b.dataset.tab === tab ? 0 : -1;
+    });
     document.querySelectorAll("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== tab));
+  }
+
+  // Tab and panel ids, and arrow / Home / End keys (the ARIA tabs pattern).
+  function setUpTabs() {
+    const tabs = Array.from(document.querySelectorAll(".tabs button"));
+    tabs.forEach((b) => {
+      const panel = document.querySelector(`[data-panel="${b.dataset.tab}"]`);
+      b.type = "button";
+      b.id = "tab-" + b.dataset.tab;
+      if (panel) {
+        panel.id = "panel-" + b.dataset.tab;
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", b.id);
+        b.setAttribute("aria-controls", panel.id);
+      }
+      b.tabIndex = b.getAttribute("aria-selected") === "true" ? 0 : -1;
+      b.addEventListener("keydown", (e) => {
+        const i = tabs.indexOf(b);
+        const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        const t = tabs[(next + tabs.length) % tabs.length];
+        selectTab(t.dataset.tab);
+        t.focus();
+      });
+    });
   }
 
   // ---- Sign-in (emailed code or link; same flow as assets/auth-gate.html) ---
@@ -2735,6 +2764,7 @@
     $("scope-course").addEventListener("change", onScopeChange);
     $("scope-term").addEventListener("change", onScopeChange);
 
+    setUpTabs();
     document.querySelectorAll(".tabs button").forEach((b) =>
       b.addEventListener("click", () => selectTab(b.dataset.tab)));
     $("students-body").addEventListener("click", onStudentAction);

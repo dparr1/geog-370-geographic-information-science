@@ -4,8 +4,9 @@ Glossary filter.
 Reads glossary.yml (at the project root) and, in HTML output:
 
   * marks the first use of each glossary term in every section (each level-2
-    heading starts a new section) as a focusable "glossary-term" span. The
-    span's aria-describedby points at the term's definition, and
+    heading starts a new section) as a "glossary-term" span. The first one on
+    the page is focusable, with aria-describedby pointing at the term's
+    definition; later ones carry data-def instead (hover/tap only). And
     glossary.js shows that definition in a popup on hover, tap, or keyboard
     focus;
   * fills a Div with id "glossary" (see glossary.qmd) with every term and its
@@ -207,13 +208,21 @@ local function match_at(inlines, i)
 end
 
 local function mark(entry, text)
-  if not used[entry.id] then
+  -- Only a term's first use on the page is a keyboard stop (tabindex,
+  -- role="button", aria-describedby). Later sections' marks still show the
+  -- popup on hover or tap, but don't add a Tab stop or a "button" in the
+  -- middle of a sentence for screen readers (up to 200+ per page otherwise).
+  local first_on_page = not used[entry.id]
+  if first_on_page then
     used[entry.id] = true
     table.insert(used_order, entry)
+    return pandoc.RawInline("html", string.format(
+      '<span class="glossary-term" tabindex="0" role="button" ' ..
+      'aria-describedby="%s" data-term="%s">%s</span>',
+      entry.id, html_escape(entry.term), html_escape(text)))
   end
   return pandoc.RawInline("html", string.format(
-    '<span class="glossary-term" tabindex="0" role="button" ' ..
-    'aria-describedby="%s" data-term="%s">%s</span>',
+    '<span class="glossary-term" data-def="%s" data-term="%s">%s</span>',
     entry.id, html_escape(entry.term), html_escape(text)))
 end
 

@@ -99,6 +99,13 @@ blockquote {
 .quarto-title-breadcrumbs .breadcrumb-item a {
   color: $unc-piedmont-pine;
 }
+// The current (last) breadcrumb and the unselected QGIS / ArcGIS Pro tab are
+// Bootstrap gray (#6c757d, 4.3:1 on the page background, under WCAG AA's
+// 4.5:1). Old Well Basin is 5.4:1.
+.quarto-title-breadcrumbs .breadcrumb li:last-of-type a,
+.panel-tabset .nav-tabs .nav-link:not(.active) {
+  color: $unc-old-well-basin;
+}
 
 ::selection {
   background: $unc-dogwood;

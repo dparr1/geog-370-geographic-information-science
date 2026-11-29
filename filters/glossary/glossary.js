@@ -80,7 +80,7 @@
   function show(term, pin) {
     clearTimeout(showTimer);
     clearTimeout(hideTimer);
-    const def = document.getElementById(term.getAttribute("aria-describedby"));
+    const def = document.getElementById(term.getAttribute("aria-describedby") || term.dataset.def);
     if (!def) return;
     const p = popup();
     // Keep a pinned popup pinned when it is hovered or focused again.

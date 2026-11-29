@@ -68,6 +68,9 @@ format:
       - assets/navbar-active.html
       # The "Aa" reading settings menu (font and text size).
       - assets/reader-settings.html
+      # Keyboard access for collapsible callouts, and scroll boxes for wide
+      # tables (assets/a11y-fixes.html).
+      - assets/a11y-fixes.html
     # The Supabase sign-in gate is added only for geog370.org, by the
     # `geog370` profile (_quarto-geog370.yml). daveparr.com stays public.
 
