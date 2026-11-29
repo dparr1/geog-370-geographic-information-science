@@ -9,6 +9,9 @@ format:
       - assets/auth-gate.html
       # Home-screen app: manifest, icons, iPhone tags, offline service worker.
       - assets/pwa-head.html
+    # Google Tag Manager's <noscript> fallback, right after <body>.
+    include-before-body:
+      - assets/google-tag-body.html
     # "Ask a question" on highlighted text, and "My questions" (needs the gate).
     # Then polls and surveys (banner + "Polls"; uses the dialog styles above),
     # and "Notifications" (announcements as push notifications).
