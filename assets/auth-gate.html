@@ -439,7 +439,7 @@
   // ---- Class demo code -----------------------------------------------------
   // For showing the book in class. While the instructor has it on (admin
   // page, Class demo tab; section 12 of supabase/setup.sql in the GEOG 215
-  // repo), the course's demo code opens the book without an account. It is
+  // repo, shared with geog215.org's demo), the course's demo code opens the book without an account. It is
   // not a sign-in: there is no Supabase session, so tracking stays off and
   // nothing is recorded, the quiz page gets no leaderboard, and questions,
   // polls and notifications never start (sds:unlocked isn't sent). The code
@@ -464,8 +464,10 @@
     return true;
   }
 
-  async function demoCodeWorks(code) {
-    const { data, error } = await sb.rpc("check_demo_code", { p_course: SDS_COURSE, p_code: code });
+  // joined = true when a person has just typed the code or opened the link,
+  // which adds one to the admin tab's count; later page loads pass false.
+  async function demoCodeWorks(code, joined) {
+    const { data, error } = await sb.rpc("demo_access_ok", { p_code: code, p_course: SDS_COURSE, p_joined: !!joined });
     if (error) throw error;
     return data === true;
   }
@@ -485,7 +487,7 @@
   // On page load, with no signed-in account: the demo code kept on this device.
   async function enterDemo(code, fromLink) {
     try {
-      if (await demoCodeWorks(code)) { unlockDemo(); return; }
+      if (await demoCodeWorks(code, fromLink)) { unlockDemo(); return; }
       demoCode.set("");
       showStep("email");
       say(fromLink
@@ -504,7 +506,7 @@
     busy(true);
     say("Checking…");
     try {
-      if (await demoCodeWorks(code)) {
+      if (await demoCodeWorks(code, true)) {
         say("");
         demoCode.set(code);
         unlockDemo();

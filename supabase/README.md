@@ -92,14 +92,16 @@ so students who aren't on the roster yet can try the book in class.
 
 **One-time setup:** run section 12 of GEOG 215's
 [`supabase/setup.sql`](https://github.com/dparr1/geog-215-spatial-data-science/blob/main/supabase/setup.sql)
-(`-- 12. Class demo code`) in the SQL Editor. Until then the admin tab says to
-run it and every demo code is refused.
+(`-- 12. Class demo`, down to `-- Everyday tasks`) in the SQL Editor, if it
+hasn't been run already for geog215.org's demo: both sites use the same
+`demo_access` table (one row per course) and functions. Until it has been run,
+the admin tab says to run it and every demo code is refused.
 
 **Turn it on:** https://geog370.org/admin/ > **Class demo** tab (with GEOG 370
-picked). Type a code (4 to 32 letters and digits, such as `PINE370`; leave it
-blank for a random one), choose when it should turn itself off (90 minutes,
+picked). Type a code (6 to 32 letters, digits or dashes, such as `PINE370`;
+leave it blank for a random one), choose when it should turn itself off (90 minutes,
 3 hours, 24 hours, a week, or never), and click **Turn on**. The tab then
-shows the demo link, `https://geog370.org/#demo=PINE370`, with a **Copy**
+shows how many people have opened it, and the demo link, `https://geog370.org/#demo=PINE370`, with a **Copy**
 button. Students either open that link, or go to geog370.org, open any
 chapter and click **Have a class demo code?** on the sign-in screen.
 

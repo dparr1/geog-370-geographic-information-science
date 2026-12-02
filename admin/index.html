@@ -766,9 +766,8 @@
         <div class="toolbar-action"><button class="btn" type="button" id="demo-on">Turn on</button></div>
         <div class="toolbar-action"><button class="btn danger" type="button" id="demo-off">Turn off</button></div>
       </div>
-      <p class="hint">4 to 32 letters and digits; capitals, spaces and dashes don't matter, so
-        <code>pine-370</code> and <code>PINE370</code> are the same code. Turning it on again with a new code
-        replaces the old one.</p>
+      <p class="hint">6 to 32 letters, digits or dashes, such as <code>PINE370</code>; capitals and spaces
+        don't matter. Turning it on again with a new code replaces the old one.</p>
       <div id="demo-share" hidden>
         <label for="demo-link">Demo link (opens the book already unlocked)</label>
         <div class="demo-link-row">
@@ -2703,8 +2702,8 @@
   // ---- Class demo ------------------------------------------------------------
   // A shared code that lifts the sign-in screen on the course's site, for
   // showing the book in class (assets/auth-gate.html, and section 12 of
-  // supabase/setup.sql in the GEOG 215 repo). admin_demo is null until that
-  // section has been run; no row until it's first turned on.
+  // supabase/setup.sql in the GEOG 215 repo, the same functions geog215.org's
+  // Class demo tab uses). The code is null until it's first turned on.
   let demo = null;
 
   function demoMsg(text, isError) {
@@ -2717,13 +2716,13 @@
   async function loadDemo() {
     const course = scope.course;
     try {
-      const rows = await rpc("admin_demo", { p_course: course });
+      const rows = await rpc("admin_demo_access", { p_course: course });
       if (course !== scope.course) return;   // the course picker changed meanwhile
-      demo = (rows && rows[0]) || { code: "", enabled: false, is_on: false, expires_at: null };
+      demo = (rows && rows[0]) || { code: null, enabled: false, is_on: false, expires_at: null, joins: 0 };
       demoMsg("");
     } catch (e) {
       demo = null;
-      demoMsg(/admin_demo|schema cache|does not exist/i.test(e.message)
+      demoMsg(/admin_demo_access|schema cache|does not exist/i.test(e.message)
         ? "The class demo needs section 12 of GEOG 215's supabase/setup.sql. Run it in the Supabase SQL Editor."
         : "Couldn't load the class demo: " + e.message, true);
     }
@@ -2743,7 +2742,8 @@
     let status = "";
     if (demo && on) {
       status = '<span class="badge ok">On</span> Code <strong>' + esc(demo.code) + "</strong> works " +
-        (demo.expires_at ? "until " + esc(until(demo.expires_at)) + "." : "until you turn it off.");
+        (demo.expires_at ? "until " + esc(until(demo.expires_at)) + "." : "until you turn it off.") +
+        " Opened by " + Number(demo.joins || 0) + (Number(demo.joins) === 1 ? " person" : " people") + " so far.";
     } else if (demo) {
       status = '<span class="badge neutral">Off</span> ' + (demo.enabled && demo.expires_at
         ? "It turned itself off at " + esc(until(demo.expires_at)) + "."
@@ -2758,7 +2758,7 @@
     const hours = $("demo-hours").value;
     $("demo-on").disabled = $("demo-off").disabled = true;
     try {
-      await rpc("admin_set_demo", {
+      await rpc("admin_set_demo_access", {
         p_course: scope.course,
         p_enabled: enabled,
         p_hours: enabled && hours ? Number(hours) : null,
