@@ -1,20 +1,35 @@
 # Syllabus {.unnumbered}
 
+```{=html}
+<!--
+  Fall 2026 syllabus. The class meetings, units and modules, key dates, and
+  deadlines moved here from the old Course resources page (materials.qmd,
+  now office-hours.qmd). Course staff and their office hours are on
+  office-hours.qmd (sign-in required); the Spring 2027 day-by-day plan is on
+  schedule.qmd. Course and University policies are on policies.qmd, the AI
+  examples on ai-policy.qmd, and student services on student-services.qmd.
+-->
+```
+
 **GEOG 370: Geographic Information Science**\
 University of North Carolina at Chapel Hill · Fall 2026
 
 ::: {.callout-note appearance="simple"}
-Dates are subject to change. Changes are announced in class, on Canvas, and on Teams. Assignment deadlines and course staff are on the [Course resources](materials.qmd) page.
+Dates are subject to change. Changes are announced in class, on Canvas, and on Teams. Key dates and assignment deadlines are below, the course staff and their office hours are on the [Office Hours](office-hours.qmd) page (sign in first), and the Spring 2027 plan is on the [Schedule](schedule.qmd) page.
 :::
+
+Assignments, slides, readings, and quizzes are on **Canvas**, and announcements and discussion are on **Microsoft Teams** ([GEOG 370 Fall GIS (Parr)](https://teams.microsoft.com/l/team/19%3Au9zP0UQ6lk-iWqMzi2dE7ymggciXKTGAcz3dlsQG9J41%40thread.tacv2/conversations?groupId=6092ac8f-30ae-4968-89da-9061ae5e524c&tenantId=58b3d54f-16c9-42d3-af08-1fcabd095666)).
 
 ## Instructor
 
 **Dr. David Parr** (please call me Dr. Parr or Professor Parr)\
 **Office:** 317B Carolina Hall\
 **Email:** [daveparr\@unc.edu](mailto:daveparr@unc.edu){.email}\
+**Teams:** [chat with Dr. Parr](https://teams.microsoft.com/l/chat/0/0?users=daveparr@ad.unc.edu)\
+**Zoom:** [unc.zoom.us/my/daveparr](https://unc.zoom.us/my/daveparr)\
 **Office hours:** Mondays 10–11 am (in my office), Tuesdays 4–5 pm (Zoom), Wednesdays 1:30–2:30 pm (in my office)
 
-The teaching assistant also holds office hours each week (see [Course resources](materials.qmd)). Free peer tutoring is available from the [UNC Learning Center](https://learningcenter.unc.edu/appointment-peer-tutoring/).
+The teaching assistant also holds office hours each week: see the [Office Hours](office-hours.qmd) page. Free peer tutoring is available from the [UNC Learning Center](https://learningcenter.unc.edu/appointment-peer-tutoring/).
 
 ## Course essentials
 
@@ -35,11 +50,65 @@ A concept- and data-driven course that introduces students to geographic data an
 
 ## Units and modules
 
-| Unit | Modules and projects |
-|:-----------------------------------|:-----------------------------------|
-| **1. Data Models and Projections** | Module 1: Getting started with GIS<br>Module 2: Working with geographic information<br>Project 1: Editing and querying spatial data |
-| **2. Spatial Data Quality** | Module 3: Census data<br>Module 4: Georeferencing<br>Project 2: Mapping Census data |
-| **3. Spatial Analysis** | Module 5: Density analysis<br>Module 6: Measurements<br>Module 7: Weather data<br>Project 3: GIS project |
+| Unit | Module or project | In the textbook |
+|:--|:--|:--|
+| 1. Data models and projections | Module 1: Getting started with GIS | [Chapter 1: What Is GIS?](chapters/what-is-gis.qmd) |
+| | Module 2: Working with geographic information | |
+| | Project 1: Editing and querying spatial data | |
+| 2. Spatial data quality | Module 3: Census data | |
+| | Module 4: Georeferencing | |
+| | Project 2: Mapping Census data | |
+| 3. Spatial analysis | Module 5: Density analysis | |
+| | Module 6: Measurements | |
+| | Module 7: Weather data | |
+| | Project 3: GIS project | |
+
+## Class meetings
+
+| | When | Where |
+|:--|:--|:--|
+| **Lecture** (Section 006) | Mondays, Wednesdays, and Fridays, 2:30–3:20 pm | Carolina Hall 220 |
+| **Recitation 601** | Tuesdays, 2–2:50 pm | Carolina Hall 322 |
+| **Recitation 602** | Thursdays, 12:30–1:20 pm | Carolina Hall 322 |
+| **Final exam** | Friday, December 4, 8–11 am | Carolina Hall 220 |
+
+## Class schedule
+
+These are the key dates for Fall 2026.
+
+| Date | Event |
+|:--|:--|
+| Monday, August 17 | First day of class (no recitations this week) |
+| Monday, September 7 | Labor Day, no class |
+| **Friday, September 18** | **Project 1 presentations in class** |
+| Monday, September 21 | Wellness Day, no class |
+| **Friday, September 25** | **Midterm exam in class** |
+| Friday, October 2 | Dr. Parr at the North Carolina Arc Users Group conference, no class |
+| Friday, October 16 | Fall Break, no class |
+| **Friday, October 23** | **Project 2 presentations in class** |
+| **Wednesday, November 18** | **GIS Day** |
+| Wednesday, November 25 | Thanksgiving, no class |
+| Friday, November 27 | Thanksgiving, no class |
+| **November 30 and December 2** | **Project 3 presentations in class** |
+| Wednesday, December 2 | Last day of class; all quizzes due |
+| **Friday, December 4** | **Final exam, 8–11 am, in our classroom** |
+
+### Assignment and project deadlines
+
+All assignments and projects are submitted on Canvas. Every deadline is **11:59 pm Eastern**. See the [Tokens](#tokens) section below for how tokens work.
+
+| | Available on Canvas | Turn in early to earn a token | Due date | Late, 2 tokens | Late, 4 tokens | Late, 8 tokens (last day for late work) | Last day to resubmit (2 tokens each) |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **A1** | 8/21 | 8/28 | **9/1** | 9/4 | 9/8 | 9/11 | 9/29 |
+| **A2** | 8/28 | 9/4 | **9/8** | 9/11 | 9/15 | 9/18 | 10/6 |
+| **P1** | 9/4 | 9/11 | **9/15** | 9/18 | 9/22 | 9/25 | 10/13 |
+| **A3** | 9/25 | 10/2 | **10/6** | 10/9 | 10/13 | 10/16 | 11/3 |
+| **A4** | 10/2 | 10/9 | **10/13** | 10/16 | 10/20 | 10/23 | 11/10 |
+| **P2** | 10/9 | 10/16 | **10/20** | 10/23 | 10/27 | 10/30 | 11/17 |
+| **A5** | 10/16 | 10/23 | **10/27** | 10/30 | 11/3 | 11/6 | 11/24 |
+| **A6** | 10/23 | 10/30 | **11/3** | 11/6 | 11/10 | 11/13 | 12/1 |
+| **A7** | 10/30 | 11/6 | **11/10** | 11/13 | 11/17 | 11/20 | 12/8 |
+| **P3** | 11/6 | 11/20 | **11/24** | 12/1 | 12/4 | 12/8 | 12/8 |
 
 ## Learning objectives
 
@@ -210,7 +279,7 @@ Every student starts the course with **1 token** that can be exchanged for some 
 
 ### Late and early work
 
-The deadline for assignments and projects is **11:59 pm Eastern** on Canvas. You can use tokens to turn work in late, and the cost rises the longer you wait. Work isn't accepted after the last day for late work, and resubmissions aren't accepted after the last day to resubmit (see the deadlines on the [Course resources](materials.qmd) page). There is no grade penalty for late work, only a token cost, so turning work in late is better than not turning it in. **You can earn a token by submitting early!**
+The deadline for assignments and projects is **11:59 pm Eastern** on Canvas. You can use tokens to turn work in late, and the cost rises the longer you wait. Work isn't accepted after the last day for late work, and resubmissions aren't accepted after the last day to resubmit (see [Assignment and project deadlines](#assignment-and-project-deadlines)). There is no grade penalty for late work, only a token cost, so turning work in late is better than not turning it in. **You can earn a token by submitting early!**
 
 If you turn in work late for any reason (a poor internet connection, the wrong submission site, Canvas issues), it is late. Tokens are there to give you flexibility. If you run out, late work won't count toward your final grade.
 
@@ -239,7 +308,7 @@ To recognize the student who most embodies these principles of learning, process
 That's not really a question, but I hear it a lot from students who are nervous about the class. Chances are you're not giving yourself enough credit: I've found that 99.9% of students can do the work in this class if they stick with it. Ask questions, get help when you need it, and keep trying.
 
 **Is it okay to visit office hours?**\
-Yes! For any reason. Stop by to ask about the class, jobs, or life, or just to chat. Or just nerd out.
+Yes! For any reason. Stop by to ask about the class, jobs, or life, or just to chat. Or just nerd out. Times and places are on the [Office Hours](office-hours.qmd) page.
 
 **What if I *almost* meet the requirements for the next grade bundle, like everything for a B except one assignment?**\
 Then you've earned a C, and there's nothing wrong with that. In some cases the instructor may consider a +/- grade (a C+ here), but don't count on it. The specifications are there for a reason.
@@ -247,62 +316,20 @@ Then you've earned a C, and there's nothing wrong with that. In some cases the i
 **Can I really pick my grade and the work I want to do?**\
 Yes! As long as your work is *Satisfactory* or *Excellent* by each assignment's specifications, you're in good shape. If you're motivated for an A, you'll learn and do more. There's no reason anyone should fail this class.
 
-## Course policies
-
-### Behavior
-
-Respect your peers, your instructors (including substitutes and guests), and yourself. Interact respectfully with your classmates and instructors, and when working in groups, respect the time and thoughts of every person in the group.
-
-Respect your own thoughts and skills, too. In GIS it is easy to get confused and frustrated, but confusion is often a sign of deep thought as you make sense of the material. Negative and insulting language about your own abilities will not be tolerated. Any time you feel disrespected, or think you might have to act in a way that could seem disrespectful, talk to me about it.
-
-### Communication
-
-With college instructors, teaching assistants, and peers, it's best to start with formal, direct communication, then adjust once you know how the other person likes to communicate. Personally, I like casual and direct communication. Put the most important point first. Be kind and be brief! Please address your instructor as **Dr. Parr** or **Professor Parr**.
-
-### Extenuating circumstances
-
-Life can be difficult at times, and most college students go through a hard semester. I'm on your side, and I want you to succeed. If something is keeping you from doing your best work, schedule an office hours visit and talk to me.
-
-### Artificial intelligence (AI)
+## Artificial intelligence (AI) use
 
 Carolina students are expected to follow these AI guidelines:
 
-1.  **AI should help you think, not think for you.** In this course, don't use AI unless an assignment's or project's guidelines say you may. Never use AI on an exam or quiz.
+1.  **AI should help you think, not think for you.** In this course, AI may only be used as the [AI policy](ai-policy.qmd) page and each assignment's or project's guidelines allow. AI may not do your GIS work or write your answers for you. Never use AI on an exam or quiz.
 2.  **Engage responsibly with AI.** Evaluate AI output for bias, limitations, inaccuracies, false output, and ethical implications. Don't put personal or confidential data into these tools.
 3.  **Use of AI must be open and documented.** When an assignment allows it, declare, explain, and cite any use of AI in your work using applicable standards (such as APA, MLA, or course guidelines). You are 100% responsible for your final product.
 4.  **Follow this syllabus's AI guidelines.** If you're unsure, ask me. This guidance would be referenced if an issue were referred to Student Conduct for alleged academic misconduct.
 
-### Code of conduct
+The [AI policy](ai-policy.qmd) page has examples of allowable and non-allowable uses of AI in this class.
 
-All students are expected to follow University policy and the UNC Student Code of Conduct, including its policies on academic integrity. Read more at [studentconduct.unc.edu](https://studentconduct.unc.edu/). What counts as cheating can change from one activity to another: collaboration may be encouraged on an assignment but be cheating on an exam. Follow the guidelines for each activity, and ask if you're unsure. Don't be a cheater!
+## Additional policies
 
-### University class attendance policy
-
-As stated in the University's [Class Attendance Policy](https://catalog.unc.edu/policies-procedures/attendance-grading-examination/#text), no right or privilege exists that permits a student to be absent from any class meetings, except for these University Approved Absences:
-
-1.  Authorized University activities. The [University Approved Absence Office (UAAO)](https://uaao.unc.edu/) has information and [FAQs for students](https://uaao.unc.edu/faqs-for-students/).
-2.  Disability, religious observance, pregnancy, or short-term military service, as required by law and approved by the [University Compliance Office](https://eoc.unc.edu/what-we-do/accommodations/), or for short-term military service, the Dean of Students.
-3.  A significant health condition and/or personal or family emergency, as approved by the [Office of the Dean of Students](https://odos.unc.edu/), [Gender Violence Service Coordinators](https://gvsc.unc.edu/), and/or the [University Compliance Office](https://eoc.unc.edu/what-we-do/accommodations/).
-
-### Acceptable use
-
-By attending UNC-Chapel Hill, you agree to follow University policies on the acceptable use of IT systems and services. The Acceptable Use Policy sets the expectation that you use the University's technology responsibly, consistent with its mission, including protecting the privacy of class participants and respecting others' intellectual property. See the full [Information Technology Acceptable Use Policy](https://policies.unc.edu/TDClient/2833/Portal/KB/ArticleDet?ID=131247) and [Safe Computing at UNC](https://safecomputing.unc.edu/).
-
-### Data security and privacy
-
-UNC-Chapel Hill is committed to transparency as a state institution, to protecting certain types of information, and to using the information it collects only for appropriate purposes. See the [UNC-Chapel Hill Privacy Statement](https://www.unc.edu/about/privacy-statement/). The tools in Canvas, such as the discussion forum, assignments, mailbox, gradebook, and quizzes, share FERPA-protected information privately between instructors and individual students.
-
-### Grade appeals
-
-If you have concerns about grading, or think you have received an incorrect grade, talk with me as soon as possible. If we can't resolve the issue, you may talk to the Geography department's director of undergraduate studies or department chair.
-
-### Syllabus changes
-
-The instructor reserves the right to make changes to the syllabus, including project due dates and test dates. Changes will be announced as early as possible.
-
-### Required statement
-
-This course engages diverse scholarly perspectives to develop critical thinking, analysis, and debate, and inclusion of a reading does not imply endorsement.
+Course policies (behavior, communication, extenuating circumstances) and University policies (code of conduct, class attendance, acceptable use, data security and privacy, grade appeals, syllabus changes) are on the [Policies](policies.qmd) page.
 
 ## Services and student support
 

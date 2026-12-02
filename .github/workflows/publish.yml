@@ -62,7 +62,7 @@ jobs:
           mv _book/Geographic-Information-Science.pdf "${RUNNER_TEMP}/pdf/"
 
       # daveparr.com/geographic-information-science/ gets the textbook only (no Welcome, Syllabus,
-      # Course materials, or About pages; those are on geog370.org). A book
+      # Schedule, Office Hours, Policies, or About pages; those are on geog370.org). A book
       # must start at index.qmd, so the Preface becomes the home page here.
       - name: Render textbook only
         run: |

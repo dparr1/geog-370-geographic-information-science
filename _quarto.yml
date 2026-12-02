@@ -57,6 +57,8 @@ format:
       - assets/sidebar.css
       # Grade table row colors on the syllabus page.
       - assets/grade-table.css
+      # Class cards on the schedule page (schedule.qmd).
+      - assets/schedule.css
       # Reader-chosen font and text size ("Aa" menu by search).
       - assets/reader-settings.css
     # Applies the saved font and text size before the page draws.
