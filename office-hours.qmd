@@ -1,0 +1,32 @@
+---
+# The page used to be "Course resources" (materials.html); old links redirect here.
+aliases:
+  - materials.html
+---
+
+# Office Hours {.unnumbered}
+
+Office hours are for everyone: come for help with an assignment or project, questions about the class, or just to talk about GIS. Every student is encouraged to stop by at least once during the semester. For how the course works, see the [Syllabus](syllabus.qmd), and for class dates and due dates, see the [Schedule](schedule.qmd).
+
+<!-- Staff emails and office hours appear only on geog370.org, behind the
+     sign-in. The public copy on daveparr.com leaves them out.
+     PLACEHOLDER: these are the Fall 2026 staff and hours. Replace them with
+     the Spring 2027 staff and hours once they are set. -->
+::: {.content-visible when-profile="geog370"}
+| Who | Email | Office hours | Where |
+|:--|:--|:--|:--|
+| **Dr. David Parr**, instructor | <daveparr@unc.edu> | Mondays 10–11 am<br>Tuesdays 4–5 pm<br>Wednesdays 1:30–2:30 pm | 317B Carolina Hall<br>[Zoom](https://unc.zoom.us/my/daveparr)<br>317B Carolina Hall |
+| **Hannah Floyd**, teaching assistant | <hmfloyd@unc.edu> | Wednesdays 11 am–noon | Coates 103 |
+
+::: {.callout-warning appearance="simple"}
+**Spring 2027 office hours: to be announced.** The hours above are for Fall 2026. Spring 2027 staff and office hours will be posted here before classes start on January 6.
+:::
+
+You can also message Dr. Parr on [Teams](https://teams.microsoft.com/l/chat/0/0?users=daveparr@ad.unc.edu).
+:::
+
+::: {.content-hidden when-profile="geog370"}
+Course staff, their emails, and office hours are listed on Canvas.
+:::
+
+Free peer tutoring is also available from the [UNC Learning Center](https://learningcenter.unc.edu/appointment-peer-tutoring/).

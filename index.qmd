@@ -29,9 +29,11 @@ I'm here to support you every step of the way. Please feel free to reach out wit
 
 | | |
 |:--|:--|
-| [**Syllabus**](syllabus.qmd) | How the course works: learning objectives, grading bundles, tokens, and course policies. |
+| [**Syllabus**](syllabus.qmd) | How the course works: units and modules, key dates and deadlines, learning objectives, grading, tokens, and the AI rules. |
 | [**Textbook**](preface.qmd) | The course textbook, with self-check questions and a quiz for each chapter. Students sign in with the email on the class list. Also available as a [PDF](Geographic-Information-Science.pdf). |
-| [**Course resources**](materials.qmd) | Course staff and office hours, units and modules, the class schedule, and assignment deadlines. Students sign in with the email on the class list. |
+| [**Schedule**](schedule.qmd) | The Spring 2027 plan (draft), day by day: what to read before each class, recitations and exercises, projects, and exams. |
+| [**Office Hours**](office-hours.qmd) | When and where to find Dr. Parr and the teaching assistant. Students sign in with the email on the class list. |
+| [**Policies**](policies.qmd) and [**AI policy**](ai-policy.qmd) | Course and University policies, and how you may and may not use generative AI in this class. |
 | [**About**](about.qmd) | About the instructor and author, and about this book. |
 
 <!-- Home-screen app instructions: geog370.org only (assets/pwa-head.html). -->

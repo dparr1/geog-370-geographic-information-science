@@ -1,0 +1,671 @@
+{
+  "_note": "Source of truth for schedule.qmd. Mirrors the DRAFT 'GEOG 370 Spring 2027 Schedule' Claude Doc (2026-11-29). Projects, recitation days, the midterm and the exam slot are not confirmed yet: keep \"draft\": true until they are. After editing, run: python3 scripts/make-schedule.py",
+  "term": "Spring 2027",
+  "year": 2027,
+  "draft": true,
+  "meets": {
+    "days": "Mondays, Wednesdays, and Fridays",
+    "start": "14:30",
+    "end": "15:20",
+    "location": "classroom to be announced"
+  },
+  "recitations": "Section 601 on Tuesdays and Section 602 on Thursdays (to be confirmed), in the computer lab",
+  "due": "11:59 pm Eastern",
+  "exercise_names": {
+    "2": "Vector and Raster Data",
+    "3": "Coordinates and Datums",
+    "4": "Map Projections",
+    "5": "Attribute Queries",
+    "6": "Table Joins",
+    "7": "Spatial Joins",
+    "8": "Data Classing",
+    "9": "Census Data",
+    "10": "Federal Data",
+    "11": "OSM Data Quality",
+    "12": "Uncertainty",
+    "13": "DEMs",
+    "14": "Buffers and Overlay",
+    "15": "Geocoding and Georeferencing",
+    "16": "Density",
+    "17": "Raster Analysis",
+    "18": "Interpolation",
+    "19": "Kriging",
+    "20": "Suitability",
+    "21": "Risk"
+  },
+  "projects": [
+    {
+      "project": "P1 Mapping a North Carolina Story",
+      "covers": "Units 1 and 2 (Ch 2 to 8)",
+      "what": "Join a state or ACS table to NC counties, choose and justify a projection, run attribute and spatial queries, classify a choropleth, and make a finished layout.",
+      "assigned": "Fri Feb 12",
+      "due": "Tue Feb 23",
+      "presented": "Fri Feb 26"
+    },
+    {
+      "project": "P2 Building and Vetting a Dataset",
+      "covers": "Unit 3 (Ch 9 to 13)",
+      "what": "For a study area you choose, assemble Census data, one federal dataset, OpenStreetMap, and a DEM; write a metadata and quality report comparing OSM to an official layer and naming sources of uncertainty.",
+      "assigned": "Mon Mar 15 (preview Fri Mar 5)",
+      "due": "Tue Mar 30",
+      "presented": "Fri Apr 2"
+    },
+    {
+      "project": "P3 Answering a Spatial Question",
+      "covers": "Unit 4 (Ch 14 to 17)",
+      "what": "An access or exposure question (food, parks, clinics, flood zones): geocode locations, buffer and overlay, make a density surface and a raster distance; a map plus a one-page findings memo.",
+      "assigned": "Fri Apr 2",
+      "due": "Tue Apr 20",
+      "presented": "Fri Apr 23"
+    },
+    {
+      "project": "P4 Final Project: Suitability or Risk Model",
+      "covers": "Unit 5 (Ch 18 to 21) plus synthesis",
+      "what": "Interpolate a surface, build a weighted suitability or risk model, and report how sensitive it is to the weights. Milestone 1 is the Ch 20 Suitability exercise and Milestone 2 the Ch 21 Risk exercise, adapted to your study area.",
+      "assigned": "Mon Apr 12",
+      "due": "Final exam slot",
+      "presented": "Final exam slot"
+    }
+  ],
+  "exams": [
+    {
+      "exam": "Midterm exam",
+      "day": "Wednesday, March 3",
+      "covers": "Chapters 1 to 12"
+    },
+    {
+      "exam": "Final exam and Project 4 presentations",
+      "day": "Final exam slot (April 28 to May 6; not yet published)",
+      "covers": "To be announced"
+    }
+  ],
+  "recitation_weeks": [
+    {
+      "n": "1",
+      "week": "2",
+      "tue": "Jan 12",
+      "thu": "Jan 14",
+      "in_rec": "Ex 2",
+      "own": "",
+      "due": "Tue Jan 19"
+    },
+    {
+      "n": "2",
+      "week": "3",
+      "tue": "Jan 19",
+      "thu": "Jan 21",
+      "in_rec": "Ex 3",
+      "own": "",
+      "due": "Tue Jan 26"
+    },
+    {
+      "n": "3",
+      "week": "4",
+      "tue": "Jan 26",
+      "thu": "Jan 28",
+      "in_rec": "Ex 4",
+      "own": "",
+      "due": "Tue Feb 2"
+    },
+    {
+      "n": "4",
+      "week": "5",
+      "tue": "Feb 2",
+      "thu": "Feb 4",
+      "in_rec": "Ex 5",
+      "own": "Ex 6",
+      "due": "Tue Feb 9"
+    },
+    {
+      "n": "5",
+      "week": "6",
+      "tue": "Feb 9",
+      "thu": "Feb 11",
+      "in_rec": "Ex 7",
+      "own": "Ex 8",
+      "due": "Tue Feb 16"
+    },
+    {
+      "n": "6",
+      "week": "7",
+      "tue": "Feb 16",
+      "thu": "Feb 18",
+      "in_rec": "Project 1 work session with the TA",
+      "own": "",
+      "due": "P1 Tue Feb 23"
+    },
+    {
+      "n": "7",
+      "week": "8",
+      "tue": "Feb 23",
+      "thu": "Feb 25",
+      "in_rec": "Ex 9",
+      "own": "Ex 10",
+      "due": "Tue Mar 2"
+    },
+    {
+      "n": "8",
+      "week": "9",
+      "tue": "Mar 2",
+      "thu": "Mar 4",
+      "in_rec": "Ex 11",
+      "own": "Ex 12",
+      "due": "Tue Mar 16"
+    },
+    {
+      "n": "9",
+      "week": "10",
+      "tue": "Mar 16",
+      "thu": "Mar 18",
+      "in_rec": "Ex 13; Project 2 kickoff",
+      "own": "",
+      "due": "Tue Mar 23"
+    },
+    {
+      "n": "10",
+      "week": "11",
+      "tue": "Mar 23",
+      "thu": "none (Well-Being Day)",
+      "in_rec": "Optional Project 2 open lab (Tuesday only)",
+      "own": "",
+      "due": "P2 Tue Mar 30"
+    },
+    {
+      "n": "11",
+      "week": "12",
+      "tue": "Mar 30",
+      "thu": "Apr 1",
+      "in_rec": "Ex 14",
+      "own": "Ex 15",
+      "due": "Tue Apr 6"
+    },
+    {
+      "n": "12",
+      "week": "13",
+      "tue": "Apr 6",
+      "thu": "Apr 8",
+      "in_rec": "Ex 16",
+      "own": "Ex 17",
+      "due": "Tue Apr 13"
+    },
+    {
+      "n": "13",
+      "week": "14",
+      "tue": "Apr 13",
+      "thu": "Apr 15",
+      "in_rec": "Project 3 work session with the TA",
+      "own": "",
+      "due": "P3 Tue Apr 20"
+    },
+    {
+      "n": "14",
+      "week": "15",
+      "tue": "Apr 20",
+      "thu": "Apr 22",
+      "in_rec": "Ex 18",
+      "own": "Ex 19",
+      "due": "Mon Apr 26"
+    }
+  ],
+  "weeks": [
+    {
+      "title": "Week 1 · Jan 6 to 8 · Unit 1: Data Models and Projections (no recitation this week)",
+      "classes": [
+        {
+          "day": "Wed Jan 6",
+          "read": [
+            1
+          ],
+          "in_class": "Course introduction. Activity: \"GIS in my day\": list five things you used today that depend on GIS.",
+          "due": []
+        },
+        {
+          "day": "Fri Jan 8",
+          "read": [
+            1,
+            22,
+            23
+          ],
+          "in_class": "Install check: open QGIS and load a layer.",
+          "due": []
+        }
+      ]
+    },
+    {
+      "title": "Week 2 · Jan 11 to 15",
+      "classes": [
+        {
+          "day": "Mon Jan 11",
+          "read": [
+            2
+          ],
+          "in_class": "Vector or raster? Card sort of real datasets.",
+          "due": []
+        },
+        {
+          "day": "Wed Jan 13",
+          "read": [
+            2
+          ],
+          "in_class": "Digitize the quad on paper: points, lines, and polygons.",
+          "due": []
+        },
+        {
+          "day": "Fri Jan 15",
+          "read": [
+            3
+          ],
+          "in_class": "Phone GPS readings of the same spot; convert decimal degrees to DMS.",
+          "due": []
+        }
+      ]
+    },
+    {
+      "title": "Week 3 · Jan 18 to 22 (Mon Jan 18 MLK holiday, no class)",
+      "classes": [
+        {
+          "day": "Wed Jan 20",
+          "read": [
+            3
+          ],
+          "in_class": "Same coordinates, two datums: where do they land?",
+          "due": []
+        },
+        {
+          "day": "Fri Jan 22",
+          "read": [
+            4
+          ],
+          "in_class": "Orange peel and Tissot circles.",
+          "due": []
+        }
+      ]
+    },
+    {
+      "title": "Week 4 · Jan 25 to 29 · Unit 2: Attributes, Joins, and Classification",
+      "classes": [
+        {
+          "day": "Mon Jan 25",
+          "read": [
+            4
+          ],
+          "in_class": "Pick the projection for four map purposes.",
+          "due": []
+        },
+        {
+          "day": "Wed Jan 27",
+          "read": [
+            5
+          ],
+          "in_class": "\"Human SQL\": stand up if your row matches the query.",
+          "due": []
+        },
+        {
+          "day": "Fri Jan 29",
+          "read": [
+            5
+          ],
+          "in_class": "Write queries for a class survey table.",
+          "due": [
+            "Unit 1 quiz"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 5 · Feb 1 to 5",
+      "classes": [
+        {
+          "day": "Mon Feb 1",
+          "read": [
+            6
+          ],
+          "in_class": "Join detective: why did 12 counties fail to join? (FIPS zeros)",
+          "due": []
+        },
+        {
+          "day": "Wed Feb 3",
+          "read": [
+            6
+          ],
+          "in_class": "One-to-many vs. many-to-one on index cards.",
+          "due": []
+        },
+        {
+          "day": "Fri Feb 5",
+          "read": [
+            7
+          ],
+          "in_class": "Point-in-polygon by hand on a printed map.",
+          "due": []
+        }
+      ]
+    },
+    {
+      "title": "Week 6 · Feb 8 to 12 (Mon Feb 8 Well-Being Day, no class)",
+      "classes": [
+        {
+          "day": "Wed Feb 10",
+          "read": [
+            7,
+            8
+          ],
+          "in_class": "Count campus buildings per block group, by hand.",
+          "due": []
+        },
+        {
+          "day": "Fri Feb 12",
+          "read": [
+            8
+          ],
+          "in_class": "Same data, four classifications: vote on the honest map. Project 1 assigned.",
+          "due": []
+        }
+      ]
+    },
+    {
+      "title": "Week 7 · Feb 15 to 19 · Unit 3: Spatial Data Sources and Quality",
+      "classes": [
+        {
+          "day": "Mon Feb 15",
+          "read": [
+            9
+          ],
+          "in_class": "data.census.gov scavenger hunt.",
+          "due": []
+        },
+        {
+          "day": "Wed Feb 17",
+          "read": [
+            9
+          ],
+          "in_class": "Read a margin of error: which tract difference is real?",
+          "due": []
+        },
+        {
+          "day": "Fri Feb 19",
+          "read": [
+            10
+          ],
+          "in_class": "Metadata review of one federal layer.",
+          "due": [
+            "Unit 2 quiz"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 8 · Feb 22 to 26",
+      "classes": [
+        {
+          "day": "Mon Feb 22",
+          "read": [
+            10
+          ],
+          "in_class": "Find the source: match maps to agencies.",
+          "due": [
+            "Project 1 (Tue Feb 23)"
+          ]
+        },
+        {
+          "day": "Wed Feb 24",
+          "read": [
+            11
+          ],
+          "in_class": "20-minute mapathon on a HOT Tasking Manager project.",
+          "due": []
+        },
+        {
+          "day": "Fri Feb 26",
+          "read": [],
+          "in_class": "PROJECT 1 PRESENTATIONS",
+          "due": []
+        }
+      ]
+    },
+    {
+      "title": "Week 9 · Mar 1 to 5",
+      "classes": [
+        {
+          "day": "Mon Mar 1",
+          "read": [
+            12
+          ],
+          "in_class": "Plot the class's repeated GPS points: scatter and error.",
+          "due": []
+        },
+        {
+          "day": "Wed Mar 3",
+          "read": [],
+          "in_class": "MIDTERM EXAM (Chapters 1 to 12)",
+          "due": []
+        },
+        {
+          "day": "Fri Mar 5",
+          "read": [
+            13
+          ],
+          "in_class": "Contour spot heights by hand. Project 2 preview. Spring break starts at 5 pm.",
+          "due": []
+        }
+      ]
+    },
+    {
+      "title": "Spring break · Mar 8 to 12 · no class",
+      "classes": []
+    },
+    {
+      "title": "Week 10 · Mar 15 to 19 · Unit 4: Spatial Analysis",
+      "classes": [
+        {
+          "day": "Mon Mar 15",
+          "read": [
+            13
+          ],
+          "in_class": "Read slope and aspect off a printed hillshade. Project 2 assigned.",
+          "due": []
+        },
+        {
+          "day": "Wed Mar 17",
+          "read": [
+            14
+          ],
+          "in_class": "Overlay with transparency sheets.",
+          "due": []
+        },
+        {
+          "day": "Fri Mar 19",
+          "read": [
+            14
+          ],
+          "in_class": "Design the buffer: what distance, and why?",
+          "due": [
+            "Unit 3 quiz"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 11 · Mar 22 to 26 (Thu Mar 25 Well-Being Day; Fri Mar 26 University holiday, no class)",
+      "classes": [
+        {
+          "day": "Mon Mar 22",
+          "read": [
+            15
+          ],
+          "in_class": "Geocode 10 campus addresses and measure the miss.",
+          "due": []
+        },
+        {
+          "day": "Wed Mar 24",
+          "read": [
+            15
+          ],
+          "in_class": "Pick control points on a historic Chapel Hill map.",
+          "due": []
+        }
+      ]
+    },
+    {
+      "title": "Week 12 · Mar 29 to Apr 2",
+      "classes": [
+        {
+          "day": "Mon Mar 29",
+          "read": [
+            16
+          ],
+          "in_class": "Kernel density with dots on a transparency.",
+          "due": [
+            "Project 2 (Tue Mar 30)"
+          ]
+        },
+        {
+          "day": "Wed Mar 31",
+          "read": [
+            16
+          ],
+          "in_class": "Change the bandwidth: three maps, three stories.",
+          "due": []
+        },
+        {
+          "day": "Fri Apr 2",
+          "read": [],
+          "in_class": "PROJECT 2 PRESENTATIONS. Project 3 assigned.",
+          "due": []
+        }
+      ]
+    },
+    {
+      "title": "Week 13 · Apr 5 to 9",
+      "classes": [
+        {
+          "day": "Mon Apr 5",
+          "read": [
+            17
+          ],
+          "in_class": "Map algebra on grid paper.",
+          "due": []
+        },
+        {
+          "day": "Wed Apr 7",
+          "read": [
+            17
+          ],
+          "in_class": "Cost distance by hand across a small grid.",
+          "due": []
+        },
+        {
+          "day": "Fri Apr 9",
+          "read": [
+            18
+          ],
+          "in_class": "Human interpolation: estimate temperatures between stations.",
+          "due": [
+            "Unit 4 quiz"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 14 · Apr 12 to 16 · Unit 5: Surfaces and Spatial Modeling",
+      "classes": [
+        {
+          "day": "Mon Apr 12",
+          "read": [
+            18
+          ],
+          "in_class": "IDW with power 1, 2, and 3 on the same points. Project 4 assigned.",
+          "due": []
+        },
+        {
+          "day": "Wed Apr 14",
+          "read": [
+            19
+          ],
+          "in_class": "Build a semivariogram from six points.",
+          "due": []
+        },
+        {
+          "day": "Fri Apr 16",
+          "read": [
+            20
+          ],
+          "in_class": "Site a campus food truck: the class votes on the weights.",
+          "due": [
+            "Project 4 proposal"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 15 · Apr 19 to 23",
+      "classes": [
+        {
+          "day": "Mon Apr 19",
+          "read": [
+            20
+          ],
+          "in_class": "Change one weight: what moves?",
+          "due": [
+            "Project 3 (Tue Apr 20)"
+          ]
+        },
+        {
+          "day": "Wed Apr 21",
+          "read": [
+            21
+          ],
+          "in_class": "Hurricane Helene flood case: hazard, exposure, and vulnerability.",
+          "due": []
+        },
+        {
+          "day": "Fri Apr 23",
+          "read": [],
+          "in_class": "PROJECT 3 PRESENTATIONS",
+          "due": [
+            "Project 4 Milestone 1 (Ex 20)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 16 · Apr 26 (last day of classes)",
+      "classes": [
+        {
+          "day": "Mon Apr 26",
+          "read": [
+            21,
+            24
+          ],
+          "in_class": "Course reflection and Project 4 workshop.",
+          "due": [
+            "Ex 18 and Ex 19",
+            "Unit 5 quiz"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Final exam period · Apr 28 to May 6",
+      "classes": [
+        {
+          "day": "Wed Apr 28",
+          "read": [],
+          "in_class": "Not a class meeting.",
+          "due": [
+            "Project 4 Milestone 2 (Ex 21)"
+          ],
+          "no_meeting": true
+        },
+        {
+          "day": "TBD",
+          "read": [],
+          "in_class": "FINAL EXAM and Project 4 presentations, in the final exam slot (not yet published).",
+          "due": [
+            "Project 4 final"
+          ]
+        }
+      ]
+    }
+  ]
+}

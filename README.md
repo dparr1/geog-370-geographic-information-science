@@ -16,22 +16,31 @@ Both rebuild automatically on every push to `main`.
 
 ## Site layout
 
-Every page has a top menu: **Welcome**, **Syllabus**, **Course resources**, **About**, and
-**Textbook**. In the sidebar these are two parts, *Course* and *Textbook*.
+Every page has a top menu: **Welcome**, **Syllabus**, **Schedule**, and **Textbook** (highlighted
+by `assets/navbar-active.html`). The left sidebar has two sections, *Course* and *Textbook*: Quarto
+books can't nest parts, so `assets/sidebar-textbook.html` moves the Preface, units, and appendices
+under a *Textbook* heading when the page loads (full site only), as on geog215.org.
 
 | Page | File | Sign-in on geog370.org |
 |---|---|---|
 | Welcome (home page) | `index.qmd` | Public |
 | Syllabus | `syllabus.qmd` | Public |
-| Course resources: staff and office hours, class meetings, modules, schedule, deadlines | `materials.qmd` | Students only |
+| Schedule (Spring 2027 draft; generated, see below) | `schedule.qmd` | Public |
+| Office Hours: course staff and office hours (old `materials.html` redirects here) | `office-hours.qmd` | Students only |
+| Policies: course and University policies | `policies.qmd` | Public |
+| AI policy (linked from the syllabus) | `ai-policy.qmd` | Public |
 | About | `about.qmd` | Public |
 | Privacy policy (linked from the sign-in screen and page footer) | `privacy.qmd` | Public |
 | Student services (linked from the syllabus) | `student-services.qmd` | Public |
 | Textbook: preface, units, chapters, chapter quizzes, glossary, references | `preface.qmd`, `units/`, `chapters/`, `glossary.qmd`, `references.qmd` | Students only |
 
 The public pages are listed in `PUBLIC_PAGES` in `assets/auth-gate.html`; keep that list in step with
-the menu in `_quarto-site.yml`. The course pages are copied from the Fall 2026 GEOG 370 Syllabus
-and Course Resources docs in Google Drive, so update them each semester.
+the menu in `_quarto-site.yml`. The syllabus (with the class meetings, units and modules, key dates,
+and deadlines that used to be on a Course resources page) is copied from the Fall 2026 GEOG 370
+Syllabus and Course Resources docs in Google Drive, so update it each semester.
+
+`schedule.qmd` is generated: edit `data/schedule-spring-2027.json` and run
+`python3 scripts/make-schedule.py`. While `"draft": true` is set there, the page says it is a draft.
 
 daveparr.com/geographic-information-science/ and the PDF textbook get **only the textbook**: the
 unit pages, chapters, and glossary, with the Preface as the first page, no top menu, and **no
@@ -59,7 +68,7 @@ To add more:
    `_quarto-site.yml` and `_quarto-textbook.yml` (each file has a commented example).
 2. **A chapter:** copy `_templates/chapter.qmd` to `chapters/<chapter>.qmd` and list it under its unit
    in both files. Describe the unit in the Preface's *How this book is organized*, and link the chapter
-   from the *Modules and the textbook* table on `materials.qmd`.
+   from the *Units and modules* table in `syllabus.qmd`.
 3. **Its quiz:** copy `_templates/chapter-quiz.qmd` to `chapters/<chapter>-quiz.qmd` (listed right
    after the chapter, in `_quarto-site.yml` only) and write `quizzes/<chapter>.json` from
    `_templates/quiz-bank.json`. Add the bank's `id` to `BOOK_ORDER` in `admin/index.html`. See
@@ -117,7 +126,8 @@ how to write a quiz bank.
 
 | Path | Contents |
 |---|---|
-| `index.qmd`, `syllabus.qmd`, `materials.qmd`, `about.qmd`, `privacy.qmd`, `student-services.qmd` | Course pages |
+| `index.qmd`, `syllabus.qmd`, `schedule.qmd`, `office-hours.qmd`, `policies.qmd`, `ai-policy.qmd`, `about.qmd`, `privacy.qmd`, `student-services.qmd` | Course pages |
+| `data/schedule-spring-2027.json`, `scripts/make-schedule.py` | Schedule data and the script that writes `schedule.qmd` |
 | `preface.qmd` | Textbook preface |
 | `units/`, `chapters/` | Unit pages, and one `.qmd` per chapter plus its `-exercise.qmd` and `-quiz.qmd` pages |
 | `_templates/` | Templates for a unit, chapter, chapter quiz, unit quiz and quiz bank (never rendered) |
