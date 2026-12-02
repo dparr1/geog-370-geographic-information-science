@@ -12,6 +12,10 @@ This lab goes with [Chapter 13, Digital Elevation Models](digital-elevation-mode
 
 In 1946 the USGS mapped the Chapel Hill quadrangle with 10-foot contours drawn by hand. Today a lidar-based elevation model covers the same 156 km² with one number every 30 meters. In this exercise you will clip and project a 3DEP elevation model to the Chapel Hill 7.5-minute quadrangle, find its highest point, derive slope, aspect, and hillshade, and calculate how much of the quadrangle you could see from the top of Blackwood Mountain, on foot and from a 30-meter tower. Fill in the answer sheet at the end as you go.
 
+::: {.callout-important appearance="simple"}
+**AI policy reminder:** Using AI to do your work for you or to write code for this lab is not allowed. That includes Python, SQL, and the expressions you type into the query builder, field calculator, or raster calculator, as well as your workflow steps and your written answers. You may ask AI to help troubleshoot QGIS or ArcGIS Pro, but only after you have tried on your own for 15 to 30 minutes, and ask it to explain the problem rather than give you the steps. Read the full AI policy at [geog370.org/ai-policy](../ai-policy.qmd).
+:::
+
 ## Purpose
 
 Chapter 13 shows how a grid of elevations becomes slope, aspect, shaded relief, and visibility, through neighborhood calculations on each cell and its eight neighbors. These derivatives drive work in hydrology, forestry, construction, solar siting, cell-tower planning, and the suitability models of Chapter 20.

@@ -12,6 +12,10 @@ This lab goes with [Chapter 6, Table Joins](database-joins.qmd). It takes about 
 
 A county layer from The National Map knows each county's boundary and name, but not its income. The Census Bureau's American Community Survey knows each county's income, but has no boundaries. In this exercise you will join the two with a key field, watch a join match nothing because the census writes its key differently, and fix it. Then you will join a table with many rows per county, the 2,644 named summits in the USGS Geographic Names Information System, first the wrong way and then the right way. Fill in the answer sheet at the end as you go.
 
+::: {.callout-important appearance="simple"}
+**AI policy reminder:** Using AI to do your work for you or to write code for this lab is not allowed. That includes Python, SQL, and the expressions you type into the query builder, field calculator, or raster calculator, as well as your workflow steps and your written answers. You may ask AI to help troubleshoot QGIS or ArcGIS Pro, but only after you have tried on your own for 15 to 30 minutes, and ask it to explain the problem rather than give you the steps. Read the full AI policy at [geog370.org/ai-policy](../ai-policy.qmd).
+:::
+
 ## Purpose
 
 Chapter 6 explains that a join only works when the keys match exactly, and when you have thought about cardinality: how many rows in one table match each row in the other. Almost every census map, health map, or election map you will ever make starts with a join like this one, and the most common reason a map comes out blank is a key that looks the same to you but not to the computer: a prefix, a lost leading zero, or a number stored as text.

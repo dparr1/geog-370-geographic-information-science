@@ -12,6 +12,10 @@ This lab goes with [Chapter 11, OpenStreetMap and Data Quality](osm-data-quality
 
 OpenStreetMap (OSM) is a map of the world made by volunteers, and anyone can edit it, including you. In this exercise you will look at how OSM records a building you know, trace its edit history, download OSM summits and downtown Chapel Hill buildings with Overpass Turbo, and test them against the USGS Geographic Names Information System (GNIS). You will measure completeness, positional agreement, and attribute completeness, and then decide what OSM is fit to be used for. Fill in the answer sheet at the end as you go.
 
+::: {.callout-important appearance="simple"}
+**AI policy reminder:** Using AI to do your work for you or to write code for this lab is not allowed. That includes Python, SQL, and the expressions you type into the query builder, field calculator, or raster calculator, as well as your workflow steps and your written answers. You may ask AI to help troubleshoot QGIS or ArcGIS Pro, but only after you have tried on your own for 15 to 30 minutes, and ask it to explain the problem rather than give you the steps. Read the full AI policy at [geog370.org/ai-policy](../ai-policy.qmd).
+:::
+
 ## Purpose
 
 Chapter 11 defines data quality as fitness for use, measured by elements such as completeness, positional accuracy, attribute accuracy, logical consistency, and lineage. Volunteered geographic information such as OSM is often more current and detailed than official data, but uneven. The only way to know whether it is good enough for your purpose is to measure it, by comparing it with a reference dataset (extrinsic quality) or by looking at its own history and tags (intrinsic quality).

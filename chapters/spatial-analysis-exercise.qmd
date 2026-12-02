@@ -12,6 +12,10 @@ This lab goes with [Chapter 14, Spatial Analysis: Selection, Buffers, and Overla
 
 North Carolina's Jordan Lake rules protect a 50-foot riparian buffer along streams that drain to the lake, and Chapel Hill and Carrboro both drain to it. Carrboro also protects the land around University Lake, its water supply. In this exercise you will select the two towns, find the streams inside them, buffer the streams and the lake, and overlay the buffers on the towns to measure how much land the rules touch. Fill in the answer sheet at the end as you go.
 
+::: {.callout-important appearance="simple"}
+**AI policy reminder:** Using AI to do your work for you or to write code for this lab is not allowed. That includes Python, SQL, and the expressions you type into the query builder, field calculator, or raster calculator, as well as your workflow steps and your written answers. You may ask AI to help troubleshoot QGIS or ArcGIS Pro, but only after you have tried on your own for 15 to 30 minutes, and ask it to explain the problem rather than give you the steps. Read the full AI policy at [geog370.org/ai-policy](../ai-policy.qmd).
+:::
+
 ## Purpose
 
 Chapter 14 introduces the core tools of vector spatial analysis: selecting by attribute and by location, buffering, and overlaying layers with clip, intersect, union, and erase. Strung together in a cartographic model, these few tools answer a remarkable range of questions, from "how much of the floodplain is developed?" to "which parcels are within a mile of a school?"

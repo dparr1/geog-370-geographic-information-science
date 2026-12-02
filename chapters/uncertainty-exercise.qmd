@@ -12,6 +12,10 @@ This lab goes with [Chapter 12, Uncertainty](uncertainty.qmd). It takes about an
 
 Every American Community Survey number comes with a margin of error, and most maps leave it out. In this exercise you will bring the margins back. You will compute each North Carolina county's 90% confidence interval and coefficient of variation for median household income, test whether pairs of counties really differ, find the counties you cannot tell apart from the state as a whole, and make a map that shows the uncertainty instead of hiding it. Fill in the answer sheet at the end as you go.
 
+::: {.callout-important appearance="simple"}
+**AI policy reminder:** Using AI to do your work for you or to write code for this lab is not allowed. That includes Python, SQL, and the expressions you type into the query builder, field calculator, or raster calculator, as well as your workflow steps and your written answers. You may ask AI to help troubleshoot QGIS or ArcGIS Pro, but only after you have tried on your own for 15 to 30 minutes, and ask it to explain the problem rather than give you the steps. Read the full AI policy at [geog370.org/ai-policy](../ai-policy.qmd).
+:::
+
 ## Purpose
 
 Chapter 12 explains that uncertainty enters at every stage of GIS work, from how a concept is defined to how it is measured and analyzed, and that ignoring it leads to confident but wrong conclusions. Sample surveys are one of the clearest cases: two counties can have different estimates and still not be measurably different.

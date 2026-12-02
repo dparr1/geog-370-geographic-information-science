@@ -12,6 +12,10 @@ This lab goes with [Chapter 16, Density and Neighborhoods](density.qmd). It take
 
 The USGS Geographic Names Information System lists 6,902 populated places in North Carolina: towns, crossroads communities, mill villages, and suburban neighborhoods. In this exercise you will measure where those names are concentrated in three ways: a count per county, a density per county, and a kernel density surface, and see how much the answer depends on the method. Fill in the answer sheet at the end as you go.
 
+::: {.callout-important appearance="simple"}
+**AI policy reminder:** Using AI to do your work for you or to write code for this lab is not allowed. That includes Python, SQL, and the expressions you type into the query builder, field calculator, or raster calculator, as well as your workflow steps and your written answers. You may ask AI to help troubleshoot QGIS or ArcGIS Pro, but only after you have tried on your own for 15 to 30 minutes, and ask it to explain the problem rather than give you the steps. Read the full AI policy at [geog370.org/ai-policy](../ai-policy.qmd).
+:::
+
 ## Purpose
 
 Chapter 16 shows that density is a count divided by an area, and that the area you divide by, whether a county, a hexagon, or a moving kernel, shapes the pattern you see. This is the modifiable areal unit problem in miniature, and it is behind every crime hot-spot map and disease cluster map.

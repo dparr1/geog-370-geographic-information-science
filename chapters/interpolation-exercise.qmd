@@ -12,6 +12,10 @@ This lab goes with [Chapter 18, Spatial Interpolation](interpolation.qmd). It ta
 
 Before lidar, elevation surfaces were interpolated from a scatter of surveyed spot heights. In this exercise you will get 150 spot heights sampled from the Chapel Hill quadrangle DEM, interpolate a surface from them with Thiessen polygons, a TIN, and inverse distance weighting at three powers, and score each method against 40 check points that you did not use. Fill in the answer sheet at the end as you go.
 
+::: {.callout-important appearance="simple"}
+**AI policy reminder:** Using AI to do your work for you or to write code for this lab is not allowed. That includes Python, SQL, and the expressions you type into the query builder, field calculator, or raster calculator, as well as your workflow steps and your written answers. You may ask AI to help troubleshoot QGIS or ArcGIS Pro, but only after you have tried on your own for 15 to 30 minutes, and ask it to explain the problem rather than give you the steps. Read the full AI policy at [geog370.org/ai-policy](../ai-policy.qmd).
+:::
+
 ## Purpose
 
 Chapter 18 explains how interpolation fills in values between sample points, and why every method rests on Tobler's first law: near things are more alike than distant things. The methods differ in how they weigh nearness, and the only honest way to choose among them is to test them against data held back from the interpolation.
