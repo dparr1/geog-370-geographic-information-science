@@ -11,6 +11,10 @@ This lab goes with [Chapter 10, Federal Data](federal-data.qmd). It takes about 
 
 Chapel Hill drains to Jordan Lake, the drinking-water reservoir for much of the Triangle, through creeks mapped by the U.S. Geological Survey. In this exercise you will use two federal datasets, the National Hydrography Dataset (NHD) with its Watershed Boundary Dataset (WBD), and the 3D Elevation Program (3DEP) elevation model, to describe the watershed Chapel Hill's Town Hall sits in. You will read the metadata, navigate the watershed hierarchy, measure streams by type, catch a stale length field, and summarize elevation for a watershed. Fill in the answer sheet at the end as you go.
 
+::: {.callout-important appearance="simple"}
+**AI policy reminder:** Using AI to write code for this lab is not allowed. That includes Python, SQL, and the expressions you type into the query builder, field calculator, or raster calculator, as well as your workflow steps and your written answers. You may ask AI to help troubleshoot QGIS or ArcGIS Pro, but only after you have tried on your own for 15 to 30 minutes, and ask it to explain the problem rather than give you the steps. Read the full AI policy at [geog370.org/ai-policy](../ai-policy.qmd).
+:::
+
 ## Purpose
 
 Chapter 10 introduces the federal data you will reach for first: free, documented, national in coverage, and maintained by agencies such as the USGS, NASA, NOAA, and FEMA. Using it well means asking five questions of every dataset (who made it, what it measures, its resolution, how current it is, and where to get it) and reading its codes and metadata before you trust it.

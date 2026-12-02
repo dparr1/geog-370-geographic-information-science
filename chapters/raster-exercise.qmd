@@ -12,6 +12,10 @@ This lab goes with [Chapter 17, Raster Analysis](raster.qmd). It takes about an 
 
 Raster analysis treats a map as a grid of numbers you can add, compare, and summarize. In this exercise you will use the Chapel Hill quadrangle DEM from the Chapter 13 lab to run the four families of map algebra: local operations (unit conversion, reclassification, and Boolean overlay), focal operations (local relief and topographic position), and zonal operations (elevation and slope by watershed). Fill in the answer sheet at the end as you go.
 
+::: {.callout-important appearance="simple"}
+**AI policy reminder:** Using AI to write code for this lab is not allowed. That includes Python, SQL, and the expressions you type into the query builder, field calculator, or raster calculator, as well as your workflow steps and your written answers. You may ask AI to help troubleshoot QGIS or ArcGIS Pro, but only after you have tried on your own for 15 to 30 minutes, and ask it to explain the problem rather than give you the steps. Read the full AI policy at [geog370.org/ai-policy](../ai-policy.qmd).
+:::
+
 ## Purpose
 
 Chapter 17 organizes raster analysis into local, focal, zonal, and global operations. Once you can see which family a question belongs to, you can answer it with a handful of tools: a raster calculator, a reclassifier, a neighborhood tool, and zonal statistics.

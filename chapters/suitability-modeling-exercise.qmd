@@ -12,6 +12,10 @@ This lab goes with [Chapter 20, Suitability Modeling](suitability-modeling.qmd).
 
 Suppose the towns want a new community garden. It should be on gentle ground, face south for sun, stay out of the 50-foot riparian buffers and open water, and be close to one of the town's public buildings. In this exercise you will turn those criteria into rasters, combine them first as a Boolean (yes or no) model and then as a weighted index, and test how much the answer depends on the weights. Fill in the answer sheet at the end as you go.
 
+::: {.callout-important appearance="simple"}
+**AI policy reminder:** Using AI to write code for this lab is not allowed. That includes Python, SQL, and the expressions you type into the query builder, field calculator, or raster calculator, as well as your workflow steps and your written answers. You may ask AI to help troubleshoot QGIS or ArcGIS Pro, but only after you have tried on your own for 15 to 30 minutes, and ask it to explain the problem rather than give you the steps. Read the full AI policy at [geog370.org/ai-policy](../ai-policy.qmd).
+:::
+
 ## Purpose
 
 Chapter 20 shows how suitability analysis turns a planning question into criteria, constraints, and factors, scores each one on a common scale, and combines them with map algebra. The two big choices, Boolean or weighted overlay, and which weights, are value judgments, and the analyst's job is to make them visible.

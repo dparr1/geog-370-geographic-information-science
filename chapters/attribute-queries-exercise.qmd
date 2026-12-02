@@ -11,6 +11,10 @@ This lab goes with [Chapter 5, Attribute Queries](attribute-queries.qmd). It tak
 
 North Carolina has 552 incorporated cities, towns, and villages, from Charlotte (874,579 people) to places with fewer residents than a lecture hall. In this exercise you will open their attribute table, read its fields, sort it, and write queries with comparison operators, AND, OR, NOT, LIKE, and IS NULL. You will predict each answer before you run it, find a field that is empty for every record, and save the result of a query so that it survives clearing the selection. Fill in the answer sheet at the end as you go.
 
+::: {.callout-important appearance="simple"}
+**AI policy reminder:** Using AI to write code for this lab is not allowed. That includes Python, SQL, and the expressions you type into the query builder, field calculator, or raster calculator, as well as your workflow steps and your written answers. You may ask AI to help troubleshoot QGIS or ArcGIS Pro, but only after you have tried on your own for 15 to 30 minutes, and ask it to explain the problem rather than give you the steps. Read the full AI policy at [geog370.org/ai-policy](../ai-policy.qmd).
+:::
+
 ## Purpose
 
 Chapter 5 shows that most questions you ask a GIS start as questions about its attribute table: which features meet a condition, how many there are, and what they add up to. Writing a query that says exactly what you mean, and checking that the result makes sense, is a basic skill for every later chapter, from joins (Chapter 6) to suitability models (Chapter 20).

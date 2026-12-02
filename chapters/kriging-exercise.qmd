@@ -12,6 +12,10 @@ This lab goes with [Chapter 19, Kriging](kriging.qmd). It takes about an hour, a
 
 Kriging is interpolation that learns from the data how quickly values change with distance, and then reports how uncertain each prediction is. In this exercise you will build an experimental semivariogram from the Chapter 18 spot heights by hand, fit a model to it, krige an elevation surface with its standard error, and test both against the same 40 check points. Fill in the answer sheet at the end as you go.
 
+::: {.callout-important appearance="simple"}
+**AI policy reminder:** Using AI to write code for this lab is not allowed. That includes Python, SQL, and the expressions you type into the query builder, field calculator, or raster calculator, as well as your workflow steps and your written answers. You may ask AI to help troubleshoot QGIS or ArcGIS Pro, but only after you have tried on your own for 15 to 30 minutes, and ask it to explain the problem rather than give you the steps. Read the full AI policy at [geog370.org/ai-policy](../ai-policy.qmd).
+:::
+
 ## Purpose
 
 Chapter 19 introduces the semivariogram, which turns Tobler's first law into a measurable curve: nugget, sill, and range. Kriging uses that curve to weight neighbors, and it is the only method in this course that tells you where its own map is least reliable.

@@ -12,6 +12,10 @@ This lab goes with [Chapter 21, Risk Analysis](risk-analysis.qmd). It takes abou
 
 Risk is often written as hazard × exposure × vulnerability: a flood is a disaster only where people live and only as bad as their ability to cope. In this exercise you will build a simple flood risk index for Orange County's census tracts from three parts: the share of each tract near a named stream (hazard), population density (exposure), and older adults, households without a car, and lower incomes (vulnerability). You will weight the parts with a pairwise comparison and test how the ranking changes when you combine them differently. Fill in the answer sheet at the end as you go.
 
+::: {.callout-important appearance="simple"}
+**AI policy reminder:** Using AI to write code for this lab is not allowed. That includes Python, SQL, and the expressions you type into the query builder, field calculator, or raster calculator, as well as your workflow steps and your written answers. You may ask AI to help troubleshoot QGIS or ArcGIS Pro, but only after you have tried on your own for 15 to 30 minutes, and ask it to explain the problem rather than give you the steps. Read the full AI policy at [geog370.org/ai-policy](../ai-policy.qmd).
+:::
+
 ## Purpose
 
 Chapter 21 brings the course together: overlay, buffers, census data, uncertainty, and weighting all feed a risk assessment. It also shows that an index is a set of choices, of indicators, scaling, weights, and how to combine them, and that different defensible choices can rank places differently.

@@ -11,6 +11,10 @@ This lab goes with [Chapter 4, Map Projections](map-projections.qmd). It takes a
 
 North Carolina is 139,389 km² (53,819 square miles) including its sounds. In this exercise you will see how many square kilometers your GIS says it is when you draw and measure the same 100 county boundaries in five different coordinate reference systems. Then you will break a shapefile on purpose by deleting its projection file, define it wrong, and define it right. Fill in the answer sheet at the end as you go.
 
+::: {.callout-important appearance="simple"}
+**AI policy reminder:** Using AI to write code for this lab is not allowed. That includes Python, SQL, and the expressions you type into the query builder, field calculator, or raster calculator, as well as your workflow steps and your written answers. You may ask AI to help troubleshoot QGIS or ArcGIS Pro, but only after you have tried on your own for 15 to 30 minutes, and ask it to explain the problem rather than give you the steps. Read the full AI policy at [geog370.org/ai-policy](../ai-policy.qmd).
+:::
+
 ## Purpose
 
 Chapter 4 makes a strong claim: every flat map distorts shape, area, distance, or direction, and the coordinate reference system you choose decides which. This lab tests that claim with real numbers for counties you know. You will see Web Mercator, the projection behind Google Maps, inflate every county by about half, and see an equal-area projection get the area right to the square kilometer.
