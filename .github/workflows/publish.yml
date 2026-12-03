@@ -53,11 +53,17 @@ jobs:
 
       # Rendered before the HTML because rendering the HTML book empties _book/.
       # Quarto installs any missing LaTeX packages into TinyTeX as it goes.
+      # The Mermaid diagram in Chapter 1 is drawn by headless Chrome, which
+      # sometimes times out starting on the runner, so try the render twice.
       - name: Render PDF textbook
         id: pdf
         continue-on-error: true
         run: |
-          quarto render --to PrettyPDF-pdf --profile textbook
+          quarto render --to PrettyPDF-pdf --profile textbook || {
+            echo "::warning::PDF render failed; retrying once (headless Chrome can time out)."
+            sleep 5
+            quarto render --to PrettyPDF-pdf --profile textbook
+          }
           mkdir -p "${RUNNER_TEMP}/pdf"
           mv _book/Geographic-Information-Science.pdf "${RUNNER_TEMP}/pdf/"
 
