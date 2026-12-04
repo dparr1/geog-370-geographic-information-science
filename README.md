@@ -118,6 +118,23 @@ cells, no webR, and no "write R code" quiz questions.
   requests and `/admin/` are never cached. `assets/pwa-head.html` links them in (geog370 profile
   only), and the Cloudflare build copies them to the site root. After changing the cover, rerun
   `python3 scripts/make-splash.py` (and `scripts/make-icons.py` for the icon).
+- **Embedding pages in Canvas.** Add `?embed=1` to any page's address and it shows only the page
+  itself: no top menu, sidebar, table of contents or footer (`assets/embed.html`, the same file as
+  GEOG 215's). Links to other book pages keep `?embed=1`, links to other sites open in a new tab,
+  and an "Open in new tab" button gives the full page. It works on both copies. In a Canvas page,
+  open the HTML Editor and paste, for example:
+
+  ```html
+  <iframe src="https://daveparr.com/geographic-information-science/chapters/map-projections.html?embed=1"
+          title="Map Projections" width="100%" height="800" style="border: 0;"></iframe>
+  ```
+
+  Use the daveparr.com copy when students should read without signing in (no quizzes). A
+  geog370.org page asks students to sign in inside the frame with the emailed code (the email link
+  opens a new tab instead). Browsers that block storage in frames (Chrome with third-party cookies
+  blocked, some privacy settings) can't keep them signed in there, so the gate offers "Open this
+  page in a new tab". Neither copy sets `X-Frame-Options` or a `frame-ancestors` rule, so Canvas
+  can frame both.
 
 See `supabase/README.md` for the one-time GEOG 370 setup in Supabase, and `quizzes/README.md` for
 how to write a quiz bank.
