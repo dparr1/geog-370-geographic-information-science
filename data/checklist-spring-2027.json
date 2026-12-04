@@ -1,0 +1,128 @@
+{
+ "_note": "Extra student tasks for the Semester Checklist (checklist.qmd). Readings, exercises, exams, project milestones and presentations come from data/schedule-spring-2027.json. GENERATED from plan.py with the schedule. After editing, run: python3 scripts/make-checklist.py",
+ "tasks": [
+  {
+   "day": "Wed Jan 6",
+   "cat": "course",
+   "text": "Sign in to geog370.org",
+   "detail": "Use the access code from the first class. Signing in lets the site save your quiz answers and progress.",
+   "link": "index.html"
+  },
+  {
+   "day": "Wed Jan 6",
+   "cat": "course",
+   "text": "Read the syllabus, the course policies, and the AI policy",
+   "detail": "Pay special attention to how grade bundles, tokens, and the late policy work.",
+   "link": "syllabus.html"
+  },
+  {
+   "day": "Wed Jan 6",
+   "cat": "course",
+   "text": "Add your recitation section's calendar",
+   "detail": "Subscribe to the 601 (Tuesday) or 602 (Thursday) calendar on the Schedule page. Every class, recitation, exam, and due date shows up in your own calendar.",
+   "link": "schedule.html#sec-calendar"
+  },
+  {
+   "day": "Wed Jan 6",
+   "cat": "course",
+   "text": "Laptops on Wednesdays only, when needed",
+   "detail": "Mondays and Fridays are screen-free. Wednesday is laptop day when the activity needs it; the Schedule tags every class. Exams are on paper. Recitations are in a computer lab.",
+   "link": "schedule.html"
+  },
+  {
+   "day": "Wed Jan 6",
+   "cat": "course",
+   "text": "Get Poll Everywhere on your phone or laptop",
+   "detail": "Used for attendance, in-class questions, and exit tickets.",
+   "link": "https://pollev.com/drparr"
+  },
+  {
+   "day": "Mon Jan 11",
+   "cat": "setup",
+   "text": "Install QGIS or ArcGIS Pro on your laptop (optional)",
+   "detail": "Recitation computers have both. If you have a laptop, install one before Wednesday's software day (Ch 22 and Ch 23 explain how).",
+   "link": "chapters/qgis.html",
+   "order": 0
+  },
+  {
+   "day": "Mon Feb 22",
+   "cat": "setup",
+   "text": "Make a free OpenStreetMap account",
+   "detail": "You need it for Wednesday's mapathon (openstreetmap.org, Sign Up).",
+   "link": "https://www.openstreetmap.org/user/new",
+   "order": 0
+  },
+  {
+   "day": "Fri Jan 22",
+   "cat": "quad",
+   "text": "Meet your quad at the Project 1 kickoff",
+   "detail": "Your quad (4 students, sometimes 3) supports each other's individual projects all semester. Roles (Facilitator, Data Steward, Map Critic, Presentation Coach) rotate each project. Your quad's presentation session (1, 2, or 3) is assigned today."
+  },
+  {
+   "day": "Fri Jan 29",
+   "cat": "quad",
+   "text": "Quad: team contract (Form A) and check-in 1 (Form C)",
+   "detail": "The Facilitator turns these in once for the quad, with Milestone 1."
+  },
+  {
+   "day": "Fri Apr 16",
+   "cat": "quad",
+   "text": "If your quad re-formed for Project 4: new team contract (Form A)",
+   "detail": "Only if your quad changed at the Project 4 kickoff."
+  },
+  {
+   "day": "Mon Apr 26",
+   "cat": "course",
+   "text": "Fill out the course evaluation",
+   "detail": "Last day of classes. Your feedback shapes the next version of this course."
+  },
+  {
+   "day": "Fri Jan 22",
+   "cat": "experiment",
+   "text": "Learning Experiment 1 starts: retrieval practice",
+   "detail": "Close the book and write down everything you remember from the chapter, then check. Use it at least 3 times. First write a prediction (\"If I ___, then ___ will improve\") and pick one number to track, like your chapter quiz score."
+  },
+  {
+   "day": "Fri Feb 5",
+   "cat": "experiment",
+   "text": "Share Experiment 1 with your quad; start Experiment 2: spaced practice",
+   "detail": "Share what you tried, your prediction, your number, and whether you'll keep, tweak, or drop it. Next: three short study sessions on different days instead of one long one."
+  },
+  {
+   "day": "Fri Feb 19",
+   "cat": "experiment",
+   "text": "Share Experiment 2 with your quad; start Experiment 3: predict, then run",
+   "detail": "Next: before you run a GIS tool, sketch or write what the output should look like. Then compare."
+  },
+  {
+   "day": "Fri Mar 5",
+   "cat": "experiment",
+   "text": "Share Experiment 3 with your quad; start Experiment 4: mixed practice",
+   "detail": "Next: mix old and new kinds of problems in one study session (a projection question, a join, a buffer)."
+  },
+  {
+   "day": "Fri Mar 19",
+   "cat": "experiment",
+   "text": "Share Experiment 4 with your quad; start Experiment 5: explain it out loud",
+   "detail": "Next: explain each step of your workflow to a friend, a rubber duck, or a voice memo."
+  },
+  {
+   "day": "Fri Apr 2",
+   "cat": "experiment",
+   "text": "Share Experiment 5 with your quad; start Experiment 6: design your own",
+   "detail": "Next: pick any strategy, or one a quadmate swears by. Write your new prediction."
+  },
+  {
+   "day": "Fri Apr 16",
+   "cat": "experiment",
+   "text": "Share Experiment 6 with your quad",
+   "detail": "Note your result. You'll need it for the wrap-up."
+  },
+  {
+   "day": "Mon Apr 26",
+   "cat": "experiment",
+   "text": "Learning experiments wrap-up: which strategy will you keep?",
+   "detail": "Look back at all six experiments and write a one-sentence plan for next semester."
+  }
+ ]
+}
