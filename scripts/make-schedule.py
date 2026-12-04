@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
-"""Build the course schedule page from one data file.
+"""Build the course schedule page and the two section calendars from one data file.
 
     python3 scripts/make-schedule.py
 
-Reads  data/schedule-spring-2027.json  (mirror of the schedule plan)
-Writes schedule.qmd                     (Course > Schedule page)
+Reads  data/schedule-spring-2027.json        (made from the semester plan)
+Writes schedule.qmd                           (Course > Schedule page)
+       calendar/geog370-spring-2027-601.ics   (Section 601, Tuesday recitation)
+       calendar/geog370-spring-2027-602.ics   (Section 602, Thursday recitation)
 
-schedule.qmd is generated: edit the JSON, then run this script from the
-repository root. Standard library only, so it runs anywhere.
+Everything is generated: edit the JSON, then run this script (and
+scripts/make-checklist.py) from the repository root. Standard library only.
 
-Adapted from GEOG 215's scripts/make-schedule.py. GEOG 370 adds a
-recitation table, and has no subscribable calendar yet: add one (as GEOG 215
-does) once the Spring 2027 dates are final. While "draft" is true in the
-JSON, the page says so at the top.
+Adapted from GEOG 215's scripts/make-schedule.py. GEOG 370 adds weekly
+recitations: each student is in one section, so each section gets its own
+calendar with every class, exam and due date plus only its own recitation.
+Recitations without a start time in the JSON are all-day events until the
+times are set. While "draft" is true, the page says so at the top.
 
-In the JSON, "read" is a list of chapter numbers (linked to the chapter
-pages in book order from _quarto-site.yml), and "Ex N" anywhere in a
-recitation row or due item links to the Chapter N lab exercise page.
+Each .ics keeps a stable UID for every event, so when a date changes and the
+file is regenerated, subscribed calendars move the event instead of adding a
+second copy.
 """
 import datetime as dt
 import json
@@ -26,58 +29,77 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "schedule-spring-2027.json"
 PAGE = ROOT / "schedule.qmd"
+SITE = "https://geog370.org"
+PAGE_URL = f"{SITE}/schedule.html"
+TZ = "America/New_York"
+SECTIONS = ("601", "602")
+
+
+def ics_path(sec):
+    return ROOT / "calendar" / f"geog370-spring-2027-{sec}.ics"
+
+
+def ics_url(sec):
+    return f"{SITE}/calendar/geog370-spring-2027-{sec}.ics"
+
 
 d = json.loads(DATA.read_text())
 YEAR = d["year"]
 
+# --------------------------------------------------------------- helpers
 MONTHS = {m: i for i, m in enumerate(
     "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
 
 
 def parse_day(s):
-    """'Wed Jan 6' -> date, or None for 'TBD'."""
-    m = re.match(r"\w{3} (\w{3}) (\d{1,2})", s.strip())
+    """'Wed Jan 6' -> date, or None for 'TBD' / 'none'."""
+    m = re.match(r"\w{3} (\w{3}) (\d{1,2})", (s or "").strip())
     return dt.date(YEAR, MONTHS[m.group(1)], int(m.group(2))) if m else None
 
 
-def long_day(s):
-    day = parse_day(s)
+def hm(s):
+    h, m = s.split(":")
+    return dt.time(int(h), int(m))
+
+
+def long_day(day):
     return f"{day:%A}, {day:%B} {day.day}" if day else "Date to be announced"
 
 
-def clock(s):
-    h, m = (int(x) for x in s.split(":"))
-    return f"{h % 12 or 12}" + (f":{m:02d}" if m else "") + (" am" if h < 12 else " pm")
+def clock(t):
+    s = f"{t.hour % 12 or 12}" + (f":{t.minute:02d}" if t.minute else "")
+    return s + (" am" if t.hour < 12 else " pm")
 
 
-# Chapter number -> (page, title), in book order (from _quarto-site.yml).
+# Chapter number -> page, in book order (from _quarto-site.yml).
 chapter_files = []
 for line in (ROOT / "_quarto-site.yml").read_text().splitlines():
     m = re.match(r"\s*- (chapters/[\w-]+\.qmd)\s*$", line)
     if m and not re.search(r"-(quiz|exercise)\.qmd$", m.group(1)):
         chapter_files.append(m.group(1))
+CHAPTER = {i: f for i, f in enumerate(chapter_files, 1)}
+HAS_EXERCISE = {i for i, f in CHAPTER.items()
+                if (ROOT / f.replace(".qmd", "-exercise.qmd")).exists()}
 
 
-def title_of(f):
-    m = re.search(r'^title:\s*"?(.*?)"?\s*$', (ROOT / f).read_text(), re.M)
-    return m.group(1) if m else f
+def link_chapters(text):
+    """Turn 'Ch 3 Location and Coordinate Systems' into a link to chapter 3."""
+    def rep(m):
+        n = int(m.group(1))
+        return f"[{m.group(0)}]({CHAPTER[n]})" if n in CHAPTER else m.group(0)
+    return re.sub(r"Ch (\d+) [^;(]+?(?=\s*(;|\(|$))", rep, text)
 
 
-CHAPTER = {i: (f, title_of(f)) for i, f in enumerate(chapter_files, 1)}
-NAMES = d["exercise_names"]
-
-
-def ex_link(n):
-    n = int(n)
-    page = CHAPTER[n][0].replace(".qmd", "-exercise.qmd") if n in CHAPTER else ""
-    name = NAMES.get(str(n), f"Chapter {n}")
-    if page and (ROOT / page).exists():
-        return f"Ex {n} [{name}]({page})"
-    return f"Ex {n} {name}"
-
-
-def link_ex(text):
-    return re.sub(r"\bEx (\d+)\b", lambda m: ex_link(m.group(1)), text)
+def link_exercise(text, prefix="Exercise: "):
+    """'Ex: Census Data (Ch 9)' -> link to the Chapter 9 exercise page."""
+    m = re.match(r"Ex: (.+) \(Ch (\d+)\)$", text)
+    if not m:
+        return text
+    n = int(m.group(2))
+    if n in HAS_EXERCISE:
+        page = CHAPTER[n].replace(".qmd", "-exercise.qmd")
+        return f"{prefix}[{m.group(1)}]({page}) (Ch {n})"
+    return f"{prefix}{m.group(1)} (Ch {n})"
 
 
 def md_cell(s):
@@ -85,6 +107,11 @@ def md_cell(s):
 
 
 meets = d["meets"]
+start, end = hm(meets["start"]), hm(meets["end"])
+due_t = hm(d["due_time"])
+recs = d["recitations"]
+
+# ------------------------------------------------------------------ page
 out = []
 w = out.append
 w("""# Schedule {.unnumbered}
@@ -92,84 +119,324 @@ w("""# Schedule {.unnumbered}
 ```{=html}
 <!--
   GENERATED by scripts/make-schedule.py from data/schedule-spring-2027.json.
-  Don't edit this page by hand: edit the JSON and rerun the script.
+  Don't edit this page by hand: edit the JSON and rerun the script, which
+  also rebuilds the section calendars in calendar/.
   Public on geog370.org (PUBLIC_PAGES in assets/auth-gate.html).
 -->
 ```
 """)
 if d.get("draft"):
     w("""::: {.callout-warning appearance="simple"}
-**Draft.** This is a working plan for Spring 2027, not the final schedule. Projects, recitation days, the midterm date, and the final exam slot are still being decided, and any date here can change. The current Fall 2026 dates are in the [Syllabus](syllabus.qmd#class-schedule).
+**Draft.** This is the working plan for Spring 2027. Rooms, recitation times, and the final exam slot are not published yet, and any date here can change.
 :::
 """)
-w(f"This is the day-by-day plan for GEOG 370 in {d['term']}. Lectures meet "
-  f"**{meets['days']}, {clock(meets['start'])} to {clock(meets['end'])}** "
-  f"({meets['location']}), and recitations meet once a week: {d['recitations']}. "
-  "Read each chapter *before* the class it is listed for. Exercises and projects "
-  f"are due at **{d['due']}** on the day listed.\n")
+w(f"This is the day-by-day plan for GEOG 370 in {d['term']}. We meet "
+  f"**{meets['days']}, {clock(start)} to {clock(end)}** ({meets['location']}), and "
+  "you also have **one recitation a week**: Section 601 on Tuesdays or Section 602 on "
+  "Thursdays, in a computer lab with the teaching assistant. Read each chapter *before* "
+  "the class it is listed for: class time is for activities, discussion, peer review, and "
+  "presentations, not lecture. Everything is due at **5 pm Eastern** on the day listed "
+  "unless it says otherwise.\n")
+w("**Laptops on Wednesdays only, when needed.** Mondays and Fridays are screen-free, so "
+  "laptops stay closed. Wednesday is laptop day when the activity needs software; a few "
+  "Wednesdays (presentations) are screen-free too. Each class below is tagged *Laptop day* "
+  "or *Screen-free*. The 30-minute exams are on paper. Recitations are in a computer lab with "
+  "QGIS and ArcGIS Pro, so you never need your own laptop for an exercise. If you have an "
+  "accommodation for using a laptop in class, it applies every day.\n")
+w("Dates can change. Changes are announced in class and on Canvas, and this page and the "
+  "calendars below are updated to match.\n")
+w("Want a to-do list instead? The [Semester Checklist](checklist.qmd) lists every reading "
+  "(with about how long it takes), exercise, exam, and project task in order, with boxes to "
+  "tick off and a printable PDF.\n")
+
+cal_rows = "\n".join(
+    f"| **Section {s}** ({recs[s]['day']} recitation) | <{ics_url(s)}> | "
+    f"[Subscribe on this device]({ics_url(s).replace('https://', 'webcal://')}){{.btn .btn-primary .btn-sm role=\"button\"}} "
+    f"[Download .ics](calendar/geog370-spring-2027-{s}.ics){{.btn .btn-outline-primary .btn-sm role=\"button\" download=\"geog370-spring-2027-{s}.ics\"}} |"
+    for s in SECTIONS)
+w(f"""## Add the schedule to your calendar {{#sec-calendar}}
+
+Subscribe once and every class, exam, presentation, and due date appears in your own calendar, along with **your own recitation**. Pick the calendar for your section (it's in ConnectCarolina). If a date changes, your calendar updates by itself (Google can take up to a day to notice).
+
+| Your section | Calendar link | |
+|:--|:--|:--|
+{cal_rows}
+
+::: {{.panel-tabset}}
+
+## Google Calendar
+
+1. Copy your section's calendar link above.
+2. On a computer, open [Google Calendar](https://calendar.google.com).
+3. Next to **Other calendars** on the left, click **+**, then **From URL**.
+4. Paste the link and click **Add calendar**.
+
+It then shows up on your phone too. If it doesn't, open the Google Calendar app's settings, tap the GEOG 370 calendar, and turn on **Sync**.
+
+## Outlook
+
+**Outlook on the web or the new Outlook (UNC Microsoft 365):**
+
+1. Copy your section's calendar link above.
+2. Open the **Calendar**, then choose **Add calendar** and **Subscribe from web**.
+3. Paste the link, name it "GEOG 370", and click **Import**.
+
+**Classic Outlook for Windows:** in the Calendar, choose **Add Calendar**, then **From Internet**, paste the link, and click **OK**.
+
+## Apple Calendar
+
+**iPhone or iPad:** tap **Subscribe on this device** for your section, then **Subscribe**. Or go to **Settings**, **Apps**, **Calendar**, **Calendar Accounts**, **Add Account**, **Other**, **Add Subscribed Calendar**, and paste the link.
+
+**Mac:** in Calendar, choose **File**, then **New Calendar Subscription**, paste the link, and click **Subscribe**. Set **Auto-refresh** to every day so changes show up.
+
+:::
+
+Downloading the .ics file and importing it adds a copy that **won't** update when dates change, so subscribe with the link if you can.
+""")
 
 w("## At a glance {#sec-glance}\n")
-w("### Projects\n")
-w("One project closes each group of units, about 3 to 4 weeks apart. "
-  "Projects 1 to 3 are due on a Tuesday and presented in class that Friday.\n")
-w("| Project | Covers | What you do | Assigned | Due | Presented |")
-w("|:--|:--|:--|:--|:--|:--|")
+w("### Projects and presentations\n")
+w("Each project is your own work, done with support from your **quad** (a team of four, "
+  "sometimes three). Each is built in steps (milestones), with peer review before the final. "
+  "Your quad presents at one of Sessions 1 to 3, and every quad presents at Session 4.\n")
+w("| Project | Draws on | Milestones | Presentations |")
+w("|:--|:--|:--|:--|")
 for p in d["projects"]:
-    w("| " + " | ".join(md_cell(x) for x in (
-        f"**{p['project']}**", p["covers"], p["what"], p["assigned"],
-        p["due"], p["presented"])) + " |")
+    w(f"| **{md_cell(p['project'])}** | {md_cell(p['draws_on'])} | "
+      f"{md_cell(p['milestones'])} | {md_cell(p['presentation'])} |")
 w("")
 w("### Exams\n")
+w("Each exam is on paper and takes the first 30 minutes of class. There is no written final "
+  "exam: the final exam slot is for Project 4 presentations.\n")
 w("| Exam | Date | Covers |")
 w("|:--|:--|:--|")
 for e in d["exams"]:
-    w(f"| **{e['exam']}** | {e['day']} | {e['covers']} |")
+    w(f"| **{e['exam']}** | {long_day(parse_day(e['day']))} | {e['covers']} |")
 w("")
 
 w("## Recitations and exercises {#sec-recitations}\n")
-w("Both recitation sections do the same work each week. You start one lab "
-  "exercise in recitation with the teaching assistant, and some weeks pair it "
-  "with a second exercise you do on your own; both are due the same day. Every "
-  "exercise has a QGIS and an ArcGIS Pro version, so you can finish in either. "
-  "There is no recitation in Week 1. Ex 11 and Ex 12 are due after spring "
-  "break because the midterm is that week. The Chapter 20 and 21 exercises "
-  "are Project 4 milestones, due Friday, April 23 and Wednesday, April 28.\n")
-w("| Rec | Week | Tue (601) | Thu (602) | In recitation | On your own | Due |")
-w("|:-:|:-:|:--|:--|:--|:--|:--|")
+w("You are in **one** recitation section, and both sections do the same thing each week. "
+  "You do one lab exercise in recitation with the TA, and some weeks a second exercise on your "
+  "own. Every exercise has a QGIS and an ArcGIS Pro version. Exercises are due at **5 pm** on "
+  "the Monday after your recitation week (the day after a holiday Monday moves it to Wednesday), "
+  "and each has a free, no-penalty **4-day extension**. There is no recitation in Week 1, in "
+  "spring break, or in the last week. In Week 11 Thursday is a Well-Being Day, so neither "
+  "section has a recitation exercise: Tuesday is an optional open lab for either section.\n")
+w("| Week | Tue (601) | Thu (602) | In recitation | On your own | Due (5 pm) |")
+w("|:-:|:--|:--|:--|:--|:--|")
 for r in d["recitation_weeks"]:
     w("| " + " | ".join(md_cell(x) for x in (
-        r["n"], r["week"], r["tue"], r["thu"], link_ex(r["in_rec"]),
-        link_ex(r["own"]), r["due"])) + " |")
+        r["week"], r["tue"], r["thu"], link_exercise(r["in_rec"], ""),
+        link_exercise(r["own"], "") if r["own"] else "", r["due"])) + " |")
 w("")
 
 w("## Day by day {#sec-days}\n")
-w("Exam days and presentation days are highlighted.\n")
-n = 0
+w("Exam days and presentation sessions are highlighted.\n")
 for wk in d["weeks"]:
     w(f"### {wk['title']}\n")
+    if not wk["classes"]:
+        w("No class and nothing due.\n")
     for c in wk["classes"]:
+        day = parse_day(c["day"])
         inc = c["in_class"]
-        kind = (" .sds-exam" if re.match(r"(MIDTERM|FINAL) EXAM", inc)
-                else " .sds-present" if "PRESENTATIONS" in inc else "")
-        inc = re.sub(r"^([A-Z0-9 ]{6,}[A-Z])\b", r"**\1**", inc)
-        if c.get("no_meeting"):
-            sub = "No class meeting"
-        elif c["day"] == "TBD":
-            sub = "Final exam slot"
-        else:
-            n += 1
-            sub = f"Class {n}"
+        kind = (" .sds-exam" if re.match(r"EXAM \d", inc)
+                else " .sds-present" if inc.startswith("PRESENTATION") else "")
+        inc = re.sub(r"^(EXAM \d|PRESENTATION SESSION \d)", r"**\1**", inc)
+        final = c["class"] == "final"
+        when = "Final exam slot" if final else long_day(day)
+        sub = "Date and time to be published" if final else f"Class {c['class']}"
         w(f"::: {{.sds-class{kind}}}")
-        w(f"[{long_day(c['day'])}]{{.sds-class-day}} [{sub}]{{.sds-class-n}}\n")
-        if not c.get("no_meeting"):
-            w(f"**In class:** {inc}\n")
+        w(f"[{when}]{{.sds-class-day}} [{sub}]{{.sds-class-n}}\n")
+        lap = c.get("laptop", "no")
+        badge = ("[Laptop day]{.sds-laptop .sds-laptop-yes}" if lap == "yes"
+                 else "[Laptop optional]{.sds-laptop .sds-laptop-yes}" if lap == "optional"
+                 else "[Screen-free]{.sds-laptop}")
+        w(f"{badge} **In class:** {inc}\n")
         if c["read"]:
-            reads = ", ".join(f"[Ch {i} {CHAPTER[i][1]}]({CHAPTER[i][0]})"
-                              for i in c["read"])
-            w(f"**Read before class:** {reads}\n")
+            w(f"**Read before class:** {link_chapters(c['read'])}\n")
         if c["due"]:
-            w(f"**Due:** {'; '.join(link_ex(x) for x in c['due'])}\n")
+            items = "; ".join(link_exercise(x) for x in c["due"])
+            w(f"**{'Due at the start' if final else 'Due by 5 pm'}:** {items}\n")
         w(":::\n")
 
+w("## Exercise due dates {#sec-exercises}\n")
+w("Each exercise takes about an hour and is due at **5 pm** on the date below. Every exercise "
+  "has a free, no-penalty **4-day extension**; after that, late work costs 2, 4, then 8 tokens "
+  "(see the [syllabus](syllabus.qmd)).\n")
+w("| # | Exercise | Chapter | Where | Due (5 pm) | Free extension until (5 pm) |")
+w("|:-:|:--|:--|:--|:--|:--|")
+for x in d["exercises"]:
+    n = int(x["chapter"].split()[-1])
+    name = x["name"]
+    if n in HAS_EXERCISE:
+        name = f"[{name}]({CHAPTER[n].replace('.qmd', '-exercise.qmd')})"
+    w(f"| {x['n']} | {name} | {x['chapter']} | {x['where'].capitalize()} | {x['due']} | {x['extension']} |")
+w("")
 PAGE.write_text("\n".join(out))
-print(f"wrote {PAGE.relative_to(ROOT)} ({n} class meetings)")
+
+# ------------------------------------------------------------------- ics
+def esc(s):
+    return (s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,")
+             .replace("\n", "\\n"))
+
+
+def fold(line):
+    """RFC 5545: lines are at most 75 octets; continuation lines start with a space."""
+    b = line.encode("utf-8")
+    if len(b) <= 75:
+        return line
+    parts, cur = [], b""
+    for ch in line:
+        e = ch.encode("utf-8")
+        if len(cur) + len(e) > (75 if not parts else 74):
+            parts.append(cur.decode("utf-8"))
+            cur = b""
+        cur += e
+    parts.append(cur.decode("utf-8"))
+    return "\r\n ".join(parts)
+
+
+def local(day, t):
+    return f"TZID={TZ}:{day:%Y%m%d}T{t:%H%M}00"
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def plain(s):
+    return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s).replace("**", "")
+
+
+STAMP = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+ext = {x["name"]: x["extension"] for x in d["exercises"]}
+
+VTIMEZONE = """BEGIN:VTIMEZONE
+TZID:America/New_York
+X-LIC-LOCATION:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE""".splitlines()
+
+
+def short_summary(c):
+    t = c["in_class"]
+    m = re.match(r"EXAM (\d)", t)
+    if m:
+        return f"GEOG 370: Exam {m.group(1)} (first 30 min, on paper)"
+    m = re.match(r"PRESENTATION SESSION (\d)", t)
+    if m:
+        return f"GEOG 370: Presentation Session {m.group(1)}"
+    return f"GEOG 370: {c['title']}"
+
+
+def build_ics(sec):
+    events = []
+
+    def event(uid, summary, start_line, end_line, desc="", location="", transp=None):
+        ev = ["BEGIN:VEVENT", f"UID:{uid}@geog370.org", f"DTSTAMP:{STAMP}",
+              start_line, end_line, f"SUMMARY:{esc(summary)}"]
+        if location:
+            ev.append(f"LOCATION:{esc(location)}")
+        if desc:
+            ev.append(f"DESCRIPTION:{esc(desc)}")
+        ev.append(f"URL:{PAGE_URL}")
+        if transp:
+            ev.append(f"TRANSP:{transp}")
+        ev.append("END:VEVENT")
+        events.extend(ev)
+
+    def deadline(item, day, at):
+        start_t = (dt.datetime.combine(day, at) - dt.timedelta(minutes=30)).time()
+        m = re.match(r"Ex: (.+) \(Ch (\d+)\)$", item)
+        if m:
+            what = f"Exercise: {m.group(1)} (Ch {m.group(2)})"
+            more = (f"Free, no-penalty extension until 5 pm {ext.get(m.group(1), '')}. "
+                    "After that, late work costs 2, 4, then 8 tokens.")
+        else:
+            what = item
+            more = "See the project sheet or the Schedule page."
+        event(f"due-{slug(item)}-{day:%Y%m%d}", f"GEOG 370 due {clock(at)}: {what}",
+              "DTSTART;" + local(day, start_t), "DTEND;" + local(day, at),
+              f"Due by {clock(at)} on {long_day(day)}. {more}\n\nFull schedule: {PAGE_URL}",
+              transp="TRANSPARENT")
+
+    for wk in d["weeks"]:
+        for c in wk["classes"]:
+            day = parse_day(c["day"])
+            if not day:          # final exam slot: added once UNC publishes it
+                continue
+            lap = c.get("laptop", "no")
+            desc = [("Laptop day: bring your laptop if you have one. " if lap == "yes" else
+                     "Laptops optional today. " if lap == "optional" else
+                     "Screen-free class: no laptop needed. ") + f"In class: {plain(c['in_class'])}"]
+            if c["read"]:
+                desc.append(f"Read before class: {c['read']}")
+            if c["due"]:
+                desc.append("Due today by 5 pm: " + "; ".join(c["due"]))
+            desc.append(f"Full schedule: {PAGE_URL}")
+            summary = short_summary(c) + (" (bring laptop)" if lap == "yes" else "")
+            event(f"class-{day:%Y%m%d}", summary, "DTSTART;" + local(day, start),
+                  "DTEND;" + local(day, end), "\n\n".join(desc), meets["location"])
+            for item in c["due"]:
+                deadline(item, day, due_t)
+
+    r = recs[sec]
+    key = "tue" if r["day"] == "Tuesday" else "thu"
+    for rw in d["recitation_weeks"]:
+        day = parse_day(rw[key])
+        if not day:
+            continue
+        what = (plain(link_exercise(rw["in_rec"], "")) if rw["in_rec"].startswith("Ex:")
+                else rw["in_rec"])
+        desc = [f"Recitation {sec}, in the computer lab with the TA. In recitation: {what}."]
+        if rw["own"]:
+            desc.append(f"On your own this week: {plain(link_exercise(rw['own'], ''))}.")
+        desc.append(f"Due (5 pm): {rw['due']}.")
+        if rw.get("note"):
+            desc.append(rw["note"])
+        desc.append(f"Full schedule: {PAGE_URL}#sec-recitations")
+        summary = f"GEOG 370 recitation {sec}: {what}"
+        if r["start"]:
+            s_line = "DTSTART;" + local(day, hm(r["start"]))
+            e_line = "DTEND;" + local(day, hm(r["end"]))
+        else:
+            s_line = f"DTSTART;VALUE=DATE:{day:%Y%m%d}"
+            e_line = f"DTEND;VALUE=DATE:{day + dt.timedelta(days=1):%Y%m%d}"
+        event(f"rec{sec}-{day:%Y%m%d}", summary, s_line, e_line, "\n\n".join(desc),
+              r["location"], transp=None if r["start"] else "TRANSPARENT")
+
+    for nc in d["no_class"]:
+        a, b = parse_day(nc["start"]), parse_day(nc["end"]) + dt.timedelta(days=1)
+        event(f"noclass-{a:%Y%m%d}", f"GEOG 370: {nc['what']}",
+              f"DTSTART;VALUE=DATE:{a:%Y%m%d}", f"DTEND;VALUE=DATE:{b:%Y%m%d}",
+              f"Full schedule: {PAGE_URL}", transp="TRANSPARENT")
+
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0",
+             f"PRODID:-//GEOG 370//Course schedule {sec}//EN", "CALSCALE:GREGORIAN",
+             "METHOD:PUBLISH", f"X-WR-CALNAME:GEOG 370 {d['term']} ({sec})",
+             f"X-WR-CALDESC:{esc(f'GEOG 370 Geographic Information Science, Section {sec}: classes, recitations, exams, presentations and due dates. ' + PAGE_URL)}",
+             f"X-WR-TIMEZONE:{TZ}",
+             "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H",
+             *VTIMEZONE, *events, "END:VCALENDAR"]
+    p = ics_path(sec)
+    p.parent.mkdir(exist_ok=True)
+    p.write_bytes(("\r\n".join(fold(l) for l in lines) + "\r\n").encode("utf-8"))
+    return sum(1 for l in lines if l == "BEGIN:VEVENT")
+
+
+counts = {s: build_ics(s) for s in SECTIONS}
+print(f"wrote {PAGE.relative_to(ROOT)} and " +
+      ", ".join(f"{ics_path(s).relative_to(ROOT)} ({n} events)" for s, n in counts.items()))
