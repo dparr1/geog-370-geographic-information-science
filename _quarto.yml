@@ -100,10 +100,16 @@ format:
       - assets/pdf-cover.tex
       # Font for characters the Ubuntu font lacks (filters/pdf-characters.lua).
       - assets/pdf-unicode.tex
+      # Shrinks any image wider or taller than the text block to fit.
+      - assets/pdf-figures.tex
     # Copyright, dedication, and table of contents pages.
     include-before-body:
       - assets/pdf-front-pages.tex
     number-sections: true
+    # Figures stay where they are in the text (moving to the next page when
+    # they don't fit) instead of floating. Floating figures next to the
+    # book's long tables were placed past the bottom of the page.
+    fig-pos: H
     keep-tex: true
 
 filters:
