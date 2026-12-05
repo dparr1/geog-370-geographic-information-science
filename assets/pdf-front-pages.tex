@@ -30,5 +30,10 @@ everyone that I can't live without her.}
 \newpage
 
 % --- 3. Table of Contents ---
+% List only parts (units), chapters, and their ## sections. tocdepth 1 leaves
+% out ### subsections and below. `toc-depth` in _quarto.yml has no effect here
+% because `toc: false` is set, so the depth is set directly. The HTML site's
+% sidebar TOC (toc-depth: 3 under html) is unaffected.
+\setcounter{tocdepth}{1}
 \tableofcontents
 \newpage
