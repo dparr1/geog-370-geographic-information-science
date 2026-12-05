@@ -1,0 +1,22 @@
+% PDF only (PrettyPDF-pdf in _quarto.yml): keep every image on the page.
+% Pandoc already shrinks plain Markdown images to the text block
+% (\pandocbounded), but images with a fixed size, such as the Mermaid
+% diagram in Chapter 1 (drawn 12.6 inches wide), skip that check. This wraps
+% every \includegraphics so that an image wider than the line, or taller
+% than the text block, is scaled down to fit. Smaller images are unchanged.
+\makeatletter
+\newsavebox\geog@figbox
+\newcommand*\geog@fitbox[1]{%
+  \sbox\geog@figbox{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\geog@figbox+\dp\geog@figbox\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\geog@figbox}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\geog@figbox}%
+  \else\usebox{\geog@figbox}\fi}
+\AtBeginDocument{%
+  \NewCommandCopy\geog@includegraphics\includegraphics
+  \RenewDocumentCommand\includegraphics{s O{} m}{%
+    \geog@fitbox{\IfBooleanTF{#1}%
+      {\geog@includegraphics*[#2]{#3}}%
+      {\geog@includegraphics[#2]{#3}}}}}
+\makeatother

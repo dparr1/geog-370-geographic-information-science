@@ -244,6 +244,8 @@ Two threads run through this history. One is the move from expensive mainframes 
 
 Using a GIS to solve a problem is a cycle that connects people, data, and the real world (@fig-gis-process).
 
+::: {.content-visible when-format="html"}
+
 ```{mermaid}
 %%| label: fig-gis-process
 %%| fig-cap: "The GIS process as a cycle. Data come in from the physical world, and decisions go back out to it. Those two links are where GIS meets the real world."
@@ -255,6 +257,15 @@ flowchart LR
   R --> D["Decide and act"]
   D ==> W
 ```
+
+:::
+
+<!-- PDF: the one-row Mermaid diagram is unreadable at page width, so the PDF uses a two-row drawing of the same cycle (scripts/figures/what_is_gis.py). -->
+::: {.content-visible unless-format="html"}
+
+![The GIS process as a cycle. Data come in from the physical world, and decisions go back out to it. Those two links are where GIS meets the real world.](../images/what-is-gis/gis-process.png){#fig-gis-process fig-alt="A loop of five steps. Thick green arrows lead from a box labeled The physical world to Define protocols, and from Decide and act back to The physical world. In between, thin arrows run from Define protocols to Collect and edit spatial data, to Analyze, down to Report results, and back to Decide and act."}
+
+:::
 
 1.  **Define protocols.** Decide what to measure, how, where, and to what accuracy. Good procedures here save trouble later.
 2.  **Collect and edit spatial data.** Gather data from the field, from GPS, from imagery, or from existing sources, and clean it.
