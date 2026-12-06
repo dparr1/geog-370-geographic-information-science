@@ -10,6 +10,8 @@
 -->
 ```
 
+Employers are not hiring for AI skills as much as you might think. In a recent Lumina Foundation-Gallup survey of 2,500 U.S. employers, the ability to use AI tools ranked last of the eight skills measured: 30% of employers called it very important, compared with 83% for communication and 68% for critical thinking. Critical thinking was also the skill employers had the most trouble finding, with 48% saying it is difficult or very difficult to find in entry-level workers ([Marken and Malek Ash, "AI Is Changing Hiring, but Human Skills Still Valued Most," Gallup, December 1, 2026](https://news.gallup.com/poll/716915/changing-hiring-human-skills-valued.aspx)). I believe that as a student, you can't just know how to use AI. You need to be better than AI. Employers already know how to write prompts. What they are looking for are people who can evaluate work efficiently, and tell quickly whether a map, an analysis, or a report is right, no matter who or what produced it. The goal of this class is to make you that person.
+
 This page explains how you may, and may not, use generative AI (GenAI) tools such as ChatGPT, Claude, Gemini, or Copilot in GEOG 370. The second half explains how I use GenAI in this course.
 
 ## GenAI use in this class
