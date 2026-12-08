@@ -71,6 +71,7 @@ book:
     #   chapters:
     #     - chapters/what-is-gis.qmd
   appendices:
+    - troubleshooting.qmd
     - glossary.qmd
     - about.qmd
     - references.qmd

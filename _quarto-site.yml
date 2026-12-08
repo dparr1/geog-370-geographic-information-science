@@ -131,6 +131,7 @@ book:
   appendices:
     # Index of the lab exercises (one per chapter, 2 to 21).
     - exercises.qmd
+    - troubleshooting.qmd
     - glossary.qmd
     - references.qmd
 
