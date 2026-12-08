@@ -1,0 +1,376 @@
+---
+title: "Common GIS Problems and How to Fix Them"
+---
+
+Everyone who uses GIS runs into the same few dozen problems: layers that land in the ocean, joins full of NULLs, a buffer that covers the planet, a tool that fails with a message nobody can read. The good news is that the problems repeat. Once you have seen one and fixed it, you will recognize it the next time in seconds.
+
+This appendix collects the problems students in this course meet most often. Each one is written the same way:
+
+- **What you see**: the symptom, in the words you would use to describe it.
+- **Why it happens**: the cause, with a link back to the chapter that explains the idea behind it.
+- **How to fix it**: the steps in **QGIS** and in **ArcGIS Pro**.
+
+Many problems start with how files are stored, copied, zipped, and moved. The [File Management appendix](file-management.qmd) covers folders, paths, and zip files on Windows and macOS; this appendix links to it where it helps.
+
+## Find your problem {#sec-ts-index}
+
+| What you see | Go to |
+|---|---|
+| Layers don't line up, or one is in the wrong place | [Layers in the wrong place](#sec-ts-crs) |
+| Points from a CSV are missing, or off the coast of Africa | [Points from a table in the wrong place](#sec-ts-xy) |
+| Layers are a few meters (or tens of meters) apart | [Small shifts between layers](#sec-ts-datum) |
+| A red exclamation mark or warning icon next to a layer | [Missing data and broken links](#sec-ts-broken) |
+| A shapefile won't open, or opens with no attributes or no location | [Incomplete shapefiles](#sec-ts-shapefile) |
+| A layer inside a zip file won't open, or opens but can't be saved | [Data still in a zip file](#sec-ts-zip) |
+| A table join gives NULL in every row, or in some rows | [Table joins that return NULLs](#sec-ts-join) |
+| A field can't be used for a graduated map or a calculation | [Numbers stored as text](#sec-ts-text-numbers) |
+| A spatial join or point count gives the wrong numbers | [Spatial join counts are off](#sec-ts-spatial-join) |
+| A tool used only some of the features | [A selection was still active](#sec-ts-selection) |
+| A tool fails with "invalid geometry" | [Invalid geometries](#sec-ts-geometry) |
+| A buffer is enormous, or distances and areas look wrong | [Distances and areas in degrees](#sec-ts-units) |
+| A raster has a black or white frame, or its statistics look wrong | [Raster NoData](#sec-ts-nodata) |
+| Field names are cut short, or a name is "invalid" | [Field and file names](#sec-ts-names) |
+| My results disappeared, or I can't find the output | [Lost outputs](#sec-ts-outputs) |
+| "Cannot get exclusive schema lock," "database is locked," or "already exists" | [Locked files and cloud folders](#sec-ts-locks) |
+| "Cannot create output," "permission denied," or a tool fails for no clear reason | [Permissions, paths, and special characters](#sec-ts-paths) |
+| Addresses fail to geocode, or land in the wrong place | [Geocoding misses](#sec-ts-geocoding) |
+| "The tool is not licensed," or ArcGIS Pro won't start | [Licenses and sign-in](#sec-ts-license) |
+
+: Symptoms and where to find their fixes. {#tbl-ts-index}
+
+## First steps for any problem {#sec-ts-first-steps}
+
+Before working through a specific problem, a few habits solve or narrow down most of them.
+
+1.  **Read the whole message.** Error messages are long, but the useful line is usually in the middle: a file name, a field name, or a feature number. In ArcGIS Pro, each error has a six-digit code, such as `ERROR 000464`; click the code to open its help page. In QGIS, the message often names the feature or the file that caused the trouble.
+2.  **Find the log.** In QGIS, open **View ▸ Panels ▸ Log Messages** for warnings that never appeared on screen, and **Processing ▸ History** to see exactly what each tool was run with. In ArcGIS Pro, the **History** pane (on the **Analysis** tab, ▸ **History**) lists every tool you ran, with its messages and parameters.
+3.  **Check the coordinate system, the selection, and the file location.** These three cause more than half of the problems in this appendix. Look at each layer's CRS in its properties, clear any selection, and check that the data are in a normal, unzipped, local folder.
+4.  **Try a small test.** Run the tool on a few features, or on a copy of the data in a new folder. If the small test works, the problem is in the data or the path, not the tool.
+5.  **Restart the program.** Locks, stale caches, and memory problems often clear when you close and reopen QGIS or ArcGIS Pro. Save your project first.
+6.  **Search for the exact message.** Copy the error text, in quotes, into a search engine. Someone has almost always met it before, on GIS Stack Exchange, the Esri Community forums, or the QGIS issue tracker. Remove your own file names from the search first.
+
+When you ask for help, from your instructor, a TA, or a forum, include the program and version, the tool, the exact message, and what you expected to happen. A screenshot of the whole window is often the fastest way to show all four.
+
+## Coordinate systems {#sec-ts-coordinates}
+
+### Layers in the wrong place {#sec-ts-crs}
+
+**What you see.** Two layers that should overlap don't. One draws in the right place and the other is somewhere else: a speck near the edge of the map, far out in the ocean, off the coast of West Africa, or nowhere at all. Zoom to Layer on the missing layer sends you to an empty part of the world.
+
+**Why it happens.** Every layer stores coordinates and a label saying which coordinate reference system (CRS) those coordinates are in. Both programs reproject layers **on the fly**, so layers in different CRSs normally line up on screen. They don't line up when the label is **missing** or **wrong**: the software reads the numbers in the wrong system and puts them in the wrong place. A shapefile that has lost its `.prj` file has no label at all (@sec-ts-shapefile). The difference between *defining* a CRS and *projecting* data is explained in [Chapter 4](chapters/map-projections.qmd#sec-software); coordinate systems and datums are in [Chapter 3](chapters/location-and-coordinates.qmd).
+
+Look at the layer's extent, its coordinates, to tell which mistake it is:
+
+- Numbers between −180 and 180, and −90 and 90, are **degrees** of longitude and latitude. North Carolina is about −84 to −75 and 34 to 37.
+- Numbers in the hundreds of thousands or millions are **projected** coordinates in meters or feet, such as UTM or State Plane. In NC State Plane (meters), North Carolina's X values run from about 120,000 to 930,000.
+- A layer in degrees that is labeled as a projected CRS is read as a few meters from that projection's origin, so it shows up as a tiny speck. A projected layer labeled as degrees has numbers far outside the range of latitude and longitude, so it may not draw at all.
+
+**How to fix it.** First find out what CRS the data are *really* in: read the metadata, the website you downloaded the data from, or the extent as described above. Then **define** (assign) that CRS. Defining doesn't change the coordinates; it only corrects the label.
+
+- **QGIS.** A layer with no CRS has a warning icon next to its name in the Layers panel. Right-click the layer ▸ **Layer CRS ▸ Set Layer CRS**, and choose the correct CRS. This fixes it for this project only; to fix the file itself, run **Processing Toolbox ▸ Vector general ▸ Assign projection** and save the result, or export it with **Export ▸ Save Features As**.
+- **ArcGIS Pro.** When you add a layer with no coordinate system, Pro warns that it has an *Unknown* coordinate system. Run the **Define Projection** tool on the layer and choose the correct coordinate system. Define Projection changes the input data in place, so work on a copy if you are not sure.
+
+Once the label is right, **project** the data into the coordinate system you want to work in: **Reproject Layer** in QGIS, or **Project** (**Project Raster** for rasters) in ArcGIS Pro.
+
+::: {.callout-warning appearance="simple"}
+## Don't "fix" a layer by defining the CRS you want
+
+A common mistake is to define a layer as the CRS you *want* it in, such as NC State Plane, when its coordinates are really in latitude and longitude. The label changes but the numbers don't, so the layer jumps somewhere new and is still wrong. Define the CRS the data are **in**; project to the CRS you **want**.
+:::
+
+### Points from a table in the wrong place {#sec-ts-xy}
+
+**What you see.** You made points from a CSV of coordinates, and nothing appears, or every point is in one spot, or the points are in Antarctica, China, or the ocean near 0° latitude and 0° longitude (a spot jokingly called *Null Island*).
+
+**Why it happens.** One of four mistakes, in order of how often they happen:
+
+1.  **X and Y are swapped.** X is **longitude** (east–west) and Y is **latitude** (north–south). People say "lat-long," so latitude often ends up in the X box. North Carolina then lands in Antarctica.
+2.  **The sign of the longitude is missing.** Longitudes west of Greenwich are negative. Chapel Hill is at −79.05, not 79.05. Without the minus sign, the points land in China.
+3.  **Blank or zero coordinates.** Rows with missing coordinates are dropped, or placed at (0, 0).
+4.  **The wrong CRS.** Projected coordinates (such as State Plane meters) were labeled as latitude and longitude (EPSG:4326), or the other way around (@sec-ts-crs).
+
+A fifth cause is coordinates written in **degrees, minutes, and seconds**, such as `35°54'47"N`, which the tools can't read as numbers. Convert them to decimal degrees first ([Chapter 3](chapters/location-and-coordinates.qmd)).
+
+**How to fix it.** Open the CSV in a text editor and look at the values. Then make the points again with the right fields and CRS.
+
+- **QGIS.** **Layer ▸ Add Layer ▸ Add Delimited Text Layer.** Under *Geometry Definition*, choose *Point coordinates*, set the **X field** to longitude and the **Y field** to latitude, and set the **Geometry CRS** to the CRS the coordinates are in (usually EPSG:4326 for latitude and longitude). The sample table at the bottom of the dialog shows how QGIS is reading each column.
+- **ArcGIS Pro.** Run **XY Table To Point**. Set **X Field** to longitude, **Y Field** to latitude, and **Coordinate System** to the coordinates' CRS (GCS WGS 1984 for most latitude and longitude). Pro tries to guess the fields from their names; check its guess.
+
+Fix missing minus signs in the CSV, or with the field calculator (`-1 * "lon"` in QGIS, `-1 * !lon!` in ArcGIS Pro), then make the points again.
+
+### Small shifts between layers {#sec-ts-datum}
+
+**What you see.** Two layers line up *almost*. Roads sit one or two meters beside the roads on the imagery, or, with older data, tens of meters away.
+
+**Why it happens.** The layers use different **datums**, such as NAD27, NAD83, and WGS84 ([Chapter 3](chapters/location-and-coordinates.qmd#sec-datums)). Converting between datums needs a **datum transformation**. If the software uses no transformation, or the wrong one, the layers are shifted. NAD83 and WGS84 differ by a meter or two in North Carolina; NAD27 differs from both by tens of meters. A small shift can also be real error in one of the layers ([Chapter 12](chapters/uncertainty.qmd)), so check the metadata for the data's stated accuracy before blaming the datum.
+
+**How to fix it.**
+
+- **QGIS.** When more than one transformation is possible, QGIS asks you to choose one when you add the layer, or picks a default. To review them, open **Project ▸ Properties ▸ Transformations**. Choose the most accurate transformation listed for your area; QGIS shows each one's accuracy.
+- **ArcGIS Pro.** When the map's geographic coordinate system differs from a layer's, Pro shows a warning. Open the map's **Properties ▸ Transformation** tab, and choose the transformation from the layer's datum to the map's. The **Project** tool also has a *Geographic Transformation* parameter.
+
+For analysis, project all layers into one CRS, on the same datum, before you begin.
+
+## Missing and damaged data {#sec-ts-data}
+
+### Missing data and broken links {#sec-ts-broken}
+
+**What you see.** You open a project and a layer has a **red exclamation mark** (ArcGIS Pro) or a **warning triangle** and the *Handle Unavailable Layers* window (QGIS). The layer is listed, but nothing draws.
+
+**Why it happens.** A project file (`.qgz` or `.aprx`) does not contain your data. It only stores the **path** to each file. If the file was moved, renamed, deleted, or is on a drive that isn't connected, the path no longer leads anywhere. This happens most often when a project is copied to another computer, emailed, or moved from a lab computer to a laptop, without the data, or when the data were in Downloads and have since been cleaned up. See the [File Management appendix](file-management.qmd#sec-fm-paths) for how to organize project folders so this doesn't happen.
+
+**How to fix it.** Find the data first (search your computer by the file name), then point the layer at it.
+
+- **QGIS.** In the *Handle Unavailable Layers* window, double-click the path of each layer, browse to the file, and click **Apply Changes**. Use **Auto-Find** if all the files moved together. Later, you can fix one layer by clicking its warning icon, or by right-clicking it ▸ **Change Data Source**.
+- **ArcGIS Pro.** Click the red exclamation mark to open the data source dialog, and browse to the file. Or right-click the layer ▸ **Properties ▸ Source ▸ Set Data Source**. If many layers from the same folder are broken, fixing one usually lets Pro offer to fix the rest.
+
+**How to prevent it.** Keep each project's data in one folder, with the project file inside that folder, and save **relative paths**, so that the project still works when the whole folder is copied. In QGIS, check **Project ▸ Properties ▸ General ▸ Save paths: Relative** (the default). ArcGIS Pro stores relative paths by default. To share a whole ArcGIS Pro project, data and all, use **Share ▸ Package ▸ Project** to make a single `.ppkx` file. In QGIS, zip the whole project folder.
+
+### Incomplete shapefiles {#sec-ts-shapefile}
+
+**What you see.** A shapefile won't open ("not a valid data source," "failed to open"), or it opens with no attribute table, or with no coordinate system.
+
+**Why it happens.** A shapefile is not one file but several: `.shp`, `.shx`, and `.dbf` are required, and `.prj` holds the coordinate system ([Chapter 2](chapters/what-is-geographic-data.qmd#sec-stored)). Copying, emailing, or uploading only the `.shp` file, or renaming one part but not the others, breaks the set.
+
+| Missing or mismatched file | What happens |
+|---|---|
+| `.shx` | The layer won't open at all, or (in QGIS) opens only after the index is rebuilt |
+| `.dbf` | The layer won't open, or opens with no attributes |
+| `.prj` | The layer opens with no CRS, and may draw in the wrong place (@sec-ts-crs) |
+| A part with a different name (`roads.shp`, `Roads_old.dbf`) | Treated as missing: every part must have exactly the same name |
+
+: What happens when part of a shapefile is missing. {#tbl-ts-shapefile}
+
+**How to fix it.** The best fix is to go back to the source: download or unzip the data again, and copy **all** the files with the same name together. If only the `.prj` file is missing, define the CRS (@sec-ts-crs).
+
+- **QGIS.** If only the `.shx` is missing, run **Processing Toolbox ▸ Vector general ▸ Repair Shapefile**, which rebuilds the index from the `.shp` file.
+- **ArcGIS Pro.** Pro cannot rebuild a missing `.shx`. Get the files again, or rebuild the index in QGIS.
+
+To stop this happening, convert shapefiles you work with to a single-file format: a **GeoPackage** (`.gpkg`) in QGIS, or a feature class in a **file geodatabase** in ArcGIS Pro.
+
+### Data still in a zip file {#sec-ts-zip}
+
+**What you see.** You downloaded data, double-clicked the `.zip` file, and dragged the layer into your GIS. It opens but can't be edited, or the project can't find it the next day, or ArcGIS Pro's Catalog doesn't show the files at all.
+
+**Why it happens.** Most GIS data are downloaded as **zip files**. On Windows, double-clicking a zip file opens it *like* a folder, but the files inside are still compressed; programs that open them work on a temporary copy that may vanish. QGIS can read some layers straight from a zip file, but cannot save changes to them. ArcGIS Pro cannot read inside zip files.
+
+**How to fix it.** **Extract** (unzip) the zip file into your project's data folder first, then add the data from there. On Windows, right-click the zip ▸ **Extract All**; on a Mac, double-click it in Finder. If a layer is already in your project from inside a zip, extract the zip and point the layer at the extracted file (@sec-ts-broken). The [File Management appendix](file-management.qmd#sec-fm-zip) shows the steps on both systems, and how to zip a project folder to hand it in.
+
+## Joins and attributes {#sec-ts-attributes}
+
+### Table joins that return NULLs {#sec-ts-join}
+
+**What you see.** You joined a table to a layer, and the joined fields are NULL (empty) in every row, or in some rows.
+
+**Why it happens.** A table join matches records whose **key** values are exactly equal ([Chapter 6](chapters/database-joins.qmd#sec-joining)). "Almost equal" doesn't count. The four usual causes are the ones in [Chapter 6's table of join problems](chapters/database-joins.qmd#tbl-join-problems):
+
+1.  **Different field types.** One key is text and the other is a number. Some tools refuse the join; others run it and match nothing.
+2.  **Lost leading zeros.** A GEOID or FIPS code such as `06001` was read as the number `6001`. This is the most common cause of all, and it often comes from opening and saving a CSV in Excel.
+3.  **Spaces and capitalization.** `'Wake '` (with a trailing space) does not equal `'Wake'`, and `'WAKE'` does not equal `'Wake'`.
+4.  **Different codes for the same thing.** One table uses county names and the other uses FIPS codes, or one uses 5-digit county GEOIDs and the other 11-digit tract GEOIDs.
+
+If *some* rows are NULL, look at those rows first: they are often the ones with a leading zero, an odd spelling, or a key that really isn't in the other table.
+
+**How to fix it.** Open both tables side by side and compare a few key values character by character, and check each key's field type. Then make a new key field in one table that matches the other.
+
+- **QGIS.** Check field types in **Layer Properties ▸ Fields**. Use the **Field Calculator** to make a new text field from a number, putting back leading zeros: `lpad(to_string("GEOID"), 11, '0')` for 11-digit tract GEOIDs (5 for counties). Remove spaces and fix case with `upper(trim("NAME"))`. When loading a CSV, uncheck *Detect field types*, or add a `.csvt` file ([Chapter 6](chapters/database-joins.qmd#sec-census-join)), so IDs stay text. Make the join in **Layer Properties ▸ Joins**.
+- **ArcGIS Pro.** Check field types in the **Fields** view (right-click the layer ▸ **Data Design ▸ Fields**). Add a new **Text** field and use **Calculate Field** with Python: `str(!GEOID!).zfill(11)` restores leading zeros, and `!NAME!.strip().upper()` removes spaces and fixes case. In the **Add Join** tool, click **Validate Join** before running it: it reports how many records match.
+
+Joins in both programs are **temporary**: they are stored in the project, not the layer. To keep the joined fields, export the layer (**Export ▸ Save Features As** in QGIS, **Export Features** in ArcGIS Pro).
+
+### Numbers stored as text {#sec-ts-text-numbers}
+
+**What you see.** A field of numbers doesn't appear in the field list for a graduated (classed) map, or it sorts as 1, 10, 100, 2, 20, or a calculation fails with a type error.
+
+**Why it happens.** The field's **type** is text (string), even though its values look like numbers. This happens when a CSV column has any non-numeric value in it, such as a blank, a comma in `1,234`, a note like `N/A`, or a Census code like `-` or `(X)`. The whole column is then read as text. Graduated maps ([Chapter 8](chapters/data-classing.qmd)) and arithmetic need numeric fields. Census tables have their own special values; see [Chapter 9](chapters/census-data.qmd).
+
+**How to fix it.** Add a new numeric field and calculate it from the text field. Clean the values first if you need to.
+
+- **QGIS.** In the Field Calculator, create a new field of type *Decimal number (real)* with `to_real(replace("POP", ',', ''))`. Values that can't be converted become NULL. A `.csvt` file can also set the types when the CSV is loaded.
+- **ArcGIS Pro.** Add a field of type **Double** (or **Long** for whole numbers), and use **Calculate Field**. For clean values, `!POP!` converts automatically; to remove commas, use `float(!POP!.replace(",", ""))`.
+
+Remember the reverse problem: ID codes (GEOIDs, FIPS codes, ZIP Codes) should be **text**, never numbers (@sec-ts-join).
+
+### Spatial join counts are off {#sec-ts-spatial-join}
+
+**What you see.** A spatial join or point-in-polygon count gives totals that are too high, too low, or zero; some features got no match; or the output has many more rows than the input.
+
+**Why it happens.** Spatial joins depend on four choices ([Chapter 7](chapters/spatial-joins.qmd)): which layer is the **target** and which is the **join** layer, the **spatial relationship** (intersects, within, contains, closest), the **cardinality** (one-to-one or one-to-many), and the **coordinate system**. Typical mistakes:
+
+- **The layers are in the wrong order.** Joining counties *to* schools gives each school its county; joining schools *to* counties gives each county a count of schools. Decide which layer you want rows of in the output; that is the target.
+- **One-to-many when you wanted a count.** A one-to-many join makes one output row for every match, so a county with 30 schools appears 30 times ([Chapter 7](chapters/spatial-joins.qmd#sec-sj-cardinality)).
+- **Points on boundaries.** With *intersects*, a point exactly on the line between two polygons is counted in **both**; with *within*, a point on the edge may be counted in **neither**.
+- **Distances in degrees.** A distance or nearest join on unprojected data measures in degrees, which can even pick the wrong nearest feature ([Chapter 7](chapters/spatial-joins.qmd#sec-sj-crs)).
+- **A selection was active**, so only part of a layer was used (@sec-ts-selection).
+- **The layers don't overlap at all**, because one is in the wrong place (@sec-ts-crs).
+
+**How to fix it.** Check the totals: the sum of the counts should equal the number of points (unless points fall outside every polygon). Then choose the tool and options that match your question.
+
+- **QGIS.** To count points in polygons, use **Count Points in Polygon**. To summarize attributes of features in each polygon, use **Join Attributes by Location (Summary)**. **Join Attributes by Location** has a *Join type* option: *one-to-many* (one feature for each match) or *first matching feature only* (one-to-one).
+- **ArcGIS Pro.** **Spatial Join** sets the *Target Features* and *Join Features*, the *Join Operation* (**Join one to one** adds a `Join_Count` field; **Join one to many** makes a row per match), and the *Match Option*. **Summarize Within** counts and sums features inside polygons.
+
+Project both layers into a projected CRS before any distance-based join.
+
+### A selection was still active {#sec-ts-selection}
+
+**What you see.** A tool ran without errors, but the output has only a few features, or a count or statistic is far too small.
+
+**Why it happens.** Features were still selected from an earlier step. ArcGIS Pro's geoprocessing tools use **only the selected features** when a layer has a selection. QGIS tools have a **Selected features only** checkbox, which is easy to leave checked. Exports and the attribute table's statistics can also use the selection.
+
+**How to fix it.** Clear the selection before you run the tool, unless you meant to use it.
+
+- **QGIS.** **Edit ▸ Select ▸ Deselect Features from All Layers**, or the *Deselect* button on the toolbar. In each tool, check that *Selected features only* is unchecked.
+- **ArcGIS Pro.** **Map** tab ▸ **Clear** (in the Selection group). The attribute table's footer shows how many records are selected.
+
+### Invalid geometries {#sec-ts-geometry}
+
+**What you see.** A tool such as Clip, Intersection, Dissolve, or Buffer fails. QGIS reports that a *feature has invalid geometry*. ArcGIS Pro may fail with a topology error, or a vague one such as `ERROR 999999: Something unexpected caused the tool to fail`. Or the tool runs, but the output is missing pieces.
+
+**Why it happens.** Some polygons break the rules of a valid geometry: a boundary crosses itself (a "bow tie"), a ring isn't closed, a hole lies outside its polygon, or a vertex is repeated. These come from careless digitizing, from converting between formats, and from simplifying boundaries. Drawing tools often display them fine, so you don't notice until an analysis tool trips over them ([Chapter 14](chapters/spatial-analysis.qmd#sec-overlay)).
+
+**How to fix it.** Find the bad features, then repair them into a new layer.
+
+- **QGIS.** **Processing Toolbox ▸ Vector geometry ▸ Check Validity** lists the invalid features and why. **Fix Geometries** repairs them into a new layer; run the analysis on that. As a last resort, Processing's settings can *skip* invalid features (**Settings ▸ Options ▸ Processing ▸ General ▸ Invalid features filtering**), but then those features are silently left out of the result.
+- **ArcGIS Pro.** **Check Geometry** writes a table of the problems. **Repair Geometry** fixes them, in place, so run it on a copy.
+
+## Units and measurement {#sec-ts-units}
+
+### Distances and areas in degrees {#sec-ts-units-degrees}
+
+**What you see.** A 500-meter buffer covers the whole state, or the whole planet. A *Distance* field is full of numbers like 0.0047. An area field has tiny decimals. Areas you calculated disagree with the official figures.
+
+**Why it happens.** Tools measure in the **units of the layer's CRS**. If the layer is in latitude and longitude (a geographic coordinate system), the units are **degrees**, and "500" means 500 degrees, more than the circumference of the Earth. A degree isn't a fixed distance, so degrees can't be converted to meters with one number ([Chapter 7](chapters/spatial-joins.qmd#sec-sj-crs)). Setting the *map's* CRS doesn't help: tools read the coordinates stored in the layer, not the ones drawn on screen.
+
+**How to fix it.** Project the layers into a projected CRS with meters or feet, suited to your area: NC State Plane (EPSG:32119, meters) or UTM zone 17N (EPSG:26917) for North Carolina ([Chapter 4](chapters/map-projections.qmd#sec-choosing)). Then run the tool again.
+
+- **QGIS.** **Reproject Layer**, then buffer the projected layer. The Buffer tool warns when the distance is in degrees: watch for the unit next to the distance box. In the Field Calculator, `$area` and `$length` measure on the ellipsoid in the units set in **Project ▸ Properties ▸ General**, while `area(@geometry)` and `length(@geometry)` measure in the layer's own CRS units.
+- **ArcGIS Pro.** Use **Project**. Pro's Buffer tool lets you type a distance with its unit (such as *500 Meters*) and buffers geodesically when the data are in a geographic coordinate system, so check the *Method* parameter. For areas and lengths, use **Calculate Geometry Attributes** and choose the units and coordinate system, or a geodesic measure.
+
+Areas also depend on the projection: an equal-area projection gives true areas; Web Mercator exaggerates them badly away from the equator ([Chapter 4](chapters/map-projections.qmd#sec-distortion)).
+
+### Raster NoData {#sec-ts-nodata}
+
+**What you see.** A raster has a black, white, or gray frame around it, or black corners after it was reprojected or clipped. Or the raster's statistics are wrong: the minimum elevation is 0 in the mountains, or −9999, or −3.4 × 10^38^. Map algebra output has holes where you expected values.
+
+**Why it happens.** Every cell must hold a value, so cells with no data hold a special **NoData** code ([Chapter 17](chapters/raster.qmd#sec-raster-basics)). If the raster's NoData value isn't set, the software treats the code as real data, draws it as a frame, and includes it in statistics. The opposite problem is NoData spreading: in map algebra, any cell that is NoData in *any* input is NoData in the output.
+
+**How to fix it.** Find the code the frame or the odd minimum is using (click a frame cell with the Identify tool), then declare it as NoData.
+
+- **QGIS.** For display only: **Layer Properties ▸ Transparency ▸ Additional no data value**. To set it in the file: **Raster ▸ Conversion ▸ Translate (Convert Format)**, and set *Assign a specified NoData value to output bands*. Fill small holes with **Fill NoData** (in Raster analysis).
+- **ArcGIS Pro.** For display: in **Symbology**, set the *Display background value* or the NoData color. To set it in the data: **Set Raster Properties** (the *NoData* parameter), or **Copy Raster** with a *NoData Value*. Fill holes with **Focal Statistics** or **Elevation Void Fill** for DEMs ([Chapter 13](chapters/digital-elevation-models.qmd)).
+
+When rasters are combined, also check that they have the same **cell size**, **extent**, and **CRS**; otherwise, outputs are clipped to their overlap or resampled in ways you didn't choose ([Chapter 17](chapters/raster.qmd#sec-combining-rasters)).
+
+## Names, files, and folders {#sec-ts-files}
+
+### Field and file names {#sec-ts-names}
+
+**What you see.** After exporting to a shapefile, `POPULATION_2020` has become `POPULATIO` or `POPULATION`, and two fields have names like `POP_2020` and `POP_2020_1`. Or ArcGIS Pro refuses an output name with `ERROR 000354: The name contains invalid characters`.
+
+**Why it happens.** Shapefile field names can be at most **10 characters** long ([Chapter 2](chapters/what-is-geographic-data.qmd#sec-stored)). Both programs shorten longer names when saving to a shapefile. Geodatabase feature classes and field names have their own rules: they must start with a letter, and contain only letters, numbers, and underscores, with no spaces, hyphens, or periods. Names starting with a number, such as `2020_pop`, fail in many tools.
+
+**How to fix it.** Use short, plain names everywhere: `pop2020`, `med_inc`, `nc_counties`. Letters, numbers, and underscores; start with a letter; no spaces. Better still, save to a **GeoPackage** (QGIS) or a **file geodatabase** (ArcGIS Pro), which allow longer field names. To rename fields, use **Refactor Fields** or **Rename Field** in QGIS, or **Alter Field** in ArcGIS Pro. The same naming rules are good practice for files and folders (see the [File Management appendix](file-management.qmd#sec-fm-folders)).
+
+### Lost outputs {#sec-ts-outputs}
+
+**What you see.** A layer you made yesterday is gone. Or a tool finished, but you can't find where it saved the result.
+
+**Why it happens.** In **QGIS**, Processing tools save to a **temporary layer** by default, kept only in memory and marked with a chip icon in the Layers panel. Temporary layers disappear when you close QGIS ([Chapter 22](chapters/qgis.qmd)). In **ArcGIS Pro**, outputs go to the project's **default geodatabase** (a `.gdb` folder inside the project folder) unless you choose another location. Its files can't be seen as separate files in File Explorer.
+
+**How to fix it.**
+
+- **QGIS.** Right-click a temporary layer ▸ **Make Permanent** to save it to a file before you close QGIS. In each tool, click the `…` next to the output and choose **Save to File** or **Save to GeoPackage**. QGIS warns you about temporary layers when you close the project; don't click past the warning.
+- **ArcGIS Pro.** Look in the **Catalog** pane ▸ **Databases**, in the project's default geodatabase. The **History** pane shows the full output path of every tool you ran. To export a layer to a shapefile or another folder, use **Export Features**.
+
+### Locked files and cloud folders {#sec-ts-locks}
+
+**What you see.** ArcGIS Pro reports `ERROR 000464: Cannot get exclusive schema lock` or `ERROR 000725: Dataset already exists`. QGIS reports that a GeoPackage *database is locked*, or that it can't overwrite or delete a file. Files go missing, appear twice ("roads (1).shp"), or a geodatabase becomes corrupted, in a OneDrive, Dropbox, iCloud, or Google Drive folder.
+
+**Why it happens.**
+
+- **Another program has the file open.** The same layer is open in ArcGIS Pro and QGIS at once, in two copies of the same program, in Excel (a CSV), or in an editing session. Programs lock files while they use them. ArcGIS Pro also leaves small `.lock` files in geodatabases while they are open.
+- **The output already exists.** By default, ArcGIS Pro won't overwrite an existing dataset.
+- **A cloud service is syncing the files.** Cloud folders upload each file as it changes. A geodatabase or shapefile is many small files that change together, and syncing them one by one, or downloading them only when opened ("files on demand"), can lock, duplicate, or corrupt them.
+
+**How to fix it.**
+
+- Close the data in every other program, stop editing (**Save Edits** and **Toggle Editing** off in QGIS, **Edit ▸ Save** and close the editing session in ArcGIS Pro), and try again. If that fails, close and reopen the program.
+- **ArcGIS Pro, "already exists."** Give the output a new name, or delete the old one. To allow overwriting, check **Project ▸ Options ▸ Geoprocessing ▸ Allow geoprocessing tools to overwrite existing datasets**.
+- **Cloud folders.** Work on a copy in a local folder that isn't synced, such as `C:\GIS\` on Windows or a `GIS` folder in your home folder on a Mac, and copy the finished project back. If you must work in a synced folder, mark it *Always keep on this device*, and pause syncing while you work. The [File Management appendix](file-management.qmd#sec-fm-folders) covers where to keep project folders.
+
+Never delete `.lock` files by hand while a program is running. Close the program, and they go away.
+
+### Permissions, paths, and special characters {#sec-ts-paths}
+
+**What you see.** A tool fails with `ERROR 000210: Cannot create output`, "permission denied," "access is denied," or a general failure, though the inputs look fine. Or QGIS on a Mac can't see or open files on your Desktop, in Documents, or in Downloads.
+
+**Why it happens.**
+
+- **No permission to write.** The output is going to a folder you can't write to: `C:\Program Files`, the root of `C:\`, a read-only network drive, a lab computer's protected folder, or a folder that requires administrator rights.
+- **macOS privacy settings.** macOS asks before an app may read your Desktop, Documents, or Downloads folders. If you clicked *Don't Allow*, QGIS can't see your files there.
+- **Long paths.** Windows has a limit of 260 characters for a full path. Deeply nested folders with long names, such as `C:\Users\…\OneDrive - University of North Carolina at Chapel Hill\Courses\GEOG 370\Labs\Lab 6 Table Joins\Data\…`, can exceed it, and some tools fail without saying why.
+- **Spaces and special characters.** Many tools, especially older raster tools, fail on paths with spaces, accented letters, or characters such as `#`, `&`, `(`, or `'`. Older Esri raster formats limit names to 13 characters, with no spaces.
+
+**How to fix it.** Keep GIS work in a short, simple path: `C:\GIS\geog370\lab06\` on Windows, or `~/GIS/geog370/lab06/` on a Mac, with no spaces or special characters in any folder or file name. Write outputs to that folder, or to the project's geodatabase.
+
+- **On a Mac,** open **System Settings ▸ Privacy & Security ▸ Files and Folders** (or *Full Disk Access*), and allow QGIS to use the folders it needs. Then restart QGIS.
+- **On a lab computer,** save to the folder your instructor or the lab tells you to use, not the desktop or the program's folder, and copy your work to your own storage before you log off.
+
+## Getting data and software to work {#sec-ts-other}
+
+### Geocoding misses {#sec-ts-geocoding}
+
+**What you see.** Many addresses come back **unmatched** or **tied**, or matched addresses land at the center of a ZIP Code or city instead of on the street.
+
+**Why it happens.** A geocoder matches each address against a reference file and scores each candidate ([Chapter 15](chapters/geocoding-georeferencing.qmd#sec-geocoding)). Addresses fail when they don't agree with the reference: misspellings, missing street types, abbreviations the geocoder doesn't know, apartment and suite numbers in the street field, PO Boxes and rural routes (which aren't places on a street), new streets not yet in the reference file, and ZIP Codes that lost a leading zero. An address that matches only to a ZIP Code or city is placed at that area's center, which can be kilometers from the real location.
+
+**How to fix it.**
+
+- **Clean the table before geocoding.** Put the street address, city, state, and ZIP Code in separate fields; keep ZIP Codes as text; move unit numbers to their own field; fix obvious typos.
+- **Check the match type**, not just whether a match was made. Keep only street-address matches for point-level analysis, and report how many were coarser.
+- **Review unmatched and tied addresses by hand.** In ArcGIS Pro, use the **Rematch Addresses** pane after **Geocode Table**. With the Census Geocoder, correct the failed rows and run them again. QGIS has no geocoder of its own for tables; use the Census Geocoder, or a plugin such as MMQGIS, and bring the results in as points (@sec-ts-xy).
+- **Report the match rate** with any map or analysis of geocoded data.
+
+In ArcGIS Pro, geocoding a table with the ArcGIS World Geocoding Service uses your organization's **credits**. Geocode a small test first, and ask your instructor which geocoder to use for course work.
+
+### Licenses and sign-in {#sec-ts-license}
+
+**What you see.** ArcGIS Pro won't start, asks you to sign in again, or reports `ERROR 000824: The tool is not licensed`. A tool you see in a tutorial is missing or grayed out.
+
+**Why it happens.** ArcGIS Pro checks your license when it starts, through your ArcGIS Online account ([Chapter 23](chapters/arcgis-pro.qmd#sec-arcgis-license)). Some tools, such as most raster and surface tools, need an **extension**, such as Spatial Analyst or 3D Analyst, that must be included in your license. Tutorials may also assume a higher license level (Standard or Advanced) than yours. ArcGIS Pro runs only on Windows.
+
+**How to fix it.**
+
+- **Sign-in problems.** Check your internet connection, sign out and back in with your university account (**Project ▸ Portals**, or the sign-in name at the top right), and restart Pro. A license can be taken offline for work without the internet; ask your instructor before you need it.
+- **Tool not licensed.** Open **Project ▸ Licensing** to see your license level and which extensions are on. If the extension you need isn't listed, ask your instructor or the university's GIS license administrator.
+- **On a Mac,** use a Windows virtual machine or the university's virtual computer lab for ArcGIS Pro, or do the work in QGIS, which runs on macOS and needs no license.
+
+QGIS needs no license. When it misbehaves after a plugin or a setting change, start it with a fresh **user profile** (**Settings ▸ User Profiles ▸ New Profile**), or disable recently added plugins in **Plugins ▸ Manage and Install Plugins** ([Chapter 22](chapters/qgis.qmd)).
+
+## Summary {#sec-ts-summary}
+
+- Most GIS problems come from a short list of causes: **coordinate systems**, **file paths and zip files**, **field types and key values**, **selections left active**, **units**, and **locked or synced files**.
+- When a layer is in the wrong place, check its CRS. **Define** the CRS the data are in; **project** to the CRS you want.
+- When a join returns NULLs, compare the keys' **field types** and **values** character by character. Keep ID codes as text.
+- Measure distances and areas in a **projected** CRS, and set **NoData** on rasters before you analyze them.
+- Keep each project in one local folder with a short path and plain names, save outputs to files, and unzip data before using it.
+
+## Further reading and online resources {#sec-ts-further-reading}
+
+### Help for the software
+
+- QGIS Documentation, *QGIS User Guide*: <https://docs.qgis.org/latest/en/docs/user_manual/>.
+- QGIS Documentation, *Processing algorithms* (Check Validity, Fix Geometries, Repair Shapefile, and others): <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/index.html>.
+- Esri, *ArcGIS Pro help*: <https://pro.arcgis.com/en/pro-app/latest/help/main/welcome-to-the-arcgis-pro-app-help.htm>.
+- Esri, *Geoprocessing tool errors and warnings* (look up any six-digit error code): <https://pro.arcgis.com/en/pro-app/latest/tool-reference/tool-errors-and-warnings/geoprocessing-tool-errors-and-warnings.htm>.
+
+### Asking for help
+
+- GIS Stack Exchange, a question-and-answer site for GIS users: <https://gis.stackexchange.com>.
+- Esri Community, forums for ArcGIS users: <https://community.esri.com>.
+- QGIS, community support and mailing lists: <https://qgis.org/resources/support/>.
+
+### Formats and coordinate systems
+
+- *Switch from Shapefile*, on the limits of the shapefile: <http://switchfromshapefile.org>.
+- EPSG.io, to look up a coordinate system by its EPSG code or name: <https://epsg.io>.

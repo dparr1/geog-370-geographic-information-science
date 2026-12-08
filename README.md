@@ -149,6 +149,7 @@ how to write a quiz bank.
 | `units/`, `chapters/` | Unit pages, and one `.qmd` per chapter plus its `-exercise.qmd` and `-quiz.qmd` pages |
 | `_templates/` | Templates for a unit, chapter, chapter quiz, unit quiz and quiz bank (never rendered) |
 | `exercises.qmd` | Appendix: index of the lab exercises |
+| `troubleshooting.qmd` | Appendix: common GIS problems and how to fix them, in QGIS and ArcGIS Pro |
 | `exercises/` | Lab exercise handouts (Word, QGIS and ArcGIS Pro versions) and `exercises/data/`, the small data files posted for them |
 | `quizzes/` | Chapter quiz question banks (JSON) and how to write them |
 | `assets/quiz/` | The quiz engine (`quiz.js`, `quiz.css`), including the instructor cartoon |

@@ -21,6 +21,7 @@ project:
     - "!units/*-quiz.qmd"
     - "!chapters/*-quiz.qmd"
     - file-management.qmd
+    - troubleshooting.qmd
     - glossary.qmd
     - references.qmd
 
@@ -73,6 +74,7 @@ book:
     #     - chapters/what-is-gis.qmd
   appendices:
     - file-management.qmd
+    - troubleshooting.qmd
     - glossary.qmd
     - about.qmd
     - references.qmd
