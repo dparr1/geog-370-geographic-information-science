@@ -20,6 +20,7 @@ project:
     # No quiz pages, not even as unlisted pages.
     - "!units/*-quiz.qmd"
     - "!chapters/*-quiz.qmd"
+    - file-management.qmd
     - glossary.qmd
     - references.qmd
 
@@ -71,6 +72,7 @@ book:
     #   chapters:
     #     - chapters/what-is-gis.qmd
   appendices:
+    - file-management.qmd
     - glossary.qmd
     - about.qmd
     - references.qmd
