@@ -1,0 +1,402 @@
+---
+title: "File Management for GIS"
+---
+
+*Estimated reading time: about 30 minutes.*
+
+::: {.callout-note appearance="simple"}
+## Learning objectives
+
+By the end of this appendix you should be able to:
+
+1.  Set up a project folder with clear, short names that GIS software can read without trouble.
+2.  Recognize the GIS formats that are made of more than one file, and copy, rename, and share them without breaking them.
+3.  Explain the difference between an absolute and a relative path, and why projects lose track of their data.
+4.  Unzip downloaded data before using it, zip data to share it, and handle zip files inside zip files.
+5.  Manage data inside QGIS and ArcGIS Pro with the Browser panel and the Catalog pane.
+6.  Do common folder tasks on both a Mac (Finder) and a Windows PC (File Explorer).
+:::
+
+Most problems in an introductory GIS lab are not GIS problems. They are file problems: a shapefile copied without its other parts, a project opened from inside a zip file, a folder renamed after the map was made, or data saved somewhere nobody can find again. This appendix covers the habits and the few computer skills that prevent nearly all of them. Read it before the first lab, and come back to it whenever a layer won't load or a project opens with missing data. The [Common GIS Problems](troubleshooting.qmd) appendix covers what to do when something has already gone wrong.
+
+## Why file management matters in GIS {#sec-fm-why}
+
+A word processor keeps a document in one file. A GIS project is different in three ways:
+
+- **A project is a set of links, not a container.** A QGIS project (`.qgz`) or an ArcGIS Pro project (`.aprx`) stores the map's layers, symbols, and layouts, but each layer only *points* to a data file somewhere on disk ([Chapter 22](chapters/qgis.qmd), [Chapter 23](chapters/arcgis-pro.qmd)). Move or rename the data, and the link breaks.
+- **One dataset is often many files.** A single shapefile is at least three files, and a file geodatabase is a whole folder of files with cryptic names. Copy only some of them, and the data is damaged.
+- **GIS software is older and stricter than most programs.** Many GIS tools, especially older geoprocessing tools and the libraries under them, still trip over spaces, special characters, very long paths, and files that are being synced to the cloud.
+
+The good news is that a few habits fix all three.
+
+## Project folders and file names {#sec-fm-folders}
+
+### One folder per project
+
+Keep everything for a lab or project in **one folder**, with the data in subfolders inside it (@fig-fm-project-folder). Then the project and its data move together: you can copy the whole folder to another computer, zip it, or hand it in, and every link still works.
+
+![A project folder that keeps the project file, its data, and its outputs together. Downloaded zip files stay in their own folder, and their extracted contents go into data.](images/file-management/fm-project-folder.png){#fig-fm-project-folder fig-alt="A folder tree. At the top is a folder named GEOG370 on the C drive or the user's home folder. Inside it is a folder named Lab05_joins. Lab05_joins holds the project files lab05.qgz and lab05.aprx, the file geodatabase lab05.gdb, and four subfolders: downloads, holding the original zip files such as tl_2025_37_county.zip; data, holding the extracted data such as the shapefile tl_2025_37_county and the table acs2024_nc_county.csv; output, holding results such as counties_joined.gpkg; and maps, holding exported maps such as lab05_map.pdf. A note says to keep the path short, with no spaces."}
+
+A layout that works well for every lab in this course:
+
+| Folder or file | What goes in it |
+|---|---|
+| `GEOG370/` | One folder for the whole course, near the top of your drive. |
+| `GEOG370/Lab05_joins/` | One folder per lab or project. |
+| `downloads/` | The original zip files, untouched, so you can start over if something goes wrong. |
+| `data/` | The extracted data you will use. |
+| `output/` | New layers that you make with tools. |
+| `maps/` | Exported maps (PDF, PNG) and screenshots. |
+| `lab05.qgz` or `lab05.aprx` | The project file, at the top of the lab folder. |
+
+### Where to put the folder
+
+Put the course folder somewhere short and local, such as `C:\GEOG370` on Windows or `/Users/yourname/GEOG370` on a Mac. Avoid:
+
+- **The Downloads folder.** It fills up, gets cleaned out, and is a poor place to find things later.
+- **The Desktop.** On many computers the Desktop is synced to OneDrive or iCloud, and its path is long.
+- **USB drives and network drives**, for working. They are slow, and unplugging one while GIS software has a file open can damage it. Copy data to your computer, work there, and copy the results back.
+- **Cloud-synced folders (OneDrive, Dropbox, Google Drive, iCloud), for working.** Sync clients lock, rename, or replace files while GIS software is writing to them, which can corrupt a file geodatabase or GeoPackage. Some keep files "online only" until opened, so the GIS sees a file that isn't really there. A synced folder is a fine place for a **backup** copy or a finished zip file; do the work on a local folder.
+
+::: {.callout-tip appearance="simple"}
+## Work on a lab computer?
+
+Lab computers often erase local files when you log out. Save your lab folder to the place your instructor names, or copy it to OneDrive or a USB drive **after** you close QGIS or ArcGIS Pro, and copy it back to the local drive before you start again.
+:::
+
+### Naming rules
+
+Name files and folders as if the GIS software were a fussy old program, because parts of it are:
+
+- **No spaces.** Use underscores or capital letters instead: `nc_counties` or `NcCounties`, not `NC Counties`.
+- **No special characters**: avoid `& # % ! ( ) ' , @ $` and accented letters. Letters, numbers, and underscores are always safe. A hyphen is safe in folder names, but some tools reject it in layer and field names.
+- **Start with a letter**, not a number. Many tools reject a layer or field named `2025_pop`; use `pop_2025`.
+- **Keep names short**, under about 30 characters, and keep the whole path short. Windows programs can still fail on paths longer than 260 characters, and a zip file extracted inside a deep folder can get there quickly.
+- **Use lowercase** when you can. Windows and macOS ignore case, but web servers and Linux don't, so `Counties.shp` and `counties.shp` are different files there.
+- **Make names describe the content**: `nc_counties_2025_pop.gpkg` is better than `final2.gpkg`. Put dates in `YYYY-MM-DD` order so files sort in time order.
+- **Don't rename data files after you add them to a map.** If you must, rename them in the GIS ([@sec-fm-qgis], [@sec-fm-pro]) and fix the links.
+
+| Avoid | Use instead | Why |
+|---|---|---|
+| `NC Counties (final).shp` | `nc_counties.shp` | Spaces and parentheses |
+| `2025 population.csv` | `pop_2025.csv` | Starts with a number; space |
+| `Lab #3 – Joins/` | `Lab03_joins/` | `#`, en dash, and spaces |
+| `C:\Users\Jane Smith\OneDrive - UNC\Desktop\GEOG 370\Labs\Lab 3\Data\` | `C:\GEOG370\Lab03_joins\data\` | Long path, spaces, synced folder |
+
+### Back up your work
+
+Keep a second copy of your course folder somewhere else, such as OneDrive, Google Drive, or a USB drive, and update it at the end of each work session. Close the GIS program first, so every file is fully written. A quick way to back up a lab is to zip its folder (@sec-fm-zip) and copy the zip file to the cloud.
+
+## Formats made of more than one file {#sec-fm-formats}
+
+Your computer's file manager shows every file. GIS software shows *datasets*, and many datasets are made of several files or a whole folder. Knowing which formats are which is the key to copying them safely.
+
+### Shapefiles
+
+A **shapefile** is one vector layer stored in several files with the same name and different extensions (@fig-fm-shapefile). Three are required, and a shapefile with any of them missing won't open or will open without its attributes.
+
+![The files that make up one shapefile, as File Explorer or Finder shows them. The first three are required; the .prj file is needed to know where the data is. GIS software shows all of them as one layer.](images/file-management/fm-shapefile-parts.png){#fig-fm-shapefile fig-alt="A diagram. On the left, a file list shows seven files with the same name, nc_counties, and different extensions: .shp, geometry, required; .shx, index to the geometry, required; .dbf, attribute table, required; .prj, coordinate system, needed; .cpg, text encoding of the attributes; .sbn and .sbx, spatial index, optional; and .shp.xml, metadata, optional. A bracket groups them and an arrow points right to a single layer icon labeled nc_counties, as QGIS and ArcGIS Pro show it. Below, a red warning shows a copy of only nc_counties.shp failing to open."}
+
+| Extension | What it holds | Needed? |
+|---|---|---|
+| `.shp` | The geometry: points, lines, or polygons | Required |
+| `.shx` | An index to the geometry | Required |
+| `.dbf` | The attribute table | Required |
+| `.prj` | The coordinate system ([Chapter 3](chapters/location-and-coordinates.qmd)) | Needed in practice: without it, the GIS doesn't know where the data is |
+| `.cpg` | The text encoding of the attributes (such as UTF-8) | Keeps accented letters correct |
+| `.sbn`, `.sbx`, `.qix` | Spatial indexes (ArcGIS, QGIS) | Optional; rebuilt if missing |
+| `.shp.xml` | Metadata | Optional |
+
+Rules for shapefiles:
+
+- **Copy, move, rename, and delete all the parts together.** The easiest way is to do it inside the GIS, which treats the parts as one dataset. In File Explorer or Finder, sort by name so the parts sit together, and select all of them.
+- **Rename all the parts the same way**, keeping the extensions. `roads.shp`, `roads.shx`, and `roads.dbf` must all become `streets.shp`, `streets.shx`, and `streets.dbf`. Again, renaming in the GIS does this for you.
+- **Never open the `.dbf` in Excel and save it.** Excel can change the field types and break the shapefile. Edit attributes in the GIS instead, or export the table to CSV first.
+
+Shapefiles have other limits too, such as 10-character field names and a 2 GB size limit, which is one reason this book recommends GeoPackage for new data.
+
+### GeoPackages
+
+A **GeoPackage** (`.gpkg`) keeps many vector layers, tables, and rasters in **one file**, which makes it the easiest format to manage: copy one file and you have everything. It is QGIS's default format, and ArcGIS Pro can read and write it too.
+
+While a GeoPackage is open in QGIS, you may see two extra files next to it, ending in `-wal` and `-shm`. They hold changes not yet written into the main file. Close the project (or QGIS) before copying a GeoPackage, and the extra files go away.
+
+### File geodatabases
+
+A **file geodatabase** is Esri's main format. It looks like one item in ArcGIS Pro, but on disk it is a **folder** whose name ends in `.gdb`, full of files with names like `a00000009.gdbtable`. Each feature class, table, and raster inside is spread over several of those files.
+
+- **Never open, rename, or move files inside a `.gdb` folder** with File Explorer or Finder. Manage the feature classes in ArcGIS Pro's Catalog pane, or in QGIS's Browser panel.
+- **Copy or move the whole `.gdb` folder** at once, with the GIS closed. While ArcGIS Pro has a geodatabase open, it adds `.lock` files inside it; they disappear when the project is closed.
+- **Zip the whole `.gdb` folder** to share it.
+- On a Mac, Finder shows a `.gdb` as an ordinary folder. QGIS on a Mac can read a file geodatabase and, in recent versions, write to it.
+
+### Other multi-file datasets
+
+| Format | What it looks like on disk | Copy as |
+|---|---|---|
+| Esri grid (old raster format) | A folder named for the raster, plus a shared `info` folder beside it | The whole parent folder; better, convert it to GeoTIFF |
+| GeoTIFF (`.tif`) | One `.tif`, often with `.tfw` (world file), `.aux.xml` (statistics and coordinate system), and `.ovr` (pyramids) | All the files with the same name |
+| Image with world file (`.jpg`, `.png`) | The image plus `.jgw` or `.pgw`, and often `.aux.xml` | All the files with the same name |
+| Esri layer file (`.lyrx`) or QGIS layer style (`.qml`) | One small file of symbology that points to data elsewhere | Together with the data it points to |
+| CSV with coordinates | One `.csv`; ArcGIS may add a `schema.ini` beside it | The `.csv` (and `schema.ini` if you want its field types) |
+
+## Paths and broken links {#sec-fm-paths}
+
+A **path** is the address of a file: the drive, the folders, and the file name. Windows separates folders with a backslash and starts with a drive letter; macOS and Linux use a forward slash and start at `/`:
+
+```
+Windows:  C:\GEOG370\Lab05_joins\data\nc_counties.shp
+Mac:      /Users/jsmith/GEOG370/Lab05_joins/data/nc_counties.shp
+```
+
+An **absolute path** gives the whole address, from the drive or root down. A **relative path** gives the address starting from where the project file is, such as `data/nc_counties.shp`. A project saved with relative paths keeps working when you move or copy the whole project folder, because the data is still in the same place *relative to the project* (@fig-fm-paths).
+
+![Why projects lose their data. With relative paths, a project folder can be moved to another drive or computer and still find its data. With absolute paths, or with data kept outside the project folder, the links break.](images/file-management/fm-paths.png){#fig-fm-paths fig-alt="Two panels. Left, relative paths: a project folder named Lab05_joins, holding lab05.qgz and a data folder, is moved from C:\\GEOG370 to a USB drive E:\\. The project stores data/nc_counties.shp, so the link still works, shown with a green check. Right, absolute paths: the same project stores C:\\GEOG370\\Lab05_joins\\data\\nc_counties.shp, or points to a file in Downloads outside the project folder. After the move, the stored path no longer exists, shown with a red cross and a broken link."}
+
+- **QGIS** saves relative paths by default (Project ▸ Properties ▸ General ▸ *Save paths*: Relative).
+- **ArcGIS Pro** stores paths relative to the project file when the data is on the same drive as the `.aprx`, and absolute paths when it is on another drive.
+
+Either way, links survive only if the data is **inside** the project folder. A layer added straight from your Downloads folder or a USB drive will break as soon as that file moves or the drive is unplugged.
+
+When a link does break, the project still opens, but the layer can't draw:
+
+- **QGIS** shows the *Handle Unavailable Layers* dialog when the project opens. Click the browse button next to each layer and pick the file in its new place; QGIS often finds the rest in the same folder automatically. Later, a warning icon beside the layer in the Layers panel means the same thing: click the icon, or right-click the layer ▸ **Change Data Source**, and pick the file.
+- **ArcGIS Pro** shows a red exclamation mark next to the layer in the Contents pane. Click it, and browse to the data's new location. To fix many layers at once, right-click the map in the Catalog pane ▸ **Update Data Sources**, and replace the old folder with the new one.
+
+::: {.callout-note .did-you-know appearance="simple" icon=false}
+## Did you know..?
+
+A QGIS `.qgz` project file is itself a zip file. Inside it is a `.qgs` file, plain XML text that lists every layer and its path, along with any auxiliary data. Rename a copy to `.zip`, extract it, and open the `.qgs` in a text editor, and you can read exactly where QGIS expects to find each file. Older projects, and projects saved by choice as `.qgs`, skip the zip.
+:::
+
+### Packaging a project to share
+
+To send a project to someone else, they need the data as well as the project file.
+
+- **QGIS**: if your project folder holds everything, zip the whole folder (@sec-fm-zip). Or use the **Package Layers** tool in the Processing Toolbox, which copies every layer into a single GeoPackage, and save a copy of the project that points to it.
+- **ArcGIS Pro**: on the **Share** tab, **Project Package** makes a `.ppkx` file with the project, its maps and layouts, and copies of all its data. **Map Package** (`.mpkx`) does the same for one map. Double-click a package to open it in ArcGIS Pro. You can also zip the project folder, as long as the data is inside it.
+
+## Working with zip files {#sec-fm-zip}
+
+Almost all GIS data you download comes in a **zip file** (`.zip`): one compressed file holding many files and folders. Census TIGER/Line boundaries, The National Map downloads, NC OneMap data, and the labs in this book all arrive this way, because zipping keeps a shapefile's parts together and makes the download smaller. Zip files are also how you will hand in a project or send data to someone else.
+
+### Unzip before you use the data
+
+The most common file problem in introductory GIS is **working inside a zip file**. Both Windows and macOS let you open a zip file and look inside it as if it were a folder. That view is read-only and temporary: a GIS program may refuse to add the layer, add it without its other parts, fail to save edits, or lose the data when the window closes. Always **extract** (unzip) the files to a real folder first (@fig-fm-zip).
+
+![The workflow for downloaded data. Keep the original zip file, extract its contents into the project's data folder, check what came out, and add the extracted data to the map. Don't add data from inside the zip file.](images/file-management/fm-zip-workflow.png){#fig-fm-zip fig-alt="A flowchart of four steps. 1, Download: tl_2025_37_county.zip arrives in Downloads; move it to the project's downloads folder. 2, Extract: Extract All on Windows, or double-click on a Mac, into the data folder. 3, Check: all the parts are there, .shp, .shx, .dbf, and .prj; if there is another zip inside, extract that too. 4, Add to the map: from the data folder, in the QGIS Browser or the ArcGIS Pro Catalog pane. A red dashed arrow from the download straight to the map is crossed out: don't add data from inside the zip file."}
+
+1.  **Move the zip file** from Downloads into your project's `downloads` folder (or straight into `data`).
+2.  **Extract it** into the project's `data` folder: on Windows, right-click ▸ **Extract All**; on a Mac, double-click the zip file (@sec-fm-mac-pc).
+3.  **Look at what came out.** Did it make a new folder, or a folder inside a folder? Are all the parts of each shapefile there? Is there another zip file inside?
+4.  **Add the data to your map** from the extracted folder, through the Browser panel in QGIS or the Catalog pane in ArcGIS Pro.
+5.  Keep the original zip file until the lab is done, in case you need to start over.
+
+### Folders inside folders, and zip files inside zip files
+
+Extracting can leave a few surprises:
+
+- **A doubled folder.** Windows' *Extract All* suggests a new folder named after the zip file. If the zip file already holds a folder with that name, you get `data\roads\roads\roads.shp`. That works, but it makes paths longer; move the inner folder up a level if you like, before adding any data to a map.
+- **Nested zip files.** Some downloads are a zip file of zip files, such as one zip per county or per map tile. Extract the outer zip file, then extract each inner one. Windows' *Extract All* and Mac's Archive Utility extract only one level at a time.
+- **A `__MACOSX` folder and `._` files.** Zip files made on a Mac include a hidden `__MACOSX` folder that shows up on Windows. It holds only Finder information; ignore it or delete it.
+- **Path too long.** On Windows, extracting a zip file with deep folders into an already deep folder can fail with a "path too long" or "can't find file" error. Extract to a short path, such as `C:\GEOG370\temp`, and move the result.
+- **Other archive types.** Some data comes as `.7z`, `.tar.gz`, or `.rar`. Recent versions of Windows 11 and macOS can open most of these; otherwise use a free tool such as 7-Zip (Windows) or The Unarchiver (Mac).
+
+### Zip files a browser opened for you
+
+**Safari on a Mac unzips downloads automatically** (Safari ▸ Settings ▸ General ▸ *Open "safe" files after downloading*). If you download a zip file in Safari and find a folder instead, that is why; the data is ready to use. Other browsers leave the zip file as is.
+
+### Reading zipped data directly
+
+QGIS can read data inside a zip file without extracting it. In the Browser panel, a zip file appears with a small arrow; expand it to see the layers inside, and drag one onto the map. This uses GDAL's "virtual file system," and the layer's path starts with `/vsizip/`. It is handy for a quick look at a download, but the layer is **read-only**, and every redraw has to decompress the data. For lab work, extract first.
+
+ArcGIS Pro can't read data from inside a zip file. Extract it first. (ArcGIS Online and ArcGIS Pro's sharing tools, on the other hand, *expect* a zipped shapefile or file geodatabase when you upload one.)
+
+### Zipping data to share or hand in
+
+To share a shapefile, a geodatabase, or a whole project, zip it:
+
+- **A shapefile:** select all of its parts (`.shp`, `.shx`, `.dbf`, `.prj`, `.cpg`, and the rest) and compress them together. Many websites, including ArcGIS Online, want the shapefile's files at the top level of the zip file, not in a folder inside it, and want one shapefile per zip file.
+- **A file geodatabase:** close ArcGIS Pro (or remove the geodatabase from the project), then compress the whole `.gdb` folder.
+- **A project:** close the project, then compress the whole project folder. Check that the data is inside it first (@sec-fm-paths).
+
+Before you send a zip file, test it: copy it to a new folder, extract it, and open the project or add the layer. If it works there, it will work for the person you send it to.
+
+## File management in QGIS {#sec-fm-qgis}
+
+The **Browser panel** in QGIS (View ▸ Panels ▸ Browser) is a file manager built for GIS data (@fig-fm-qgis-browser). Unlike Finder or File Explorer, it shows each shapefile as one item, lists the layers inside a GeoPackage or geodatabase, and hides files that aren't data.
+
+![The QGIS Browser panel, with a lab folder added to Favorites. It shows a shapefile as one item, lists the layers inside a GeoPackage, and can look inside a zip file (where it also lists the shapefile's .dbf as a table). QGIS 3.34 on Linux; county boundaries from Natural Earth (public domain).](images/file-management/fm-qgis-browser.png){#fig-fm-qgis-browser fig-alt="A screenshot of QGIS. The Browser panel on the left has a Favorites entry for a folder named Lab05_joins. Expanded under it are the folders data, downloads, maps, and output, and the project file lab05. The data folder shows the CSV table acs2024_nc_county.csv and the shapefile nc_counties.shp as single items. The downloads folder shows nc_counties.zip expanded to show nc_counties.dbf and nc_counties.shp inside it. The output folder shows the GeoPackage counties_joined.gpkg expanded to list its two layers, counties_dissolved and counties_joined. The map on the right shows North Carolina's 100 counties."}
+
+Useful things to do in the Browser panel:
+
+- **Add a favorite.** Right-click your course or lab folder (in the Browser or in Finder or File Explorer, then drag it in) ▸ **Add as a Favorite**. It stays at the top of the Browser in every project.
+- **Add data.** Drag a layer from the Browser onto the map, or double-click it.
+- **Create a folder.** Right-click a folder ▸ **New** ▸ **Directory**.
+- **Rename or delete data.** Right-click a layer ▸ **Manage** ▸ **Rename** or **Delete**. For a shapefile, QGIS renames or deletes every part together. (Do this before adding it to a project, or remove the layer from the project first.)
+- **Open the folder in Finder or File Explorer.** Right-click a folder ▸ **Open Directory**, or right-click a layer ▸ **Show in Files**.
+- **Copy a layer** into a GeoPackage by dragging it onto the GeoPackage in the Browser, or save it anywhere with right-click ▸ **Export Layer** ▸ **To File**.
+- **Refresh.** If files you just extracted don't appear, right-click the folder ▸ **Refresh**.
+
+To **save a copy of a layer** in a new place or format, right-click it in the Layers panel ▸ **Export** ▸ **Save Features As**. This is the safest way to turn a shapefile into a GeoPackage, to reproject a layer, or to save a layer that was read from inside a zip file. Set **Project ▸ Properties ▸ General ▸ Save paths** to *Relative* (the default) before you save a project, and set a **Project Home** on the same tab if you want the Browser to show the project's folder at the top.
+
+A **temporary scratch layer**, which many Processing tools make when you leave the output as `[Create temporary layer]`, exists only in memory. A small icon beside it in the Layers panel warns you that it will be lost when QGIS closes. Right-click it ▸ **Make Permanent**, or export it, into your project folder.
+
+## File management in ArcGIS Pro {#sec-fm-pro}
+
+ArcGIS Pro's **Catalog pane** (View ▸ Catalog Pane) does the same job as the QGIS Browser (@fig-fm-pro-catalog). Its **Folders** entry starts with the project's home folder, the folder that holds the `.aprx` file, which is where ArcGIS Pro puts new data unless you tell it otherwise.
+
+![The same lab folder seen two ways. File Explorer shows every file, including each part of the shapefile and the files inside the geodatabase folder. The ArcGIS Pro Catalog pane shows datasets: one shapefile, one geodatabase with its feature classes, and one table. A schematic drawing, not a screenshot.](images/file-management/fm-pro-catalog.png){#fig-fm-pro-catalog fig-alt="Two side-by-side schematic windows. Left, File Explorer, showing the folder Lab05_joins: the files lab05.aprx; a folder lab05.gdb containing files named a00000001.gdbtable, a00000001.gdbtablx, and more, with a warning not to touch them; and in the data folder, the files nc_counties.cpg, .dbf, .prj, .shp, .shp.xml, and .shx, plus acs2024_nc_county.csv. Right, the ArcGIS Pro Catalog pane, showing Folders, then Lab05_joins with lab05.gdb containing the feature classes counties and counties_joined, and the data folder containing one shapefile, nc_counties.shp, and one table, acs2024_nc_county.csv."}
+
+Useful things to do in the Catalog pane:
+
+- **Connect to a folder.** Right-click **Folders** ▸ **Add Folder Connection**, and choose your course folder. Folder connections are saved with the project; to see a folder in every new project, add it in a project template or add it to *Favorites* (right-click the folder ▸ **Add To Favorites**).
+- **Add data.** Drag a dataset onto the map, or right-click it ▸ **Add To Current Map**.
+- **Create a folder or geodatabase.** Right-click a folder ▸ **New** ▸ **Folder** or **File Geodatabase**.
+- **Copy, paste, rename, and delete.** Right-click a dataset ▸ **Copy**, then right-click a folder or geodatabase ▸ **Paste**; or **Rename** (F2) and **Delete**. ArcGIS Pro copies and renames all of a shapefile's parts, and handles geodatabase contents correctly. Remove a layer from all maps before renaming or deleting its data.
+- **Copy a path.** Right-click a dataset or folder ▸ **Copy Path**, to paste into a tool or a lab answer.
+- **Open the folder in File Explorer.** Right-click a folder ▸ **Show In File Explorer**.
+- **Refresh.** If newly extracted files don't appear, right-click the folder ▸ **Refresh** (F5).
+
+To **save a copy of a layer** in your project, right-click it in the Contents pane ▸ **Data** ▸ **Export Features** (or **Export Table** for a table). The **Feature Class To Geodatabase** tool copies many shapefiles into a geodatabase at once.
+
+In **Project ▸ Options ▸ Current Settings**, you can see and change the project's **home folder**, **default geodatabase**, and **default toolbox**. Tool outputs go to the default geodatabase unless you choose another place, so check that it is inside your lab folder.
+
+## Folder tasks on a Mac and on a PC {#sec-fm-mac-pc}
+
+These are the everyday tasks of file management, in Finder on a Mac (macOS 13 Ventura or later) and File Explorer on Windows 11. Older versions are much the same; where menus differ, both are given. ArcGIS Pro runs only on Windows, so even Mac users will use File Explorer when they work on a lab computer or a Windows virtual machine.
+
+| Task | Mac (Finder) | Windows (File Explorer) |
+|---|---|---|
+| Open the file manager | Click Finder in the Dock; in Finder, Command-N opens a new window | Press Windows+E, or click the folder icon on the taskbar |
+| Create a new folder | File ▸ New Folder, or Shift-Command-N | **New** ▸ **Folder** on the toolbar, or Ctrl+Shift+N |
+| Rename a file or folder | Select it and press Return, type the new name, press Return | Select it and press F2, type the new name, press Enter |
+| Copy and paste | Command-C, then Command-V | Ctrl+C, then Ctrl+V |
+| Move (cut and paste) | Command-C, then Option-Command-V | Ctrl+X, then Ctrl+V |
+| Move or copy by dragging | Dragging within a drive moves; to another drive copies. Hold Option to copy, Command to move. | Dragging within a drive moves; to another drive copies. Hold Ctrl to copy, Shift to move. |
+| Duplicate | Command-D | Ctrl+C, then Ctrl+V in the same folder |
+| Delete | Command-Delete (to the Trash) | Delete (to the Recycle Bin) |
+| Undo the last action | Command-Z | Ctrl+Z |
+| Select several files | Command-click each one; Shift-click a range in list view | Ctrl+click each one; Shift+click a range |
+| Select all | Command-A | Ctrl+A |
+| Show file extensions | Finder ▸ Settings ▸ Advanced ▸ *Show all filename extensions* | **View** ▸ **Show** ▸ *File name extensions* (Windows 10: View tab ▸ *File name extensions*) |
+| Show hidden files | Shift-Command-. (period), to toggle | **View** ▸ **Show** ▸ *Hidden items* (Windows 10: View tab ▸ *Hidden items*) |
+| See the full path of a folder | View ▸ Show Path Bar (Option-Command-P) | Click in the address bar at the top |
+| Copy a file's path | Right-click, hold Option, choose *Copy "name" as Pathname* (Option-Command-C) | Right-click ▸ **Copy as path** (Ctrl+Shift+C). It adds quotes around the path. |
+| Go to a folder by typing its path | Go ▸ Go to Folder (Shift-Command-G) | Click the address bar (Alt+D), type or paste the path, press Enter |
+| Sort files by name or type | View ▸ as List, then click a column heading | **View** ▸ **Details**, then click a column heading |
+| See a file's size and location | Select it, then File ▸ Get Info (Command-I) | Right-click ▸ **Properties** (Alt+Enter) |
+| Search for a file | Command-F in a Finder window, or Spotlight (Command-Space) | Type in the search box at the top right of the window |
+| Extract a zip file | Double-click it; Archive Utility extracts it to a folder next to it | Right-click ▸ **Extract All** ▸ choose a folder ▸ **Extract** |
+| Compress files or a folder into a zip file | Select them, right-click ▸ **Compress**. One item makes `name.zip`; several make `Archive.zip` (rename it). | Select them, right-click ▸ **Compress to** ▸ **ZIP File** (older versions: **Send to** ▸ **Compressed (zipped) folder**). |
+| Add a folder to the sidebar | Drag it into the Favorites section of the sidebar | Right-click ▸ **Pin to Quick access** (or **Pin to Home**) |
+| Open a folder in the GIS | Drag it into the QGIS Browser panel | Drag it into the QGIS Browser, or use **Add Folder Connection** in ArcGIS Pro |
+
+### Turn on file extensions and hidden files first
+
+Both Finder and File Explorer hide file extensions by default, so a shapefile's parts all look like `nc_counties` with different icons, and you can't tell `data.csv` from `data.csv.txt`. **Turn on file extensions before your first lab.** Turn on hidden files too when you are looking for something that should be there, such as a `.gdb` folder's contents or a `__MACOSX` folder, and turn them off again when you are done.
+
+### Paths in the command line
+
+You won't need the command line in this course, but it is the fastest way to unzip many files at once, and you will see it in tutorials.
+
+| Task | Mac (Terminal) | Windows (PowerShell) |
+|---|---|---|
+| Extract a zip file | `unzip roads.zip -d roads` | `Expand-Archive roads.zip -DestinationPath roads` |
+| Extract every zip file in a folder | `for f in *.zip; do unzip "$f" -d "${f%.zip}"; done` | `Get-ChildItem *.zip \| ForEach-Object { Expand-Archive $_ -DestinationPath $_.BaseName }` |
+| Zip a folder | `zip -r lab05.zip Lab05_joins` | `Compress-Archive Lab05_joins lab05.zip` |
+| List files with sizes | `ls -lh` | `Get-ChildItem` (or `dir`) |
+
+A path with spaces must be in quotes on the command line, which is one more reason to avoid spaces in names.
+
+## A checklist for every lab
+
+- [ ] Make a lab folder in your course folder, with a short name and no spaces: `GEOG370/Lab05_joins`.
+- [ ] Move the downloaded zip files into it, and **extract** them into `data`.
+- [ ] Check that each shapefile has its `.shp`, `.shx`, `.dbf`, and `.prj`, and extract any zip files inside zip files.
+- [ ] Save the project file (`.qgz` or `.aprx`) in the lab folder **before** adding data, so paths are relative.
+- [ ] Add data from the lab folder, not from Downloads, a USB drive, or a zip file.
+- [ ] Save tool outputs into `output` (QGIS) or the project's geodatabase (ArcGIS Pro), with names that say what they are.
+- [ ] Rename, copy, and delete data **inside the GIS**, not in Finder or File Explorer.
+- [ ] Save often, close the GIS, then back up or zip the lab folder.
+
+## Summary
+
+- Keep each project and all its data in **one folder**, near the top of a local drive, with short names that have no spaces or special characters. Work locally and back up to the cloud or a USB drive.
+- A GIS **project** stores links to data, not the data. Links survive a move when the data is inside the project folder and the project uses **relative paths**. Broken links are fixed in the Handle Unavailable Layers dialog (QGIS) or with the red exclamation mark (ArcGIS Pro).
+- A **shapefile** is several files that must stay together; a **file geodatabase** is a folder you should manage only with GIS software; a **GeoPackage** is one file.
+- **Extract zip files before using the data**, check for folders and zip files inside, and zip a whole shapefile, geodatabase, or project folder to share it. QGIS can read zipped data directly, read-only; ArcGIS Pro can't.
+- Use the **Browser panel** in QGIS and the **Catalog pane** in ArcGIS Pro to copy, rename, and delete data, because they treat multi-file datasets as one item.
+- Finder and File Explorer do the same tasks with different shortcuts. Turn on **file extensions** in both.
+
+## Check your understanding
+
+::: {.content-visible when-format="html"}
+
+1.  Which three files must a shapefile have to open? <select class='webex-select'><option value='blank'></option><option value=''>.shp, .prj, and .xml</option><option value='answer'>.shp, .shx, and .dbf</option><option value=''>.shp, .cpg, and .sbn</option><option value=''>Only .shp</option></select>
+
+2.  You download `tl_2025_37_county.zip` and double-click it in File Explorer. Windows shows the files inside. What should you do next? <select class='webex-select'><option value='blank'></option><option value=''>Drag the .shp file from that window onto the map</option><option value='answer'>Extract All into your lab's data folder, then add the data from there</option><option value=''>Rename the zip file to .shp</option><option value=''>Open the .dbf in Excel to check it</option></select>
+
+3.  A file geodatabase is stored on disk as: <select class='webex-select'><option value='blank'></option><option value=''>One file ending in .gdb</option><option value='answer'>A folder ending in .gdb, full of files you should not touch</option><option value=''>A zip file</option><option value=''>A set of shapefiles</option></select>
+
+4.  You move your lab folder from `C:\GEOG370` to a USB drive, and the project still finds its data. This works because the project uses: <select class='webex-select'><option value='blank'></option><option value=''>Absolute paths</option><option value='answer'>Relative paths, with the data inside the project folder</option><option value=''>A cloud-synced folder</option><option value=''>A file geodatabase</option></select>
+
+5.  Which of these names is safest for a GIS layer? <select class='webex-select'><option value='blank'></option><option value=''>2025 Population (final).shp</option><option value=''>Pop#2025.shp</option><option value='answer'>pop_2025.shp</option><option value=''>Population–2025.shp</option></select>
+
+6.  Which program can add a layer straight from inside a zip file, read-only? <select class='webex-select'><option value='blank'></option><option value='answer'>QGIS</option><option value=''>ArcGIS Pro</option><option value=''>Both</option><option value=''>Neither</option></select>
+
+7.  On a Mac, how do you copy a file's full path in Finder? <select class='webex-select'><option value='blank'></option><option value=''>Command-C</option><option value='answer'>Right-click, hold Option, and choose Copy as Pathname</option><option value=''>Shift-Command-. (period)</option><option value=''>Double-click the file</option></select>
+
+8.  On Windows 11, how do you show file extensions in File Explorer? <select class='webex-select'><option value='blank'></option><option value=''>Press F2</option><option value='answer'>View ▸ Show ▸ File name extensions</option><option value=''>Right-click ▸ Extract All</option><option value=''>Ctrl+Shift+N</option></select>
+
+:::
+
+::: {.content-visible unless-format="html"}
+The self-check questions are in the online version of this book.
+:::
+
+## Exercises
+
+1.  **Set up your course folder.** Make a `GEOG370` folder near the top of your drive, turn on file extensions and hidden files, and add the folder as a favorite in your file manager and in the QGIS Browser or ArcGIS Pro Catalog pane. Write down its full path, copied with *Copy as Pathname* or *Copy as path*.
+2.  **Unzip and inspect.** Download North Carolina's county boundaries from the Census Bureau's TIGER/Line page (Chapter 9). Extract the zip file into a new lab folder. List every file that came out and say what each one holds, using @fig-fm-shapefile.
+3.  **Break it, then fix it.** In QGIS or ArcGIS Pro, make a project in your lab folder that shows the counties, and save it. Close the program, then rename the data folder. Reopen the project, describe what you see, and repair the link.
+4.  **Move a whole project.** Copy your whole lab folder to a USB drive or a different folder, and open the copy of the project. Does it find its data? Why or why not?
+5.  **Zip and test.** Zip the counties shapefile so it could be uploaded to ArcGIS Online, with the parts at the top level of the zip file. Then extract it into a new folder and add it to a map to check that it works.
+6.  **Count the files.** In ArcGIS Pro, create a file geodatabase in your lab folder and copy the counties shapefile into it. Now look at the geodatabase in File Explorer with hidden items shown. How many files does it hold? Why should you never rename them there?
+
+## Further reading and online resources
+
+### QGIS
+
+- QGIS User Manual, "The Browser panel": <https://docs.qgis.org/latest/en/docs/user_manual/introduction/browser.html>.
+- QGIS User Manual, "Project files" and project properties (relative paths, project home): <https://docs.qgis.org/latest/en/docs/user_manual/introduction/project_files.html>.
+- QGIS User Manual, "Exploring Data Formats and Fields" (formats QGIS reads, including zipped files): <https://docs.qgis.org/latest/en/docs/user_manual/managing_data_source/supported_data.html>.
+- GDAL, "GDAL Virtual File Systems" (how `/vsizip/` reads inside zip files): <https://gdal.org/en/stable/user/virtual_file_systems.html>.
+
+### ArcGIS Pro
+
+- ArcGIS Pro help, "Shapefiles in ArcGIS Pro": <https://pro.arcgis.com/en/pro-app/latest/help/data/shapefiles/working-with-shapefiles-in-arcgis-pro.htm>.
+- ArcGIS Pro help, "The Catalog pane, catalog view, and browse dialog box": <https://pro.arcgis.com/en/pro-app/latest/help/projects/the-catalog-pane-catalog-view-and-browse-dialog-box.htm>.
+- ArcGIS Pro help, "Repair broken data sources for layers and tables": <https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/repair-broken-data-links.htm>.
+- ArcGIS Pro help, "Share a project package": <https://pro.arcgis.com/en/pro-app/latest/help/sharing/overview/project-package.htm>.
+- ArcGIS Pro help, "File geodatabases": <https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/manage-file-gdb/file-geodatabases.htm>.
+
+### Formats
+
+- Esri, *ESRI Shapefile Technical Description* (1998), the original description of the shapefile's files: <https://www.esri.com/content/dam/esrisites/sitecore-archive/Files/Pdfs/library/whitepapers/pdfs/shapefile.pdf>.
+- "Switch from Shapefile," a community site on the shapefile's limits and the alternatives: <http://switchfromshapefile.org>.
+- GeoPackage, from the Open Geospatial Consortium: <https://www.geopackage.org>.
+
+### Mac and Windows
+
+- Apple, "Mac keyboard shortcuts": <https://support.apple.com/en-us/102650>.
+- Apple, "Compress and uncompress files on Mac" (macOS User Guide): <https://support.apple.com/guide/mac-help/zip-and-unzip-files-and-folders-on-mac-mchlp2528/mac>.
+- Microsoft, "Zip and unzip files": <https://support.microsoft.com/en-us/windows/zip-and-unzip-files-8d28fa72-f2f9-712f-67df-f80cf89fd4e5>.
+- Microsoft, "Keyboard shortcuts in Windows": <https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec>.
+- Microsoft, "File Explorer in Windows": <https://support.microsoft.com/en-us/windows/file-explorer-in-windows-ef370130-1cca-9dc5-e0df-2f7416fe1cb1>.
+- 7-Zip, a free archive tool for Windows: <https://www.7-zip.org>. The Unarchiver, a free archive tool for Mac: <https://theunarchiver.com>.
+
+### Organizing research files
+
+- Jenny Bryan, "How to name files" (slides on file names that people and computers can both read): <https://speakerdeck.com/jennybc/how-to-name-files>.
+- Data Carpentry, "Data Organization in Spreadsheets," on naming and organizing data files: <https://datacarpentry.org/spreadsheet-ecology-lesson/>.

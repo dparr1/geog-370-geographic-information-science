@@ -131,6 +131,8 @@ book:
   appendices:
     # Index of the lab exercises (one per chapter, 2 to 21).
     - exercises.qmd
+    # File management, zip files, and Mac/PC folder tasks for GIS.
+    - file-management.qmd
     - troubleshooting.qmd
     - glossary.qmd
     - references.qmd
