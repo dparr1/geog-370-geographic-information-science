@@ -56,7 +56,7 @@
    "what": "University holiday, no class"
   }
  ],
- "intro": "How the course runs. Students read the textbook chapters on geog370.org before class. Class meetings are for activities, discussion, peer review and presentations, not lecture. Mondays and Fridays are screen-free; Wednesday is laptop day when the activity needs it. Each student is in one weekly recitation (601 Tuesday or 602 Thursday) led by the TA, where both sections do the same lab exercise. There are 20 lab exercises (13 in recitation, 7 on your own), 4 individual projects with quad support, 5 thirty-minute paper exams (one per unit) and 4 presentation sessions, the last in the final exam slot.",
+ "intro": "How the course runs. Students read the textbook chapters on geog370.org before class. Class meetings are for activities, discussion, peer review and presentations, not lecture. Monday is laptop day when the activity needs it; Wednesdays and Fridays are screen-free. Each student is in one weekly recitation (601 Tuesday or 602 Thursday) led by the TA, where both sections do the same lab exercise. There are 20 lab exercises (13 in recitation, 7 on your own), 4 individual projects with quad support, 5 thirty-minute paper exams (one per unit) and 4 presentation sessions, the last in the final exam slot.",
  "projects": [
   {
    "project": "P1 Mapping a North Carolina Story",
@@ -73,7 +73,7 @@
   {
    "project": "P3 Answering a Spatial Question",
    "draws_on": "Unit 4 (Ch 14 to 17: buffers and overlay, geocoding, density, raster analysis)",
-   "milestones": "Kickoff Wed Mar 24 · M1 question + geocoded data Wed Mar 31 · M2 draft maps and memo for peer review Wed Apr 7 · Final Mon Apr 12",
+   "milestones": "Kickoff Mon Mar 22 · M1 question + geocoded data Wed Mar 31 · M2 draft maps and memo for peer review Mon Apr 5 · Final Mon Apr 12",
    "presentation": "Session 3: Wed Apr 14"
   },
   {
@@ -86,7 +86,7 @@
  "exams": [
   {
    "exam": "Exam 1",
-   "day": "Mon Jan 25",
+   "day": "Wed Jan 27",
    "covers": "Unit 1, Ch 1 to 4"
   },
   {
@@ -101,7 +101,7 @@
   },
   {
    "exam": "Exam 4",
-   "day": "Mon Apr 5",
+   "day": "Wed Apr 7",
    "covers": "Unit 4, Ch 14 to 17"
   },
   {
@@ -163,7 +163,7 @@
    "in_rec": "Ex: Census Data (Ch 9)",
    "own": "",
    "due": "Mon Feb 22",
-   "note": ""
+   "note": "Make a free OpenStreetMap account before the Mon Feb 22 mapathon."
   },
   {
    "week": "8",
@@ -172,7 +172,7 @@
    "in_rec": "Ex: Federal Data (Ch 10)",
    "own": "Ex: OSM Data Quality (Ch 11)",
    "due": "Mon Mar 1",
-   "note": "Make a free OpenStreetMap account before Wed Feb 24."
+   "note": ""
   },
   {
    "week": "9",
@@ -245,7 +245,7 @@
     {
      "class": "1",
      "day": "Wed Jan 6",
-     "laptop": "optional",
+     "laptop": "no",
      "title": "Welcome to Geographic Information Science",
      "in_class": "Welcome and course tour (geog370.org, recitations, grade bundles). Activity: \"GIS in your day\" warm-up.",
      "read": "Ch 1 What Is GIS? (skim before or after class)",
@@ -270,19 +270,19 @@
     {
      "class": "3",
      "day": "Mon Jan 11",
-     "laptop": "no",
-     "title": "Vector or Raster?",
-     "in_class": "Card sort of real datasets: vector or raster? Resolution on graph paper; topology errors by hand.",
-     "read": "Ch 2 What Is Geographic Data?",
+     "laptop": "yes",
+     "title": "Your GIS in Ten Minutes",
+     "in_class": "Software day: open QGIS or ArcGIS Pro, add NC counties, read the attribute table; compare the two programs.",
+     "read": "Ch 22 Getting to Know QGIS; Ch 23 Getting to Know ArcGIS Pro",
      "due": []
     },
     {
      "class": "4",
      "day": "Wed Jan 13",
-     "laptop": "yes",
-     "title": "Your GIS in Ten Minutes",
-     "in_class": "Software day: open QGIS or ArcGIS Pro, add NC counties, read the attribute table; compare the two programs.",
-     "read": "Ch 22 Getting to Know QGIS; Ch 23 Getting to Know ArcGIS Pro (read the one for the software you'll use)",
+     "laptop": "no",
+     "title": "Vector or Raster?",
+     "in_class": "Card sort of real datasets: vector or raster? Resolution on graph paper; topology errors by hand.",
+     "read": "Ch 2 What Is Geographic Data?",
      "due": []
     },
     {
@@ -302,9 +302,9 @@
     {
      "class": "6",
      "day": "Wed Jan 20",
-     "laptop": "yes",
+     "laptop": "no",
      "title": "Same Coordinates, Two Datums",
-     "in_class": "Same coordinates, two datums: plot the class's Old Well readings as WGS 84 and NAD27, then in State Plane.",
+     "in_class": "Datum shift on a two-grid paper map of the Old Well; State Plane distance by hand.",
      "read": "Ch 3 Location and Coordinate Systems",
      "due": [
       "Ex: Vector and Raster Data (Ch 2)"
@@ -327,10 +327,10 @@
     {
      "class": "8",
      "day": "Mon Jan 25",
-     "laptop": "no",
-     "title": "Exam 1 and Choosing a Projection",
-     "in_class": "EXAM 1 (Unit 1, Ch 1 to 4), first 30 minutes. Then: pick the projection for four map briefs.",
-     "read": "",
+     "laptop": "yes",
+     "title": "Datums and Projections in Software",
+     "in_class": "Datum shift and projections in software: the class's Old Well readings as WGS 84 vs NAD27; try projections on four map briefs.",
+     "read": "Ch 4 Map Projections",
      "due": [
       "Ex: Coordinates and Datums (Ch 3)"
      ]
@@ -338,9 +338,9 @@
     {
      "class": "9",
      "day": "Wed Jan 27",
-     "laptop": "yes",
-     "title": "Human SQL",
-     "in_class": "Human SQL (stand up if your row matches); query relay on NC counties; Project 1 data check.",
+     "laptop": "no",
+     "title": "Exam 1 and Human SQL",
+     "in_class": "EXAM 1 (Unit 1, Ch 1 to 4), first 30 minutes. Then: Human SQL (stand up if your row matches).",
      "read": "Ch 5 Attribute Data and Queries",
      "due": []
     },
@@ -363,10 +363,10 @@
     {
      "class": "11",
      "day": "Mon Feb 1",
-     "laptop": "no",
-     "title": "One-to-Many on Index Cards",
-     "in_class": "One-to-many vs many-to-one on index cards; draw a small relational database.",
-     "read": "Ch 6 Databases and Table Joins",
+     "laptop": "yes",
+     "title": "Queries and Spatial Joins in Software",
+     "in_class": "Query relay on NC counties; spatial join in software; Project 1 work time.",
+     "read": "Ch 5 Attribute Data and Queries; Ch 7 Spatial Joins",
      "due": [
       "Ex: Map Projections (Ch 4)"
      ]
@@ -374,10 +374,10 @@
     {
      "class": "12",
      "day": "Wed Feb 3",
-     "laptop": "yes",
-     "title": "Points in Polygons",
-     "in_class": "Point-in-polygon by hand, then a spatial join in software; Project 1 work time.",
-     "read": "Ch 7 Spatial Joins",
+     "laptop": "no",
+     "title": "One-to-Many on Index Cards; Points in Polygons by Hand",
+     "in_class": "One-to-many on index cards; point-in-polygon by hand; draw a small database.",
+     "read": "Ch 6 Databases and Table Joins; Ch 7 Spatial Joins",
      "due": []
     },
     {
@@ -399,9 +399,9 @@
     {
      "class": "14",
      "day": "Wed Feb 10",
-     "laptop": "yes",
+     "laptop": "no",
      "title": "Same Data, Four Maps",
-     "in_class": "Same data, four classifications: vote on the honest map; reclassify your Project 1 map.",
+     "in_class": "Same data, four classifications on paper; compute breaks by hand; layout check on printed drafts.",
      "read": "Ch 8 Data Classing and Choropleth Maps",
      "due": [
       "Ex: Attribute Queries (Ch 5)",
@@ -425,9 +425,9 @@
     {
      "class": "16",
      "day": "Mon Feb 15",
-     "laptop": "no",
-     "title": "Who Counts? Census Geography",
-     "in_class": "Census geography stack; decennial or ACS?; read a margin of error. Project 1 final due.",
+     "laptop": "yes",
+     "title": "Who Counts? Census Data Online",
+     "in_class": "Census geography stack; decennial or ACS?; find a table and its margin of error on data.census.gov. Project 1 final due.",
      "read": "Ch 9 Census Data",
      "due": [
       "Ex: Spatial Joins (Ch 7)",
@@ -463,9 +463,9 @@
     {
      "class": "19",
      "day": "Mon Feb 22",
-     "laptop": "no",
-     "title": "How Good Is OpenStreetMap?",
-     "in_class": "OSM vs the official layer on paper: completeness, positional accuracy, currency. Who maps the map?",
+     "laptop": "yes",
+     "title": "Mapathon",
+     "in_class": "20-minute mapathon on a HOT Tasking Manager project; download OSM data for your Project 2 study area.",
      "read": "Ch 11 OpenStreetMap and Data Quality",
      "due": [
       "Ex: Census Data (Ch 9)"
@@ -474,9 +474,9 @@
     {
      "class": "20",
      "day": "Wed Feb 24",
-     "laptop": "yes",
-     "title": "Mapathon",
-     "in_class": "20-minute mapathon on a HOT Tasking Manager project; download OSM data for your Project 2 study area.",
+     "laptop": "no",
+     "title": "How Good Is OpenStreetMap?",
+     "in_class": "OSM vs the official layer on paper: completeness, positional accuracy, currency. Who maps the map?",
      "read": "Ch 11 OpenStreetMap and Data Quality",
      "due": [
       "P2 Milestone 1: study area + data inventory"
@@ -499,9 +499,9 @@
     {
      "class": "22",
      "day": "Mon Mar 1",
-     "laptop": "no",
-     "title": "Contours by Hand",
-     "in_class": "Contour spot heights by hand; read slope and aspect off a printed hillshade.",
+     "laptop": "yes",
+     "title": "Terrain From a DEM",
+     "in_class": "DEM lab: hillshade, slope and contours from 10 m and 30 m DEMs; Project 2 work time.",
      "read": "Ch 13 Digital Elevation Models",
      "due": [
       "Ex: Federal Data (Ch 10)",
@@ -511,9 +511,9 @@
     {
      "class": "23",
      "day": "Wed Mar 3",
-     "laptop": "yes",
-     "title": "Terrain From a DEM",
-     "in_class": "DEM lab: hillshade, slope and contours from 10 m and 30 m DEMs; Project 2 work time.",
+     "laptop": "no",
+     "title": "Contours by Hand",
+     "in_class": "Contour spot heights by hand; read slope and aspect off a printed hillshade.",
      "read": "Ch 13 Digital Elevation Models",
      "due": []
     },
@@ -540,9 +540,9 @@
     {
      "class": "25",
      "day": "Mon Mar 15",
-     "laptop": "no",
-     "title": "Overlay on Transparencies",
-     "in_class": "Overlay with transparency sheets; design the buffer: what distance, and why?",
+     "laptop": "yes",
+     "title": "Selection Challenge",
+     "in_class": "Selection challenge: parcels near bus stops and outside the floodplain; Project 2 finishing. Project 2 final due.",
      "read": "Ch 14 Spatial Analysis: Selection, Buffers, and Overlay",
      "due": [
       "Ex: Uncertainty (Ch 12)",
@@ -552,9 +552,9 @@
     {
      "class": "26",
      "day": "Wed Mar 17",
-     "laptop": "yes",
-     "title": "Selection Challenge",
-     "in_class": "Selection challenge: parcels near bus stops and outside the floodplain; Project 2 finishing. Project 2 final due.",
+     "laptop": "no",
+     "title": "Overlay on Transparencies",
+     "in_class": "Overlay with transparency sheets; design the buffer: what distance, and why?",
      "read": "Ch 14 Spatial Analysis: Selection, Buffers, and Overlay",
      "due": [
       "PROJECT 2 FINAL"
@@ -577,9 +577,9 @@
     {
      "class": "28",
      "day": "Mon Mar 22",
-     "laptop": "no",
-     "title": "Geocode by Hand",
-     "in_class": "Human geocoder: parse and place ten addresses; match rate and the miss.",
+     "laptop": "yes",
+     "title": "Georeference a Historic Map; Project 3 Kickoff",
+     "in_class": "Georeference a 1915 Sanborn map of Chapel Hill; Project 3 kickoff.",
      "read": "Ch 15 Geocoding and Georeferencing",
      "due": [
       "Ex: Buffers and Overlay (Ch 14)",
@@ -589,9 +589,9 @@
     {
      "class": "29",
      "day": "Wed Mar 24",
-     "laptop": "yes",
-     "title": "Georeference a Historic Map; Project 3 Kickoff",
-     "in_class": "Georeference a 1915 Sanborn map of Chapel Hill; Project 3 kickoff.",
+     "laptop": "no",
+     "title": "Geocode by Hand",
+     "in_class": "Human geocoder: parse and place ten addresses; match rate and the miss.",
      "read": "Ch 15 Geocoding and Georeferencing",
      "due": []
     }
@@ -603,9 +603,9 @@
     {
      "class": "30",
      "day": "Mon Mar 29",
-     "laptop": "no",
-     "title": "Dots to Density",
-     "in_class": "Kernel density with dots on a transparency; density surface vs choropleth.",
+     "laptop": "yes",
+     "title": "Three Bandwidths, Three Stories",
+     "in_class": "Change the bandwidth: three maps, three stories; Project 3 work time. Project 3 Milestone 1 due.",
      "read": "Ch 16 Density and Neighborhoods",
      "due": [
       "Ex: Geocoding and Georeferencing (Ch 15)"
@@ -614,9 +614,9 @@
     {
      "class": "31",
      "day": "Wed Mar 31",
-     "laptop": "yes",
-     "title": "Three Bandwidths, Three Stories",
-     "in_class": "Change the bandwidth: three maps, three stories; Project 3 work time. Project 3 Milestone 1 due.",
+     "laptop": "no",
+     "title": "Dots to Density",
+     "in_class": "Kernel density with dots on a transparency; density surface vs choropleth.",
      "read": "Ch 16 Density and Neighborhoods",
      "due": [
       "P3 Milestone 1: question + geocoded data"
@@ -639,24 +639,23 @@
     {
      "class": "33",
      "day": "Mon Apr 5",
-     "laptop": "no",
-     "title": "Exam 4 and Project 3 Check-in",
-     "in_class": "EXAM 4 (Unit 4, Ch 14 to 17), first 30 minutes. Then: Project 3 check-in and layout sketch.",
-     "read": "",
-     "due": [
-      "Ex: Density (Ch 16)"
-     ]
-    },
-    {
-     "class": "34",
-     "day": "Wed Apr 7",
      "laptop": "yes",
      "title": "Project 3 Peer Review",
      "in_class": "Project 3 peer review on laptops (Form B); fix time. Project 3 Milestone 2 due.",
      "read": "",
      "due": [
+      "Ex: Density (Ch 16)",
       "P3 Milestone 2: draft maps and memo for peer review"
      ]
+    },
+    {
+     "class": "34",
+     "day": "Wed Apr 7",
+     "laptop": "no",
+     "title": "Exam 4 and Project 3 Fix Plan",
+     "in_class": "EXAM 4 (Unit 4, Ch 14 to 17), first 30 minutes. Then: Project 3 fix plan and layout sketch.",
+     "read": "",
+     "due": []
     },
     {
      "class": "35",
@@ -675,10 +674,10 @@
     {
      "class": "36",
      "day": "Mon Apr 12",
-     "laptop": "no",
-     "title": "Build a Semivariogram; Project 4 Kickoff",
-     "in_class": "Build a semivariogram from six points; Project 4 kickoff (suitability or risk).",
-     "read": "Ch 19 Kriging",
+     "laptop": "yes",
+     "title": "Semivariogram, Interpolation in Software; Project 4 Kickoff",
+     "in_class": "Semivariogram from six points; IDW and kriging in software; Project 4 kickoff (suitability or risk).",
+     "read": "Ch 18 Spatial Interpolation; Ch 19 Kriging",
      "due": [
       "Ex: Raster Analysis (Ch 17)",
       "PROJECT 3 FINAL"
@@ -713,9 +712,9 @@
     {
      "class": "39",
      "day": "Mon Apr 19",
-     "laptop": "no",
-     "title": "Hazard, Exposure, Vulnerability",
-     "in_class": "Hurricane Helene case: hazard, exposure, and vulnerability; change one weight.",
+     "laptop": "yes",
+     "title": "Hazard, Exposure, Vulnerability; Sensitivity Test",
+     "in_class": "Hurricane Helene case: hazard, exposure, vulnerability; sensitivity test of your Project 4 model in software.",
      "read": "Ch 21 Risk Analysis",
      "due": [
       "Ex: Interpolation (Ch 18)",
@@ -725,9 +724,9 @@
     {
      "class": "40",
      "day": "Wed Apr 21",
-     "laptop": "yes",
+     "laptop": "no",
      "title": "Project 4 Peer Review",
-     "in_class": "Sensitivity test; Project 4 peer review of full drafts. Project 4 Milestone 2 due.",
+     "in_class": "Project 4 peer review of printed full drafts; plan fixes. Project 4 Milestone 2 due.",
      "read": "",
      "due": [
       "P4 Milestone 2: full draft for peer review"
@@ -750,7 +749,7 @@
     {
      "class": "42",
      "day": "Mon Apr 26",
-     "laptop": "no",
+     "laptop": "yes",
      "title": "Practice Runs and Wrap-up",
      "in_class": "Project 4 practice runs (Form D); learning experiments wrap-up; course evaluations.",
      "read": "",

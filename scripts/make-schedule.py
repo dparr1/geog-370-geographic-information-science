@@ -137,9 +137,9 @@ w(f"This is the day-by-day plan for GEOG 370 in {d['term']}. We meet "
   "the class it is listed for: class time is for activities, discussion, peer review, and "
   "presentations, not lecture. Everything is due at **5 pm Eastern** on the day listed "
   "unless it says otherwise.\n")
-w("**Laptops on Wednesdays only, when needed.** Mondays and Fridays are screen-free, so "
-  "laptops stay closed. Wednesday is laptop day when the activity needs software; a few "
-  "Wednesdays (presentations) are screen-free too. Each class below is tagged *Laptop day* "
+w("**Laptops on Mondays only, when needed.** Wednesdays and Fridays are screen-free, so "
+  "laptops stay closed. Monday is laptop day when the activity needs software. Weeks with "
+  "no Monday class have no laptop day. Each class below is tagged *Laptop day* "
   "or *Screen-free*. The 30-minute exams are on paper. Recitations are in a computer lab with "
   "QGIS and ArcGIS Pro, so you never need your own laptop for an exercise. If you have an "
   "accommodation for using a laptop in class, it applies every day.\n")

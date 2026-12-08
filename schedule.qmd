@@ -15,7 +15,7 @@
 
 This is the day-by-day plan for GEOG 370 in Spring 2027. We meet **Mondays, Wednesdays, and Fridays, 2:30 pm to 3:20 pm** (classroom to be announced), and you also have **one recitation a week**: Section 601 on Tuesdays or Section 602 on Thursdays, in a computer lab with the teaching assistant. Read each chapter *before* the class it is listed for: class time is for activities, discussion, peer review, and presentations, not lecture. Everything is due at **5 pm Eastern** on the day listed unless it says otherwise.
 
-**Laptops on Wednesdays only, when needed.** Mondays and Fridays are screen-free, so laptops stay closed. Wednesday is laptop day when the activity needs software; a few Wednesdays (presentations) are screen-free too. Each class below is tagged *Laptop day* or *Screen-free*. The 30-minute exams are on paper. Recitations are in a computer lab with QGIS and ArcGIS Pro, so you never need your own laptop for an exercise. If you have an accommodation for using a laptop in class, it applies every day.
+**Laptops on Mondays only, when needed.** Wednesdays and Fridays are screen-free, so laptops stay closed. Monday is laptop day when the activity needs software. Weeks with no Monday class have no laptop day. Each class below is tagged *Laptop day* or *Screen-free*. The 30-minute exams are on paper. Recitations are in a computer lab with QGIS and ArcGIS Pro, so you never need your own laptop for an exercise. If you have an accommodation for using a laptop in class, it applies every day.
 
 Dates can change. Changes are announced in class and on Canvas, and this page and the calendars below are updated to match.
 
@@ -71,7 +71,7 @@ Each project is your own work, done with support from your **quad** (a team of f
 |:--|:--|:--|:--|
 | **P1 Mapping a North Carolina Story** | Units 1 and 2 (Ch 1 to 8: data models, coordinates, projections, queries, joins, classification) | Kickoff Fri Jan 22 · M1 question + joined data Fri Jan 29 · M2 draft map for peer review Fri Feb 5 · Final Mon Feb 15 | Session 1: Wed Feb 17 |
 | **P2 Building and Vetting a Dataset** | Unit 3 (Ch 9 to 13: Census, federal data, OpenStreetMap, uncertainty, DEMs) | Kickoff Fri Feb 19 · M1 study area + data inventory Wed Feb 24 · M2 draft quality report for peer review Fri Mar 5 · Final Wed Mar 17 | Session 2: Fri Mar 19 (gallery walk) |
-| **P3 Answering a Spatial Question** | Unit 4 (Ch 14 to 17: buffers and overlay, geocoding, density, raster analysis) | Kickoff Wed Mar 24 · M1 question + geocoded data Wed Mar 31 · M2 draft maps and memo for peer review Wed Apr 7 · Final Mon Apr 12 | Session 3: Wed Apr 14 |
+| **P3 Answering a Spatial Question** | Unit 4 (Ch 14 to 17: buffers and overlay, geocoding, density, raster analysis) | Kickoff Mon Mar 22 · M1 question + geocoded data Wed Mar 31 · M2 draft maps and memo for peer review Mon Apr 5 · Final Mon Apr 12 | Session 3: Wed Apr 14 |
 | **P4 Suitability or Risk Model** | Unit 5 (Ch 18 to 21: interpolation, kriging, suitability, risk) plus the whole course | Kickoff Mon Apr 12 · M1 proposal Fri Apr 16 · M2 full draft for peer review Wed Apr 21 · M3 practice run Mon Apr 26 · Final Final exam slot | Session 4: final exam slot (every quad) |
 
 ### Exams
@@ -80,10 +80,10 @@ Each exam is on paper and takes the first 30 minutes of class. There is no writt
 
 | Exam | Date | Covers |
 |:--|:--|:--|
-| **Exam 1** | Monday, January 25 | Unit 1, Ch 1 to 4 |
+| **Exam 1** | Wednesday, January 27 | Unit 1, Ch 1 to 4 |
 | **Exam 2** | Friday, February 12 | Unit 2, Ch 5 to 8 |
 | **Exam 3** | Friday, March 5 | Unit 3, Ch 9 to 13 |
-| **Exam 4** | Monday, April 5 | Unit 4, Ch 14 to 17 |
+| **Exam 4** | Wednesday, April 7 | Unit 4, Ch 14 to 17 |
 | **Exam 5** | Friday, April 23 | Unit 5, Ch 18 to 21 |
 
 ## Recitations and exercises {#sec-recitations}
@@ -116,7 +116,7 @@ Exam days and presentation sessions are highlighted.
 ::: {.sds-class}
 [Wednesday, January 6]{.sds-class-day} [Class 1]{.sds-class-n}
 
-[Laptop optional]{.sds-laptop .sds-laptop-yes} **In class:** Welcome and course tour (geog370.org, recitations, grade bundles). Activity: "GIS in your day" warm-up.
+[Screen-free]{.sds-laptop} **In class:** Welcome and course tour (geog370.org, recitations, grade bundles). Activity: "GIS in your day" warm-up.
 
 **Read before class:** [Ch 1 What Is GIS?](chapters/what-is-gis.qmd) (skim before or after class)
 
@@ -138,18 +138,18 @@ Exam days and presentation sessions are highlighted.
 ::: {.sds-class}
 [Monday, January 11]{.sds-class-day} [Class 3]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** Card sort of real datasets: vector or raster? Resolution on graph paper; topology errors by hand.
+[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Software day: open QGIS or ArcGIS Pro, add NC counties, read the attribute table; compare the two programs.
 
-**Read before class:** [Ch 2 What Is Geographic Data?](chapters/what-is-geographic-data.qmd)
+**Read before class:** [Ch 22 Getting to Know QGIS](chapters/qgis.qmd); [Ch 23 Getting to Know ArcGIS Pro](chapters/arcgis-pro.qmd)
 
 :::
 
 ::: {.sds-class}
 [Wednesday, January 13]{.sds-class-day} [Class 4]{.sds-class-n}
 
-[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Software day: open QGIS or ArcGIS Pro, add NC counties, read the attribute table; compare the two programs.
+[Screen-free]{.sds-laptop} **In class:** Card sort of real datasets: vector or raster? Resolution on graph paper; topology errors by hand.
 
-**Read before class:** [Ch 22 Getting to Know QGIS](chapters/qgis.qmd); [Ch 23 Getting to Know ArcGIS Pro](chapters/arcgis-pro.qmd) (read the one for the software you'll use)
+**Read before class:** [Ch 2 What Is Geographic Data?](chapters/what-is-geographic-data.qmd)
 
 :::
 
@@ -167,7 +167,7 @@ Exam days and presentation sessions are highlighted.
 ::: {.sds-class}
 [Wednesday, January 20]{.sds-class-day} [Class 6]{.sds-class-n}
 
-[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Same coordinates, two datums: plot the class's Old Well readings as WGS 84 and NAD27, then in State Plane.
+[Screen-free]{.sds-laptop} **In class:** Datum shift on a two-grid paper map of the Old Well; State Plane distance by hand.
 
 **Read before class:** [Ch 3 Location and Coordinate Systems](chapters/location-and-coordinates.qmd)
 
@@ -186,19 +186,21 @@ Exam days and presentation sessions are highlighted.
 
 ### Week 4 · Jan 25 to 29 · Unit 2: Attributes, Joins, and Classification · Recitation: Ch 4 exercise
 
-::: {.sds-class .sds-exam}
+::: {.sds-class}
 [Monday, January 25]{.sds-class-day} [Class 8]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** **EXAM 1** (Unit 1, Ch 1 to 4), first 30 minutes. Then: pick the projection for four map briefs.
+[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Datum shift and projections in software: the class's Old Well readings as WGS 84 vs NAD27; try projections on four map briefs.
+
+**Read before class:** [Ch 4 Map Projections](chapters/map-projections.qmd)
 
 **Due by 5 pm:** Exercise: [Coordinates and Datums](chapters/location-and-coordinates-exercise.qmd) (Ch 3)
 
 :::
 
-::: {.sds-class}
+::: {.sds-class .sds-exam}
 [Wednesday, January 27]{.sds-class-day} [Class 9]{.sds-class-n}
 
-[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Human SQL (stand up if your row matches); query relay on NC counties; Project 1 data check.
+[Screen-free]{.sds-laptop} **In class:** **EXAM 1** (Unit 1, Ch 1 to 4), first 30 minutes. Then: Human SQL (stand up if your row matches).
 
 **Read before class:** [Ch 5 Attribute Data and Queries](chapters/attribute-queries.qmd)
 
@@ -220,9 +222,9 @@ Exam days and presentation sessions are highlighted.
 ::: {.sds-class}
 [Monday, February 1]{.sds-class-day} [Class 11]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** One-to-many vs many-to-one on index cards; draw a small relational database.
+[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Query relay on NC counties; spatial join in software; Project 1 work time.
 
-**Read before class:** [Ch 6 Databases and Table Joins](chapters/database-joins.qmd)
+**Read before class:** [Ch 5 Attribute Data and Queries](chapters/attribute-queries.qmd); [Ch 7 Spatial Joins](chapters/spatial-joins.qmd)
 
 **Due by 5 pm:** Exercise: [Map Projections](chapters/map-projections-exercise.qmd) (Ch 4)
 
@@ -231,9 +233,9 @@ Exam days and presentation sessions are highlighted.
 ::: {.sds-class}
 [Wednesday, February 3]{.sds-class-day} [Class 12]{.sds-class-n}
 
-[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Point-in-polygon by hand, then a spatial join in software; Project 1 work time.
+[Screen-free]{.sds-laptop} **In class:** One-to-many on index cards; point-in-polygon by hand; draw a small database.
 
-**Read before class:** [Ch 7 Spatial Joins](chapters/spatial-joins.qmd)
+**Read before class:** [Ch 6 Databases and Table Joins](chapters/database-joins.qmd); [Ch 7 Spatial Joins](chapters/spatial-joins.qmd)
 
 :::
 
@@ -251,7 +253,7 @@ Exam days and presentation sessions are highlighted.
 ::: {.sds-class}
 [Wednesday, February 10]{.sds-class-day} [Class 14]{.sds-class-n}
 
-[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Same data, four classifications: vote on the honest map; reclassify your Project 1 map.
+[Screen-free]{.sds-laptop} **In class:** Same data, four classifications on paper; compute breaks by hand; layout check on printed drafts.
 
 **Read before class:** [Ch 8 Data Classing and Choropleth Maps](chapters/data-classing.qmd)
 
@@ -271,7 +273,7 @@ Exam days and presentation sessions are highlighted.
 ::: {.sds-class}
 [Monday, February 15]{.sds-class-day} [Class 16]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** Census geography stack; decennial or ACS?; read a margin of error. Project 1 final due.
+[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Census geography stack; decennial or ACS?; find a table and its margin of error on data.census.gov. Project 1 final due.
 
 **Read before class:** [Ch 9 Census Data](chapters/census-data.qmd)
 
@@ -302,7 +304,7 @@ Exam days and presentation sessions are highlighted.
 ::: {.sds-class}
 [Monday, February 22]{.sds-class-day} [Class 19]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** OSM vs the official layer on paper: completeness, positional accuracy, currency. Who maps the map?
+[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** 20-minute mapathon on a HOT Tasking Manager project; download OSM data for your Project 2 study area.
 
 **Read before class:** [Ch 11 OpenStreetMap and Data Quality](chapters/osm-data-quality.qmd)
 
@@ -313,7 +315,7 @@ Exam days and presentation sessions are highlighted.
 ::: {.sds-class}
 [Wednesday, February 24]{.sds-class-day} [Class 20]{.sds-class-n}
 
-[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** 20-minute mapathon on a HOT Tasking Manager project; download OSM data for your Project 2 study area.
+[Screen-free]{.sds-laptop} **In class:** OSM vs the official layer on paper: completeness, positional accuracy, currency. Who maps the map?
 
 **Read before class:** [Ch 11 OpenStreetMap and Data Quality](chapters/osm-data-quality.qmd)
 
@@ -335,7 +337,7 @@ Exam days and presentation sessions are highlighted.
 ::: {.sds-class}
 [Monday, March 1]{.sds-class-day} [Class 22]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** Contour spot heights by hand; read slope and aspect off a printed hillshade.
+[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** DEM lab: hillshade, slope and contours from 10 m and 30 m DEMs; Project 2 work time.
 
 **Read before class:** [Ch 13 Digital Elevation Models](chapters/digital-elevation-models.qmd)
 
@@ -346,7 +348,7 @@ Exam days and presentation sessions are highlighted.
 ::: {.sds-class}
 [Wednesday, March 3]{.sds-class-day} [Class 23]{.sds-class-n}
 
-[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** DEM lab: hillshade, slope and contours from 10 m and 30 m DEMs; Project 2 work time.
+[Screen-free]{.sds-laptop} **In class:** Contour spot heights by hand; read slope and aspect off a printed hillshade.
 
 **Read before class:** [Ch 13 Digital Elevation Models](chapters/digital-elevation-models.qmd)
 
@@ -370,7 +372,7 @@ No class and nothing due.
 ::: {.sds-class}
 [Monday, March 15]{.sds-class-day} [Class 25]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** Overlay with transparency sheets; design the buffer: what distance, and why?
+[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Selection challenge: parcels near bus stops and outside the floodplain; Project 2 finishing. Project 2 final due.
 
 **Read before class:** [Ch 14 Spatial Analysis: Selection, Buffers, and Overlay](chapters/spatial-analysis.qmd)
 
@@ -381,7 +383,7 @@ No class and nothing due.
 ::: {.sds-class}
 [Wednesday, March 17]{.sds-class-day} [Class 26]{.sds-class-n}
 
-[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Selection challenge: parcels near bus stops and outside the floodplain; Project 2 finishing. Project 2 final due.
+[Screen-free]{.sds-laptop} **In class:** Overlay with transparency sheets; design the buffer: what distance, and why?
 
 **Read before class:** [Ch 14 Spatial Analysis: Selection, Buffers, and Overlay](chapters/spatial-analysis.qmd)
 
@@ -401,7 +403,7 @@ No class and nothing due.
 ::: {.sds-class}
 [Monday, March 22]{.sds-class-day} [Class 28]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** Human geocoder: parse and place ten addresses; match rate and the miss.
+[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Georeference a 1915 Sanborn map of Chapel Hill; Project 3 kickoff.
 
 **Read before class:** [Ch 15 Geocoding and Georeferencing](chapters/geocoding-georeferencing.qmd)
 
@@ -412,7 +414,7 @@ No class and nothing due.
 ::: {.sds-class}
 [Wednesday, March 24]{.sds-class-day} [Class 29]{.sds-class-n}
 
-[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Georeference a 1915 Sanborn map of Chapel Hill; Project 3 kickoff.
+[Screen-free]{.sds-laptop} **In class:** Human geocoder: parse and place ten addresses; match rate and the miss.
 
 **Read before class:** [Ch 15 Geocoding and Georeferencing](chapters/geocoding-georeferencing.qmd)
 
@@ -423,7 +425,7 @@ No class and nothing due.
 ::: {.sds-class}
 [Monday, March 29]{.sds-class-day} [Class 30]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** Kernel density with dots on a transparency; density surface vs choropleth.
+[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Change the bandwidth: three maps, three stories; Project 3 work time. Project 3 Milestone 1 due.
 
 **Read before class:** [Ch 16 Density and Neighborhoods](chapters/density.qmd)
 
@@ -434,7 +436,7 @@ No class and nothing due.
 ::: {.sds-class}
 [Wednesday, March 31]{.sds-class-day} [Class 31]{.sds-class-n}
 
-[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Change the bandwidth: three maps, three stories; Project 3 work time. Project 3 Milestone 1 due.
+[Screen-free]{.sds-laptop} **In class:** Kernel density with dots on a transparency; density surface vs choropleth.
 
 **Read before class:** [Ch 16 Density and Neighborhoods](chapters/density.qmd)
 
@@ -453,21 +455,19 @@ No class and nothing due.
 
 ### Week 13 · Apr 5 to 9 · Unit 5: Surfaces and Spatial Modeling · Recitation: Ch 17 exercise
 
-::: {.sds-class .sds-exam}
-[Monday, April 5]{.sds-class-day} [Class 33]{.sds-class-n}
-
-[Screen-free]{.sds-laptop} **In class:** **EXAM 4** (Unit 4, Ch 14 to 17), first 30 minutes. Then: Project 3 check-in and layout sketch.
-
-**Due by 5 pm:** Exercise: [Density](chapters/density-exercise.qmd) (Ch 16)
-
-:::
-
 ::: {.sds-class}
-[Wednesday, April 7]{.sds-class-day} [Class 34]{.sds-class-n}
+[Monday, April 5]{.sds-class-day} [Class 33]{.sds-class-n}
 
 [Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Project 3 peer review on laptops (Form B); fix time. Project 3 Milestone 2 due.
 
-**Due by 5 pm:** P3 Milestone 2: draft maps and memo for peer review
+**Due by 5 pm:** Exercise: [Density](chapters/density-exercise.qmd) (Ch 16); P3 Milestone 2: draft maps and memo for peer review
+
+:::
+
+::: {.sds-class .sds-exam}
+[Wednesday, April 7]{.sds-class-day} [Class 34]{.sds-class-n}
+
+[Screen-free]{.sds-laptop} **In class:** **EXAM 4** (Unit 4, Ch 14 to 17), first 30 minutes. Then: Project 3 fix plan and layout sketch.
 
 :::
 
@@ -485,9 +485,9 @@ No class and nothing due.
 ::: {.sds-class}
 [Monday, April 12]{.sds-class-day} [Class 36]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** Build a semivariogram from six points; Project 4 kickoff (suitability or risk).
+[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Semivariogram from six points; IDW and kriging in software; Project 4 kickoff (suitability or risk).
 
-**Read before class:** [Ch 19 Kriging](chapters/kriging.qmd)
+**Read before class:** [Ch 18 Spatial Interpolation](chapters/interpolation.qmd); [Ch 19 Kriging](chapters/kriging.qmd)
 
 **Due by 5 pm:** Exercise: [Raster Analysis](chapters/raster-exercise.qmd) (Ch 17); PROJECT 3 FINAL
 
@@ -516,7 +516,7 @@ No class and nothing due.
 ::: {.sds-class}
 [Monday, April 19]{.sds-class-day} [Class 39]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** Hurricane Helene case: hazard, exposure, and vulnerability; change one weight.
+[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Hurricane Helene case: hazard, exposure, vulnerability; sensitivity test of your Project 4 model in software.
 
 **Read before class:** [Ch 21 Risk Analysis](chapters/risk-analysis.qmd)
 
@@ -527,7 +527,7 @@ No class and nothing due.
 ::: {.sds-class}
 [Wednesday, April 21]{.sds-class-day} [Class 40]{.sds-class-n}
 
-[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Sensitivity test; Project 4 peer review of full drafts. Project 4 Milestone 2 due.
+[Screen-free]{.sds-laptop} **In class:** Project 4 peer review of printed full drafts; plan fixes. Project 4 Milestone 2 due.
 
 **Due by 5 pm:** P4 Milestone 2: full draft for peer review
 
@@ -547,7 +547,7 @@ No class and nothing due.
 ::: {.sds-class}
 [Monday, April 26]{.sds-class-day} [Class 42]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** Project 4 practice runs (Form D); learning experiments wrap-up; course evaluations.
+[Laptop day]{.sds-laptop .sds-laptop-yes} **In class:** Project 4 practice runs (Form D); learning experiments wrap-up; course evaluations.
 
 **Due by 5 pm:** Exercise: [Suitability](chapters/suitability-modeling-exercise.qmd) (Ch 20); Exercise: [Risk](chapters/risk-analysis-exercise.qmd) (Ch 21); P4 Milestone 3: practice run
 
