@@ -20,6 +20,7 @@ project:
     # No quiz pages, not even as unlisted pages.
     - "!units/*-quiz.qmd"
     - "!chapters/*-quiz.qmd"
+    - troubleshooting.qmd
     - glossary.qmd
     - references.qmd
 
