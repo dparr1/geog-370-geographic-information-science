@@ -30,20 +30,20 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:class-20270106@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270106T143000
 DTEND;TZID=America/New_York:20270106T152000
 SUMMARY:GEOG 370: Welcome to Geographic Information Science
 LOCATION:classroom to be announced
-DESCRIPTION:Laptops optional today. In class: Welcome and course tour (geog
- 370.org\, recitations\, grade bundles). Activity: "GIS in your day" warm-u
- p.\n\nRead before class: Ch 1 What Is GIS? (skim before or after class)\n\
- nFull schedule: https://geog370.org/schedule.html
+DESCRIPTION:Screen-free class: no laptop needed. In class: Welcome and cour
+ se tour (geog370.org\, recitations\, grade bundles). Activity: "GIS in you
+ r day" warm-up.\n\nRead before class: Ch 1 What Is GIS? (skim before or af
+ ter class)\n\nFull schedule: https://geog370.org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270108@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270108T143000
 DTEND;TZID=America/New_York:20270108T152000
 SUMMARY:GEOG 370: Is It GIS?
@@ -56,7 +56,7 @@ URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-consent-form-and-course-survey-geog370-org-20270108@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270108T163000
 DTEND;TZID=America/New_York:20270108T170000
 SUMMARY:GEOG 370 due 5 pm: Consent form and course survey (geog370.org)
@@ -67,9 +67,23 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270111@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270111T143000
 DTEND;TZID=America/New_York:20270111T152000
+SUMMARY:GEOG 370: Your GIS in Ten Minutes (bring laptop)
+LOCATION:classroom to be announced
+DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Softwa
+ re day: open QGIS or ArcGIS Pro\, add NC counties\, read the attribute tab
+ le\; compare the two programs.\n\nRead before class: Ch 22 Getting to Know
+  QGIS\; Ch 23 Getting to Know ArcGIS Pro\n\nFull schedule: https://geog370
+ .org/schedule.html
+URL:https://geog370.org/schedule.html
+END:VEVENT
+BEGIN:VEVENT
+UID:class-20270113@geog370.org
+DTSTAMP:20261208T195118Z
+DTSTART;TZID=America/New_York:20270113T143000
+DTEND;TZID=America/New_York:20270113T152000
 SUMMARY:GEOG 370: Vector or Raster?
 LOCATION:classroom to be announced
 DESCRIPTION:Screen-free class: no laptop needed. In class: Card sort of rea
@@ -79,22 +93,8 @@ DESCRIPTION:Screen-free class: no laptop needed. In class: Card sort of rea
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
-UID:class-20270113@geog370.org
-DTSTAMP:20261204T030134Z
-DTSTART;TZID=America/New_York:20270113T143000
-DTEND;TZID=America/New_York:20270113T152000
-SUMMARY:GEOG 370: Your GIS in Ten Minutes (bring laptop)
-LOCATION:classroom to be announced
-DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Softwa
- re day: open QGIS or ArcGIS Pro\, add NC counties\, read the attribute tab
- le\; compare the two programs.\n\nRead before class: Ch 22 Getting to Know
-  QGIS\; Ch 23 Getting to Know ArcGIS Pro (read the one for the software yo
- u'll use)\n\nFull schedule: https://geog370.org/schedule.html
-URL:https://geog370.org/schedule.html
-END:VEVENT
-BEGIN:VEVENT
 UID:class-20270115@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270115T143000
 DTEND;TZID=America/New_York:20270115T152000
 SUMMARY:GEOG 370: Where Exactly Are You?
@@ -107,21 +107,21 @@ URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270120@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270120T143000
 DTEND;TZID=America/New_York:20270120T152000
-SUMMARY:GEOG 370: Same Coordinates\, Two Datums (bring laptop)
+SUMMARY:GEOG 370: Same Coordinates\, Two Datums
 LOCATION:classroom to be announced
-DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Same c
- oordinates\, two datums: plot the class's Old Well readings as WGS 84 and 
- NAD27\, then in State Plane.\n\nRead before class: Ch 3 Location and Coord
- inate Systems\n\nDue today by 5 pm: Ex: Vector and Raster Data (Ch 2)\n\nF
- ull schedule: https://geog370.org/schedule.html
+DESCRIPTION:Screen-free class: no laptop needed. In class: Datum shift on a
+  two-grid paper map of the Old Well\; State Plane distance by hand.\n\nRea
+ d before class: Ch 3 Location and Coordinate Systems\n\nDue today by 5 pm:
+  Ex: Vector and Raster Data (Ch 2)\n\nFull schedule: https://geog370.org/s
+ chedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-vector-and-raster-data-ch-2-20270120@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270120T163000
 DTEND;TZID=America/New_York:20270120T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Vector and Raster Data (Ch 2)
@@ -133,7 +133,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270122@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270122T143000
 DTEND;TZID=America/New_York:20270122T152000
 SUMMARY:GEOG 370: Peel the Earth\; Meet Your Quad
@@ -146,20 +146,21 @@ URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270125@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270125T143000
 DTEND;TZID=America/New_York:20270125T152000
-SUMMARY:GEOG 370: Exam 1 (first 30 min\, on paper)
+SUMMARY:GEOG 370: Datums and Projections in Software (bring laptop)
 LOCATION:classroom to be announced
-DESCRIPTION:Screen-free class: no laptop needed. In class: EXAM 1 (Unit 1\,
-  Ch 1 to 4)\, first 30 minutes. Then: pick the projection for four map bri
- efs.\n\nDue today by 5 pm: Ex: Coordinates and Datums (Ch 3)\n\nFull sched
- ule: https://geog370.org/schedule.html
+DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Datum 
+ shift and projections in software: the class's Old Well readings as WGS 84
+  vs NAD27\; try projections on four map briefs.\n\nRead before class: Ch 4
+  Map Projections\n\nDue today by 5 pm: Ex: Coordinates and Datums (Ch 3)\n
+ \nFull schedule: https://geog370.org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-coordinates-and-datums-ch-3-20270125@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270125T163000
 DTEND;TZID=America/New_York:20270125T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Coordinates and Datums (Ch 3)
@@ -171,20 +172,20 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270127@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270127T143000
 DTEND;TZID=America/New_York:20270127T152000
-SUMMARY:GEOG 370: Human SQL (bring laptop)
+SUMMARY:GEOG 370: Exam 1 (first 30 min\, on paper)
 LOCATION:classroom to be announced
-DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Human 
- SQL (stand up if your row matches)\; query relay on NC counties\; Project 
- 1 data check.\n\nRead before class: Ch 5 Attribute Data and Queries\n\nFul
- l schedule: https://geog370.org/schedule.html
+DESCRIPTION:Screen-free class: no laptop needed. In class: EXAM 1 (Unit 1\,
+  Ch 1 to 4)\, first 30 minutes. Then: Human SQL (stand up if your row matc
+ hes).\n\nRead before class: Ch 5 Attribute Data and Queries\n\nFull schedu
+ le: https://geog370.org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270129@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270129T143000
 DTEND;TZID=America/New_York:20270129T152000
 SUMMARY:GEOG 370: Join Detective
@@ -198,7 +199,7 @@ URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-p1-milestone-1-question-joined-data-20270129@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270129T163000
 DTEND;TZID=America/New_York:20270129T170000
 SUMMARY:GEOG 370 due 5 pm: P1 Milestone 1: question + joined data
@@ -209,20 +210,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270201@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270201T143000
 DTEND;TZID=America/New_York:20270201T152000
-SUMMARY:GEOG 370: One-to-Many on Index Cards
+SUMMARY:GEOG 370: Queries and Spatial Joins in Software (bring laptop)
 LOCATION:classroom to be announced
-DESCRIPTION:Screen-free class: no laptop needed. In class: One-to-many vs m
- any-to-one on index cards\; draw a small relational database.\n\nRead befo
- re class: Ch 6 Databases and Table Joins\n\nDue today by 5 pm: Ex: Map Pro
- jections (Ch 4)\n\nFull schedule: https://geog370.org/schedule.html
+DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Query 
+ relay on NC counties\; spatial join in software\; Project 1 work time.\n\n
+ Read before class: Ch 5 Attribute Data and Queries\; Ch 7 Spatial Joins\n\
+ nDue today by 5 pm: Ex: Map Projections (Ch 4)\n\nFull schedule: https://g
+ eog370.org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-map-projections-ch-4-20270201@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270201T163000
 DTEND;TZID=America/New_York:20270201T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Map Projections (Ch 4)
@@ -234,20 +236,20 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270203@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270203T143000
 DTEND;TZID=America/New_York:20270203T152000
-SUMMARY:GEOG 370: Points in Polygons (bring laptop)
+SUMMARY:GEOG 370: One-to-Many on Index Cards\; Points in Polygons by Hand
 LOCATION:classroom to be announced
-DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Point-
- in-polygon by hand\, then a spatial join in software\; Project 1 work time
- .\n\nRead before class: Ch 7 Spatial Joins\n\nFull schedule: https://geog3
- 70.org/schedule.html
+DESCRIPTION:Screen-free class: no laptop needed. In class: One-to-many on i
+ ndex cards\; point-in-polygon by hand\; draw a small database.\n\nRead bef
+ ore class: Ch 6 Databases and Table Joins\; Ch 7 Spatial Joins\n\nFull sch
+ edule: https://geog370.org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270205@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270205T143000
 DTEND;TZID=America/New_York:20270205T152000
 SUMMARY:GEOG 370: Project 1 Peer Review
@@ -260,7 +262,7 @@ URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-p1-milestone-2-draft-map-for-peer-review-20270205@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270205T163000
 DTEND;TZID=America/New_York:20270205T170000
 SUMMARY:GEOG 370 due 5 pm: P1 Milestone 2: draft map for peer review
@@ -271,21 +273,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270210@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270210T143000
 DTEND;TZID=America/New_York:20270210T152000
-SUMMARY:GEOG 370: Same Data\, Four Maps (bring laptop)
+SUMMARY:GEOG 370: Same Data\, Four Maps
 LOCATION:classroom to be announced
-DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Same d
- ata\, four classifications: vote on the honest map\; reclassify your Proje
- ct 1 map.\n\nRead before class: Ch 8 Data Classing and Choropleth Maps\n\n
- Due today by 5 pm: Ex: Attribute Queries (Ch 5)\; Ex: Table Joins (Ch 6)\n
- \nFull schedule: https://geog370.org/schedule.html
+DESCRIPTION:Screen-free class: no laptop needed. In class: Same data\, four
+  classifications on paper\; compute breaks by hand\; layout check on print
+ ed drafts.\n\nRead before class: Ch 8 Data Classing and Choropleth Maps\n\
+ nDue today by 5 pm: Ex: Attribute Queries (Ch 5)\; Ex: Table Joins (Ch 6)\
+ n\nFull schedule: https://geog370.org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-attribute-queries-ch-5-20270210@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270210T163000
 DTEND;TZID=America/New_York:20270210T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Attribute Queries (Ch 5)
@@ -297,7 +299,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-table-joins-ch-6-20270210@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270210T163000
 DTEND;TZID=America/New_York:20270210T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Table Joins (Ch 6)
@@ -309,7 +311,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270212@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270212T143000
 DTEND;TZID=America/New_York:20270212T152000
 SUMMARY:GEOG 370: Exam 2 (first 30 min\, on paper)
@@ -321,21 +323,22 @@ URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270215@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270215T143000
 DTEND;TZID=America/New_York:20270215T152000
-SUMMARY:GEOG 370: Who Counts? Census Geography
+SUMMARY:GEOG 370: Who Counts? Census Data Online (bring laptop)
 LOCATION:classroom to be announced
-DESCRIPTION:Screen-free class: no laptop needed. In class: Census geography
-  stack\; decennial or ACS?\; read a margin of error. Project 1 final due.\
- n\nRead before class: Ch 9 Census Data\n\nDue today by 5 pm: Ex: Spatial J
- oins (Ch 7)\; Ex: Data Classing (Ch 8)\; PROJECT 1 FINAL\n\nFull schedule:
-  https://geog370.org/schedule.html
+DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Census
+  geography stack\; decennial or ACS?\; find a table and its margin of erro
+ r on data.census.gov. Project 1 final due.\n\nRead before class: Ch 9 Cens
+ us Data\n\nDue today by 5 pm: Ex: Spatial Joins (Ch 7)\; Ex: Data Classing
+  (Ch 8)\; PROJECT 1 FINAL\n\nFull schedule: https://geog370.org/schedule.h
+ tml
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-spatial-joins-ch-7-20270215@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270215T163000
 DTEND;TZID=America/New_York:20270215T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Spatial Joins (Ch 7)
@@ -347,7 +350,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-data-classing-ch-8-20270215@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270215T163000
 DTEND;TZID=America/New_York:20270215T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Data Classing (Ch 8)
@@ -359,7 +362,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:due-project-1-final-20270215@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270215T163000
 DTEND;TZID=America/New_York:20270215T170000
 SUMMARY:GEOG 370 due 5 pm: PROJECT 1 FINAL
@@ -370,7 +373,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270217@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270217T143000
 DTEND;TZID=America/New_York:20270217T152000
 SUMMARY:GEOG 370: Presentation Session 1
@@ -382,7 +385,7 @@ URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270219@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270219T143000
 DTEND;TZID=America/New_York:20270219T152000
 SUMMARY:GEOG 370: Find the Source\; Project 2 Kickoff
@@ -396,7 +399,7 @@ URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-p1-peer-evaluation-form-e-20270219@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270219T163000
 DTEND;TZID=America/New_York:20270219T170000
 SUMMARY:GEOG 370 due 5 pm: P1 peer evaluation (Form E)
@@ -407,21 +410,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270222@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270222T143000
 DTEND;TZID=America/New_York:20270222T152000
-SUMMARY:GEOG 370: How Good Is OpenStreetMap?
+SUMMARY:GEOG 370: Mapathon (bring laptop)
 LOCATION:classroom to be announced
-DESCRIPTION:Screen-free class: no laptop needed. In class: OSM vs the offic
- ial layer on paper: completeness\, positional accuracy\, currency. Who map
- s the map?\n\nRead before class: Ch 11 OpenStreetMap and Data Quality\n\nD
- ue today by 5 pm: Ex: Census Data (Ch 9)\n\nFull schedule: https://geog370
- .org/schedule.html
+DESCRIPTION:Laptop day: bring your laptop if you have one. In class: 20-min
+ ute mapathon on a HOT Tasking Manager project\; download OSM data for your
+  Project 2 study area.\n\nRead before class: Ch 11 OpenStreetMap and Data 
+ Quality\n\nDue today by 5 pm: Ex: Census Data (Ch 9)\n\nFull schedule: htt
+ ps://geog370.org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-census-data-ch-9-20270222@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270222T163000
 DTEND;TZID=America/New_York:20270222T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Census Data (Ch 9)
@@ -433,21 +436,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270224@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270224T143000
 DTEND;TZID=America/New_York:20270224T152000
-SUMMARY:GEOG 370: Mapathon (bring laptop)
+SUMMARY:GEOG 370: How Good Is OpenStreetMap?
 LOCATION:classroom to be announced
-DESCRIPTION:Laptop day: bring your laptop if you have one. In class: 20-min
- ute mapathon on a HOT Tasking Manager project\; download OSM data for your
-  Project 2 study area.\n\nRead before class: Ch 11 OpenStreetMap and Data 
- Quality\n\nDue today by 5 pm: P2 Milestone 1: study area + data inventory\
- n\nFull schedule: https://geog370.org/schedule.html
+DESCRIPTION:Screen-free class: no laptop needed. In class: OSM vs the offic
+ ial layer on paper: completeness\, positional accuracy\, currency. Who map
+ s the map?\n\nRead before class: Ch 11 OpenStreetMap and Data Quality\n\nD
+ ue today by 5 pm: P2 Milestone 1: study area + data inventory\n\nFull sche
+ dule: https://geog370.org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-p2-milestone-1-study-area-data-inventory-20270224@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270224T163000
 DTEND;TZID=America/New_York:20270224T170000
 SUMMARY:GEOG 370 due 5 pm: P2 Milestone 1: study area + data inventory
@@ -458,7 +461,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270226@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270226T143000
 DTEND;TZID=America/New_York:20270226T152000
 SUMMARY:GEOG 370: How Sure Are You?
@@ -471,21 +474,21 @@ URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270301@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270301T143000
 DTEND;TZID=America/New_York:20270301T152000
-SUMMARY:GEOG 370: Contours by Hand
+SUMMARY:GEOG 370: Terrain From a DEM (bring laptop)
 LOCATION:classroom to be announced
-DESCRIPTION:Screen-free class: no laptop needed. In class: Contour spot hei
- ghts by hand\; read slope and aspect off a printed hillshade.\n\nRead befo
- re class: Ch 13 Digital Elevation Models\n\nDue today by 5 pm: Ex: Federal
-  Data (Ch 10)\; Ex: OSM Data Quality (Ch 11)\n\nFull schedule: https://geo
- g370.org/schedule.html
+DESCRIPTION:Laptop day: bring your laptop if you have one. In class: DEM la
+ b: hillshade\, slope and contours from 10 m and 30 m DEMs\; Project 2 work
+  time.\n\nRead before class: Ch 13 Digital Elevation Models\n\nDue today b
+ y 5 pm: Ex: Federal Data (Ch 10)\; Ex: OSM Data Quality (Ch 11)\n\nFull sc
+ hedule: https://geog370.org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-federal-data-ch-10-20270301@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270301T163000
 DTEND;TZID=America/New_York:20270301T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Federal Data (Ch 10)
@@ -497,7 +500,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-osm-data-quality-ch-11-20270301@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270301T163000
 DTEND;TZID=America/New_York:20270301T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: OSM Data Quality (Ch 11)
@@ -509,20 +512,20 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270303@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270303T143000
 DTEND;TZID=America/New_York:20270303T152000
-SUMMARY:GEOG 370: Terrain From a DEM (bring laptop)
+SUMMARY:GEOG 370: Contours by Hand
 LOCATION:classroom to be announced
-DESCRIPTION:Laptop day: bring your laptop if you have one. In class: DEM la
- b: hillshade\, slope and contours from 10 m and 30 m DEMs\; Project 2 work
-  time.\n\nRead before class: Ch 13 Digital Elevation Models\n\nFull schedu
- le: https://geog370.org/schedule.html
+DESCRIPTION:Screen-free class: no laptop needed. In class: Contour spot hei
+ ghts by hand\; read slope and aspect off a printed hillshade.\n\nRead befo
+ re class: Ch 13 Digital Elevation Models\n\nFull schedule: https://geog370
+ .org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270305@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270305T143000
 DTEND;TZID=America/New_York:20270305T152000
 SUMMARY:GEOG 370: Exam 3 (first 30 min\, on paper)
@@ -536,7 +539,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:due-p2-milestone-2-draft-quality-report-for-peer-review-20270305@geog37
  0.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270305T163000
 DTEND;TZID=America/New_York:20270305T170000
 SUMMARY:GEOG 370 due 5 pm: P2 Milestone 2: draft quality report for peer re
@@ -548,21 +551,22 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270315@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270315T143000
 DTEND;TZID=America/New_York:20270315T152000
-SUMMARY:GEOG 370: Overlay on Transparencies
+SUMMARY:GEOG 370: Selection Challenge (bring laptop)
 LOCATION:classroom to be announced
-DESCRIPTION:Screen-free class: no laptop needed. In class: Overlay with tra
- nsparency sheets\; design the buffer: what distance\, and why?\n\nRead bef
- ore class: Ch 14 Spatial Analysis: Selection\, Buffers\, and Overlay\n\nDu
- e today by 5 pm: Ex: Uncertainty (Ch 12)\; Ex: DEMs (Ch 13)\n\nFull schedu
- le: https://geog370.org/schedule.html
+DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Select
+ ion challenge: parcels near bus stops and outside the floodplain\; Project
+  2 finishing. Project 2 final due.\n\nRead before class: Ch 14 Spatial Ana
+ lysis: Selection\, Buffers\, and Overlay\n\nDue today by 5 pm: Ex: Uncerta
+ inty (Ch 12)\; Ex: DEMs (Ch 13)\n\nFull schedule: https://geog370.org/sche
+ dule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-uncertainty-ch-12-20270315@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270315T163000
 DTEND;TZID=America/New_York:20270315T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Uncertainty (Ch 12)
@@ -574,7 +578,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-dems-ch-13-20270315@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270315T163000
 DTEND;TZID=America/New_York:20270315T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: DEMs (Ch 13)
@@ -586,21 +590,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270317@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270317T143000
 DTEND;TZID=America/New_York:20270317T152000
-SUMMARY:GEOG 370: Selection Challenge (bring laptop)
+SUMMARY:GEOG 370: Overlay on Transparencies
 LOCATION:classroom to be announced
-DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Select
- ion challenge: parcels near bus stops and outside the floodplain\; Project
-  2 finishing. Project 2 final due.\n\nRead before class: Ch 14 Spatial Ana
- lysis: Selection\, Buffers\, and Overlay\n\nDue today by 5 pm: PROJECT 2 F
- INAL\n\nFull schedule: https://geog370.org/schedule.html
+DESCRIPTION:Screen-free class: no laptop needed. In class: Overlay with tra
+ nsparency sheets\; design the buffer: what distance\, and why?\n\nRead bef
+ ore class: Ch 14 Spatial Analysis: Selection\, Buffers\, and Overlay\n\nDu
+ e today by 5 pm: PROJECT 2 FINAL\n\nFull schedule: https://geog370.org/sch
+ edule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-project-2-final-20270317@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270317T163000
 DTEND;TZID=America/New_York:20270317T170000
 SUMMARY:GEOG 370 due 5 pm: PROJECT 2 FINAL
@@ -611,7 +615,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270319@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270319T143000
 DTEND;TZID=America/New_York:20270319T152000
 SUMMARY:GEOG 370: Presentation Session 2
@@ -623,21 +627,22 @@ URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270322@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270322T143000
 DTEND;TZID=America/New_York:20270322T152000
-SUMMARY:GEOG 370: Geocode by Hand
+SUMMARY:GEOG 370: Georeference a Historic Map\; Project 3 Kickoff (bring la
+ ptop)
 LOCATION:classroom to be announced
-DESCRIPTION:Screen-free class: no laptop needed. In class: Human geocoder: 
- parse and place ten addresses\; match rate and the miss.\n\nRead before cl
- ass: Ch 15 Geocoding and Georeferencing\n\nDue today by 5 pm: Ex: Buffers 
- and Overlay (Ch 14)\; P2 peer evaluation (Form E)\n\nFull schedule: https:
- //geog370.org/schedule.html
+DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Georef
+ erence a 1915 Sanborn map of Chapel Hill\; Project 3 kickoff.\n\nRead befo
+ re class: Ch 15 Geocoding and Georeferencing\n\nDue today by 5 pm: Ex: Buf
+ fers and Overlay (Ch 14)\; P2 peer evaluation (Form E)\n\nFull schedule: h
+ ttps://geog370.org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-buffers-and-overlay-ch-14-20270322@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270322T163000
 DTEND;TZID=America/New_York:20270322T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Buffers and Overlay (Ch 14)
@@ -649,7 +654,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:due-p2-peer-evaluation-form-e-20270322@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270322T163000
 DTEND;TZID=America/New_York:20270322T170000
 SUMMARY:GEOG 370 due 5 pm: P2 peer evaluation (Form E)
@@ -660,35 +665,34 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270324@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270324T143000
 DTEND;TZID=America/New_York:20270324T152000
-SUMMARY:GEOG 370: Georeference a Historic Map\; Project 3 Kickoff (bring la
- ptop)
+SUMMARY:GEOG 370: Geocode by Hand
 LOCATION:classroom to be announced
-DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Georef
- erence a 1915 Sanborn map of Chapel Hill\; Project 3 kickoff.\n\nRead befo
- re class: Ch 15 Geocoding and Georeferencing\n\nFull schedule: https://geo
- g370.org/schedule.html
+DESCRIPTION:Screen-free class: no laptop needed. In class: Human geocoder: 
+ parse and place ten addresses\; match rate and the miss.\n\nRead before cl
+ ass: Ch 15 Geocoding and Georeferencing\n\nFull schedule: https://geog370.
+ org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270329@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270329T143000
 DTEND;TZID=America/New_York:20270329T152000
-SUMMARY:GEOG 370: Dots to Density
+SUMMARY:GEOG 370: Three Bandwidths\, Three Stories (bring laptop)
 LOCATION:classroom to be announced
-DESCRIPTION:Screen-free class: no laptop needed. In class: Kernel density w
- ith dots on a transparency\; density surface vs choropleth.\n\nRead before
-  class: Ch 16 Density and Neighborhoods\n\nDue today by 5 pm: Ex: Geocodin
- g and Georeferencing (Ch 15)\n\nFull schedule: https://geog370.org/schedul
- e.html
+DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Change
+  the bandwidth: three maps\, three stories\; Project 3 work time. Project 
+ 3 Milestone 1 due.\n\nRead before class: Ch 16 Density and Neighborhoods\n
+ \nDue today by 5 pm: Ex: Geocoding and Georeferencing (Ch 15)\n\nFull sche
+ dule: https://geog370.org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-geocoding-and-georeferencing-ch-15-20270329@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270329T163000
 DTEND;TZID=America/New_York:20270329T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Geocoding and Georeferencing (Ch 15)
@@ -700,21 +704,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270331@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270331T143000
 DTEND;TZID=America/New_York:20270331T152000
-SUMMARY:GEOG 370: Three Bandwidths\, Three Stories (bring laptop)
+SUMMARY:GEOG 370: Dots to Density
 LOCATION:classroom to be announced
-DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Change
-  the bandwidth: three maps\, three stories\; Project 3 work time. Project 
- 3 Milestone 1 due.\n\nRead before class: Ch 16 Density and Neighborhoods\n
- \nDue today by 5 pm: P3 Milestone 1: question + geocoded data\n\nFull sche
- dule: https://geog370.org/schedule.html
+DESCRIPTION:Screen-free class: no laptop needed. In class: Kernel density w
+ ith dots on a transparency\; density surface vs choropleth.\n\nRead before
+  class: Ch 16 Density and Neighborhoods\n\nDue today by 5 pm: P3 Milestone
+  1: question + geocoded data\n\nFull schedule: https://geog370.org/schedul
+ e.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-p3-milestone-1-question-geocoded-data-20270331@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270331T163000
 DTEND;TZID=America/New_York:20270331T170000
 SUMMARY:GEOG 370 due 5 pm: P3 Milestone 1: question + geocoded data
@@ -725,7 +729,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270402@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270402T143000
 DTEND;TZID=America/New_York:20270402T152000
 SUMMARY:GEOG 370: Map Algebra on Grid Paper
@@ -738,20 +742,20 @@ URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270405@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270405T143000
 DTEND;TZID=America/New_York:20270405T152000
-SUMMARY:GEOG 370: Exam 4 (first 30 min\, on paper)
+SUMMARY:GEOG 370: Project 3 Peer Review (bring laptop)
 LOCATION:classroom to be announced
-DESCRIPTION:Screen-free class: no laptop needed. In class: EXAM 4 (Unit 4\,
-  Ch 14 to 17)\, first 30 minutes. Then: Project 3 check-in and layout sket
- ch.\n\nDue today by 5 pm: Ex: Density (Ch 16)\n\nFull schedule: https://ge
- og370.org/schedule.html
+DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Projec
+ t 3 peer review on laptops (Form B)\; fix time. Project 3 Milestone 2 due.
+ \n\nDue today by 5 pm: Ex: Density (Ch 16)\; P3 Milestone 2: draft maps an
+ d memo for peer review\n\nFull schedule: https://geog370.org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-density-ch-16-20270405@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270405T163000
 DTEND;TZID=America/New_York:20270405T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Density (Ch 16)
@@ -762,34 +766,33 @@ URL:https://geog370.org/schedule.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:class-20270407@geog370.org
-DTSTAMP:20261204T030134Z
-DTSTART;TZID=America/New_York:20270407T143000
-DTEND;TZID=America/New_York:20270407T152000
-SUMMARY:GEOG 370: Project 3 Peer Review (bring laptop)
-LOCATION:classroom to be announced
-DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Projec
- t 3 peer review on laptops (Form B)\; fix time. Project 3 Milestone 2 due.
- \n\nDue today by 5 pm: P3 Milestone 2: draft maps and memo for peer review
- \n\nFull schedule: https://geog370.org/schedule.html
-URL:https://geog370.org/schedule.html
-END:VEVENT
-BEGIN:VEVENT
-UID:due-p3-milestone-2-draft-maps-and-memo-for-peer-review-20270407@geog370
+UID:due-p3-milestone-2-draft-maps-and-memo-for-peer-review-20270405@geog370
  .org
-DTSTAMP:20261204T030134Z
-DTSTART;TZID=America/New_York:20270407T163000
-DTEND;TZID=America/New_York:20270407T170000
+DTSTAMP:20261208T195118Z
+DTSTART;TZID=America/New_York:20270405T163000
+DTEND;TZID=America/New_York:20270405T170000
 SUMMARY:GEOG 370 due 5 pm: P3 Milestone 2: draft maps and memo for peer rev
  iew
-DESCRIPTION:Due by 5 pm on Wednesday\, April 7. See the project sheet or th
- e Schedule page.\n\nFull schedule: https://geog370.org/schedule.html
+DESCRIPTION:Due by 5 pm on Monday\, April 5. See the project sheet or the S
+ chedule page.\n\nFull schedule: https://geog370.org/schedule.html
 URL:https://geog370.org/schedule.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:class-20270407@geog370.org
+DTSTAMP:20261208T195118Z
+DTSTART;TZID=America/New_York:20270407T143000
+DTEND;TZID=America/New_York:20270407T152000
+SUMMARY:GEOG 370: Exam 4 (first 30 min\, on paper)
+LOCATION:classroom to be announced
+DESCRIPTION:Screen-free class: no laptop needed. In class: EXAM 4 (Unit 4\,
+  Ch 14 to 17)\, first 30 minutes. Then: Project 3 fix plan and layout sket
+ ch.\n\nFull schedule: https://geog370.org/schedule.html
+URL:https://geog370.org/schedule.html
+END:VEVENT
+BEGIN:VEVENT
 UID:class-20270409@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270409T143000
 DTEND;TZID=America/New_York:20270409T152000
 SUMMARY:GEOG 370: Human Interpolation
@@ -802,20 +805,22 @@ URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270412@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270412T143000
 DTEND;TZID=America/New_York:20270412T152000
-SUMMARY:GEOG 370: Build a Semivariogram\; Project 4 Kickoff
+SUMMARY:GEOG 370: Semivariogram\, Interpolation in Software\; Project 4 Kic
+ koff (bring laptop)
 LOCATION:classroom to be announced
-DESCRIPTION:Screen-free class: no laptop needed. In class: Build a semivari
- ogram from six points\; Project 4 kickoff (suitability or risk).\n\nRead b
- efore class: Ch 19 Kriging\n\nDue today by 5 pm: Ex: Raster Analysis (Ch 1
- 7)\; PROJECT 3 FINAL\n\nFull schedule: https://geog370.org/schedule.html
+DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Semiva
+ riogram from six points\; IDW and kriging in software\; Project 4 kickoff 
+ (suitability or risk).\n\nRead before class: Ch 18 Spatial Interpolation\;
+  Ch 19 Kriging\n\nDue today by 5 pm: Ex: Raster Analysis (Ch 17)\; PROJECT
+  3 FINAL\n\nFull schedule: https://geog370.org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-raster-analysis-ch-17-20270412@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270412T163000
 DTEND;TZID=America/New_York:20270412T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Raster Analysis (Ch 17)
@@ -827,7 +832,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:due-project-3-final-20270412@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270412T163000
 DTEND;TZID=America/New_York:20270412T170000
 SUMMARY:GEOG 370 due 5 pm: PROJECT 3 FINAL
@@ -838,7 +843,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270414@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270414T143000
 DTEND;TZID=America/New_York:20270414T152000
 SUMMARY:GEOG 370: Presentation Session 3
@@ -850,7 +855,7 @@ URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270416@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270416T143000
 DTEND;TZID=America/New_York:20270416T152000
 SUMMARY:GEOG 370: Site the Food Truck
@@ -864,7 +869,7 @@ URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-p3-peer-evaluation-form-e-20270416@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270416T163000
 DTEND;TZID=America/New_York:20270416T170000
 SUMMARY:GEOG 370 due 5 pm: P3 peer evaluation (Form E)
@@ -875,7 +880,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:due-p4-milestone-1-proposal-20270416@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270416T163000
 DTEND;TZID=America/New_York:20270416T170000
 SUMMARY:GEOG 370 due 5 pm: P4 Milestone 1: proposal
@@ -886,21 +891,22 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270419@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270419T143000
 DTEND;TZID=America/New_York:20270419T152000
-SUMMARY:GEOG 370: Hazard\, Exposure\, Vulnerability
+SUMMARY:GEOG 370: Hazard\, Exposure\, Vulnerability\; Sensitivity Test (bri
+ ng laptop)
 LOCATION:classroom to be announced
-DESCRIPTION:Screen-free class: no laptop needed. In class: Hurricane Helene
-  case: hazard\, exposure\, and vulnerability\; change one weight.\n\nRead 
- before class: Ch 21 Risk Analysis\n\nDue today by 5 pm: Ex: Interpolation 
- (Ch 18)\; Ex: Kriging (Ch 19)\n\nFull schedule: https://geog370.org/schedu
- le.html
+DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Hurric
+ ane Helene case: hazard\, exposure\, vulnerability\; sensitivity test of y
+ our Project 4 model in software.\n\nRead before class: Ch 21 Risk Analysis
+ \n\nDue today by 5 pm: Ex: Interpolation (Ch 18)\; Ex: Kriging (Ch 19)\n\n
+ Full schedule: https://geog370.org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-interpolation-ch-18-20270419@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270419T163000
 DTEND;TZID=America/New_York:20270419T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Interpolation (Ch 18)
@@ -912,7 +918,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-kriging-ch-19-20270419@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270419T163000
 DTEND;TZID=America/New_York:20270419T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Kriging (Ch 19)
@@ -924,20 +930,20 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270421@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270421T143000
 DTEND;TZID=America/New_York:20270421T152000
-SUMMARY:GEOG 370: Project 4 Peer Review (bring laptop)
+SUMMARY:GEOG 370: Project 4 Peer Review
 LOCATION:classroom to be announced
-DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Sensit
- ivity test\; Project 4 peer review of full drafts. Project 4 Milestone 2 d
- ue.\n\nDue today by 5 pm: P4 Milestone 2: full draft for peer review\n\nFu
- ll schedule: https://geog370.org/schedule.html
+DESCRIPTION:Screen-free class: no laptop needed. In class: Project 4 peer r
+ eview of printed full drafts\; plan fixes. Project 4 Milestone 2 due.\n\nD
+ ue today by 5 pm: P4 Milestone 2: full draft for peer review\n\nFull sched
+ ule: https://geog370.org/schedule.html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-p4-milestone-2-full-draft-for-peer-review-20270421@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270421T163000
 DTEND;TZID=America/New_York:20270421T170000
 SUMMARY:GEOG 370 due 5 pm: P4 Milestone 2: full draft for peer review
@@ -948,7 +954,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270423@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270423T143000
 DTEND;TZID=America/New_York:20270423T152000
 SUMMARY:GEOG 370: Exam 5 (first 30 min\, on paper)
@@ -961,20 +967,21 @@ URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:class-20270426@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270426T143000
 DTEND;TZID=America/New_York:20270426T152000
-SUMMARY:GEOG 370: Practice Runs and Wrap-up
+SUMMARY:GEOG 370: Practice Runs and Wrap-up (bring laptop)
 LOCATION:classroom to be announced
-DESCRIPTION:Screen-free class: no laptop needed. In class: Project 4 practi
- ce runs (Form D)\; learning experiments wrap-up\; course evaluations.\n\nD
- ue today by 5 pm: Ex: Suitability (Ch 20)\; Ex: Risk (Ch 21)\; P4 Mileston
- e 3: practice run\n\nFull schedule: https://geog370.org/schedule.html
+DESCRIPTION:Laptop day: bring your laptop if you have one. In class: Projec
+ t 4 practice runs (Form D)\; learning experiments wrap-up\; course evaluat
+ ions.\n\nDue today by 5 pm: Ex: Suitability (Ch 20)\; Ex: Risk (Ch 21)\; P
+ 4 Milestone 3: practice run\n\nFull schedule: https://geog370.org/schedule
+ .html
 URL:https://geog370.org/schedule.html
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-suitability-ch-20-20270426@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270426T163000
 DTEND;TZID=America/New_York:20270426T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Suitability (Ch 20)
@@ -986,7 +993,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:due-ex-risk-ch-21-20270426@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270426T163000
 DTEND;TZID=America/New_York:20270426T170000
 SUMMARY:GEOG 370 due 5 pm: Exercise: Risk (Ch 21)
@@ -998,7 +1005,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:due-p4-milestone-3-practice-run-20270426@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;TZID=America/New_York:20270426T163000
 DTEND;TZID=America/New_York:20270426T170000
 SUMMARY:GEOG 370 due 5 pm: P4 Milestone 3: practice run
@@ -1009,7 +1016,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:rec601-20270112@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:GEOG 370 recitation 601: Vector and Raster Data (Ch 2)
@@ -1023,7 +1030,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:rec601-20270119@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:GEOG 370 recitation 601: Coordinates and Datums (Ch 3)
@@ -1036,7 +1043,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:rec601-20270126@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 SUMMARY:GEOG 370 recitation 601: Map Projections (Ch 4)
@@ -1049,7 +1056,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:rec601-20270202@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
 SUMMARY:GEOG 370 recitation 601: Attribute Queries (Ch 5)
@@ -1063,7 +1070,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:rec601-20270209@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270209
 DTEND;VALUE=DATE:20270210
 SUMMARY:GEOG 370 recitation 601: Spatial Joins (Ch 7)
@@ -1077,35 +1084,35 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:rec601-20270216@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270216
 DTEND;VALUE=DATE:20270217
 SUMMARY:GEOG 370 recitation 601: Census Data (Ch 9)
 LOCATION:computer lab to be announced
 DESCRIPTION:Recitation 601\, in the computer lab with the TA. In recitation
- : Census Data (Ch 9).\n\nDue (5 pm): Mon Feb 22.\n\nFull schedule: https:/
- /geog370.org/schedule.html#sec-recitations
+ : Census Data (Ch 9).\n\nDue (5 pm): Mon Feb 22.\n\nMake a free OpenStreet
+ Map account before the Mon Feb 22 mapathon.\n\nFull schedule: https://geog
+ 370.org/schedule.html#sec-recitations
 URL:https://geog370.org/schedule.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:rec601-20270223@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270223
 DTEND;VALUE=DATE:20270224
 SUMMARY:GEOG 370 recitation 601: Federal Data (Ch 10)
 LOCATION:computer lab to be announced
 DESCRIPTION:Recitation 601\, in the computer lab with the TA. In recitation
  : Federal Data (Ch 10).\n\nOn your own this week: OSM Data Quality (Ch 11)
- .\n\nDue (5 pm): Mon Mar 1.\n\nMake a free OpenStreetMap account before We
- d Feb 24.\n\nFull schedule: https://geog370.org/schedule.html#sec-recitati
- ons
+ .\n\nDue (5 pm): Mon Mar 1.\n\nFull schedule: https://geog370.org/schedule
+ .html#sec-recitations
 URL:https://geog370.org/schedule.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:rec601-20270302@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270302
 DTEND;VALUE=DATE:20270303
 SUMMARY:GEOG 370 recitation 601: Uncertainty (Ch 12)
@@ -1119,7 +1126,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:rec601-20270316@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270316
 DTEND;VALUE=DATE:20270317
 SUMMARY:GEOG 370 recitation 601: Buffers and Overlay (Ch 14)
@@ -1133,7 +1140,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:rec601-20270323@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270323
 DTEND;VALUE=DATE:20270324
 SUMMARY:GEOG 370 recitation 601: Optional open lab (Tuesday only)
@@ -1150,7 +1157,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:rec601-20270330@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270330
 DTEND;VALUE=DATE:20270331
 SUMMARY:GEOG 370 recitation 601: Density (Ch 16)
@@ -1163,7 +1170,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:rec601-20270406@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270406
 DTEND;VALUE=DATE:20270407
 SUMMARY:GEOG 370 recitation 601: Raster Analysis (Ch 17)
@@ -1177,7 +1184,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:rec601-20270413@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270413
 DTEND;VALUE=DATE:20270414
 SUMMARY:GEOG 370 recitation 601: Interpolation (Ch 18)
@@ -1191,7 +1198,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:rec601-20270420@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270420
 DTEND;VALUE=DATE:20270421
 SUMMARY:GEOG 370 recitation 601: Suitability (Ch 20)
@@ -1206,7 +1213,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:noclass-20270118@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:GEOG 370: Martin Luther King Jr. Day\, no class
@@ -1216,7 +1223,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:noclass-20270208@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270208
 DTEND;VALUE=DATE:20270209
 SUMMARY:GEOG 370: Well-Being Day\, no class
@@ -1226,7 +1233,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:noclass-20270308@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270308
 DTEND;VALUE=DATE:20270313
 SUMMARY:GEOG 370: Spring break\, no class
@@ -1236,7 +1243,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:noclass-20270325@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:GEOG 370: Well-Being Day\, no classes at UNC (no Thursday recitatio
@@ -1247,7 +1254,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:noclass-20270326@geog370.org
-DTSTAMP:20261204T030134Z
+DTSTAMP:20261208T195118Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:GEOG 370: University holiday\, no class
