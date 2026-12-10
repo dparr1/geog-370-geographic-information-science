@@ -4,7 +4,7 @@
 <!--
   Public on geog370.org (listed in PUBLIC_PAGES in assets/auth-gate.html) and
   linked from the sign-in screen. Matches the student data consent form
-  (the GEOG 215 version is GEOG_215_Student_Data_Consent_Form.docx; make a GEOG 370 copy). If the site starts recording
+  (GEOG_370_Student_Data_Consent_Form.docx, made from the GEOG 215 form). If the site starts recording
   something new, or adds a third-party service, update this page and the form.
 -->
 ```
