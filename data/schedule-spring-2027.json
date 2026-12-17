@@ -5,22 +5,22 @@
  "draft": true,
  "meets": {
   "days": "Mondays, Wednesdays, and Fridays",
-  "start": "14:30",
-  "end": "15:20",
-  "location": "classroom to be announced"
+  "start": "09:05",
+  "end": "09:55",
+  "location": "Carolina Hall 220"
  },
  "recitations": {
-  "601": {
+  "701": {
    "day": "Tuesday",
-   "start": "",
-   "end": "",
-   "location": "computer lab to be announced"
+   "start": "11:00",
+   "end": "11:50",
+   "location": "Carolina Hall 322"
   },
-  "602": {
+  "702": {
    "day": "Thursday",
-   "start": "",
-   "end": "",
-   "location": "computer lab to be announced"
+   "start": "14:00",
+   "end": "14:50",
+   "location": "Carolina Hall 322"
   }
  },
  "final_slot": {
@@ -56,7 +56,7 @@
    "what": "University holiday, no class"
   }
  ],
- "intro": "How the course runs. Students read the textbook chapters on geog370.org before class. Class meetings are for activities, discussion, peer review and presentations, not lecture. Monday is laptop day when the activity needs it; Wednesdays and Fridays are screen-free. Each student is in one weekly recitation (601 Tuesday or 602 Thursday) led by the TA, where both sections do the same lab exercise. There are 20 lab exercises (13 in recitation, 7 on your own), 4 individual projects with quad support, 5 thirty-minute paper exams (one per unit) and 4 presentation sessions, the last in the final exam slot.",
+ "intro": "How the course runs. Students read the textbook chapters on geog370.org before class. Class meetings are for activities, discussion, peer review and presentations, not lecture. Monday is laptop day when the activity needs it; Wednesdays and Fridays are screen-free. Each student is in one weekly recitation (701 Tuesday or 702 Thursday) led by the TA, where both sections do the same lab exercise. There are 20 lab exercises (13 in recitation, 7 on your own), 4 individual projects with quad support, 5 thirty-minute paper exams (one per unit) and 4 presentation sessions, the last in the final exam slot.",
  "projects": [
   {
    "project": "P1 Mapping a North Carolina Story",

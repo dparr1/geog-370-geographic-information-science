@@ -10,10 +10,10 @@
 ```
 
 ::: {.callout-warning appearance="simple"}
-**Draft.** This is the working plan for Spring 2027. Rooms, recitation times, and the final exam slot are not published yet, and any date here can change.
+**Draft.** This is the working plan for Spring 2027. The final exam slot is not published yet, and any date here can change.
 :::
 
-This is the day-by-day plan for GEOG 370 in Spring 2027. We meet **Mondays, Wednesdays, and Fridays, 2:30 pm to 3:20 pm** (classroom to be announced), and you also have **one recitation a week**: Section 601 on Tuesdays or Section 602 on Thursdays, in a computer lab with the teaching assistant. Read each chapter *before* the class it is listed for: class time is for activities, discussion, peer review, and presentations, not lecture. Everything is due at **5 pm Eastern** on the day listed unless it says otherwise.
+This is the day-by-day plan for GEOG 370 in Spring 2027. We meet **Mondays, Wednesdays, and Fridays, 9:05 am to 9:55 am** (Carolina Hall 220), and you also have **one recitation a week**: Section 701 on Tuesdays or Section 702 on Thursdays, in a computer lab with the teaching assistant. Read each chapter *before* the class it is listed for: class time is for activities, discussion, peer review, and presentations, not lecture. Everything is due at **5 pm Eastern** on the day listed unless it says otherwise.
 
 **Laptops on Mondays only, when needed.** Wednesdays and Fridays are screen-free, so laptops stay closed. Monday is laptop day when the activity needs software. Weeks with no Monday class have no laptop day. Each class below is tagged *Laptop day* or *Screen-free*. The 30-minute exams are on paper. Recitations are in a computer lab with QGIS and ArcGIS Pro, so you never need your own laptop for an exercise. If you have an accommodation for using a laptop in class, it applies every day.
 
@@ -27,8 +27,8 @@ Subscribe once and every class, exam, presentation, and due date appears in your
 
 | Your section | Calendar link | |
 |:--|:--|:--|
-| **Section 601** (Tuesday recitation) | <https://geog370.org/calendar/geog370-spring-2027-601.ics> | [Subscribe on this device](webcal://geog370.org/calendar/geog370-spring-2027-601.ics){.btn .btn-primary .btn-sm role="button"} [Download .ics](calendar/geog370-spring-2027-601.ics){.btn .btn-outline-primary .btn-sm role="button" download="geog370-spring-2027-601.ics"} |
-| **Section 602** (Thursday recitation) | <https://geog370.org/calendar/geog370-spring-2027-602.ics> | [Subscribe on this device](webcal://geog370.org/calendar/geog370-spring-2027-602.ics){.btn .btn-primary .btn-sm role="button"} [Download .ics](calendar/geog370-spring-2027-602.ics){.btn .btn-outline-primary .btn-sm role="button" download="geog370-spring-2027-602.ics"} |
+| **Section 701** (Tuesday recitation) | <https://geog370.org/calendar/geog370-spring-2027-701.ics> | [Subscribe on this device](webcal://geog370.org/calendar/geog370-spring-2027-701.ics){.btn .btn-primary .btn-sm role="button"} [Download .ics](calendar/geog370-spring-2027-701.ics){.btn .btn-outline-primary .btn-sm role="button" download="geog370-spring-2027-701.ics"} |
+| **Section 702** (Thursday recitation) | <https://geog370.org/calendar/geog370-spring-2027-702.ics> | [Subscribe on this device](webcal://geog370.org/calendar/geog370-spring-2027-702.ics){.btn .btn-primary .btn-sm role="button"} [Download .ics](calendar/geog370-spring-2027-702.ics){.btn .btn-outline-primary .btn-sm role="button" download="geog370-spring-2027-702.ics"} |
 
 ::: {.panel-tabset}
 
@@ -90,7 +90,7 @@ Each exam is on paper and takes the first 30 minutes of class. There is no writt
 
 You are in **one** recitation section, and both sections do the same thing each week. You do one lab exercise in recitation with the TA, and some weeks a second exercise on your own. Every exercise has a QGIS and an ArcGIS Pro version. Exercises are due at **5 pm** on the Monday after your recitation week (the day after a holiday Monday moves it to Wednesday), and each has a free, no-penalty **4-day extension**. There is no recitation in Week 1, in spring break, or in the last week. In Week 11 Thursday is a Well-Being Day, so neither section has a recitation exercise: Tuesday is an optional open lab for either section.
 
-| Week | Tue (601) | Thu (602) | In recitation | On your own | Due (5 pm) |
+| Week | Tue (701) | Thu (702) | In recitation | On your own | Due (5 pm) |
 |:-:|:--|:--|:--|:--|:--|
 | 2 | Tue Jan 12 | Thu Jan 14 | [Vector and Raster Data](chapters/what-is-geographic-data-exercise.qmd) (Ch 2) |  | Wed Jan 20 |
 | 3 | Tue Jan 19 | Thu Jan 21 | [Coordinates and Datums](chapters/location-and-coordinates-exercise.qmd) (Ch 3) |  | Mon Jan 25 |

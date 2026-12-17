@@ -33,9 +33,9 @@ The teaching assistant also holds office hours each week: see the [Office Hours]
 
 ## Course essentials
 
-- **Meeting times:** Mondays, Wednesdays, and Fridays, 2:30–3:20 pm (Section 006)
+- **Meeting times:** Mondays, Wednesdays, and Fridays, 9:05–9:55 am (Section 007)
 - **Location:** Carolina Hall 220
-- **Recitations:** Carolina Hall 322. Section 601, Tuesdays 2–2:50 pm; Section 602, Thursdays 12:30–1:20 pm
+- **Recitations:** Carolina Hall 322. Section 701, Tuesdays 11–11:50 am; Section 702, Thursdays 2–2:50 pm
 - **Credit hours:** 3
 - **Prerequisites:** None
 - **Target audience:** Geospatial Data Science majors, GISc minors, Data Science minors, Data Science BA, Geography majors, General Education
@@ -67,10 +67,10 @@ A concept- and data-driven course that introduces students to geographic data an
 
 | | When | Where |
 |:--|:--|:--|
-| **Lecture** (Section 006) | Mondays, Wednesdays, and Fridays, 2:30–3:20 pm | Carolina Hall 220 |
-| **Recitation 601** | Tuesdays, 2–2:50 pm | Carolina Hall 322 |
-| **Recitation 602** | Thursdays, 12:30–1:20 pm | Carolina Hall 322 |
-| **Final exam** | Friday, December 4, 8–11 am | Carolina Hall 220 |
+| **Lecture** (Section 007) | Mondays, Wednesdays, and Fridays, 9:05–9:55 am | Carolina Hall 220 |
+| **Recitation 701** | Tuesdays, 11–11:50 am | Carolina Hall 322 |
+| **Recitation 702** | Thursdays, 2–2:50 pm | Carolina Hall 322 |
+| **Final exam slot** | To be published by UNC (Presentation Session 4) | Carolina Hall 220 |
 
 ## Class schedule
 
