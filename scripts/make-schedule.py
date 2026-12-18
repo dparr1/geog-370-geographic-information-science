@@ -5,8 +5,8 @@
 
 Reads  data/schedule-spring-2027.json        (made from the semester plan)
 Writes schedule.qmd                           (Course > Schedule page)
-       calendar/geog370-spring-2027-601.ics   (Section 601, Tuesday recitation)
-       calendar/geog370-spring-2027-602.ics   (Section 602, Thursday recitation)
+       calendar/geog370-spring-2027-701.ics   (Section 701, Tuesday recitation)
+       calendar/geog370-spring-2027-702.ics   (Section 702, Thursday recitation)
 
 Everything is generated: edit the JSON, then run this script (and
 scripts/make-checklist.py) from the repository root. Standard library only.
@@ -32,7 +32,7 @@ PAGE = ROOT / "schedule.qmd"
 SITE = "https://geog370.org"
 PAGE_URL = f"{SITE}/schedule.html"
 TZ = "America/New_York"
-SECTIONS = ("601", "602")
+SECTIONS = ("701", "702")
 
 
 def ics_path(sec):
@@ -127,12 +127,12 @@ w("""# Schedule {.unnumbered}
 """)
 if d.get("draft"):
     w("""::: {.callout-warning appearance="simple"}
-**Draft.** This is the working plan for Spring 2027. Rooms, recitation times, and the final exam slot are not published yet, and any date here can change.
+**Draft.** This is the working plan for Spring 2027. The final exam slot is not published yet, and any date here can change.
 :::
 """)
 w(f"This is the day-by-day plan for GEOG 370 in {d['term']}. We meet "
   f"**{meets['days']}, {clock(start)} to {clock(end)}** ({meets['location']}), and "
-  "you also have **one recitation a week**: Section 601 on Tuesdays or Section 602 on "
+  "you also have **one recitation a week**: Section 701 on Tuesdays or Section 702 on "
   "Thursdays, in a computer lab with the teaching assistant. Read each chapter *before* "
   "the class it is listed for: class time is for activities, discussion, peer review, and "
   "presentations, not lecture. Everything is due at **5 pm Eastern** on the day listed "
@@ -222,7 +222,7 @@ w("You are in **one** recitation section, and both sections do the same thing ea
   "and each has a free, no-penalty **4-day extension**. There is no recitation in Week 1, in "
   "spring break, or in the last week. In Week 11 Thursday is a Well-Being Day, so neither "
   "section has a recitation exercise: Tuesday is an optional open lab for either section.\n")
-w("| Week | Tue (601) | Thu (602) | In recitation | On your own | Due (5 pm) |")
+w("| Week | Tue (701) | Thu (702) | In recitation | On your own | Due (5 pm) |")
 w("|:-:|:--|:--|:--|:--|:--|")
 for r in d["recitation_weeks"]:
     w("| " + " | ".join(md_cell(x) for x in (

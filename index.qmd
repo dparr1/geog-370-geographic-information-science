@@ -50,8 +50,8 @@ Sign in inside the app by typing the 6-digit code from the sign-in email (the li
 
 ## Course at a glance
 
-- **Meets:** Mondays, Wednesdays, and Fridays, 2:30–3:20 pm, Carolina Hall 220 (Section 006)
-- **Recitations:** Carolina Hall 322. Section 601, Tuesdays 2–2:50 pm; Section 602, Thursdays 12:30–1:20 pm
+- **Meets:** Mondays, Wednesdays, and Fridays, 9:05–9:55 am, Carolina Hall 220 (Section 007)
+- **Recitations:** Carolina Hall 322. Section 701, Tuesdays 11–11:50 am; Section 702, Thursdays 2–2:50 pm
 - **Credit hours:** 3. No prerequisites.
 - **Gen Ed:** IDEAs in Action FC-QUANT or FC-NATSCI
 - **Software:** QGIS and ArcGIS Pro (installed on the recitation lab computers)
