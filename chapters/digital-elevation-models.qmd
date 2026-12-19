@@ -17,6 +17,41 @@ By the end of this chapter you should be able to:
 6.  Work through a line-of-sight test by hand, and explain how a viewshed repeats it for every cell.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 13
+
+A one-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-033.mp4 title="Introduction to Chapter 13, Digital Elevation Models" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-033.mp4 title="Introduction to Chapter 13, Digital Elevation Models" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 13, Digital Elevation Models. In this chapter, here are some key things to look for.
+
+This chapter is about the most widely used raster of all, the digital elevation model: a grid where every cell holds one height. You'll see how we got from pictures of hills to contour lines to DEMs, and how lidar and radar collect elevation today.
+
+You'll learn when to use a bare-earth DEM and when to use a surface model that includes roofs and treetops, and how to download the right resolution from The National Map, and check it before you trust it.
+
+Then you'll turn elevations into terrain: slope, aspect, hillshade, and viewsheds. You'll work a slope calculation by hand from a three by three window of numbers, and see why the method changes the answer.
+
+By the end, you can make the slope map, the hillshade under a colored DEM, and the viewshed that every topographic basemap and every cell tower plan depends on. Let's head for the hills.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-033.mp4>
+:::
+:::
+
 A raster stores the world as a grid of cells, each with a value (Chapter 2). The most widely used raster of all holds elevation. Engineers use it to route roads and pipelines, hydrologists to predict where floodwater will go, ecologists to explain why a cove forest grows on one side of a ridge and not the other, and phone companies to decide where a tower will be seen. This chapter covers where elevation data come from, how to get them, and four tools that turn elevation into answers: slope, hillshade, aspect, and viewshed. The maps use a real elevation model of Linville Gorge, in the Blue Ridge Mountains of North Carolina.
 
 ## From hill drawings to numbers {#sec-dem-history}
@@ -195,6 +230,47 @@ A DEM can have problems, and every tool you run on it inherits them. A quick hil
 The units mistake is the most common one students make. If your slope map is almost one color, check the coordinate system first.
 
 ## Slope {#sec-slope}
+
+::: {.callout-note appearance="simple"}
+## Watch: How slope and hillshade come from a DEM
+
+A three-minute video that works one slope and hillshade calculation by hand from a 3 by 3 window of a DEM. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-034.mp4 title="How slope and hillshade come from a DEM" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-034.mp4 title="How slope and hillshade come from a DEM" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+A DEM is just a grid of numbers. So how does software turn numbers into steepness, and steepness into a shaded picture of the hills? It looks at one cell and its eight neighbors, works out the answer, and then moves one cell over and does it again.
+
+Here's one window from the chapter, with 50 meter cells. Slope is rise over run, in two directions at once: how fast the ground changes from west to east, and from south to north.
+
+Horn's method, which ArcGIS Pro and QGIS use, weights each side of the window. The east column is 50, plus two times 50, plus 80: 230. The west column is 70, plus two times 95, plus 85: 345. The difference, over eight cell widths, gives a west-to-east change of minus 0.2875.
+
+Do the same for the north and south rows, 250 and 345, and you get minus 0.2375. Combine the two changes like the sides of a right triangle, take the arctangent, and the slope of the center cell is 20.5 degrees.
+
+Use only the four direct neighbors instead, Fleming and Hoffer's method, and the same window gives 27.2 degrees. Almost 7 degrees apart, from the same numbers. The method is part of the result.
+
+The same two changes give the direction the slope faces, its aspect: here, about 50 degrees, northeast. Now add the sun, at the default azimuth of 315 degrees, from the northwest, and an altitude of 45 degrees. A cell that faces the sun is bright, and one that faces away is dark.
+
+For this cell, the relative radiance comes out at 0.639. Scale it to an 8-bit image, 0 to 255, and the cell gets a value of 163, a medium-light gray.
+
+Then the window moves one cell over, and does it all again, for every cell in the DEM. That's a neighborhood function. Millions of little windows later, you have a slope map and a hillshade.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-034.mp4>
+:::
+:::
 
 ### Rise over run
 
@@ -379,6 +455,47 @@ ArcGIS Pro's surface tools need the Spatial Analyst or 3D Analyst extension. Its
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 13 muddiest points
+
+Now that you've worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-035.mp4 title="Chapter 13 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-035.mp4 title="Chapter 13 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Elevation tools are easy to run and easy to get wrong. These are the four mistakes behind most of the trouble in Chapter 13, starting with the most common one of all.
+
+One: z-units versus x and y units. If your DEM's x and y are in degrees but its heights are in meters, every cell looks about 0.0003 units wide while rising tens of meters. Every slope comes out nearly vertical, and the map is almost one color. Project the DEM to a coordinate system in meters, such as UTM or North Carolina State Plane, or set a z-factor.
+
+If your slope map is almost all one color, check the coordinate system first. That's the chapter's advice, and it fixes most cases.
+
+Two: degrees versus percent. A 45 degree slope is 100 percent, because the rise equals the run. Percent has no upper limit. Road signs and building codes use percent; most science uses degrees. Check which one your slope layer is in before you set a threshold.
+
+Three: the right surface. Use a bare-earth DEM for water, because water runs over the ground, not over the treetops. Use a surface model, with roofs and canopy, for anything light or radio waves travel through, like a viewshed or solar exposure. Copernicus GLO-30 is a surface model, so in a forest it shows the treetops.
+
+Four: check before you analyze. Voids are holes with no data. Sinks are cells lower than all their neighbors; most are errors, and they trap water in flow models, so run Fill first. Seams and stripes show up best in a quick hillshade.
+
+And light your hillshade from the northwest. Light it from the southeast and many readers see valleys as ridges.
+
+These come from the chapter's own warnings.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-035.mp4>
+:::
 :::
 
 ## Summary

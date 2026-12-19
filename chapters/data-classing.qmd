@@ -17,6 +17,41 @@ By the end of this chapter you should be able to:
 6.  Class and symbolize a choropleth map in ArcGIS Pro and QGIS.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 8
+
+A one-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-021.mp4 title="Introduction to Chapter 8, Data Classing and Choropleth Maps" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-021.mp4 title="Introduction to Chapter 8, Data Classing and Choropleth Maps" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 8, Data Classing and Choropleth Maps. In this chapter, here are some key things to look for.
+
+Most thematic maps of places, from election results to disease rates, are choropleth maps: maps that shade each area by its value. Every GIS makes one in a few clicks. This chapter is about the decisions behind those clicks.
+
+First, normalize. A map of raw counts mostly shows where the people are, so we turn counts into rates and densities. Then look at the data. North Carolina's densities are strongly skewed: half the counties have fewer than 116 people per square mile, but Mecklenburg has over 2,300.
+
+Then the two decisions: how many classes to use, and where to put the breaks. You will compare six classification methods, from equal interval to natural breaks, and measure how well each fits the data.
+
+By the end, you will be able to choose a method that fits both your data and your map's purpose, and make the map in ArcGIS Pro or QGIS. Let's make some maps.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-021.mp4>
+:::
+:::
+
 The chapters so far have put attribute data into a GIS, queried it, and joined it to boundaries. The next step is to show it, and the simplest analysis of all is a map. Most thematic maps of places, from election results to disease rates, are **choropleth maps**: maps that shade each area by its value. They look easy to make, and every GIS will make one in a few clicks. But behind every choropleth map are two decisions that can change its story completely: how many classes to use, and where to put the breaks between them.
 
 This chapter maps one dataset, the population density of North Carolina's 100 counties, many different ways. Every difference you see between the maps comes from those two decisions, not from the data.
@@ -94,6 +129,45 @@ Classing is a kind of **map generalization**, the cartographer's toolkit for dec
 One kind of detail is lost on every choropleth map, classed or not. A county's density is an average. It doesn't mean that people are spread evenly across the county: Mecklenburg has dense neighborhoods and nearly empty ones, and most of Hyde County's people live in a few small towns. Assuming that everyone in an area shares its average value is the **ecological fallacy**. Maps that redistribute values within each area, such as **dasymetric maps**, which place people only on land where people live, are one answer to it.
 
 ## Where to put the breaks {#sec-classification-methods}
+
+::: {.callout-note appearance="simple"}
+## Watch: Same data, four maps
+
+A two-minute video that maps North Carolina's county densities with four classification methods and compares the results. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-022.mp4 title="Same data, four maps" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-022.mp4 title="Same data, four maps" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Let's map North Carolina's county population densities four ways, and watch where each method puts its class breaks.
+
+First, equal interval. It divides the range, from 7 to about 2,350 people per square mile, into classes of equal width, about 470 each. The breaks are easy to read. But the data are skewed, so 91 of the 100 counties land in the lightest class. The map says little except that a few cities are dense.
+
+Second, quantile. It puts the same number of counties in each class: with five classes, 20 each. Every shade gets used, and readers find quantile maps easy to read. But the top class runs from 289 all the way to 2,356, so Mecklenburg looks the same as counties with an eighth of its density.
+
+Third, natural breaks, also called Jenks, the default in ArcGIS Pro. It looks for gaps in the data and makes each class as alike inside as possible. Here it spends most of its classes on the few urban counties, and 73 counties share the lightest shade.
+
+Fourth, standard deviation. Breaks sit at steps above and below the mean, so it pairs with a diverging color scheme: one color below average, another above. But it assumes a bell-shaped distribution, and these data are anything but. Mecklenburg is more than six standard deviations above the mean.
+
+How do you judge the fit? The goodness of variance fit runs from 0 to 1. Natural breaks scores 0.96, quantile only 0.53. But the quantile map shows far more of the state's geography. A high score means the classes describe the values well. Whether they tell the story well depends on the map's purpose.
+
+So: look at the histogram, try several methods, and trust a pattern that shows up in all of them.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-022.mp4>
+:::
+:::
 
 ### Classing as modeling
 
@@ -270,6 +344,45 @@ $k \approx 1 + 3.3 \log_{10}(1000) = 1 + 3.3 \times 3$.
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 8 muddiest points
+
+Now that you've worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-023.mp4 title="Chapter 8 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-023.mp4 title="Chapter 8 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Choropleth maps are easy to make and easy to get wrong. These are five things to watch for.
+
+One: counts versus rates. Map the number of COVID-19 cases by county, and Wake and Mecklenburg come out darkest, because that's where the people are. It doesn't show where the risk was highest. Big areas and big populations have big counts. Divide by population for a rate, or by area for a density.
+
+Here's the rule of thumb: if a number would grow just because the area or its population grew, normalize it before you make a choropleth map. Raw counts belong on a proportional symbol map instead.
+
+Two: too many classes. Most readers can tell apart about five to seven shades of one color. Beyond that, they confuse neighboring classes. Five or six is a good default.
+
+Three: comparing natural breaks maps. Natural breaks fits the breaks to one dataset, so a 2010 map and a 2025 map get different breaks, and the same shade means different values. To compare maps, give them the same breaks, with defined intervals.
+
+Four: diverging colors without a midpoint. A two-color scheme meeting at white says "above and below something." Use it only when there's a meaningful middle, like the mean or zero change. Otherwise use a single color, light to dark.
+
+Five: a county is not uniform. A density of 116 is an average. Assuming everyone in a county shares it is the ecological fallacy.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-023.mp4>
+:::
 :::
 
 ## Summary

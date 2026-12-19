@@ -17,6 +17,41 @@ By the end of this chapter you should be able to:
 6.  Run kernel density in ArcGIS Pro and QGIS, and interpret the result.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 16
+
+A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-041.mp4 title="Introduction to Chapter 16, Density and Neighborhoods" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-041.mp4 title="Introduction to Chapter 16, Density and Neighborhoods" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 16, Density and Neighborhoods. In this chapter, here are some key things to look for. A map with thousands of points often shows one thing clearly: a blob. This chapter gives you ways to see where things are concentrated, and to say which places count as near each other.
+
+First, density is a count divided by an area, and the area you divide by changes the answer. For a county, that might be total area or land area. For points, there is no area at all until you define one.
+
+Second, neighborhoods. You'll define who counts as a neighbor three ways: by distance, by shared borders, with rook and queen contiguity, and by the k nearest neighbors. Each one has strengths and a weak spot.
+
+Third, kernel density. A kernel spreads each point over a small hill, and the hills add up to a smooth surface. You'll see that the search radius, also called the bandwidth, shapes the map far more than the kernel's shape does.
+
+By the end, you can make a density map, explain each setting you chose, and defend it. Let's find the hot spots.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-041.mp4>
+:::
+:::
+
 Chapter 8 mapped the population density of North Carolina's counties. The counties were ready-made areas to divide by. But much of the data we care about arrives as points with no area around them: crimes, trees, cases of a disease, car crashes, or 911 calls. Where are they concentrated? To answer that, we need an area to divide by, and when no area exists, we have to define one. This chapter is about how to do that: with **neighborhoods**, and with **kernel density estimation**, which turns a set of points into a smooth surface of density.
 
 ## Density: things per area {#sec-density-ratio}
@@ -221,6 +256,45 @@ For a quick look, without creating a new raster, set the layer's symbology to th
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 16 muddiest points
+
+Now that you've worked through the chapter, this three-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-042.mp4 title="Chapter 16 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-042.mp4 title="Chapter 16 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Density maps look objective, but every one of them rests on settings you chose. These are the five that trip students up most.
+
+One. The search radius is the setting that matters. A small bandwidth gives you spiky little peaks around each cluster. A large one smears everything into one blob. Neither is wrong. Match the radius to the process: a few blocks for crime, miles for wildfires. Then report the radius you used. If you leave it blank, the tool picks one for you with a rule of thumb, and you should still report it.
+
+Two. Cell size is not the same as bandwidth. The output cell size sets how fine the surface looks, like pixels on a screen. It doesn't change the pattern much. The bandwidth changes the pattern. When a map looks blocky, shrink the cells. When it looks wrong, rethink the radius.
+
+Three. Project first. The search radius and cell size are in the map's units. In a geographic coordinate system those units are degrees, and a radius of 1 means about 69 miles north to south. Put the points in a projected coordinate system before you run kernel density.
+
+Four. Each neighborhood definition has a weak spot. Distance neighbors give isolated places no neighbors at all, and places near the edge fewer. Contiguity depends on the case: in a grid, a middle cell has four rook neighbors and eight queen neighbors. K nearest neighbors gives everyone the same number of neighbors, but some of them may be far away.
+
+Five. Watch the population field. If you use one, each point counts that many times. An apartment building with 12 units, entered as one point with a value of 12, puts 12 times the weight in one spot. Make sure that's what you mean.
+
+These five come from the chapter's own warnings.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-042.mp4>
+:::
 :::
 
 ## Summary

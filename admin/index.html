@@ -2359,8 +2359,12 @@
     return h ? `${h}:${z(m)}:${z(s)}` : `${m}:${z(s)}`;
   }
   function videoName(v) { return v.title || v.video; }
-  const videoLink = (v) => `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.video)}" target="_blank"
-    rel="noopener" title="Open on YouTube">${esc(videoName(v))}</a>`;
+  const isYouTube = (id) => /^[A-Za-z0-9_-]{11}$/.test(id || "");
+  const videoLink = (v) => isYouTube(v.video)
+    ? `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.video)}" target="_blank"
+    rel="noopener" title="Open on YouTube">${esc(videoName(v))}</a>`
+    : `<a href="/videos/${encodeURIComponent(v.video)}.mp4" target="_blank"
+    rel="noopener" title="Open the video file">${esc(videoName(v))}</a>`;
 
   // Runs of 10-second stretches at or above a count, as "1:20–1:40 (5 students)",
   // the most-played first.

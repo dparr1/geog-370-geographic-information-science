@@ -17,6 +17,41 @@ By the end of this chapter you should be able to:
 6.  Use the 2015 Nepal earthquake to explain how crisis mapping works, and how a flood of new volunteers affects data quality.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 11
+
+A one-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-028.mp4 title="Introduction to Chapter 11, OpenStreetMap and Data Quality" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-028.mp4 title="Introduction to Chapter 11, OpenStreetMap and Data Quality" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 11, OpenStreetMap and Data Quality. In this chapter, here are some key things to look for.
+
+To judge OpenStreetMap or any other data set, you need a way to describe its quality. This chapter defines quality as fitness for use, and gives you seven elements to check, from lineage and positional accuracy to completeness and temporal quality.
+
+Then it looks at volunteered geographic information: why it appeared in the 2000s, the forms it takes, and how OpenStreetMap is built from nodes, ways, relations and tags.
+
+You'll compare two ways to measure OSM's quality, one against an official map and one from OSM's own editing history. And you'll see crisis mapping at work, in Haiti in 2010 and Nepal in 2015, where thousands of new volunteers made the map, and made new problems.
+
+By the end, you can judge whether a volunteered data set is good enough for your job, and you'll know how to improve it yourself. Let's start mapping.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-028.mp4>
+:::
+:::
+
 Chapter 9 divided data about people and places into two kinds: **authoritative data**, made by official agencies to documented standards, and **asserted data**, contributed by the public. This chapter is about the second kind, and its best-known example, OpenStreetMap.
 
 OpenStreetMap is a free map of the world that anyone can edit. Every street, building, and footpath on the UNC campus in OpenStreetMap was added by a volunteer, some walking with a GPS, most tracing satellite imagery from a desk. The result is used by governments, the largest technology companies, and aid agencies. So how good is it? To answer that, we first need a way to describe the quality of any geographic dataset.
@@ -282,6 +317,45 @@ Intrinsic measures use only OSM's own history; extrinsic measures compare OSM wi
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 11 muddiest points
+
+Now that you've worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-029.mp4 title="Chapter 11 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-029.mp4 title="Chapter 11 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Data quality sounds simple until you try to measure it. These are the four ideas from Chapter 11 that students mix up most.
+
+One: completeness is not positional accuracy. Positional accuracy asks whether a feature is in the right place. Completeness asks whether all the features are there, and whether any that should be gone are still there. A road layer can be accurate to a few meters and still be missing half the roads.
+
+In England, Haklay found OSM's roads, on average, within about 6 meters of the official map. That's good positional accuracy. But completeness was uneven: wealthy and central areas were well mapped, while poorer and rural areas lagged. Both answers are true at once.
+
+Two: quality means fitness for use, not perfection. A road layer that's fine for a tourist map can be dangerous for routing an ambulance. So the question is never just how good the data are. It's how good they are for this job.
+
+Three: extrinsic and intrinsic measures. Extrinsic measures compare OSM with an authoritative reference. Intrinsic measures use only OSM's own history: how many people edited an area, and how recently. Extrinsic sounds better, but in the places where OSM matters most, there often isn't a trustworthy reference to compare with.
+
+Four: more data isn't better data. OSM has volume, velocity and variety. The fourth V, veracity, asks whether you can trust it. When 9,989 newcomers joined in the 12 days after the Nepal earthquake, the map grew fast, and experienced validators did most of the correcting. Open contribution needs expert review.
+
+These four come from the chapter's own warnings.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-029.mp4>
+:::
 :::
 
 ## Summary

@@ -17,6 +17,41 @@ By the end of this chapter you should be able to:
 6.  Justify weights, test a model's sensitivity, and name the tools for each step in ArcGIS Pro and QGIS.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 20
+
+A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-050.mp4 title="Introduction to Chapter 20, Suitability Modeling" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-050.mp4 title="Introduction to Chapter 20, Suitability Modeling" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 20, Suitability Modeling. In this chapter, here are some key things to look for. Where should the new school go? Which farms are best for a solar array? Where should you build a house? Each of these asks a GIS to judge every location against several criteria at once, and say which places are best.
+
+Suitability modeling brings together much of what you've done this unit: reclassification and buffers from Chapter 14, and map algebra and distance from Chapter 17.
+
+You'll follow five steps: define the criteria, find the data, rank each criterion from 0 to 1, weight the layers, and combine them. And you'll plan it all as a flowchart, with data in rectangles and operations in ovals.
+
+You'll turn plain-language criteria, like not too steep, into thresholds the software can test, like slope under 30 degrees. And you'll compare three ways to combine layers: pass or fail, ranking, and the weighted rating behind the Weighted Overlay tool.
+
+By the end, you'll know how to build a model, defend its weights, and test whether its answer holds up. Let's find the best places.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-050.mp4>
+:::
+:::
+
 Where should the new school go? Which farms are best for a solar array? Where is the habitat for a rare salamander? Where should you build a house? Each of these questions asks GIS to look at *every* location in a study area, judge it against several criteria at once, and say which places are best. That is **suitability modeling**: ranking every location by how well it meets a set of criteria. It brings together almost everything in Unit 4, from reclassification and buffers (Chapter 14) to map algebra and distance on rasters (Chapter 17).
 
 ## Models and flowcharts {#sec-suitability-models}
@@ -163,6 +198,47 @@ Weights are a judgment call. That doesn't make them arbitrary, but it does mean 
 
 ## Step 5: combine the layers {#sec-combining}
 
+::: {.callout-note appearance="simple"}
+## Watch: Weighted overlay step by step
+
+A two-minute video that builds a weighted overlay one cell at a time, from ranking to weights to the final score. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-051.mp4 title="Weighted overlay step by step" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-051.mp4 title="Weighted overlay step by step" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+A weighted overlay answers a question like this: where is the best site, when several things matter, and some matter more than others? Let's build one, one cell at a time.
+
+Take the chapter's park example. A city wants a new park. Parks should serve many people, so population density counts for 60 percent of the score. New parks should fill gaps, so distance from existing parks counts for 40 percent.
+
+Step one: put every layer on the same scale. People per square mile and meters to the nearest park can't be added directly. So we reclassify each one, for example to a score from 1, bad, to 9, best. High density scores high. Far from a park scores high.
+
+Step two: multiply each layer by its weight. A cell that scores 8 on density and 5 on distance becomes 8 times 0.6, or 4.8, and 5 times 0.4, or 2.
+
+Step three: add them up. Four point eight plus two is 6.8. That's the cell's suitability index. Do this for every cell, and the highest totals are the best candidate sites.
+
+This method is called weighted linear combination. It keeps the most information of the three methods in the chapter. With equal weights, it's simply the average of the scores. Change the weights, and the same cell can rise or fall in the ranking.
+
+Compare it with the other two. Pass or fail multiplies 0 and 1 layers, so a single failing criterion knocks a cell out. Ranking adds 0 and 1 layers, so it counts how many criteria each cell meets.
+
+Two habits keep a weighted overlay honest. Write down why you chose each weight. And run a sensitivity analysis: change one weight at a time, and see whether the best sites move. If a small change moves them, the answer is fragile.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-051.mp4>
+:::
+:::
+
 ### Three ways to combine
 
 Once every criterion is a ranked layer, there are three common ways to combine them (@tbl-combine-methods, @fig-combine).
@@ -263,6 +339,45 @@ In ArcGIS Pro these are Spatial Analyst tools. The **Suitability Modeler** walks
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 20 muddiest points
+
+Now that you've worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-052.mp4 title="Chapter 20 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-052.mp4 title="Chapter 20 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. A suitability map always produces a winner, even when the model behind it is shaky. These are the five that trip students up most.
+
+One. Rank before you combine. Slope in degrees, distance in meters, and soil classes can't be added or multiplied as they are. Reclassify each criterion to a common scale first, 0 to 1 or 1 to 9, so a high score always means more suitable.
+
+Two. Flip the scale when you need to. For slope, low values are good. For distance to a road, it depends. Make sure a high score means better on every layer, or the overlay will reward the wrong places.
+
+Three. Multiply or add changes the question. Multiplying 0 and 1 layers gives a pass or fail map: any 0 makes the product 0. Adding the same layers counts how many criteria each cell meets. One cell can be ruled out by one method and called better by the other.
+
+Four. Thresholds and weights are choices. A builder might accept 35-degree slopes; a family who wants a garden might want under 10. Write down why you chose each number, so someone else can rerun the model with different ones.
+
+Five. Test it. Run a sensitivity analysis by changing one weight or threshold at a time. Check the result against places you already know are good or bad. If the best sites jump around, say so in your write-up.
+
+These five come from the chapter's own warnings.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-052.mp4>
+:::
 :::
 
 ## Summary

@@ -18,6 +18,43 @@ By the end of this chapter you should be able to:
 7.  Explain why plotting latitude and longitude as *x* and *y* (the Plate Carrée) distorts the map.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 3
+
+A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-006.mp4 title="Introduction to Chapter 3, Location and Coordinate Systems" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-006.mp4 title="Introduction to Chapter 3, Location and Coordinate Systems" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 3, Location and Coordinate Systems. In this chapter, here are some key things to look for. A GIS needs a way to describe location that means the same thing to everyone, everywhere.
+
+We start with the shape of the Earth. It is not a perfect sphere. Because it spins, it bulges at the equator, so we model it as an ellipsoid. Then there is the geoid, the lumpy surface that matches mean sea level, which is where elevations are measured from.
+
+Next come datums, which pin an ellipsoid to the real Earth. You will meet the three you will see most: NAD27, NAD83 and WGS84, the one GPS uses. And you will see why the same latitude and longitude can land in two different places.
+
+You will learn how latitude and longitude are built from the poles, the equator and a prime meridian. You will convert between decimal degrees and degrees, minutes and seconds, and learn how many decimal places a coordinate really needs.
+
+Finally, we will plot latitude and longitude as x and y on a flat map, and see what goes wrong. That sets up Chapter 4 on map projections.
+
+By the end, you will know exactly what the numbers in a coordinate mean. Let's find our place.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-006.mp4>
+:::
+:::
+
 Chapter 2 asked how a computer can store a tree, a road, or a mountain. The answer was coordinates: a point is an *x, y* pair, and a line or polygon is a list of them. This chapter asks the next question. *What are those numbers measured from?* A coordinate pair like 35.91, −79.05 means nothing until you know what the Earth's shape is assumed to be, where that shape sits, and how the angles are counted. This is the first central problem of GIS: how do we represent a round, lumpy, spinning world in a computer?
 
 Every GIS layer starts with location, and every location depends on three choices: a **model of the Earth's shape**, a **datum** that pins that model to the ground, and a **coordinate system** for writing positions. This chapter builds those three layers from the ground up. Chapter 4 adds the fourth, the map projection that flattens it all onto a screen.
@@ -118,6 +155,47 @@ A GPS receiver on a hilltop in Chapel Hill reports an ellipsoid height of 120 m.
 :::
 
 ## Geodetic datums {#sec-datums}
+
+::: {.callout-note appearance="simple"}
+## Watch: Datums, why the same coordinates land in two places
+
+A two-minute video that shows why the same latitude and longitude can land in two places, and how NAD27, NAD83 and WGS84 differ. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-007.mp4 title="Datums, why the same coordinates land in two places" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-007.mp4 title="Datums, why the same coordinates land in two places" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Here is something that surprises almost everyone. The same latitude and longitude can point to two different places on the ground, sometimes a city block apart. The reason is the datum.
+
+Latitude and longitude are measured on an ellipsoid, a smooth model of the Earth. But an ellipsoid on its own just floats in space. A datum fixes its size, its shape and where it sits relative to the real Earth. Only then do coordinates point to real places.
+
+Surveyors made datums real with control points: bronze disks set in rock and concrete, with coordinates measured precisely. Today, satellites and permanent GPS stations do the same job.
+
+North America's older datum, NAD27, used the Clarke 1866 ellipsoid, fitted to North America and anchored at a station on Meades Ranch, in Kansas. Many old paper topographic maps use it.
+
+NAD83 uses the GRS 80 ellipsoid and is centered on the Earth's center of mass, which made it work with satellites. It is the datum of most US federal and state data, including Census TIGER files and NC OneMap.
+
+WGS84 is the datum GPS uses, so coordinates from your phone are almost always WGS84. NAD83 and WGS84 now differ by about 1 to 2 meters in North America.
+
+Now put two ellipsoids in different positions and send out the same latitude and longitude from each center. The lines hit the Earth at two different spots. That gap is a datum shift. Between NAD27 and NAD83, it ranges from a few meters to more than 100 meters across the United States.
+
+This shows up in your work as two layers that should line up, like roads and parcels, offset by a steady amount. The fix is a datum transformation, which QGIS and ArcGIS Pro can apply for you. So before you combine layers, check each layer's datum.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-007.mp4>
+:::
+:::
 
 ### What is a datum?
 
@@ -354,6 +432,45 @@ Use *H* = *h* − *N*, and remember that subtracting a negative number adds it.
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 3 muddiest points
+
+Now that you've worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-008.mp4 title="Chapter 3 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-008.mp4 title="Chapter 3 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Chapter 3 has a lot of numbers in it. These are the five places they trip students up.
+
+One: a datum is not a coordinate system. The datum says where the ellipsoid sits. The coordinate system says how positions on it are written, such as latitude and longitude. You need both, and two layers can share a coordinate system but use different datums.
+
+Two: the three heights. GPS reports ellipsoid height, h. Maps show orthometric height, H, above the geoid. The geoid height, N, is the gap between them, and h equals H plus N. In North Carolina, N is about minus 30 meters, so the elevation on a map is about 30 meters higher than the raw height your GPS reports.
+
+Three: west longitude is negative. In decimal degrees, anything west of Greenwich, which includes all of North Carolina, gets a minus sign. Drop the sign and your data lands on the other side of the world, in central Asia.
+
+Four: converting to degrees, minutes and seconds. Take minus 104.54. The whole number is 104 degrees. Multiply the decimal part by 60: 0.54 times 60 is 32.4, so 32 minutes. Multiply what is left by 60 again: 0.4 times 60 is 24 seconds. The minus sign means west: 104 degrees, 32 minutes, 24 seconds west.
+
+Five: decimal places are not accuracy. Each decimal place makes a coordinate ten times more precise. Five places is about a meter, which is already better than a phone's GPS. Eight places claims millimeter precision your phone does not have. And remember, degrees are not distances: a degree of longitude is about 111 kilometers at the equator but only about 90 here in Chapel Hill.
+
+Check the datum, the sign and the decimals, and most coordinate problems disappear.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-008.mp4>
+:::
 :::
 
 ## Summary
