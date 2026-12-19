@@ -17,6 +17,41 @@ By the end of this chapter you should be able to:
 6.  Recognize sliver polygons, and describe how map algebra performs overlay on rasters.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 14
+
+A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-036.mp4 title="Introduction to Chapter 14, Spatial Analysis: Selection, Buffers, and Overlay" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-036.mp4 title="Introduction to Chapter 14, Spatial Analysis: Selection, Buffers, and Overlay" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 14, Spatial Analysis: Selection, Buffers, and Overlay. In this chapter, here are some key things to look for. So far this course has been about getting data into a GIS and mapping it well. This chapter turns to answering questions with it.
+
+Most GIS questions, from which homes are in the flood zone to where the new clinic should go, are answered with a small set of tools used over and over: selection, joins, reclassification, dissolve, buffers and overlay. The skill is in chaining them, so each tool's output becomes the next tool's input. That chain is called a cartographic model.
+
+You'll learn to tell local, neighborhood and global operations apart by how much of the map feeds each answer. You'll build fixed, dissolved, multiple-ring and variable-distance buffers. And you'll see what overlay does to both shapes and attributes, and when to choose clip, intersect or union.
+
+You'll also meet slivers, the thin, false polygons that appear when two versions of the same boundary don't match, and map algebra, the way rasters are overlaid cell by cell.
+
+By the end, you can sketch a model for a spatial question before you open the software, then build it step by step. Let's start analyzing.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-036.mp4>
+:::
+:::
+
 So far, this book has been about getting data into a GIS and mapping it well. This chapter turns to answering questions with it. Most GIS questions, from "which homes are in the flood zone?" to "where should the new clinic go?", are answered with a small set of tools used over and over: selection, joins, reclassification, dissolve, buffers, and overlay. The art is in chaining them together.
 
 ## What is spatial analysis? {#sec-what-is-spatial-analysis}
@@ -90,6 +125,49 @@ Utah's six neighbors include New Mexico, which it touches only at the Four Corne
 The benefit is a simpler map and a smaller dataset; the cost is the detail of the merged features. When you dissolve, you can keep **summary statistics**, such as the sum of population, so that the new polygons carry totals of the old ones.
 
 ## Buffers {#sec-buffers}
+
+::: {.callout-note appearance="simple"}
+## Watch: Buffer, clip, intersect and union in pictures
+
+A three-minute video that runs buffer, clip, intersect and union on the same two layers and compares what each keeps. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-037.mp4 title="Buffer, clip, intersect and union in pictures" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-037.mp4 title="Buffer, clip, intersect and union in pictures" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Four tools do most of the work in vector analysis: buffer, clip, intersect and union. Let's run all four on the same two layers and watch what each one keeps, and what happens to the attribute table.
+
+Start with a buffer. A buffer is the area within a set distance of a feature. Buffer a stream by 30 meters and you get a band 30 meters wide on both sides. Buffer four wells by one kilometer and you get four circles. Where circles overlap, a fixed buffer keeps them separate, so the overlap is covered twice. A dissolved buffer merges them into one region.
+
+One rule before any buffer: build it in a projected coordinate system, or use the geodesic option. Otherwise the distance is in degrees, not meters.
+
+Now clip. Clip is a cookie cutter. It keeps the parts of the blue data layer that fall inside the orange boundary, and throws the rest away. The output carries only the blue layer's attributes. The orange layer just did the cutting. Use clip to cut statewide data down to your county.
+
+Next, intersect. Intersect keeps only the areas covered by both layers, and the output gets attributes from both. Think of it as AND. Intersect road centerlines with the 100-year floodplain and you get the road segments at risk, each with the road's name and the flood zone in the same record.
+
+Then union. Union keeps everything from both layers, split wherever they overlap. Where one layer is missing, its fields are blank. Think of it as OR. In ArcGIS Pro, both inputs must be polygons.
+
+Here's the trick for remembering them. Ask two questions. Which areas survive? And whose attributes come along? Clip: inside the boundary, data layer only. Intersect: in both, attributes from both. Union: everything, attributes from both.
+
+Last, a warning. When two layers share a boundary that was drawn twice, at different times or scales, overlay splits along every tiny difference and leaves slivers, thin polygons that mean nothing. Snap tolerances, a common boundary source, or the Eliminate tool clean them up.
+
+So, buffer to ask how near, then clip, intersect or union to combine layers. Each one answers a different question.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-037.mp4>
+:::
+:::
 
 ### Proximity
 
@@ -210,6 +288,45 @@ Overlay and proximity are only part of the toolkit. Other families of methods in
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 14 muddiest points
+
+Now that you've worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-038.mp4 title="Chapter 14 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-038.mp4 title="Chapter 14 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Spatial analysis tools are easy to run and easy to mix up. These are the five that cause the most trouble in Chapter 14.
+
+One: clip versus intersect. Both can give you the same shapes, but not the same table. Clip keeps only the data layer's attributes. Intersect keeps attributes from both layers. If you need to know which flood zone each road segment is in, you need intersect.
+
+Two: union is not a merge. Union splits polygons where they overlap and keeps both layers' attributes, with blanks where a layer is missing. Merge just stacks features into one layer without cutting anything. And union in ArcGIS Pro needs two polygon layers.
+
+Three: buffers in degrees. If your layer is in a geographic coordinate system, a buffer of 500 can mean 500 degrees, or a distance that changes with latitude. Project first, or use the geodesic option, so the distance is in real meters or feet.
+
+Four: fixed versus dissolved buffers. With fixed buffers, a home near two wells is covered twice, so the total area is too big. Dissolve the buffers when you want the area within the distance. Keep them fixed when you need to know which feature each buffer came from.
+
+Five: slivers and mismatched coordinate systems. Overlay layers must share a coordinate system. The software may line them up on screen, but the tools can still give odd results, so reproject first. And when a shared boundary was digitized twice, expect slivers. Set a cluster tolerance, use one source for shared lines, or run Eliminate.
+
+These five come from the warnings in the chapter itself.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-038.mp4>
+:::
 :::
 
 ## Summary

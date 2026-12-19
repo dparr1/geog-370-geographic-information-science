@@ -17,6 +17,41 @@ By the end of this chapter you should be able to:
 6.  Judge a kriged surface with cross-validation statistics and a prediction standard error map.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 19
+
+A one-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-048.mp4 title="Introduction to Chapter 19, Kriging" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-048.mp4 title="Introduction to Chapter 19, Kriging" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 19, Kriging. In this chapter, here are some key things to look for. In Chapter 18, you picked a formula and its settings, and the surface followed. Kriging works the other way around. It first measures how values in your data are related at different distances, then uses that to set the weights.
+
+You'll start with semivariance: half the squared difference between two values. Average it by distance, and you get a semivariogram, a picture of how quickly things stop being alike as you move apart.
+
+You'll read a semivariogram's nugget, sill, and range, and fit a model to it, such as spherical or exponential.
+
+You'll see how kriging's weights differ from IDW's, why clustered points share their weight, and how to handle direction and trend.
+
+And because kriging is built on a statistical model, every prediction comes with a standard error, so you can map not just the estimate but how sure it is. Let's measure before we predict.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-048.mp4>
+:::
+:::
+
 The interpolation methods in Chapter 18 are deterministic: you choose a formula and its settings, and the surface follows. IDW, for example, weights observations by distance raised to a power you pick, whatever the data look like. **Kriging** takes a different approach. It first *measures* how values in your data are related at different distances, then uses that measurement to set the weights. Because it is built on a statistical model, it can also estimate how uncertain each prediction is.
 
 ## Semivariance {#sec-semivariance}
@@ -203,6 +238,45 @@ Use cross-validation statistics, not appearance, to choose among models and meth
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 19 muddiest points
+
+Now that you've worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-049.mp4 title="Chapter 19 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-049.mp4 title="Chapter 19 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. The semivariogram is where kriging starts, and it's where most of the confusion starts too. These are the five that trip students up most.
+
+One. Range and sill are easy to swap. The sill is a height: the semivariance where the curve levels off. The range is a distance: how far out you go before you reach the sill. Within the range, observations are related. Beyond it, distance adds no information.
+
+Two. The nugget is not a mistake in your work. In theory, two measurements at the same place should match, so the nugget should be zero. In practice it reflects measurement error, and variation at scales smaller than your sample spacing.
+
+Three. A curve that never levels off is a message. A semivariogram that keeps rising without a sill usually means there's a trend in the data, like temperature falling steadily from south to north. Remove the trend first, krige the leftovers, and add the trend back.
+
+Four. Direction can matter. When values change quickly east to west but slowly north to south, that's anisotropy. A circular search treats every direction the same. An elliptical search, with a major and a minor range, follows the pattern.
+
+Five. Low RMSE isn't the whole check. For kriging, the mean error should be near zero, the RMSE small, the average standard error close to the RMSE, and the root mean square standardized error close to one. That last pair tells you whether kriging's own uncertainty estimates are honest.
+
+These five come from the chapter's own warnings.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-049.mp4>
+:::
 :::
 
 ## Summary

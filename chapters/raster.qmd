@@ -17,6 +17,41 @@ By the end of this chapter you should be able to:
 6.  Compute neighborhood and zonal statistics, and aggregate a raster to a coarser cell size.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 17
+
+A one-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-043.mp4 title="Introduction to Chapter 17, Raster Analysis" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-043.mp4 title="Introduction to Chapter 17, Raster Analysis" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 17, Raster Analysis. In this chapter, here are some key things to look for. A raster stores the world as a grid of cells, and almost every raster tool does the same thing: it repeats one operation, cell by cell. What changes from tool to tool is which input cells feed each output cell, and what is done with them.
+
+You'll describe a raster by its cells, its cell size, its extent, and its NoData values. You'll combine rasters with map algebra, and learn how NoData passes through.
+
+You'll line rasters up before you analyze them, by resampling and by setting the cell size, extent, and snap raster.
+
+And you'll sort raster functions by their scope. Local functions look at one cell. Neighborhood functions look at a moving window. Zonal functions look at every cell in a zone. Global functions look at the whole grid, like distance to the nearest hospital.
+
+By the end, the long list of raster tools in ArcGIS Pro and QGIS should feel much shorter. Let's think in grids.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-043.mp4>
+:::
+:::
+
 Chapter 14 ended with a glimpse of raster overlay. This chapter takes rasters on their own terms. A raster stores the world as a grid, and almost every raster tool does the same thing: it repeats one operation cell by cell. What changes from tool to tool is *which* input cells feed each output cell, and *what* is done with them. Once you see that, the long list of raster tools in ArcGIS Pro and QGIS becomes much easier to understand.
 
 ## Raster basics {#sec-raster-basics}
@@ -228,6 +263,45 @@ Distance rasters are often reclassified (into bands such as 0–100 m and 100–
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 17 muddiest points
+
+Now that you've worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-044.mp4 title="Chapter 17 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-044.mp4 title="Chapter 17 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Map algebra looks like simple arithmetic, and most of the time it is. The trouble comes from cells that are missing, or that don't line up. These are the five that trip students up most.
+
+One. NoData in, NoData out. In map algebra, any operation that touches a NoData cell writes NoData to the output. Five plus NoData is NoData. So a hole in one input becomes a hole in the result.
+
+Two. Statistics skip NoData. The mean of 2, 4, and NoData is 3, not 2. That's why NoData is not the same as zero. In an elevation raster, zero means sea level, and NoData means unknown. Store missing values as zero, and every mean that includes them comes out too low.
+
+Three. Mismatched cell sizes. When a coarse cell sits over parts of many fine cells, which of them should it be added to? There is no one answer. Resample first, so every layer shares one cell size. Use nearest neighbor for categories like land cover, and bilinear or cubic for surfaces like elevation. And remember that the output is only as detailed as the coarsest input.
+
+Four. Different extents. Outside the overlap, one input has no cells at all, so the output there can only be NoData. Set the processing extent on purpose, and set a snap raster so the cells line up exactly.
+
+Five. Know the scope before you pick the tool. Converting feet to meters is local. Smoothing a noisy surface is a neighborhood job. The mean elevation of each county is zonal. Distance to the nearest hospital is global. Ask which input cells feed each output cell, and the right tool follows.
+
+These five come from the chapter's own warnings.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-044.mp4>
+:::
 :::
 
 ## Summary

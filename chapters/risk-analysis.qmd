@@ -17,6 +17,41 @@ By the end of this chapter you should be able to:
 6.  Calculate risk as hazard times vulnerability, and name the limitations of a risk index.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 21
+
+A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-053.mp4 title="Introduction to Chapter 21, Risk Analysis" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-053.mp4 title="Introduction to Chapter 21, Risk Analysis" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 21, Risk Analysis. In this chapter, here are some key things to look for. Hurricanes, floods, and earthquakes are natural events. Disasters happen when those events meet people and places that can't withstand them. Two towns can face the same storm and suffer very different losses.
+
+You'll learn the vocabulary. A hazard has the potential to cause harm. Exposure is who and what is in its path. Vulnerability is how easily they are harmed. Risk combines all three, so if any one is zero, there's no risk.
+
+You'll see how resilience and coping capacity pull risk down.
+
+Then you'll follow a published study of flood risk in Dhaka, Bangladesh. It maps flood hazard from how often and how deep floods are, builds a vulnerability index from physical, social, and coping-capacity indicators, and multiplies hazard by vulnerability to map risk by community.
+
+Along the way, you'll set weights with the Analytic Hierarchy Process, and learn what a risk index can and can't tell you. By the end, you'll see how a map can help decide where money for levees, shelters, and warnings does the most good.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-053.mp4>
+:::
+:::
+
 Hurricanes, floods, wildfires, and earthquakes are natural events. Disasters are what happen when those events meet people, homes, and roads that can't withstand them. Two towns can face the same storm and suffer very different losses, because of where people live, how their homes are built, and what resources they have. **Risk analysis** maps those differences, so that money for levees, shelters, and warnings goes where it will prevent the most harm. This chapter defines the vocabulary of risk, then follows a published study of flood risk in Dhaka, Bangladesh, that puts the suitability methods of Chapter 20 to work.
 
 ## What is risk? {#sec-what-is-risk}
@@ -280,6 +315,45 @@ A risk model uses the same tools as a suitability model (@tbl-suitability-tools 
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 21 muddiest points
+
+Now that you've worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-054.mp4 title="Chapter 21 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-054.mp4 title="Chapter 21 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Risk maps carry real decisions about where money and help go, so it's worth getting the ideas exactly right. These are the five that trip students up most.
+
+One. Hazard is not risk. A hazard is the event that could cause harm, like a flood. Risk is the estimated impact of that hazard on a community. In the three pigs, all three houses face the same wolf, and all three are in his reach. Only vulnerability differs, and the straw house carries the most risk.
+
+Two. Risk is a product, so every factor counts. If hazard, exposure, or vulnerability is zero, so is risk. That's also good news: we can't stop a hurricane, but zoning can lower exposure, and building codes can lower vulnerability.
+
+Three. Exposure comes from overlay. Intersect the hazard footprint with people, buildings, and roads, and you know who and what is in its path. That's the overlay from Chapter 14, put to work.
+
+Four. Weights are value judgments. In Dhaka, flood frequency got nearly half the coping-capacity weight, as a measure of awareness. The Analytic Hierarchy Process makes those judgments open and consistent, and a consistency ratio below 0.10 says they hang together. It doesn't make them objective.
+
+Five. A risk index ranks places against each other. It doesn't estimate losses in dollars or lives. It also depends on expert judgment, on how areas were grouped, on past events, and on the age of its data. Say so when you present one.
+
+These five come from the chapter's own warnings.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-054.mp4>
+:::
 :::
 
 ## Summary

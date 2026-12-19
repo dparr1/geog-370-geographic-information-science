@@ -17,6 +17,41 @@ By the end of this chapter you should be able to:
 6.  Find a census table, build or read its GEOID, and join it to census boundaries in ArcGIS Pro or QGIS.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 9
+
+A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-024.mp4 title="Introduction to Chapter 9, Census Data" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-024.mp4 title="Introduction to Chapter 9, Census Data" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 9, Census Data. In this chapter, here are some key things to look for. This chapter is about using Census Bureau data well.
+
+Census data are authoritative: made by an official agency to documented standards. That sets them apart from asserted data, like OpenStreetMap, which the public contributes. You will meet the big three products: the decennial census, a full count every ten years; the American Community Survey, a yearly sample; and the Economic Census.
+
+Then the geography. Census data always come for areas, never people: states, counties, tracts, block groups and blocks, each nested in the one above, each with a GEOID. And one rule runs through the whole chapter: the finer the geography, the fewer variables are published, and the less precise they are.
+
+You will learn to read a margin of error, judge an estimate with the coefficient of variation, and join a Census table to county boundaries in ArcGIS Pro, so that all 100 counties match.
+
+By the end, you can pick the right product and geography for a question, and say how much to trust the number you map. Let's count.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-024.mp4>
+:::
+:::
+
 Chapter 6 joined a census table to census tracts to learn how joins work. This chapter turns to the data itself. The U.S. Census Bureau is the largest source of free, consistent information about people and places in the country. Its numbers decide how many members of Congress each state sends to Washington, where trillions of federal dollars go, where companies open stores, and how public health workers turn case counts into rates.
 
 Census data are also easy to misuse. The same variable can come from three different products, published for eight levels of geography, and many values are estimates with sizable errors. This chapter is about choosing the right product and geography for a question, reading the numbers honestly, and getting them onto a map.
@@ -265,6 +300,47 @@ Square each margin of error, add the squares, and take the square root: âˆš(300Â
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 9 muddiest points
+
+Now that you've worked through the chapter, this three-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-025.mp4 title="Chapter 9 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-025.mp4 title="Chapter 9 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Census data trip people up in a few predictable places. These are the five that cause most of the trouble in Chapter 9.
+
+One: not every area nests. Nation, states, counties, tracts, block groups and blocks fit inside each other perfectly. Places, ZIP Code Tabulation Areas, school districts and metro areas do not. You can add up block groups to get a tract, but you can't add up tracts to get a ZIP code.
+
+Two: smaller isn't always better. Block groups show more detail, but the ACS publishes about 4,100 variables for them, against about 17,000 for tracts and 18,000 for counties. Blocks get decennial counts only. So the geography you want may not have the variable you need.
+
+Three: the margin of error is part of the number. ACS estimates come from a sample of about one household in forty a year, so each one has a margin of error at 90 percent confidence. Tract D's median income is 39,800 dollars, plus or minus 15,300. Its true value could be anywhere from about 24,500 to 55,100, so you can't say it is lower than Tract A's 48,200.
+
+To judge an estimate, work out its coefficient of variation: divide the margin of error by 1.645, divide by the estimate, and multiply by 100. Under 12 percent is reliable, 12 to 40 is use with caution, and over 40 is unreliable. And when you add estimates, don't add their margins. Square them, add, and take the square root: margins of 300 and 400 give 500, not 700.
+
+Four: 1-year and 5-year estimates don't mix. The 1-year estimates exist only for areas of 65,000 people or more. A 5-year estimate labeled 2020 to 2024 is an average of all five years, not a value for 2024. Never compare a 1-year with a 5-year, or two 5-year periods that overlap.
+
+Five: GEOIDs look like numbers, but store them as text. A state code that starts with a zero, like Alabama's 01, loses its zero as a number, and the join quietly fails. Whatever type you choose, both key fields must match, and Validate Join should report all 100 North Carolina counties before you export.
+
+These five come from the warnings in the chapter itself.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-025.mp4>
+:::
 :::
 
 ## Summary

@@ -17,6 +17,45 @@ By the end of this chapter you should be able to:
 6.  Outline the history of GIS, who uses it today, and the ethical questions it raises.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 1
+
+A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-001.mp4 title="Introduction to Chapter 1, What Is GIS?" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-001.mp4 title="Introduction to Chapter 1, What Is GIS?" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 1, What Is GIS? In this chapter, here are some key things to look for.
+
+This course is about how maps get made, and the thinking behind them. GIS is more than mapping software. It is a way to answer questions about where things are, how much there is, how places change, and what might happen next.
+
+You will learn to describe any geographic problem with four questions: scale, time, space and purpose. You will meet the five kinds of questions a GIS can answer, from what is at this place, to what if.
+
+You will learn the five parts of every GIS: data, hardware, software, people and procedures. And you will see the difference between GIS as a set of tools, which we call GISystems, and GIS as a field of research, which we call GIScience.
+
+We will go back to London in 1854, when John Snow mapped cholera deaths and traced them to one water pump. Was his map a GIS? You will decide.
+
+And we will talk about GIS and society: privacy, who gets mapped and who gets left out, and how maps like the redlining maps of the 1930s did harm that still shows today.
+
+By the end of the chapter you will be able to spot a GIS question in your own field. Let's get started.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-001.mp4>
+:::
+:::
+
 Before you read on, take a moment to answer a question: *what do you think a GIS is?* Write your answer down. You may think of an app on your phone, a map on the news, or software you have heard of at work. All of those are part of the answer, but none of them is the whole answer. We will come back to your answer at the end of the chapter.
 
 This first chapter looks at the big picture. It starts with recent events where maps and spatial data mattered, then defines what a geographic information system is, the science behind it, and the people who use it. It ends with the tools you will use in this book, and the kinds of questions you will be able to answer by the end of it.
@@ -405,6 +444,45 @@ GISystems are the tools used for practical tasks, like mapping where a fire is t
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 1 muddiest points
+
+Now that you've worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-002.mp4 title="Chapter 1 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-002.mp4 title="Chapter 1 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. A few ideas in Chapter 1 sound simple but cause real confusion. These are the five I see most.
+
+One: GIS can mean two different things. Geographic Information Systems are the tools: the software, hardware and data. Geographic Information Science is the theory and methods behind the tools. Mapping today's fire perimeter is a GISystems task. Building a better model of where the fire will spread next is a GIScience question.
+
+Two: is a map a GIS? John Snow's 1854 cholera map had spatial data, an analysis and a decision. But the textbook definition says a GIS is computer-based, and Snow had no computer. By the letter of the definition, no. In spirit, yes. What matters for you is the thinking: combining layers of information to find a pattern.
+
+Three: spatial versus geographic. Spatial can mean any space. Engineering drawing software measures shapes and distances, but its drawings are not tied to places on Earth. Geographic means locations on or near the Earth's surface, with coordinates and map projections. Geospatial is usually used to mean the same thing as geographic.
+
+Four: what makes a GIS question? Location has to be part of the question. How many students are in this class is not a GIS question. Where do the students in this class commute from is. Most GIS questions fit one of five kinds: location, condition, trends, patterns and modeling.
+
+Five: the forgotten parts of a GIS. Students remember data, hardware and software, and forget the other two. People are often the most important part: the analysts, the map readers and the decision makers. Procedures are what make results repeatable, so two analysts with the same data and question get the same answer.
+
+Keep these straight and the rest of the course gets easier.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-002.mp4>
+:::
 :::
 
 ## Summary

@@ -16,6 +16,41 @@ By the end of this chapter you should be able to:
 5.  Recognize the limits of each data set before you use it in an analysis.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 10
+
+A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-026.mp4 title="Introduction to Chapter 10, Federal Spatial Data Sets" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-026.mp4 title="Introduction to Chapter 10, Federal Spatial Data Sets" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 10, Federal Spatial Data Sets. In this chapter, here are some key things to look for. Federal agencies make imagery, land cover, elevation, stream and flood data for the whole country, and you can download them for free.
+
+Federal data are usually the first place to look. They are public domain, they cover the whole country with one method, they come with metadata, and some, like Landsat, go back to 1972. A few are even legal boundaries: FEMA's flood maps decide who must buy flood insurance.
+
+This chapter tours the data sets you'll reach for most: NAIP, NLCD, Landsat, MODIS, 3DEP elevation, the hydrography and watershed data, FEMA flood maps, the National Risk Index, and EPA's water quality tools. For each one, it asks five questions: who makes it, what it measures, how detailed it is, how often it's updated, and where to get it.
+
+You'll also see why no data set is both very detailed and very frequent, and you'll finish by measuring land cover in the watersheds around Chapel Hill.
+
+By the end, you can choose the right federal data set for a question, read its metadata, and cite it properly. Let's go shopping, for free.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-026.mp4>
+:::
+:::
+
 Chapter 9 introduced the largest federal source of data about people, the U.S. Census Bureau. This chapter tours the other federal agencies whose data you will reach for most often: aerial photographs from the Department of Agriculture, land cover maps and elevation from the U.S. Geological Survey (USGS), satellite images from NASA, flood maps from the Federal Emergency Management Agency (FEMA), and water quality reports from the Environmental Protection Agency (EPA).
 
 Like the census, these data are free, cover the whole country with one method, and are carefully documented. They are also easy to misuse. A land cover map can be read at a scale it was never meant for, a flood map can be years out of date, and two satellite images of the same place can measure very different things. For each data set, this chapter asks the same five questions: **who makes it, what it measures, how detailed it is, how often it is updated, and where to get it.** The answers decide whether it fits your question.
@@ -380,6 +415,45 @@ For question 5, NDVI = (0.45 − 0.05) / (0.45 + 0.05). For question 8, compute 
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 10 muddiest points
+
+Now that you've worked through the chapter, this three-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-027.mp4 title="Chapter 10 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-027.mp4 title="Chapter 10 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Federal data are free and well documented, and still easy to misuse. Most of the trouble comes from skipping the metadata. These are the five things to check before you download.
+
+One: the date. Cite the year the data describe, not the year they were released. NAIP is flown state by state, about every three years, so two neighboring states may come from different years. And a flood map can be years out of date.
+
+Two: the resolution, and whether it fits your question. A 30 meter NLCD cell has one label, the dominant cover in that square. It can't tell you about one house or one street tree. Halving the pixel size makes four times as many pixels, so match the resolution to the size of the features you care about.
+
+Three: the coordinate system. NLCD comes in Albers Equal Area, and 3DEP's seamless DEMs in NAD83 geographic coordinates. Project to one common system before you overlay them, and keep NLCD in its equal-area projection when you measure area.
+
+Four: the use constraints. Work made by federal employees is public domain, but data made with state, local or commercial partners may carry other terms. The metadata says which. Public domain still doesn't mean anonymous: cite the agency, the product, its version and the date you downloaded it.
+
+Five: compare like with like. For a change study, use one product with one method, such as the Annual NLCD for every year. Mix a classic edition with an annual one, and the change you find may be a change in method. And check for a newer state product: NC OneMap and the state floodplain program often have finer or fresher data.
+
+Keep a local copy of whatever you use. Portals get redesigned, and some data sets have been withdrawn. These five come from the chapter's own good-practice list.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-027.mp4>
+:::
 :::
 
 ## Summary

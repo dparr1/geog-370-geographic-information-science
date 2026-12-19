@@ -18,6 +18,43 @@ By the end of this chapter you should be able to:
 7.  Weigh the advantages and disadvantages of the vector and raster models, and choose one for a task.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 2
+
+A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-003.mp4 title="Introduction to Chapter 2, What Is Geographic Data?" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-003.mp4 title="Introduction to Chapter 2, What Is Geographic Data?" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 2, What Is Geographic Data? In this chapter, here are some key things to look for. A GIS cannot store every detail of the world. It has to decide what to keep and how to describe it.
+
+Every map is an abstraction. Real things, called entities, become features on a map. A wetland becomes a polygon with an ID and an area. We will follow that path from the real world, to a data model, to a data structure, to the ones and zeros a computer stores.
+
+You will learn to tell discrete objects, like wells and parcels, from continuous data, like elevation and temperature.
+
+You will meet the main geographic data models, especially vector, with its points, lines and polygons, and raster, with its grid of cells. You will learn how cell size sets a raster's resolution, and how to work out where any cell sits on the ground.
+
+You will open up the shapefile, the format you will use most this semester, and find out why it is really several files. And you will learn to read metadata, the record of who made the data, when and how.
+
+By the end, you will be able to look at a task and choose the right data model for it. Let's dig in.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-003.mp4>
+:::
+:::
+
 Start with a scenario. Your new GIS consulting firm has been hired to make a map of campus for new students. *What data would you collect? How would you collect it?* (And what would you name your firm?) Take two minutes and make a list. You might write down buildings, sidewalks, parking lots, bus stops, and the dining halls. Keep your list: we will come back to it several times in this chapter.
 
 Whatever is on your list, you made choices. You didn't list every tree, every bench, or every crack in the sidewalk, and you didn't say *how* a building should be drawn. This chapter is about those choices: how we turn the messy, continuous real world into data a computer can store and analyze. It answers five questions. How does a map represent the world? What types of data do we use? How do data models describe geography? How is geographic data stored? And what are the advantages and disadvantages of each type?
@@ -141,6 +178,47 @@ Go back to your campus map list. Name three layers you would need. For each one,
 ## How do data models describe geography? {#sec-models}
 
 ### Vector and raster
+
+::: {.callout-note appearance="simple"}
+## Watch: Vector and raster, two ways to store the world
+
+A two-minute video that draws the same place as vector and as raster, then shows how cell size and cell coordinates work. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-004.mp4 title="Vector and raster, two ways to store the world" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-004.mp4 title="Vector and raster, two ways to store the world" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+A GIS has two main ways to store the world. Let's draw the same place both ways and watch what changes.
+
+Here is a small area with three wells, a stream and a park. In the vector model, each well is a point: one x, y coordinate pair. The stream is a line: an ordered list of coordinate pairs. The park is a polygon: a list of pairs that closes back on itself.
+
+Each vector feature gets its own row in an attribute table. The park's row might hold its name, its area and when it opened. That is why vector suits discrete objects: things with clear edges, like roads, parcels and county lines.
+
+Now the raster model. Lay a grid over the same area. Every cell holds one value. The wells become single cells, the park becomes a block of cells, and the stream becomes a staircase, because a grid cannot draw a smooth diagonal.
+
+Raster suits continuous data, things that have a value everywhere, like elevation, temperature, or the colors in a satellite image.
+
+In a raster, detail depends on cell size. Here is the same 200 meter square at 100 meter cells: four cells. At 50 meters: sixteen. At 25 meters: sixty-four. Each time you halve the cell size, you get four times as many cells. Finer detail, but bigger files.
+
+And a raster knows where it is with simple counting. Start at the lower-left cell and count rows up and columns across, starting from zero. If the lower-left cell is at easting 500,000 and northing 4,400,000, with 25 meter cells, the cell in row 2, column 3 is at easting 500,075 and northing 4,400,050.
+
+So which should you use? Ask what you are mapping. Discrete things with edges, choose vector. Values that change smoothly across space, choose raster. Many projects use both.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-004.mp4>
+:::
+:::
 
 The two main data models represent the world in very different ways (@fig-vector-raster; @tbl-vector-raster).
 
@@ -360,6 +438,45 @@ Start from the lower-left northing and add the row number times the cell size: 4
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 2 muddiest points
+
+Now that you've worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-005.mp4 title="Chapter 2 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-005.mp4 title="Chapter 2 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Each of these five comes with a way to get unstuck.
+
+One: choosing vector or raster. Ask whether your data have edges. Wells, roads and parcels do, so use vector. Elevation, rainfall and land cover vary everywhere, so raster is usually the better fit. Land cover can go either way, but satellite imagery always arrives as raster.
+
+Two: a shapefile is not one file. It is a group of files that share a name. Three are required: dot shp for the shapes, dot shx for the index, and dot dbf for the attribute table. The dot prj file holds the coordinate system, and you almost always need it. The most common mistake all semester is moving or emailing only the dot shp file. Always move all of them together, or zip the folder.
+
+Three: smaller cells mean finer resolution. A 25 meter raster shows more detail than a 100 meter raster of the same area, just as a TV with more, smaller pixels looks sharper. The cost is size: 25 meter cells mean sixteen times as many cells as 100 meter cells.
+
+Four: counting raster cells. Rows and columns are numbered from zero, starting at the lower-left cell, not the upper left. Multiply the row by the cell size and add it to the northing. Multiply the column by the cell size and add it to the easting.
+
+Five: nodes versus vertices. A node is where a line starts or ends. A vertex is a point in the middle of a line where it changes direction. A straight piece between them is a line segment.
+
+If you get these five, the rest of the chapter falls into place.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-005.mp4>
+:::
 :::
 
 ## Summary

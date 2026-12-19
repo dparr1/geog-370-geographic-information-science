@@ -18,6 +18,41 @@ By the end of this chapter you should be able to:
 7.  Compute residuals and the root mean square error (RMSE), and use them to check a georeferenced image.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 15
+
+A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-039.mp4 title="Introduction to Chapter 15, Geocoding and Georeferencing" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-039.mp4 title="Introduction to Chapter 15, Geocoding and Georeferencing" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 15, Geocoding and Georeferencing. In this chapter, here are some key things to look for. Most information doesn't arrive with coordinates. This chapter is about giving it a location.
+
+Geocoding turns descriptions of places, most often street addresses, into points. You'll compare the reference files used for address matching, from parcels and address points down to ZIP Code centroids, and see the same address land in different places with each one. And you'll place an address along a street by linear interpolation.
+
+You'll learn to judge a geocoded layer by its match rate and match scores, and why the addresses that fail are rarely missing at random.
+
+Georeferencing ties a scanned map or an air photo to a coordinate system. You'll choose ground control points, pick an affine or polynomial transformation, and check the fit with residuals and the root mean square error.
+
+Both are estimates, and both have errors you can measure. By the end, you'll know how to put addresses and old maps on the map, and how much to trust where they land. Let's find some places.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-039.mp4>
+:::
+:::
+
 Most information doesn't arrive with coordinates. A table of patients has street addresses. A list of restaurant inspections has addresses. A historic map of Chapel Hill is a scan: a grid of pixels that knows its rows and columns, but nothing about where on Earth it belongs. Before any of these can be mapped with other layers, they have to be given a location.
 
 This chapter covers the two most common ways to do that. **Geocoding** turns descriptions of places, most often street addresses, into coordinates. **Georeferencing** ties an image or scanned map to a coordinate system. Both are estimates, and both have errors you can measure. The thread running through the chapter: the reference data you choose, and how carefully you use them, decide how accurate the result is.
@@ -300,6 +335,45 @@ Square each residual (9, 16, 0), average them (25 ÷ 3 = 8.33), and take the squ
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 15 muddiest points
+
+Now that you've worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-040.mp4 title="Chapter 15 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-040.mp4 title="Chapter 15 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Geocoding and georeferencing both look automatic, and both need checking. These are the five points that trip students up in Chapter 15.
+
+One: a match isn't the same as the right place. A ZIP Code centroid match puts every address in that ZIP on one point. A street centerline match puts it on the street, offset to one side. Parcels and address points put it on the lot. Know which reference file matched each address before you trust the point.
+
+Two: match rate. A 70 percent match rate means three addresses in ten are missing from your map, and they are rarely missing at random. Rural routes, PO boxes, new subdivisions and typos fail more often. Report the match rate, and review the unmatched and tied addresses by hand.
+
+Three: linear interpolation guesses. The software spaces house numbers evenly along a segment, from the low number to the high one. Real lots aren't evenly spaced, so an interpolated point can be off by several houses. Odd and even numbers go on opposite sides.
+
+Four: control points. Good control points are easy to find on both the image and the reference, accurate, stable, and spread across the whole image, corners included. Shorelines, rivers, trees and shadows move. Bunched points leave the rest of the image unconstrained.
+
+Five: a low RMSE isn't proof. With exactly three points, an affine transformation fits them perfectly and the RMSE is zero, but you've measured nothing. A high-order polynomial or a spline can also bend to fit the points and warp the image between them. Use the lowest order that fits, collect more than the minimum, look for one residual much bigger than the rest, and report the RMSE with the transformation order.
+
+These five come from the chapter's own warnings.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-040.mp4>
+:::
 :::
 
 ## Summary

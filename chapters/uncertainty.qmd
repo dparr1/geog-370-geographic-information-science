@@ -17,6 +17,41 @@ By the end of this chapter you should be able to:
 6.  Explain Type 1 and Type 2 errors in map reading, and why uncertainty matters to the people who use maps.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 12
+
+A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-030.mp4 title="Introduction to Chapter 12, Uncertainty in Geospatial Data" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-030.mp4 title="Introduction to Chapter 12, Uncertainty in Geospatial Data" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 12, Uncertainty in Geospatial Data. In this chapter, here are some key things to look for. None of the numbers a GIS gives you is exact. This chapter is about the gap, and what to do about it.
+
+Uncertainty is how much we don't know. Picture a cloud of all the values a measurement could plausibly take. The value we record sits near the middle, and the true value is in there somewhere, but we can't see it.
+
+You'll revisit the seven elements of data quality, and learn to measure positional accuracy as a root mean square error. You'll trace how uncertainty enters at every stage of a data set's life, from collection to the moment someone reads the map.
+
+Then you'll learn to show it: with blur, transparency, washed-out color or added symbols, so readers see which values they can trust. And you'll see what happens when nobody does, like the charter bus that followed a car GPS under a low bridge.
+
+Our job isn't to remove uncertainty. That's impossible. It's to measure it, document it, and show it, so readers can decide whether a map is fit for their purpose. Let's get comfortable being unsure.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-030.mp4>
+:::
+:::
+
 GIS produces numbers that look exact: a coordinate to six decimal places, a population density for every county, a suitability score for every cell, a flood risk class for every community. None of them is exact. Coordinates come from instruments with limits. Census figures are estimates with margins of error (Chapter 9). Interpolated surfaces, coming in Chapters 18 and 19, are predictions. Suitability and risk scores, in Chapters 20 and 21, rest on thresholds and weights that someone chose. This chapter is about the gap between what a map shows and what is true, and about how to be honest about it.
 
 ## What is uncertainty? {#sec-what-is-uncertainty}
@@ -123,6 +158,47 @@ Open a map app and look at your street or campus. Find one example of a problem 
 :::
 
 ## Sources of uncertainty {#sec-sources}
+
+::: {.callout-note appearance="simple"}
+## Watch: Where uncertainty comes from
+
+A three-minute video that follows one poverty map from collection to the reader, and shows where uncertainty enters at each stage. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-031.mp4 title="Where uncertainty comes from" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-031.mp4 title="Where uncertainty comes from" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Uncertainty isn't one problem at one step. It can sneak in at every stage of a data set's life. Let's follow one map, a map of poverty by census tract, from the field to the reader, and watch it pick up uncertainty along the way.
+
+Stage one, collection. The poverty numbers come from the American Community Survey, a sample. Some households don't answer. So every estimate has a margin of error before anyone touches it. Instruments add their own: a GPS position drifts, and a satellite sensor can malfunction.
+
+Stage two, processing. Almost every computation adds a little. Projecting the tracts distorts them. Simplifying the boundaries moves them. And any value that was estimated rather than measured, like an interpolated surface, is a prediction.
+
+Stage three, storage. A class gets mis-typed, a field gets truncated, or a link between two tables breaks. One coffee shop stored nine ways, Starbucks, STARBUCKS, star bucks, Starbux, means a query finds only three of them.
+
+Stage four, display. You put the estimates into classes and colors. Where you draw the class breaks can create a pattern, or hide one. A symbol is easier to read than the detail it replaces, and it hides what's really there.
+
+Stage five, use. The reader can see a cluster that's only an artifact of the class breaks. That's a Type 1 error, seeing wrong. Or they can miss a real pattern the symbols hid. That's Type 2, not seeing, and it's the worse one, because nobody ever goes back to check a pattern nobody noticed.
+
+And it adds up. Errors from each stage propagate into the next. A slope layer inherits the elevation model's errors, and every suitability score built on that slope inherits both.
+
+So at the end of the line, the honest thing is to show it: fade the tracts whose margins of error are large, so the reader's eye goes first to the values they can trust.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-031.mp4>
+:::
+:::
 
 ### The data lifecycle
 
@@ -251,6 +327,45 @@ Our job as GIS analysts and cartographers is not to eliminate uncertainty, which
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 12 muddiest points
+
+Now that you've worked through the chapter, this three-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-032.mp4 title="Chapter 12 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-032.mp4 title="Chapter 12 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Chapter 12 has a handful of ideas that sound alike and aren't. These are the four that cause the most trouble.
+
+One: error versus uncertainty. Error is the gap between a recorded value and the true value: a well mapped 12 meters north of where it really is. Uncertainty is how much we don't know about that gap. If we knew the error at that well, we'd have mapped it in the right place. So we usually can't know the error, only describe how large errors tend to be.
+
+Two: RMSE, step by step. Measure the distance from each mapped test point to its true position. Square each distance. Average the squares. Then take the square root of that average. Squaring means a few badly placed points raise the RMSE sharply, so don't take the square root of each one first.
+
+Three: precision is not accuracy. A coordinate written to six decimal places looks exact, but that only says how finely the number is written. Under the 1947 National Map Accuracy Standards, 90 percent of tested points on a 1:24,000 map must be within 40 feet of their true positions. All those decimals can't make the map better than its source.
+
+Four: reporting it honestly. Putting the uncertainty in a footnote or a metadata file means most readers never see it. Show it on the map, with transparency, saturation, blur, or added symbols, and always explain the effect in the legend in words, so the map doesn't depend on color alone.
+
+And watch for the hurricane cone. It shows where the center of the storm will probably go, not how big the storm is. Many people read it as the area that will be hit. When you design an uncertainty display, test whether readers read it the way you meant.
+
+These four come from the chapter itself.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-032.mp4>
+:::
 :::
 
 ## Summary

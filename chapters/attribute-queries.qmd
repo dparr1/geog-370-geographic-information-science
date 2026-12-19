@@ -18,6 +18,41 @@ By the end of this chapter you should be able to:
 7.  Use a selection: zoom to it, summarize it, calculate a field from it, and export it.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 5
+
+A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-013.mp4 title="Introduction to Chapter 5, Attribute Data and Queries" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-013.mp4 title="Introduction to Chapter 5, Attribute Data and Queries" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 5, Attribute Data and Queries. In this chapter, here are some key things to look for. This chapter is about the other half of GIS data, the half that says what. A polygon tells you where a county is. Its attributes tell you its name, how many people live there, and how many homes stand empty.
+
+Most questions people bring to a GIS start with attributes. Which counties lost population? Which parcels are zoned commercial and larger than five acres? To answer them, you write a query: a precise question the software tests against every record in the table.
+
+You will learn how an attribute table works: one row per feature, one column per attribute, linked to the map. You will choose data types, and find out why a ZIP code belongs in a text field. And you will meet the four levels of measurement, which tell you what you may legitimately ask of a number.
+
+Then the main event: writing SQL where clauses with AND, OR and NOT, checking them with Venn diagrams, and dealing with missing values, called NULL, which quietly break more queries than anything else.
+
+By the end, you will be able to turn a plain-English question into a query, and predict what it will select before you run it. Let's ask some questions.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-013.mp4>
+:::
+:::
+
 Chapters 2 to 4 were about *where*: how a GIS stores geometry, and how coordinates pin it to the Earth. This chapter is about the other half of GIS data, the half that says *what*. A polygon tells you where a county is. Its attributes tell you its name, how many people live there, how old they are, and how many homes stand empty. Most of the questions people bring to a GIS start with attributes: *Which counties lost population? Which parcels are zoned commercial and larger than five acres? Which schools have no address?*
 
 To answer them, you need to know how attributes are stored, what kinds of values they hold, and how to write a **query**, a precise question the software can test against every record. We will finish with a way to check your own queries using sets, and with the trap of missing values.
@@ -392,6 +427,45 @@ Count the parcels whose Landuse is Urban (1, 5, 7) and those whose Landuse is Fa
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 5 muddiest points
+
+Now that you've worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-014.mp4 title="Chapter 5 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-014.mp4 title="Chapter 5 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Queries look simple, and then they select nothing, or everything. These are the five mistakes behind most of the trouble in Chapter 5.
+
+One: quotation marks. Field names take double quotes, text values take single quotes, and numbers take none. Quote a number and it becomes text, and text sorts alphabetically, so the text nine comes after the text ten. Leave the quotes off a text value and the software reads it as a field name, usually with an error.
+
+Two: AND on two values of the same field. Landuse equals Urban AND Landuse equals Farm selects nothing, because each record is tested on its own, and no single parcel is both. In English we say "the urban and the farm parcels," but in SQL that is an OR.
+
+Three: OR on two bounds. Population at least 5,000 OR below 9,000 selects everything, because every number passes one test or the other. The rule of thumb: two values of one attribute take OR; two bounds on one attribute take AND.
+
+Four: where you put NOT. NOT, then a bracket around urban AND county, selects six of the seven parcels. NOT urban AND NOT county selects only two. Moving a NOT inside a bracket flips each AND to an OR. So always write the brackets out.
+
+Five: NULL. A NULL is not zero and not blank: it means no value was recorded. Density equals NULL selects nothing, even if half the table is NULL. Use IS NULL. And NOT doesn't bring NULL records back: they fail every comparison.
+
+Before you trust any count, predict it, zoom to the selection, and run IS NULL on each field you used.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-014.mp4>
+:::
 :::
 
 ## Summary

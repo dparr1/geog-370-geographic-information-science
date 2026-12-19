@@ -17,6 +17,41 @@ By the end of this chapter you should be able to:
 6.  Run spatial joins in QGIS and ArcGIS Pro, and read their output.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 7
+
+A one-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-018.mp4 title="Introduction to Chapter 7, Spatial Joins" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-018.mp4 title="Introduction to Chapter 7, Spatial Joins" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 7, Spatial Joins. In this chapter, here are some key things to look for.
+
+A spatial join uses location to match features, then adds attributes just like a table join. Instead of asking whether two codes are equal, the software asks whether this point falls inside that polygon, or which airport is closest to this city.
+
+You will learn the spatial relationships the software can test, from intersects to closest. You will sort every spatial join into four kinds: simple or summarized, inside or distance. And you will use cardinality to choose between them.
+
+You will also find out why distance joins must be run on projected data, and why setting the map's projection isn't enough.
+
+By the end, you will be able to plan any spatial join with six questions before you open a tool. Let's find out where things are, together.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-018.mp4>
+:::
+:::
+
 Chapter 6 joined tables that share a key, such as a census table and census tracts that both carry a GEOID. Many questions involve two layers with no shared field at all:
 
 - **How many EMS calls happened in each neighborhood?** The calls are points with an address and a time. The neighborhoods are polygons with a name. Neither table holds the other's ID.
@@ -74,6 +109,45 @@ To test whether a point is inside a polygon, most GIS software draws an imaginar
 :::
 
 ## Four kinds of spatial join {#sec-four-kinds}
+
+::: {.callout-note appearance="simple"}
+## Watch: Matching by location
+
+A two-minute video that shows how a spatial join matches points to polygons, and features to their nearest neighbors. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-019.mp4 title="Matching by location" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-019.mp4 title="Matching by location" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+A spatial join matches features by where they are. Let's watch the two main kinds: points in polygons, and nearest features.
+
+Start with schools and counties. Question one: which county is each school in? One row of the answer is one school, so the schools are the destination. For each school, the software tests which county contains it, and copies that county's name into the school's row. Each school is in one county, so this is a simple join.
+
+How does it know the point is inside? It draws an imaginary line from the point out to the edge of the map and counts how many times the line crosses the polygon's boundary. An odd number means inside. An even number means outside.
+
+Question two: how many schools are in each county? Now one row is one county, so the counties are the destination. Each county contains many schools, so there's no single school to copy. Instead, the join summarizes them: a count, and if you like, the sum of enrollment.
+
+Now distance. Which airport is closest to each North Carolina city? Each city gets the code of its nearest airport and the distance to it. Notice Asheville: it's matched to Knoxville, Tennessee, because this small-scale airport layer leaves out Asheville's own airport. A distance join ignores state lines, and it's only as good as the source layer.
+
+One more: count the crashes within 30 feet of each road. The software draws the search distance around the road and counts every crash inside it. ArcGIS Pro calls that count Join Count.
+
+So before you open a tool, picture one row of the answer. That's your destination. Then ask: inside or distance, and one match or many?
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-019.mp4>
+:::
+:::
 
 ### Simple or summarized, inside or distance
 
@@ -307,6 +381,43 @@ The join tools read the coordinates stored in the layers, not the ones on the sc
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 7 muddiest points
+
+Now that you've worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-020.mp4 title="Chapter 7 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-020.mp4 title="Chapter 7 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Spatial joins usually go wrong in one of four ways.
+
+One: the wrong destination. Which county is each school in, and how many schools are in each county, use the same two layers but opposite destinations. Ask what one row of the output should be. That layer is the destination.
+
+Two: a simple join where there are many matches. If a county contains five schools and you run a simple join, the software keeps one school, usually the first it finds, and throws the other four away with no warning. When one destination feature can match many, use a summarized join and choose your statistics.
+
+Three: distances in degrees. If your layers are stored in latitude and longitude, the distance field comes out in decimal degrees, numbers like 0.47. Worse, degrees can pick the wrong neighbor. At 45 degrees north, an attraction 0.8 degrees north is 89 kilometers away, but one 0.9 degrees east is only 71. Project both layers first, into something like your State Plane or UTM zone.
+
+Four: projecting on the fly doesn't count. Setting the map to State Plane changes the picture, not the data. The join tools read the coordinates stored in the layer. Reproject the layers themselves, then check their properties.
+
+And afterward, check the row count. A simple join should have exactly as many rows as the destination. More means features were repeated. Fewer means some were dropped.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-020.mp4>
+:::
 :::
 
 ## Summary

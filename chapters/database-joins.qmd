@@ -17,6 +17,41 @@ By the end of this chapter you should be able to:
 6.  Join a census table to census tract boundaries in QGIS, and fix the problems that make joins fail.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 6
+
+A one-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-015.mp4 title="Introduction to Chapter 6, Databases and Table Joins" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-015.mp4 title="Introduction to Chapter 6, Databases and Table Joins" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 6, Databases and Table Joins. In this chapter, here are some key things to look for.
+
+Bringing two tables together is a table join. It is one of the most common steps in GIS work, and one of the easiest to get wrong, so this chapter takes it slowly.
+
+We start with databases: why organizations store data once and let many people query it, and how a relational database links tables through keys. A primary key identifies each row. A foreign key in another table points back to it.
+
+Then joins: which table receives the fields and which supplies them, and which rows survive when some records have no partner. You will learn cardinality, one-to-one, one-to-many and the rest, and why some joins quietly throw data away.
+
+Finally, you will join 2020 tract populations to North Carolina's census tracts in QGIS, using the GEOID, and learn the four reasons joins fail. Let's connect some tables.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-015.mp4>
+:::
+:::
+
 Chapter 5 asked questions of a single attribute table. Real projects rarely stop at one table. The census tract boundaries you download from the Census Bureau carry a code and a name, but no population. The population sits in a separate table, from a separate website, with no geometry at all. A county's parcels live in one table, and its owners in another. A forest's trails are in one table, and the forest's size and ranger office in a second.
 
 To map any of these, you have to bring the two tables together. That operation is a **table join**, and it is one of the most common and most error-prone steps in GIS work. This chapter starts with how databases store and link tables, then shows how joins work, how they fail, and how to check them.
@@ -82,6 +117,45 @@ Your university gives you a student ID number (a PID at UNC). Why does the regis
 ## Joining tables {#sec-joining}
 
 ### What a join does
+
+::: {.callout-note appearance="simple"}
+## Watch: How a table join matches rows
+
+A two-minute video that follows a table join row by row, including rows with no partner and one-to-many joins. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-016.mp4 title="How a table join matches rows" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-016.mp4 title="How a table join matches rows" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+A table join copies fields from one table into another by matching the values in a key field. Let's watch one happen, row by row.
+
+Here are two tables from North Carolina's national forests. The Trails table lists trails, and each trail records the ID of its forest. The Forests table lists four forests, each with a name, a ranger office and an ID. The Trails table is the destination: it receives the new fields. The Forests table is the source: it supplies them.
+
+For each trail, the software takes its Forest ID, looks it up in the Forests table, and copies that forest's fields into the trail's row. The tables can be in any order, because a join matches values, not positions. Two trails point to Nantahala, so Nantahala's values are copied twice. That's fine.
+
+What about rows with no partner? In this student example, Parr and McKeon have no enrollments. In a GIS, the default is a left join: every destination row is kept, and the missing fields are filled with NULL. That's usually what you want, because a county with no data should still show up on the map as a gap.
+
+Now flip it around. Make a states layer the destination and a counties table the source. North Carolina matches 100 counties. Which county's population goes in North Carolina's one row? That's a one-to-many join, and QGIS and ArcGIS Pro both just copy the first match they find, with no warning.
+
+There are three fixes. Summarize the counties to one row per state first, then join. Swap the tables, so counties are the destination. Or use a relate, which links the tables without copying fields.
+
+One last thing: a join is temporary. Nothing is written to disk until you export the joined layer. So check the result for NULLs, then export it.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-016.mp4>
+:::
+:::
 
 A **table join** appends the fields of one table to another, by matching the values in a key field. The two tables have names that tell you their role:
 
@@ -339,6 +413,45 @@ An inner join keeps only rows that match in both tables. Count the TAKES rows wh
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 6 muddiest points
+
+Now that you've worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-017.mp4 title="Chapter 6 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-017.mp4 title="Chapter 6 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. You run a join, open the table, and the new column is full of NULLs. This video covers why that happens, and how to fix it.
+
+One: the keys are different types. One table stores the GEOID as text and the other as a number. Text and numbers never match, so every row comes back NULL. Check each key's type in the layer properties before you join, and make them the same.
+
+Two: the leading zeros are gone. California's tract GEOIDs start with zero six. Read the CSV as numbers, or open it in Excel and save it, and the zero disappears. Now nothing matches. Keep IDs as text: in QGIS, turn off Detect field types when you add the CSV, or set the types with a dot csvt file.
+
+Three: the keys don't quite match. The census download's GEO ID column has a prefix, 1400000US, in front of the 11-digit GEOID. Extra spaces and different capital letters cause the same trouble. Clean the key so both tables hold exactly the same characters.
+
+Four: duplicate keys in the source. If a key appears more than once, the join is one-to-many, and the software keeps only the first match without telling you. Summarize the source to one row per key first.
+
+Five: the join vanished. A join is a live link, not a change to the file. Close the project and it's gone. Export the joined layer to a new GeoPackage to keep it.
+
+After every join, sort the new column and look for NULLs. Every NULL is a row that found no partner.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-017.mp4>
+:::
 :::
 
 ## Summary

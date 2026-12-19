@@ -18,6 +18,43 @@ By the end of this chapter you should be able to:
 7.  Choose a projection for a study area and a measurement, and tell defining a projection from projecting data.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 4
+
+A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-009.mp4 title="Introduction to Chapter 4, Map Projections" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-009.mp4 title="Introduction to Chapter 4, Map Projections" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 4, Map Projections. In this chapter, here are some key things to look for. Every flat map stretches, squeezes or cuts the globe somewhere to make it lie flat. That process is a map projection, and this chapter is about choosing which errors you can live with.
+
+Last chapter we built the shape of the Earth: an ellipsoid, tied down by a datum. A projection is the next step. It takes latitude and longitude on that curved surface and turns them into x and y on a flat one.
+
+Here is the catch. A flat map can keep shape, area, distance or direction true, but never all four at once. Keep shapes right and areas go wrong. That is why Greenland can look as big as Africa, when Africa is about fourteen times larger.
+
+You will see how projections are built from three simple surfaces: a plane, a cylinder and a cone. You will meet the projections we use most here in North Carolina, UTM and State Plane. You will learn to read an EPSG code, so you know what coordinate system your data is really in.
+
+And you will learn the difference between defining a projection and projecting data, the step that trips up more students than anything else in this course.
+
+By the end, when a layer shows up in the wrong place or a buffer comes out the wrong size, you will know why, and you will know how to fix it. Let's start flattening.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-009.mp4>
+:::
+:::
+
 Chapter 3 built the bottom three layers of location in a GIS: the real Earth, an ellipsoid that models it, and a datum that pins the ellipsoid to the ground and gives us latitude and longitude. This chapter adds the top layer (@fig-stack). A **map projection** converts latitude and longitude, angles on a curved surface, into flat *x, y* coordinates on a screen or a sheet of paper.
 
 ![From the Earth to a map. Each layer is built on the one below. A map projection, the top layer, flattens the result.](../images/map-projections/building-a-projection.png){#fig-stack fig-alt="Four stacked boxes, widest at the bottom, with an arrow pointing up beside them labeled each layer is built on the one below. From the bottom: Earth, the real, irregular surface, the geoid approximates mean sea level; Ellipsoid, a smooth mathematical shape that fits the Earth, such as GRS 80; Datum, pins the ellipsoid to the Earth and defines latitude and longitude, such as NAD83; Map projection, turns latitude and longitude into flat x, y coordinates, such as UTM."}
@@ -55,6 +92,53 @@ No flat map keeps all four. In particular, **no projection can be both conformal
 
 ### Seeing distortion: Tissot's indicatrix
 
+::: {.callout-note appearance="simple"}
+## Watch: Seeing distortion with Tissot's indicatrix
+
+A three-minute video that uses Tissot's circles to show what four projections keep and what they distort. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-010.mp4 title="Seeing distortion with Tissot's indicatrix" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-010.mp4 title="Seeing distortion with Tissot's indicatrix" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+How do you see distortion on a map? You can't just look at the countries, because you don't know what they should look like flat. In 1859 a French mathematician, Nicolas Auguste Tissot, came up with a simple test.
+
+Picture the globe covered in identical small circles, each one 500 kilometers across, placed every 30 degrees of latitude and longitude. On the globe they are all the same size and perfectly round.
+
+Now flatten the globe with a projection and watch the circles. Each one turns into an ellipse. That ellipse is the indicatrix. It shows you, at that spot, exactly how the map stretched the Earth.
+
+You can read it two ways. If the ellipse is still a circle but bigger or smaller, the map kept shape and changed area. If it is squashed but covers the same area, the map kept area and changed shape.
+
+Let's try four projections. First, Mercator. Every indicatrix stays a perfect circle, so shapes are right everywhere. That is what conformal means. But look at the size. At 60 degrees north the circles are twice as wide as those on the equator, which means four times the area. Toward the poles they grow without limit.
+
+Next, Mollweide, an equal-area projection. Every ellipse covers the same area, so you can compare sizes fairly. But near the edges the circles are squashed and tilted. Shape pays the price.
+
+Third, an azimuthal projection centered on the North Pole. Circles near the center stay round and true. Move away from the center and they stretch more and more. Azimuthal maps are good for one point and its surroundings, not the whole world.
+
+Last, Robinson. It keeps nothing perfectly. Circles grow a little and squash a little everywhere. That is a compromise projection: it spreads small errors around so the whole world looks about right. National Geographic used Robinson for its world maps for a decade.
+
+Notice what you never see: a map where every circle stays the same size and stays round. A flat map cannot be both conformal and equal-area. Every projection picks its trade-off.
+
+So when you choose a projection, ask what you need to measure. Comparing areas, like population density or land cover? Choose equal-area. Keeping local shapes and angles, like a street map or navigation? Choose conformal. A world map people will only look at? A compromise is fine.
+
+Next time a map looks odd, picture the circles. They will tell you what the map is doing.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-010.mp4>
+:::
+:::
+
 How can you *see* what a projection does? In 1859, the French mathematician Nicolas Auguste Tissot came up with an elegant tool, now called **Tissot's indicatrix**: draw identical small circles all over the globe, then project them. On the map, each circle becomes an ellipse whose size and shape show the distortion at that spot. If the circles stay round, shapes are preserved there; if they all cover the same area, area is preserved.
 
 @fig-four-projections shows Tissot's circles, each 500 km across on the ground, on four world maps.
@@ -62,6 +146,47 @@ How can you *see* what a projection does? In 1859, the French mathematician Nico
 ![Four projections of the same world, with identical circles (each 500 km across on the ground) drawn every 30°. On the conformal Mercator they stay round but grow toward the poles. On the equal-area Mollweide they keep their area but stretch. On an azimuthal equidistant map centered on Chapel Hill, distances from the center are true. On the Robinson compromise, no property is exact.](../images/map-projections/four-projections.png){#fig-four-projections fig-alt="Four world maps with red circles or ellipses spaced every 30 degrees. Mercator, conformal: a rectangular map where the circles stay round but grow much larger toward the top and bottom; caption, circles stay round, but grow toward the poles. Mollweide, equal-area: an oval map where every shape covers the same area, but those near the edges are squashed into thin tilted ellipses; caption, every circle covers the same area, but they stretch. Azimuthal equidistant: a round map centered on a yellow star at Chapel Hill, where the shapes near the center are round and those near the edge of the circle are stretched into long crescents; caption, distances from Chapel Hill, at the center, are true. Robinson, compromise: an oval-ish map with flat top and bottom, where the shapes grow and flatten moderately toward the poles; caption, nothing exact, every error is kept moderate."}
 
 ### Mercator and reality
+
+::: {.callout-note appearance="simple"}
+## Watch: Why Greenland looks as big as Africa
+
+A three-minute video that explains why Mercator makes Greenland look as big as Africa, and what that means for Web Mercator. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-011.mp4 title="Why Greenland looks as big as Africa" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-011.mp4 title="Why Greenland looks as big as Africa" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+On many world maps, Greenland looks about as big as Africa. In reality Africa covers about 30 million square kilometers and Greenland about 2.2 million. Africa is roughly fourteen times larger. So why does the map lie?
+
+The answer is Mercator, drawn in 1569 for sailors. Mercator is conformal, so a line of constant compass bearing is a straight line on the map. For navigation, that was exactly what you wanted.
+
+To keep shapes right, Mercator stretches the map east to west as you move away from the equator, and stretches it north to south by the same amount. At 60 degrees north, everything is twice as wide and twice as tall, so four times the area. Most of Greenland sits between 60 and 83 degrees north, so it gets enlarged far more than Africa, which straddles the equator.
+
+Watch what happens when we drag Greenland down to the equator on the same map. It shrinks to its true size compared with Africa.
+
+Mercator matters today because the web uses a version of it. Web Mercator, EPSG 3857, is behind most online maps. It cuts the world off at about 85 degrees north and south so the whole map is a perfect square. That square splits neatly into tiles: one tile at zoom 0, four at zoom 1, sixteen at zoom 2, and so on.
+
+Web Mercator is great for display and terrible for measuring. Its meters are not real meters. Here in Chapel Hill, a distance measured in Web Mercator comes out about 24 percent too long. Use it to look, then project to something else before you measure.
+
+Map choices also shape how people see the world. In 2017 Boston Public Schools switched classroom maps to the Gall-Peters equal-area projection so students would see Africa and South America at their true size. National Geographic moved from Van der Grinten to Robinson in 1988, and to Winkel Tripel in 1998, partly to shrink exaggerated high-latitude areas.
+
+So Greenland is not really huge. Mercator keeps shapes right by giving up area, and that trade-off follows us onto every web map.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-011.mp4>
+:::
+:::
 
 The most famous map projection is the one Gerardus Mercator, a Flemish mapmaker, published in 1569 for sailors. On a **Mercator** map, a line of constant compass bearing, called a *rhumb line*, is a straight line. A navigator could draw a straight line from port to port, read its angle, and steer that compass course the whole way. The Mercator is conformal, so small shapes and angles are right, which is what made it so useful at sea.
 
@@ -294,6 +419,47 @@ On a Mercator map, areas are enlarged by the square of the secant of the latitud
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 4 muddiest points
+
+Now that you've worked through the chapter, this three-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-012.mp4 title="Chapter 4 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-012.mp4 title="Chapter 4 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Projections cause more confusion than any other chapter in this course. These are the six mix-ups I see most, and how to fix each one.
+
+One: Define versus Project. Defining a projection tells the software what coordinate system the numbers are already in. It does not change a single coordinate. Projecting converts the numbers into a new coordinate system and makes a new layer. In QGIS that is Assign Projection versus Reproject Layer. In ArcGIS Pro it is Define Projection versus Project. Define only when the coordinate system is missing or wrong. Project when you want a different one.
+
+Two: a layer in the wrong place. If your North Carolina data shows up as a tiny speck near 0,0 off the coast of West Africa, or lands far away, or doesn't show at all, the layer was probably defined wrong. Projecting it again won't help. Fix the definition first.
+
+Three: never measure in a geographic coordinate system. Degrees are not a fixed distance. A degree of longitude is about 111 kilometers at the equator but only about 90 kilometers here in Chapel Hill. Project to a projected coordinate system before you buffer or measure.
+
+Four: Web Mercator meters are not real meters. EPSG 3857 says its units are meters, but in Chapel Hill those meters are stretched by about 24 percent. Use it for display only.
+
+Five: UTM zones. North Carolina splits at 78 degrees west. Asheville, Charlotte, Chapel Hill and Raleigh are in zone 17 north. Greenville, Wilmington and the Outer Banks are in zone 18 north. Chapel Hill sits at about 676,000 east and 3,976,000 north in zone 17. Put those same numbers in zone 18 and you land about 540 kilometers east, in the Atlantic. Check the zone, not just the word UTM.
+
+Six: State Plane feet versus meters. North Carolina State Plane comes in two versions with the same projection: EPSG 32119 in meters and EPSG 2264 in US survey feet. Mixing them, especially with an elevation model, throws results off by a factor of about 3.3. Slope that comes out absurdly steep or flat is the classic sign.
+
+If you remember one thing: know what coordinate system your data is in before you do anything else. Check the layer properties first, every time.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-012.mp4>
+:::
 :::
 
 ## Summary

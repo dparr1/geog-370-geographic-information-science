@@ -17,6 +17,41 @@ By the end of this chapter you should be able to:
 6.  Use cross validation and root mean square error (RMSE) to compare interpolation methods.
 :::
 
+::: {.callout-note appearance="simple"}
+## Watch: Introduction to Chapter 18
+
+A one-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-045.mp4 title="Introduction to Chapter 18, Spatial Interpolation" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-045.mp4 title="Introduction to Chapter 18, Spatial Interpolation" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Chapter 18, Spatial Interpolation. In this chapter, here are some key things to look for. Weather stations measure temperature only where the stations are. Yet we want maps of temperature everywhere. Spatial interpolation fills the gaps, and it relies on Tobler's first law: near things are more alike than distant things.
+
+You'll follow the same five steps every time: choose a function, define the neighborhood, find the points, evaluate the function, and estimate the error.
+
+You'll compare methods. Nearest neighbor, drawn as Thiessen polygons, gives a stepped surface. Inverse distance weighted, or IDW, gives nearby points more say. Polynomials fit a broad trend surface, and radial basis functions bend smoothly through every point.
+
+You'll also tell exact methods, which pass through every observation, from inexact ones, which smooth. And you'll choose a search neighborhood and a sampling design.
+
+Finally, because every surface looks plausible, you'll use cross validation and RMSE to pick the best one with numbers instead of by eye. Let's fill the gaps.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-045.mp4>
+:::
+:::
+
 Weather stations measure temperature only where the stations are. Soil samples are taken at a few dozen spots in a field. Wells reveal the depth to groundwater at scattered points. Yet we want maps of temperature, soil chemistry, and groundwater *everywhere*. Spatial interpolation fills the gaps. This chapter covers the deterministic methods; Chapter 19 adds kriging, which brings in statistics.
 
 ## What is spatial interpolation? {#sec-what-is-interpolation}
@@ -82,6 +117,47 @@ where $\hat{z}$ is the estimate, $z_i$ are the observed values within the circle
 It is fast and smooths the data. But the radius is a subjective choice; a point at the edge of the circle counts as much as one next door; the method is not exact; and as an average, it can never estimate a value above the highest or below the lowest observation.
 
 ### Inverse distance weighted (IDW)
+
+::: {.callout-note appearance="simple"}
+## Watch: IDW, how nearby points vote
+
+A three-minute video that works the chapter's IDW example and shows what the power setting does. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-046.mp4 title="IDW, how nearby points vote" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-046.mp4 title="IDW, how nearby points vote" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Inverse distance weighted interpolation, or IDW, is the most common way to fill gaps between sample points. The idea is simple: every nearby observation gets a vote, and closer observations get louder votes.
+
+Here's the chapter's example. We want the temperature at a spot 40 kilometers from Austin, at 19 degrees, 50 kilometers from San Antonio, at 22 degrees, and 150 kilometers from Houston, at 21 degrees.
+
+Each station's weight is one over its distance, raised to a power. With a power of 1, Austin's weight is one over 40, San Antonio's is one over 50, and Houston's is one over 150. Multiply each temperature by its weight, add them up, and divide by the sum of the weights. The answer is about 20.4 degrees.
+
+Houston is three times farther away than Austin, so it has little say. Now raise the power to 2. Distance now counts squared, so the near stations matter even more, and the estimate becomes 20.2.
+
+The power is the friction of distance. As it grows, IDW looks more and more like nearest neighbor, with flat plateaus around each point. As it shrinks toward zero, every point gets the same vote, and IDW becomes a simple average. Two is the usual default.
+
+Two traits come with IDW. It's exact: at an observation the distance is zero, so that point gets all the weight, and the surface passes right through it. And it can't predict beyond the observed range. If the highest sample is 22, no cell will ever be higher, so real peaks and pits between samples get flattened.
+
+That's also where bull's-eyes come from. Around a sample that's much higher or lower than its neighbors, the surface rises or dips in little rings.
+
+So when you run IDW, you're choosing two things: the power, and how many neighbors get a vote. Try a few, and let cross validation pick. Lower RMSE wins.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-046.mp4>
+:::
+:::
 
 **Inverse distance weighted** (IDW) interpolation refines the average by giving nearer observations more weight [@shepard1968]:
 
@@ -242,6 +318,45 @@ Before trusting any interpolated surface, ask:
 
 ::: {.content-visible unless-format="html"}
 The interactive self-check questions for this chapter are in the online version of the book.
+:::
+
+::: {.callout-note appearance="simple"}
+## Watch: Chapter 18 muddiest points
+
+Now that you've worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/V370-047.mp4 title="Chapter 18 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/V370-047.mp4 title="Chapter 18 muddiest points" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Now that you've worked through the chapter, here are some things that students often struggle with. Interpolation always gives you a smooth, finished-looking map, which makes it easy to trust too much. These are the five that trip students up most.
+
+One. Bull's-eyes aren't features of the landscape. They're rings IDW draws around single observations that differ from their neighbors. They tell you more about where the stations are than about the thing you measured. A higher power makes them sharper.
+
+Two. IDW can't go beyond the data. If no sample is above 22 degrees, no cell will be either. A real peak that falls between samples gets cut off. If you expect peaks and pits between your points, look at radial basis functions instead.
+
+Three. Exact is not the same as accurate. An exact method passes through every observation, but that says nothing about how good it is between them. An inexact method misses the points a little and may still predict better in between.
+
+Four. The search neighborhood matters, especially when samples are clustered. Picture 30 air-quality monitors, with 25 of them in one neighborhood near the port. With 12 neighbors, estimates on the far side of the city lean on monitors miles away. Sectors, which take a few neighbors from each direction, help.
+
+Five. Don't pick the best surface by eye. Every method in the chapter gets the broad pattern right, and every one looks plausible. Cross validation leaves out each point in turn, predicts it from the rest, and measures the error. Lower RMSE is better, and the mean error should be close to zero. If it isn't, the surface is too high or too low overall.
+
+These five come from the chapter's own warnings.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/V370-047.mp4>
+:::
 :::
 
 ## Summary
