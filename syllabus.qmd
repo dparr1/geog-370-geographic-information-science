@@ -274,7 +274,7 @@ Every student starts the course with **1 token** that can be exchanged for some 
 
 - Turn in an assignment or project late (the cost goes up the longer you wait).
 - Resubmit an assignment or project (2 tokens per resubmission).
-- Replace an absence from class (2 tokens).
+- Replace an absence from class (3 tokens).
 - At the instructor's discretion, for example for poor behavior in extreme circumstances.
 
 ### Late and early work
