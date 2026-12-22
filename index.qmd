@@ -11,7 +11,7 @@ file before rendering, so the sidebar there says "Preface".)
 # Welcome {.unnumbered}
 
 **GEOG 370: Geographic Information Science**\
-University of North Carolina at Chapel Hill · Fall 2026 · Dr. David Parr
+University of North Carolina at Chapel Hill · Spring 2027 · Dr. David Parr
 
 ![](images/cover-web.jpg){.welcome-cover fig-alt="Cover of the textbook Geographic Information Science, built for GEOG 370, by David Parr. A dragon in a surveyor's outfit stands beside a tripod-mounted instrument above a map."}
 
