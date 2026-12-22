@@ -442,7 +442,7 @@ The grade bundles look at your combined exam scores (for example, an A needs hig
 
 Grades and feedback are often confused and conflated. Meaningful, timely feedback that helps you improve is far more useful than a grade, and this grading system is designed to separate the two. Use feedback to revise your work or improve future work, and email or visit office hours with specific questions.
 
-Learning is a process, and nobody is perfect the first time. A project scored *Revision needed* can be resubmitted, and an exercise that isn't complete yet can be resubmitted. A project scored *Satisfactory* can be resubmitted only if you met every milestone. Late work can be resubmitted too. You can resubmit up to **4 weeks after you first turned the work in** (2 tokens per resubmission).
+Learning is a process, and nobody is perfect the first time. A project scored *Revision needed* can be resubmitted, and an exercise that isn't complete yet can be resubmitted. A project scored *Satisfactory* can be resubmitted only if you met every milestone. Late work can be resubmitted too. You can resubmit up to **4 weeks after the work was first due** (2 tokens per resubmission), unless the semester ends first. The window starts on the due date, not the day you turned the work in, so late work has less time left to revise.
 
 The late-work and 4-week revision windows can't run past the end of the course, so plan any late work or revisions near the end of the semester with that in mind.
 
@@ -495,7 +495,7 @@ Every student starts the course with **1 token** that can be exchanged for some 
 **Use tokens to:**
 
 - Turn in an exercise or project late, after the four free days (see below).
-- Resubmit an exercise or project (2 tokens per resubmission). The last day to resubmit is 4 weeks after you first turned the work in.
+- Resubmit an exercise or project (2 tokens per resubmission). The last day to resubmit is 4 weeks after the work was first due, or the end of the semester if that comes first.
 - Replace an absence from class (3 tokens).
 - At the instructor's discretion, for example for poor behavior in extreme circumstances.
 
