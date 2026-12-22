@@ -25,6 +25,41 @@ I'm here to support you every step of the way. Please feel free to reach out wit
 
 *Dr. Parr*
 
+::: {.callout-note appearance="simple"}
+## Watch: Meet Rastie
+
+A short animated welcome to the course and its textbook, starring Rastie, the book's dragon guide. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/welcome-rastie.mp4 title="Meet Rastie: welcome to GEOG 370" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/welcome-rastie.mp4 title="Meet Rastie: welcome to GEOG 370" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Every great adventure starts with a book. This one is *Geographic Information Science*, built for GEOG 370.
+
+Meet Rastie, your guide. And if it all feels like a lot at first? Even dragons hide under the textbook sometimes.
+
+But you won't do this alone. Rastie and friends work through the code and the labs together.
+
+Out in the world, spatial data is everywhere. Every tree, every trail, every place has a location. Because everything happens somewhere, and where it happens matters.
+
+And when the ideas finally click, it feels a little like magic. Rastie will be right there, pointing the way, chapter by chapter.
+
+In class, we ask questions, try things out, and learn by doing. Together, we turn data into maps that tell real stories. We celebrate the wins, big and small.
+
+And at the end of the day, rest up. Tomorrow, there's more to explore.
+
+*Welcome to GEOG 370. Geographic Information Science. Dr. Parr, Geography and Environment, UNC Chapel Hill. See you in class!*
+
+</details>
+:::
+
 ## On this site
 
 | | |
