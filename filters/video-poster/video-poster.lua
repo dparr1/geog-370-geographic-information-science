@@ -5,7 +5,8 @@
 -- adds poster=".../videos/NAME.jpg" to the <video> tag, when that image exists
 -- in videos/. The posters are stills of each video's title card (burned-in
 -- caption bar painted out). Runs after Quarto has turned the shortcode into
--- HTML (at: post-quarto in _quarto.yml).
+-- HTML (at: post-quarto in _quarto.yml). It also switches those videos to
+-- preload="metadata" so they don't download until played.
 
 local function has_poster(name)
   local f = io.open("videos/" .. name .. ".jpg", "r")
@@ -27,6 +28,10 @@ local function add_poster(text)
     function(tag, rest, base, name)
       if not has_poster(name) then return nil end
       changed = true
+      -- Quarto sets preload="auto", which downloads the whole video (up to
+      -- ~20 MB) as soon as the page opens. With a poster to show, fetch only
+      -- the metadata until the reader presses play.
+      tag = tag:gsub('preload="auto"', 'preload="metadata"')
       return tag .. ' poster="' .. base .. name .. '.jpg"' .. rest
     end)
   if changed then return out end
