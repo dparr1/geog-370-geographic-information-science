@@ -2,23 +2,24 @@
 
 ```{=html}
 <!--
-  Fall 2026 syllabus. The class meetings, units and modules, key dates, and
-  deadlines moved here from the old Course resources page (materials.qmd,
-  now office-hours.qmd). Course staff and their office hours are on
-  office-hours.qmd (sign-in required); the Spring 2027 day-by-day plan is on
-  schedule.qmd. Course and University policies are on policies.qmd, the AI
-  examples on ai-policy.qmd, and student services on student-services.qmd.
+  Spring 2027 syllabus, modeled on the Spring 2027 GEOG 215 syllabus and
+  built from the semester plan (plan.py in the project's spring-2027/build
+  folder, which also makes data/schedule-spring-2027.json). Course staff and
+  their office hours are on office-hours.qmd (sign-in required); the
+  day-by-day plan and every due date are on schedule.qmd. Course and
+  University policies are on policies.qmd, the AI examples on ai-policy.qmd,
+  and student services on student-services.qmd.
 -->
 ```
 
 **GEOG 370: Geographic Information Science**\
-University of North Carolina at Chapel Hill · Fall 2026
+University of North Carolina at Chapel Hill · Spring 2027
 
 ::: {.callout-note appearance="simple"}
-Dates are subject to change. Changes are announced in class, on Canvas, and on Teams. Key dates and assignment deadlines are below, the course staff and their office hours are on the [Office Hours](office-hours.qmd) page (sign in first), and the Spring 2027 plan is on the [Schedule](schedule.qmd) page.
+Dates are subject to change. Changes are announced in class, on Canvas, and on Teams. The day-by-day plan and every due date are on the [Schedule](schedule.qmd) page, and the course staff and their office hours are on the [Office Hours](office-hours.qmd) page (sign in first).
 :::
 
-Assignments, slides, readings, and quizzes are on **Canvas**, and announcements and discussion are on **Microsoft Teams** ([GEOG 370 Fall GIS (Parr)](https://teams.microsoft.com/l/team/19%3Au9zP0UQ6lk-iWqMzi2dE7ymggciXKTGAcz3dlsQG9J41%40thread.tacv2/conversations?groupId=6092ac8f-30ae-4968-89da-9061ae5e524c&tenantId=58b3d54f-16c9-42d3-af08-1fcabd095666)).
+Exercises, projects, and grades are on **Canvas**, and announcements and discussion are on **Microsoft Teams** ([GEOG 370 Fall GIS (Parr)](https://teams.microsoft.com/l/team/19%3Au9zP0UQ6lk-iWqMzi2dE7ymggciXKTGAcz3dlsQG9J41%40thread.tacv2/conversations?groupId=6092ac8f-30ae-4968-89da-9061ae5e524c&tenantId=58b3d54f-16c9-42d3-af08-1fcabd095666)).
 
 ::: {.callout-note appearance="simple"}
 ## Watch: Welcome to GEOG 370
@@ -77,81 +78,77 @@ The teaching assistant also holds office hours each week: see the [Office Hours]
 ## Course essentials
 
 - **Meeting times:** Mondays, Wednesdays, and Fridays, 9:05–9:55 am (Section 007)
+- **Meeting dates:** January 6 to April 26, 2027
 - **Location:** Carolina Hall 220
 - **Recitations:** Carolina Hall 322. Section 701, Tuesdays 11–11:50 am; Section 702, Thursdays 2–2:50 pm
+- **Final exam time (Project 4 presentations):** to be published by UNC
 - **Credit hours:** 3
 - **Prerequisites:** None
 - **Target audience:** Geospatial Data Science majors, GISc minors, Data Science minors, Data Science BA, Geography majors, General Education
 - **Instructional format:** In person
 - **Gen Ed:** IDEAs in Action FC-QUANT or FC-NATSCI
 - **Grading status:** Letter grade
-- **Final exam:** Friday, December 4, 8–11 am, in our classroom
 
 ## Course description
 
 A concept- and data-driven course that introduces students to geographic data and core geographic concepts. Students will interpret and evaluate spatial datasets from a variety of sources (including their acquisition, limitations, and ethical considerations), understand how geographic data is structured and represented, and apply foundational techniques in Geographic Information Science (cartography and geovisualization, remote sensing, and geographic information systems).
 
-## Units and modules
+## Units and the textbook
 
-| Unit | Module or project | In the textbook |
+The course has five units. Each unit goes with a part of the [textbook](preface.qmd) and ends with a short exam, and each project draws on one or two units.
+
+| Unit | In the textbook | Exams and projects |
 |:--|:--|:--|
-| 1. Data models and projections | Module 1: Getting started with GIS | [Chapter 1: What Is GIS?](chapters/what-is-gis.qmd) |
-| | Module 2: Working with geographic information | |
-| | Project 1: Editing and querying spatial data | |
-| 2. Spatial data quality | Module 3: Census data | |
-| | Module 4: Georeferencing | |
-| | Project 2: Mapping Census data | |
-| 3. Spatial analysis | Module 5: Density analysis | |
-| | Module 6: Measurements | |
-| | Module 7: Weather data | |
-| | Project 3: GIS project | |
+| **1. [Data Models and Projections](units/unit-1.qmd)** | Chapters 1 to 4 | Exam 1: Wednesday, January 27 |
+| **2. [Attributes, Joins, and Classification](units/unit-2.qmd)** | Chapters 5 to 8 | Exam 2: Friday, February 12<br>Project 1: Mapping a North Carolina Story (Units 1 and 2) |
+| **3. [Spatial Data Sources and Quality](units/unit-3.qmd)** | Chapters 9 to 13 | Exam 3: Friday, March 5<br>Project 2: Building and Vetting a Dataset |
+| **4. [Spatial Analysis](units/unit-4.qmd)** | Chapters 14 to 17 | Exam 4: Wednesday, April 7<br>Project 3: Answering a Spatial Question |
+| **5. [Surfaces and Spatial Modeling](units/unit-5.qmd)** | Chapters 18 to 21 | Exam 5: Friday, April 23<br>Project 4: Suitability or Risk Model (Unit 5 and the whole course) |
 
 ## Class meetings
 
 | | When | Where |
 |:--|:--|:--|
-| **Lecture** (Section 007) | Mondays, Wednesdays, and Fridays, 9:05–9:55 am | Carolina Hall 220 |
+| **Class** (Section 007) | Mondays, Wednesdays, and Fridays, 9:05–9:55 am | Carolina Hall 220 |
 | **Recitation 701** | Tuesdays, 11–11:50 am | Carolina Hall 322 |
 | **Recitation 702** | Thursdays, 2–2:50 pm | Carolina Hall 322 |
 | **Final exam slot** | To be published by UNC (Presentation Session 4) | Carolina Hall 220 |
 
+Class meetings are for activities, discussion, peer review, and presentations, not lecture: read the textbook chapters on this site before class. In your weekly recitation, led by the teaching assistant, you do the week's lab exercise in QGIS or ArcGIS Pro. Both recitation sections do the same exercise. There is no recitation in the first week.
+
 ## Class schedule
 
-These are the key dates for Fall 2026.
+These are the key dates. The [Schedule](schedule.qmd) page has the plan for every class and every due date, and you can add your recitation section's calendar to your own.
 
 | Date | Event |
 |:--|:--|
-| Monday, August 17 | First day of class (no recitations this week) |
-| Monday, September 7 | Labor Day, no class |
-| **Friday, September 18** | **Project 1 presentations in class** |
-| Monday, September 21 | Wellness Day, no class |
-| **Friday, September 25** | **Midterm exam in class** |
-| Friday, October 2 | Dr. Parr at the North Carolina Arc Users Group conference, no class |
-| Friday, October 16 | Fall Break, no class |
-| **Friday, October 23** | **Project 2 presentations in class** |
-| **Wednesday, November 18** | **GIS Day** |
-| Wednesday, November 25 | Thanksgiving, no class |
-| Friday, November 27 | Thanksgiving, no class |
-| **November 30 and December 2** | **Project 3 presentations in class** |
-| Wednesday, December 2 | Last day of class; all quizzes due |
-| **Friday, December 4** | **Final exam, 8–11 am, in our classroom** |
+| Wednesday, January 6 | First day of class (no recitations this week) |
+| Monday, January 18 | Martin Luther King Jr. Day, no class |
+| **Wednesday, January 27** | **Exam 1 in class** |
+| Monday, February 8 | Well-Being Day, no class |
+| **Friday, February 12** | **Exam 2 in class** |
+| **Wednesday, February 17** | **Project 1 presentations in class (Session 1)** |
+| **Friday, March 5** | **Exam 3 in class** |
+| Monday, March 8 to Friday, March 12 | Spring Break, no class |
+| **Friday, March 19** | **Project 2 presentations in class (Session 2, gallery walk)** |
+| Thursday, March 25 | Well-Being Day, no classes at UNC (no Thursday recitation) |
+| Friday, March 26 | University holiday, no class |
+| **Wednesday, April 7** | **Exam 4 in class** |
+| **Wednesday, April 14** | **Project 3 presentations in class (Session 3)** |
+| **Friday, April 23** | **Exam 5 in class** |
+| Monday, April 26 | Last day of class |
+| **Final exam time (to be published by UNC)** | **Project 4 presentations (Session 4, every quad presents)** |
 
-### Assignment and project deadlines
+### Exercise and project deadlines
 
-All assignments and projects are submitted on Canvas. Every deadline is **11:59 pm Eastern**. See the [Tokens](#tokens) section below for how tokens work.
+Everything is submitted on Canvas by **5 pm Eastern** on the due date. Exercises are due the Monday after your recitation week (the Wednesday when that Monday is a holiday); the [Schedule](schedule.qmd) lists every exercise due date. See [Late work](#late-work) for the free four-day extension and what late work costs in tokens.
 
-| | Available on Canvas | Turn in early to earn a token | Due date | Late, 2 tokens | Late, 4 tokens | Late, 8 tokens (last day for late work) | Last day to resubmit (2 tokens each) |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **A1** | 8/21 | 8/28 | **9/1** | 9/4 | 9/8 | 9/11 | 9/29 |
-| **A2** | 8/28 | 9/4 | **9/8** | 9/11 | 9/15 | 9/18 | 10/6 |
-| **P1** | 9/4 | 9/11 | **9/15** | 9/18 | 9/22 | 9/25 | 10/13 |
-| **A3** | 9/25 | 10/2 | **10/6** | 10/9 | 10/13 | 10/16 | 11/3 |
-| **A4** | 10/2 | 10/9 | **10/13** | 10/16 | 10/20 | 10/23 | 11/10 |
-| **P2** | 10/9 | 10/16 | **10/20** | 10/23 | 10/27 | 10/30 | 11/17 |
-| **A5** | 10/16 | 10/23 | **10/27** | 10/30 | 11/3 | 11/6 | 11/24 |
-| **A6** | 10/23 | 10/30 | **11/3** | 11/6 | 11/10 | 11/13 | 12/1 |
-| **A7** | 10/30 | 11/6 | **11/10** | 11/13 | 11/17 | 11/20 | 12/8 |
-| **P3** | 11/6 | 11/20 | **11/24** | 12/1 | 12/4 | 12/8 | 12/8 |
+| Project | Milestones | Final due | Presentations |
+|:--|:--|:--|:--|
+| **P1** Mapping a North Carolina Story | Kickoff Fri Jan 22 · M1 question + joined data Fri Jan 29 · M2 draft map for peer review Fri Feb 5 | **Mon Feb 15** | Session 1: Wed Feb 17 |
+| **P2** Building and Vetting a Dataset | Kickoff Fri Feb 19 · M1 study area + data inventory Wed Feb 24 · M2 draft quality report for peer review Fri Mar 5 | **Wed Mar 17** | Session 2: Fri Mar 19 (gallery walk) |
+| **P3** Answering a Spatial Question | Kickoff Mon Mar 22 · M1 question + geocoded data Wed Mar 31 · M2 draft maps and memo for peer review Mon Apr 5 | **Mon Apr 12** | Session 3: Wed Apr 14 |
+| **P4** Suitability or Risk Model | Kickoff Mon Apr 12 · M1 proposal Fri Apr 16 · M2 full draft for peer review Wed Apr 21 · M3 practice run Mon Apr 26 | **Final exam time** | Session 4: final exam time (every quad) |
 
 ## Learning objectives
 
@@ -200,19 +197,21 @@ These are the types of questions you should be able to answer after completing t
 
 ## Computers and software
 
-Students have access to Windows desktop computers with QGIS and ArcGIS Pro in the recitation section of the class. **A Windows computer is recommended for work outside of class.** You'll need a laptop or desktop computer (Mac, Linux, or PC), and optionally a mobile device.
+Students have access to Windows desktop computers with QGIS and ArcGIS Pro in the recitation lab. **A Windows computer is recommended for work outside of class.** You'll need a laptop or desktop computer (Mac, Linux, or PC), and optionally a mobile device.
 
-- **Canvas:** the primary site for assignments, quizzes, exams, and projects, plus the syllabus and links to Teams and office hours. Major announcements, including changes to the syllabus, are made on Canvas and Teams.
-- **Microsoft Teams:** office hours, group chats, questions about assignments, working with groups, meeting with the teaching assistant, and most announcements. Check it often.
+**Laptops are used in class on Mondays only, when the activity needs software.** Monday is laptop day: bring your computer charged and ready on the Mondays the [Schedule](schedule.qmd) marks as laptop days. Wednesdays and Fridays are screen-free. The 30-minute exams are on paper. If you have an accommodation for using a laptop in class, it applies every day. If you don't have a laptop you can bring on Mondays, tell the instructor in the first week.
+
+- **Canvas:** the primary site for exercises, projects, and grades, plus links to Teams and office hours. Major announcements, including changes to the syllabus, are made on Canvas and Teams.
+- **Microsoft Teams:** office hours, group chats, questions about exercises, working with your quad, meeting with the teaching assistant, and most announcements. Check it often.
 - **Zoom:** virtual office hours.
-- [**Poll Everywhere**](https://pollev.com/drparr)**:** in-class discussions and tokens.
-- [**QGIS**](https://qgis.org/)**:** free, open-source GIS software used for some of the assignments and projects.
+- [**Poll Everywhere**](https://pollev.com/drparr)**:** in-class discussions, attendance, and tokens.
+- [**QGIS**](https://qgis.org/)**:** free, open-source GIS software you can install on your own computer.
 - **ArcGIS Pro:** available in the recitation lab.
-- [**Gradescope**](https://www.gradescope.com/) (optional): uploading in-class assignments and quizzes.
+- [**Gradescope**](https://www.gradescope.com/): exams are graded here, where you see your score and feedback.
 - **Google Chrome** or a compatible web browser.
 - **Pen and pencil:** bring something to write with!
 
-Readings are posted on Canvas, and the course [textbook](preface.qmd) is on this site.
+The course [textbook](preface.qmd) is on this site, with practice quizzes for every chapter and unit. Other readings are posted on Canvas.
 
 ## Class expectations
 
@@ -257,17 +256,28 @@ Watch it online: <https://geog370.org/videos/syllabus-core-principles.mp4>
 :::
 :::
 
-Slides will usually be posted on Canvas, although they may not always be available before class, and some content may only be available during lecture. Check Canvas regularly.
+This class is built around four core principles: **learning over grades**, **process over product**, **curiosity over content**, and **collaboration over individual effort** (see the [Top Student award](#top-student-award) below). They shape everything from how work is graded to how we spend class time.
 
-All readings are available on the course website as PDF documents or as links to online pages. They include both general reading about data and analysis and tutorials with instructions for accomplishing various tasks. The expectation is that you read them and can summarize their main points.
-
-Class sessions consist of lecture, discussion, individual and group exercises, and "free" work time, in proportions that vary from session to session.
+Class sessions are for activities, discussion, peer review, and presentations, not lecture. Come prepared with the reading done, so class can be about the *why*. Mondays are laptop days when the activity needs software; on Wednesdays and Fridays, laptops close and phones go away so we can think, sketch, and critique together.
 
 Active attendance is expected during class and recitation. Being an active participant in the classroom is a privilege and responsibility that includes contributing to class discussion, being present, and engaging in the critical thinking processes of the class.
 
 Students do best when they are actively engaged to develop *mastery* in the material, have a *personal connection* to what they are learning, and are *socially connected* to learning with their peers. Learn the concepts and practices of geographic information, but more importantly, think about how to apply them to your own career path and life goals. Along the way, build relationships with your instructors and your classmates to better understand what the topics in the class can contribute to your education and future.
 
-Like playing the piano, we can talk about GIS, but you won't improve unless you practice, Practice, PRACTICE! Set aside time each week for the lab assignments. GIS is not only software: it's a way of thinking about solving spatial problems that is used in many industries, government organizations, non-profits, and educational institutions.
+In return, Dr. Parr and the teaching assistant give feedback that tells you how to improve, treat mistakes as normal steps rather than final verdicts, walk through problems with you instead of handing you the answer, leave room in class for your questions, and keep office hours open for any reason.
+
+Like playing the piano, we can talk about GIS, but you won't improve unless you practice, Practice, PRACTICE! Set aside time each week for the exercises. GIS is not only software: it's a way of thinking about solving spatial problems that is used in many industries, government organizations, non-profits, and educational institutions.
+
+### Quads
+
+You do each of the four projects on your own, but never alone: you work inside a **quad**, a team of three or four classmates who support each other all semester.
+
+- **Your project is your own.** Each student does an individual project, with their own question, analysis, maps, and writing, and is graded on their own work.
+- **Your quad gives feedback.** Quadmates talk through ideas, help each other get unstuck, and give feedback on each other's drafts at every milestone. Talking through an error message or commenting on a draft is fine; doing a teammate's GIS work or writing, or copying theirs, is not.
+- **Your quad presents together.** Your quad presents twice: once at one of Sessions 1 to 3, and again for Project 4 in the final exam time. Each time the whole quad comes up together, and the instructor draws one member at random to present their own project. Anyone in the quad can be asked questions about it, so everyone needs a finished talk and needs to know their teammates' projects.
+- **Everyone has a role.** Each member takes a support role for each project (Facilitator, Data Steward, Map Critic, or Presentation Coach), and the roles rotate so you hold each one over the semester.
+
+The instructor forms quads, and your quad meets for the first time at the Project 1 kickoff on Friday, January 22, to write its team contract. If your quad isn't working, talk about it at your next check-in, write down what you agree, and if it still isn't fixed, come see Dr. Parr. Asking for help is never penalized. The Quad Handbook on Canvas explains the roles, the feedback forms, and how presentations work.
 
 ## Grading: how this class works
 
@@ -318,22 +328,20 @@ Watch it online: <https://geog370.org/videos/syllabus-grading.mp4>
 
 ### Specifications grading
 
-This course uses an approach to assessing learning called ***specifications grading***. Instead of grading each assignment with points, everything is assessed with the ESRN rubric (below), based on whether you demonstrate the stated learning goals. Assignments are "bundled" into tiers that reflect a hierarchy of learning goals, and final grades are based on which bundles you satisfactorily complete. The grades are not the goal of the course: they indicate which learning goals you have shown that you accomplished.
+This course uses an approach to assessing learning called ***specifications grading***. Instead of grading each assignment with points, everything is assessed against a rubric (below), based on whether you demonstrate the stated learning goals. Assignments are "bundled" into tiers that reflect a hierarchy of learning goals, and final grades are based on which bundles you satisfactorily complete. The grades are not the goal of the course: they indicate which learning goals you have shown that you accomplished.
 
 Since this approach is new to most students, Dr. Parr will take however much time is needed to make sure you understand the expectations and are poised to succeed at your chosen level. His goal is to help every student reach Satisfactory or better on every part of the course they take on, and to be transparent about expectations throughout the semester.
 
 ### Course assessment components
 
-| Component        | Total |
-|:-----------------|:-----:|
-| Quizzes          |   7   |
-| Assignments      |   7   |
-| Projects         |   3   |
-| Exams            |   2   |
-| Presentation     |   1   |
-| Reflection essay |   1   |
+| Component             | Total |
+|:----------------------|:-----:|
+| Exercises             |  20   |
+| Projects              |   4   |
+| Project presentations |   4   |
+| Exams                 |   5   |
 
-You do not need to complete every component to pass this class.
+You do not need to complete every component to pass this class. See the grade bundles below.
 
 ### Grade bundles
 
@@ -342,34 +350,36 @@ There is a good deal of choice in how much you wish to learn and how hard you wa
 Final grades are awarded by the bundles below. You must meet **every** requirement in a row to earn that grade.
 
 ::: grade-bundles
-| Final grade | Reflection essay (1) | Quizzes (7) | Combined in-class exams (2) | Assignments scored S or E (7) | Absences allowed | Projects scored S or E (3) | Projects scored E (3) | Project presentations |
-|:------:|:------:|:------:|:------:|:------:|:------:|:------:|:------:|:------:|
-| A | 1 | 7 | 80% | 6 | 3 | 3 | 2 | 1 |
-| A- | 1 | 7 | 75% | 6 | 4 | 3 | 1 | 0 |
-| B+ | 1 | 6 | 75% | 6✩ | 5 | 2 | 0 | 0 |
-| B | 1 | 6 | 70% | 5✩ | 6 | 1 | 0 | 0 |
-| C+ | 1 | 5 | 65% | 5✩ | 7 | 0 | 0 | 0 |
-| C | 1 | 5 | 60% | 4✩ | – | 0 | 0 | 0 |
-| D | 1 | 4 | 50% | 0 | – | 0 | 0 | 0 |
-| F | 0 | 0 | 0% | 0 | – | 0 | 0 | 0 |
+| Final <br>grade | Exercises complete (20) | Projects scored S or higher (4) | Projects scored E (4) | Project presentations (4) | Combined exams, higher than… (5) | Absences allowed, no more than… |
+|:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
+| A | 18 | 4 | 2 | 2 | 90% on 4 | 3 |
+| A- | 17 | 4 | 1 | 2 | 85% on 4 | 4 |
+| B+ | 15✩ | 3 | 0 | 1 | 80% on 4 | 5 |
+| B | 14✩ | 2 | 0 | 1 | 75% on 4 | 6 |
+| C+ | 12✩ | 1 | 0 | – | 70% on 4 | 7 |
+| C | 10✩ | – | – | – | 65% on 3 | – |
+| D | 5 | – | – | – | 50% on 2 | – |
+| F | – | – | – | – | – | – |
 :::
 
-✩ A Satisfactory project can substitute for a Satisfactory assignment.
+✩ A Satisfactory project can substitute for a complete exercise.
 
-Assignments and projects are assessed on this scale (the number is how each mark appears in the Canvas gradebook):
+**Exercises** are scored 2 (complete), 1 (needs revision), or 0 (missing or not assessable). Exercises can't be scored Excellent, and an exercise counts as complete in the grade bundles when it scores 2.
+
+**Projects** are assessed on this scale (the number is how each mark appears in the Canvas gradebook):
 
 - **E (3): Excellent.** Exemplary work showing mastery of the material.
 - **S (2): Satisfactory.** Work with some minor errors, omissions, or misunderstandings.
-- **R (1): Revision needed.** Work with major errors, omissions, or misunderstandings.
+- **R (1): Revision needed.** Work with major errors, omissions, or misunderstandings. You can resubmit the parts that need revision.
 - **N (0): Not assessable.** Work that is incomplete, incomprehensible, or shows little understanding of the material.
 
-### Assignments
+### Exercises
 
-**Assignments** put GIS into practice: they are where you develop your skills in GIS. They are posted on Canvas with detailed instructions and must be submitted on Canvas before the deadline. To count toward your grade, an assignment must meet the specifications in its instructions. If it doesn't, you'll get corrective feedback and a chance to resubmit. Work turned in late can't be resubmitted.
+**Exercises** put GIS into practice: they are where you develop your skills in QGIS and ArcGIS Pro. There are 20 exercises, one for each of Chapters 2 to 21 of the textbook: 13 you do in recitation and 7 on your own. Each exercise has a QGIS and an ArcGIS Pro version, so you can use either program. Exercises are posted on Canvas with detailed instructions and must be submitted on Canvas by **5 pm Eastern** on the due date. To count toward your grade, an exercise must meet the specifications in its instructions. If it doesn't, you'll get corrective feedback and a chance to resubmit it. Work turned in late can also be resubmitted.
 
-Most students need 2 to 4 hours for an assignment, though some need longer and some assignments are longer and more involved than others. Scheduling 4 or 5 hours a week should give you enough time. If you finish early, use the extra time to develop your skills with the software. The practice will make you more proficient later on!
+Most exercises take about the length of a recitation, though some take longer. Scheduling 2 to 3 hours each week for exercises, on top of the reading, should give you enough time. If you finish early, use the extra time to practice with the software. The practice will make you more proficient later on!
 
-### Projects and presentation
+### Projects and presentations
 
 ::: {.callout-note appearance="simple"}
 ## Watch: Your quad
@@ -412,21 +422,27 @@ Watch it online: <https://geog370.org/videos/syllabus-quad.mp4>
 :::
 :::
 
-Three projects build on the skills from the assignments. For an A, you need to present at least one of your projects in class, and at least two of your projects should be at the *Excellent* level. See each project's instructions for more guidance.
+Four **projects** build on the skills from the exercises: Project 1, *Mapping a North Carolina Story*; Project 2, *Building and Vetting a Dataset*; Project 3, *Answering a Spatial Question*; and Project 4, *Suitability or Risk Model*. Each project is your own work, with support from your [quad](#quads), and each project has milestones along the way. All four projects count the same.
 
-### Quizzes
+There are four presentation sessions. Your quad presents at one of Sessions 1 to 3 and again at Session 4, so every student has the chance to present at least twice. For an A in the class, you need at least 2 presentations.
 
-There are 7 online **quizzes**, one for each module, on the reading and lecture material. They are untimed, and you may retake a quiz once per day. To pass a quiz, you need 100% correct.
+For an A, you also need all four projects at *Satisfactory* or better, with at least two at *Excellent*. A *Satisfactory* project is one where you meet the requirements for a solid project. An *Excellent* project is one that also meets the milestones and supports your quad with meaningful feedback along the way. See the instructions in each project for more guidance.
 
 ### Exams
 
-There are two **exams**: an initial exam that covers the first third of the course material, and a final exam in our scheduled final exam time. Attendance at both is mandatory. Exceptions are allowed only for University Approved Absences or allowances from the instructor given *before* the exam. Students who miss an exam won't receive points for it. The point total for both exams is cumulative.
+There are five **exams**, one at the end of each unit. Each exam is on paper and takes the first 30 minutes of a class meeting on a screen-free day. Bring a pen or pencil; no laptops or phones. Exams are graded in Gradescope, where you'll see your score and feedback; scores also go to Canvas. There is no written final exam; our final exam time is used for Project 4 presentations.
+
+Attendance at exams is mandatory. Exceptions are allowed only for University Approved Absences or allowances from the instructor given *before* the scheduled exam. Students who miss an exam will not receive points for that exam.
+
+The grade bundles look at your combined exam scores (for example, an A needs higher than 90% on 4 of the 5 exams). For example, if you receive 100% on Exam 1 and Exam 2 and 80% on Exam 3 and Exam 4, the average is 90%, which means that you've met the requirement. Students who score 90% or better on the first four exams do not need to take Exam 5.
 
 ### Feedback and revising work
 
-Grades and feedback are often confused and conflated. Meaningful, timely feedback that helps you improve is far more useful than a grade, and this grading system is designed to separate the two. Feedback focuses on the key ideas, themes, and specifics that will most improve your work, tied to each assessment's learning objectives; not every aspect of your work may be assessed. Use it to revise your work or improve future work, and email or visit office hours with specific questions.
+Grades and feedback are often confused and conflated. Meaningful, timely feedback that helps you improve is far more useful than a grade, and this grading system is designed to separate the two. Use feedback to revise your work or improve future work, and email or visit office hours with specific questions.
 
-Learning is a process, and nobody is perfect the first time. High-stakes learning produces too much stress, so if something isn't yet *Satisfactory*, you can resubmit it to make it better.
+Learning is a process, and nobody is perfect the first time. A project scored *Revision needed* can be resubmitted, and an exercise that isn't complete yet can be resubmitted. A project scored *Satisfactory* can be resubmitted only if you met every milestone. Late work can be resubmitted too. You can resubmit up to **4 weeks after you first turned the work in** (2 tokens per resubmission).
+
+The late-work and 4-week revision windows can't run past the end of the course, so plan any late work or revisions near the end of the semester with that in mind.
 
 ## Tokens
 
@@ -465,24 +481,23 @@ Watch it online: <https://geog370.org/videos/syllabus-tokens.mp4>
 :::
 :::
 
-Every student starts the course with **1 token** that can be exchanged for some leniency or a chance to revise. Your tokens are tracked in the Canvas gradebook. Tokens are not grades: **apart from attendance, you can't trade tokens for a better grade.**
+Every student starts the course with **1 token** that can be exchanged for some leniency or a chance to revise. Your tokens are tracked in the Canvas gradebook, and there are lots of chances to earn more. Tokens are not grades: **apart from attendance, you can't trade tokens for a better grade.**
 
 **Earn tokens by:**
 
 - Being in the course: everyone starts with 1.
-- Turning in an assignment or project early (on or before the Friday before the Tuesday due date).
-- Getting an Excellent mark on an assignment or project.
-- Coming to class and answering questions in Poll Everywhere.
-- At the instructor's discretion: for example, asking questions, participating, or sharing relevant, cool class-related things.
+- Getting an *Excellent* mark on a project. (Exercises can't be scored Excellent and don't earn tokens.)
+- Coming to class and taking part: Poll Everywhere, exit tickets, and in-class activities.
+- At the instructor's discretion: for example, asking great questions, participating, or sharing relevant, cool class-related things.
 
 **Use tokens to:**
 
-- Turn in an assignment or project late (the cost goes up the longer you wait).
-- Resubmit an assignment or project (2 tokens per resubmission).
+- Turn in an exercise or project late, after the four free days (see below).
+- Resubmit an exercise or project (2 tokens per resubmission). The last day to resubmit is 4 weeks after you first turned the work in.
 - Replace an absence from class (3 tokens).
 - At the instructor's discretion, for example for poor behavior in extreme circumstances.
 
-### Late and early work
+### Late work {#late-work}
 
 ::: {.callout-note appearance="simple"}
 ## Watch: Late work and tokens
@@ -525,9 +540,19 @@ Watch it online: <https://geog370.org/videos/syllabus-late-work.mp4>
 :::
 :::
 
-The deadline for assignments and projects is **11:59 pm Eastern** on Canvas. You can use tokens to turn work in late, and the cost rises the longer you wait. Work isn't accepted after the last day for late work, and resubmissions aren't accepted after the last day to resubmit (see [Assignment and project deadlines](#assignment-and-project-deadlines)). There is no grade penalty for late work, only a token cost, so turning work in late is better than not turning it in. **You can earn a token by submitting early!**
+The deadline for exercises and projects is **5 pm Eastern** on Canvas, in the right assignment upload. Double-check that the right file went up. You can use tokens to turn work in late.
 
-If you turn in work late for any reason (a poor internet connection, the wrong submission site, Canvas issues), it is late. Tokens are there to give you flexibility. If you run out, late work won't count toward your final grade.
+The same rules apply to exercises and projects:
+
+- **Days 1 to 4 late: free.** There is no penalty for the first four days. An exercise due Friday at 5 pm can be turned in until Tuesday at 5 pm at no cost.
+- **Days 5 to 7 late: 2 tokens.**
+- **Days 8 to 10 late: 4 tokens.**
+- **Days 11 to 13 late: 8 tokens.**
+- **After 13 days:** you can't turn in an assignment for the first time. (Work you already turned in can still be resubmitted.)
+
+A late project milestone holds up your quad's feedback and can cost you an *Excellent* on that project. There is no grade penalty for turning in work late, only a token cost, and late work can be resubmitted, though the window to resubmit is shorter. Turning work in late is always better than not turning it in.
+
+If you turn in work late for any reason (a poor internet connection, the wrong submission site, Canvas issues), it is late. Tokens are there to give you flexibility. If something serious is going on in your life, email Dr. Parr *before* the deadline.
 
 ### Negative tokens
 
@@ -535,7 +560,7 @@ If you have negative tokens at the end of the semester, the assignments that use
 
 ## Attendance
 
-Attendance is taken in class with Poll Everywhere. You and your classmates learn better when you're present, both physically and mentally. Class attendance can affect your grade (see *Absences allowed* in the grade bundles). If you miss class for any reason, you are still responsible for what was covered, including lecture material, discussions, assessments, and assignment requirements. Ask your classmates what you missed.
+Attendance is taken in class with Poll Everywhere and exit tickets (on exam days, the exam counts). You and your classmates learn better when you're present, both physically and mentally. Class attendance can affect your grade (see *Absences allowed* in the grade bundles). If you miss class for any reason, you are still responsible for what was covered, including discussions, activities, assessments, and assignment requirements. Ask your quad what you missed.
 
 ## Top Student award
 
@@ -556,11 +581,11 @@ That's not really a question, but I hear it a lot from students who are nervous 
 **Is it okay to visit office hours?**\
 Yes! For any reason. Stop by to ask about the class, jobs, or life, or just to chat. Or just nerd out. Times and places are on the [Office Hours](office-hours.qmd) page.
 
-**What if I *almost* meet the requirements for the next grade bundle, like everything for a B except one assignment?**\
+**What if I *almost* meet the requirements for the next grade bundle, like everything for a B except one exercise?**\
 Then you've earned a C, and there's nothing wrong with that. In some cases the instructor may consider a +/- grade (a C+ here), but don't count on it. The specifications are there for a reason.
 
 **Can I really pick my grade and the work I want to do?**\
-Yes! As long as your work is *Satisfactory* or *Excellent* by each assignment's specifications, you're in good shape. If you're motivated for an A, you'll learn and do more. There's no reason anyone should fail this class.
+Yes! As long as your work is *Satisfactory* or *Excellent* by the specifications of each exercise and project, you're in good shape. If you're motivated for an A, you'll learn and do more. There's no reason anyone should fail this class.
 
 ## Artificial intelligence (AI) use
 
