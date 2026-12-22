@@ -386,6 +386,8 @@ Most exercises take about the length of a recitation, though some take longer. S
 
 A two-minute video on quads: the classmates who support you on your projects, the four support roles, and how presentations work. The video has captions, and the transcript is below it.
 
+The video uses older names for two of the roles. The *technical reviewer* in the video is the **Data Steward**, and the *design reviewer* is the **Map Critic**. The role names in the syllabus and the Quad Handbook are the ones we use.
+
 ::: {.content-visible when-format="html"}
 ::: {.content-visible when-profile="geog370"}
 {{< video /videos/syllabus-quad.mp4 title="Your quad" aspect-ratio="16x9" >}}
