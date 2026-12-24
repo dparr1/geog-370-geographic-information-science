@@ -1,0 +1,225 @@
+# How Grading Works {.unnumbered}
+
+```{=html}
+<!--
+  Grading, tokens, late work, and revising. Split out of syllabus.qmd in
+  Dec 2026 to keep the syllabus short, as on geog215.org. The grade bundles
+  table lives in _grade-bundles.qmd and is included here and in the
+  syllabus. Anchors #tokens and #late-work are linked from checklist.qmd
+  (and scripts/make-checklist.py).
+-->
+```
+
+This class doesn't use points. Your work is checked against clear specifications, and your final grade comes from the grade bundle you complete. This page explains how that works, and how tokens and late work fit in. The [Syllabus](syllabus.qmd) is the official course document.
+
+A three-minute video on specifications grading: the four marks, grade bundles, revising your work, and tokens. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/syllabus-grading.mp4 title="How grading works" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/syllabus-grading.mp4 title="How grading works" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Hi there, I'm Dr. Parr. In this video, I'll explain how grading works in this class. It's probably different from any class you've taken, so stick with me. Once it clicks, I think you'll find it simpler and a lot less stressful.
+
+Now, most classes give you points. Lose a point here, half a point there, and at the end you get a weighted average that's hard to explain. We don't do that. Instead, each piece of work is checked against a clear list of specifications. Did it meet the standard? Or not yet.
+
+Most work gets one of four marks. E or excellent is exemplary work that shows you've mastered the material, you've gone above and beyond the requirements. S or satisfactory work meets the specifications, maybe with a few minor slip ups. R or revision needed means a major gap or error, and you can fix it. An N, not assessable, means that there isn't enough there to assess how much you've learned.
+
+Now, some smaller pieces of work are even simpler, either it's done and meets the standard and it counts, or it's not yet, and you can revise it again. Your syllabus says which work is marked this way.
+
+So how does this work become a letter grade? With bundles. Each letter grade is a bundle of requirements. So many assignments at satisfactory or better, so many projects, quizzes or exams, and a limit on absences. The higher the grade, the more you show that you've learned. And you can choose which grade bundle that you're working for.
+
+Your syllabus has a bundle table. Each row is a grade and each column is a requirement. Find the grade that you're aiming for and read across. That row is your to-do list for the semester.
+
+Here's the important part. You need every requirement in a row. Say you've got everything for a B, but you're one assignment short. That isn't a B minus, it's whatever the next row down is. The specifications are there for a reason, so plan ahead and keep an eye on every column to make sure you meet the requirements.
+
+Nobody gets everything right the first time, so you can revise. Turn it in, get feedback, fix it, and resubmit. Work that isn't satisfactory yet can be resubmitted, and your syllabus lists anything else you can revise. Each resubmission costs two tokens, and you have four weeks, generally, from when it was first due to turn it back in, although there are some limits in terms of the end of the semester timeline.
+
+Tokens give you flexibility. Everyone starts with one, and you earn more with excellent projects and by showing up and taking part in class. You can spend them on late work or resubmissions and to replace an absence. Tokens aren't grades. Apart from absences, you can't trade them for a better grade.
+
+Why grade this way? Because I care much more about what you learn than points. Pick the bundle that fits best for your goals this semester, plan for it, and come talk to me anytime. The full table for your class is in the syllabus.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/syllabus-grading.mp4>
+:::
+
+## Specifications grading
+
+This course uses an approach to assessing learning called ***specifications grading***. Instead of grading each assignment with points, everything is checked against its specifications, based on whether you show the stated learning goals. Assignments are "bundled" into tiers that reflect a hierarchy of learning goals, and your final grade is based on which bundle you complete. Grades are not the goal of the course: they show which learning goals you have shown that you accomplished.
+
+Since this approach is new to most students, Dr. Parr will take however much time is needed to make sure you understand the expectations and are poised to succeed at your chosen level. His goal is to help every student reach *Satisfactory* or better on every part of the course they take on, and to be transparent about expectations throughout the semester.
+
+You don't need to do every part of the course to pass. You might decide that passing with a D is enough for your goals, and that is perfectly appropriate and worthy of respect, especially if it lets you put your time into other things. If you aim for an A and want to learn as much as you can, know that you are taking on more work, and make sure you are in a personal and academic situation to reach that level of engagement.
+
+## Grade bundles {#grade-bundles}
+
+{{< include _grade-bundles.qmd >}}
+
+## How each kind of work is marked
+
+### Exercises
+
+**Exercises** put GIS into practice: they are where you develop your skills in QGIS and ArcGIS Pro. There are 20 exercises, one for each of Chapters 2 to 21 of the textbook: 13 you do in recitation and 7 on your own. Each exercise has a QGIS and an ArcGIS Pro version, so you can use either program. Exercises are posted on Canvas with detailed instructions and are due on Canvas by **5 pm Eastern** on the due date (see the [Schedule](schedule.qmd)). Most exercises take about the length of a recitation, though some take longer: plan on 2 to 3 hours a week for exercises, on top of the reading.
+
+Exercises are scored **2** (complete: meets the specifications), **1** (needs revision), or **0** (missing or not assessable). An exercise counts as complete in the grade bundles when it scores 2. Exercises can't be scored *Excellent* and don't earn tokens. If an exercise doesn't meet the specifications yet, you get feedback and can resubmit it.
+
+### Projects
+
+There are four **projects**: Project 1, *Mapping a North Carolina Story*; Project 2, *Building and Vetting a Dataset*; Project 3, *Answering a Spatial Question*; and Project 4, *Suitability or Risk Model*. Each project is your own work, done with support from your [quad](quad-handbook.qmd), and each has milestones along the way. All four projects count the same.
+
+Every project has four parts: **milestones**, **your project**, the **presentation**, and **quad support** (the feedback you gave, your feedback log, and your teammates' peer evaluations of you). When your quad doesn't present a project (Project 1 or Project 3, whichever isn't yours), it has three parts. Each project gets one mark (the number is how the mark appears in the Canvas gradebook):
+
+- **E (3): Excellent.** Exemplary work showing mastery of the material. An *Excellent* project also meets the milestones and supports your quad with meaningful feedback along the way, and it earns a token.
+- **S (2): Satisfactory.** Work that meets the requirements for a solid project, with some minor errors, omissions, or misunderstandings.
+- **R (1): Revision needed.** Work with major errors, omissions, or misunderstandings. You can resubmit the parts that need revision.
+- **N (0): Not assessable.** Work that is incomplete, incomprehensible, or shows little understanding of the material.
+
+A teammate's project never changes your project mark. Each project sheet has the full specifications.
+
+### Project presentations
+
+There are four presentation sessions, and you present three times:
+
+- **Project 2, on your own.** Every student presents their own printed map in a gallery walk at Session 2 on Friday, March 19. Half the class stands by their maps and pitches them while the other half walks and votes, then the halves swap.
+- **Project 1 or Project 3, with your quad.** Some quads present Project 1 at Session 1 (Wednesday, February 17) and the rest present Project 3 at Session 3 (Wednesday, April 14). The instructor assigns each quad its session.
+- **Project 4, with your quad.** Every quad presents at Session 4, during the final exam time (to be published by UNC).
+
+In a quad presentation the instructor draws one member at random to present their own project, and anyone in the quad can be asked about it. **A quad presentation counts for every member who meets the Presentation part of that project, drawn or not.** So you can earn at most 3 presentations: an A needs all 3, an A- needs 2, and a B+ or B needs 1.
+
+### Exams
+
+There are five **exams**, one at the end of each unit. Each exam is on paper and takes the first 30 minutes of a class meeting on a screen-free day: bring a pen or pencil; no laptops or phones. Exams are graded in Gradescope, where you'll see your score and feedback; scores also go to Canvas. There is no written final exam: our final exam time is used for Project 4 presentations.
+
+Attendance at exams is mandatory. Exceptions are allowed only for University Approved Absences or allowances from the instructor given *before* the scheduled exam. A missed exam scores 0. Because the bundles use your best exams, one missed exam doesn't rule out any grade. Students who average 90% or higher on Exams 1 to 4 don't need to take Exam 5.
+
+## Revising work {#revising-work}
+
+Grades and feedback are often confused and conflated. Meaningful, timely feedback that helps you improve is far more useful than a grade, and this grading system is designed to separate the two. Use feedback to revise your work or improve future work, and email or visit office hours with specific questions.
+
+Nobody gets everything right the first time, and knowing you can revise lowers the stress of learning.
+
+- An exercise that isn't complete yet, or a project scored *Revision needed*, can be resubmitted.
+- A project scored *Satisfactory* can be resubmitted only if you met every milestone.
+- Late work can be resubmitted too.
+- Each resubmission costs **2 tokens**.
+- You can resubmit up to **4 weeks after the work was first due**, unless the semester ends first. The window starts on the due date, not the day you turned the work in, so late work has less time left to revise.
+
+## Tokens {#tokens}
+
+Since most work is checked against specifications, missing *Satisfactory* can feel high-stakes. Tokens give you flexibility. Every student starts the course with **1 token**, and your balance is in the Canvas gradebook. Tokens are not grades: **apart from replacing absences, you can't trade tokens for a better grade.**
+
+A one-minute video on how to earn and spend tokens. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/syllabus-tokens.mp4 title="Tokens in one minute" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/syllabus-tokens.mp4 title="Tokens in one minute" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Hi, I'm Dr. Parr. Tokens are how this class builds in flexibility. Here's how they work in one minute. Every student starts the semester with one token.
+
+You can check your balance anytime on the Canvas gradebook. You earn more by scoring excellent on a project, coming to class and taking part in class activities, and by going above and beyond like asking great questions or sharing something cool.
+
+You spend them to turn work in late after the four free days, to revise and resubmit work for two tokens, or to replace an absence for three tokens.
+
+Tokens aren't grades. Apart from attendance, you can't trade them for a better grade. And if your balance is negative at the end of the semester, the work that cost the most tokens stops counting. So if you have a lot of negative tokens, you should plan on doing extra assignments to make up for it.
+
+So plan ahead and your tokens will be there when life happens. If you have any questions about it, please let me know.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/syllabus-tokens.mp4>
+:::
+
+**Earn tokens by:**
+
+- Being in the course: every student starts with 1 token.
+- Getting an *Excellent* mark on a project. (Exercises can't be scored *Excellent* and don't earn tokens.)
+- Coming to class and taking part: Poll Everywhere, exit tickets, and in-class activities.
+- At the instructor's discretion: for example, asking great questions, participating, or sharing relevant, cool class-related things.
+
+**Spend tokens to:**
+
+- Turn in an exercise or project late, after the 4 free days (see [Late work](#late-work)).
+- Resubmit an exercise or project (2 tokens each).
+- Replace an absence from class (3 tokens).
+- The instructor may also take tokens away for poor behavior, in extreme circumstances.
+
+## Late work {#late-work}
+
+Exercises and projects are due at **5 pm Eastern** on Canvas, in the right assignment. Double-check that the right file went up. The same rules apply to exercises and projects:
+
+- **Days 1 to 4 late: free.** No penalty. An exercise due Friday at 5 pm can be turned in until Tuesday at 5 pm at no cost.
+- **Days 5 to 7 late: 2 tokens.**
+- **Days 8 to 10 late: 4 tokens.**
+- **Days 11 to 13 late: 8 tokens.**
+- **After 13 days:** you can't turn the work in for the first time. (Work you already turned in can still be resubmitted.)
+
+Late work never lowers your grade: it only costs tokens. Turn it in even if it's late. If work comes in late for any reason (a poor internet connection, the wrong upload, a Canvas glitch), it is late, and that's what tokens are for. For a project, a late milestone also holds up your quad's feedback and can cost you the *Excellent* mark.
+
+If something serious is going on in your life, email Dr. Parr *before* the deadline.
+
+A two-minute video on deadlines, the late-work ladder, and what tokens are for. The video has captions, and the transcript is below it.
+
+::: {.content-visible when-format="html"}
+::: {.content-visible when-profile="geog370"}
+{{< video /videos/syllabus-late-work.mp4 title="Late work and tokens" aspect-ratio="16x9" >}}
+:::
+
+::: {.content-hidden when-profile="geog370"}
+{{< video https://geog370.org/videos/syllabus-late-work.mp4 title="Late work and tokens" aspect-ratio="16x9" >}}
+:::
+
+<details>
+<summary>Read the transcript</summary>
+
+Life happens. Here's how late work works in my classes, in about two minutes.
+
+Every assignment and every project is due at 5 p.m. Eastern time, not midnight. 5 p.m. Turn it in on Canvas, make sure you upload the right assignment and double check that the right file went up.
+
+If you need more time, here's the ladder. The first four days late are free, no tokens, no penalty. Days 5 to 7 cost two tokens. Days 8 to 10 cost four tokens. Days 11 to 13 cost eight tokens. And after 13 days, you can't turn that assignment in for the first time.
+
+So an assignment due Friday at 5 can come in as late as Tuesday at 5, no cost. Projects follow the same rules, but a late milestone holds up your quad's feedback and may impact your ability to get an excellent score on those projects.
+
+Late work never lowers your grade, it only costs tokens. Late work can still be revised and resubmitted, but your window's smaller. Even if you were late, turn it in, it's always better than not turning it in at all.
+
+If work comes in late for any reason, bad connection, the wrong upload, a Canvas glitch, it's late. And that's exactly what tokens are for, to help you when your work is late.
+
+If you end the semester with negative tokens, the assignment that used the most tokens for late work or resubmission stops counting, starting with the biggest until you're back to zero, meaning that negative tokens can impact your grade because you used them to turn things in late or resubmit work.
+
+The best way to save your tokens is to plan ahead, so they're there when you really need them. And if something serious is going on in your life, email me before the deadline and we'll figure it out together. I'm happy to help you out, and I'm here for your support.
+
+</details>
+:::
+
+::: {.content-visible unless-format="html"}
+Watch it online: <https://geog370.org/videos/syllabus-late-work.mp4>
+:::
+
+## The end of the semester {#end-of-semester}
+
+The late-work ladder and the 4-week revision window can't run past the end of the course, so plan any late work or revisions near the end of the semester with that in mind.
+
+## Negative tokens {#negative-tokens}
+
+You can go below zero tokens. If your balance is negative at the end of the semester, the work that used the most tokens for late work or resubmission stops counting toward your final grade. Work is removed starting with the one that used the most tokens, until your balance is zero or more. If you didn't use tokens for late work or resubmission, negative tokens won't affect your grade.
+
+**If your balance is negative, plan to do extra work.** Do more than your grade bundle needs, so that work removed for negative tokens doesn't change your final grade. For example, an A needs 18 complete exercises: if you complete 19 or 20, you have a cushion of one or two exercises that can be removed without changing your grade.

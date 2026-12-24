@@ -24,7 +24,10 @@ under a *Textbook* heading when the page loads (full site only), as on geog215.o
 | Page | File | Sign-in on geog370.org |
 |---|---|---|
 | Welcome (home page) | `index.qmd` | Public |
+| Start Here: course intro videos and the core principles | `start-here.qmd` | Public |
 | Syllabus | `syllabus.qmd` | Public |
+| How Grading Works: marks, presentations, revising, tokens, late work (grade bundles table in `_grade-bundles.qmd`, shared with the syllabus) | `grading.qmd` | Public |
+| Quad Handbook (from the Drive Quad Handbook, without the forms) | `quad-handbook.qmd` | Public |
 | Schedule (Spring 2027 draft; generated, see below) | `schedule.qmd` | Public |
 | Office Hours: course staff and office hours (old `materials.html` redirects here) | `office-hours.qmd` | Students only |
 | Policies: course and University policies | `policies.qmd` | Public |
@@ -38,6 +41,10 @@ The public pages are listed in `PUBLIC_PAGES` in `assets/auth-gate.html`; keep t
 the menu in `_quarto-site.yml`. The syllabus (with the class meetings, units and modules, key dates,
 and deadlines that used to be on a Course resources page) is copied from the Fall 2026 GEOG 370
 Syllabus and Course Resources docs in Google Drive, so update it each semester.
+
+On geog370.org every page shows a "Version: … · Beta (testing)" note under its title
+(`assets/version-note.html`, geog370 profile only). Change `VERSION_DATE` there for a new version
+date, and remove it from `_quarto-geog370.yml` when the site leaves beta.
 
 `schedule.qmd` is generated: edit `data/schedule-spring-2027.json` and run
 `python3 scripts/make-schedule.py`. While `"draft": true` is set there, the page says it is a draft.
@@ -143,7 +150,7 @@ how to write a quiz bank.
 
 | Path | Contents |
 |---|---|
-| `index.qmd`, `syllabus.qmd`, `schedule.qmd`, `office-hours.qmd`, `policies.qmd`, `ai-policy.qmd`, `about.qmd`, `privacy.qmd`, `student-services.qmd` | Course pages |
+| `index.qmd`, `start-here.qmd`, `syllabus.qmd`, `grading.qmd`, `quad-handbook.qmd`, `schedule.qmd`, `office-hours.qmd`, `policies.qmd`, `ai-policy.qmd`, `about.qmd`, `privacy.qmd`, `student-services.qmd` | Course pages |
 | `data/schedule-spring-2027.json`, `scripts/make-schedule.py` | Schedule data and the script that writes `schedule.qmd` |
 | `preface.qmd` | Textbook preface |
 | `units/`, `chapters/` | Unit pages, and one `.qmd` per chapter plus its `-exercise.qmd` and `-quiz.qmd` pages |

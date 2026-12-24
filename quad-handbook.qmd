@@ -1,0 +1,107 @@
+# Quad Handbook {.unnumbered}
+
+```{=html}
+<!--
+  From the GEOG 370 Quad Handbook (made by make_projects.py in the
+  project's spring-2027/build folder and uploaded to Google Drive as
+  "GEOG 370 Spring 2027 - Quad Handbook"), without the forms (A to E),
+  as on geog215.org. Dec 2026: Project 2 is a gallery walk where every
+  student presents their own map, so each student can earn 3
+  presentations. Linked from the syllabus (Class expectations > Quads),
+  Start Here, and How Grading Works.
+-->
+```
+
+**For all four projects.** GEOG 370 Geographic Information Science · Spring 2027 · Dr. David Parr
+
+In this course you do **four individual projects**, and you do them inside a **quad**: a support team of four (sometimes three) classmates. Your quad works together in class, gives you feedback at every milestone, helps you get unstuck, and presents with you. This handbook explains how quads work. The forms it mentions (A to E) are on Canvas, and each project sheet says which form is due when.
+
+## Purpose
+
+**Why individual projects?** Each of you builds every skill yourself: your own question, your own data, your own maps and your own writing. Your grade depends on your own work.
+
+**Why quads?** GIS work is team work. Analysts check each other's data, critique each other's maps, and rehearse each other's briefings before a client or a city council sees them. Giving good feedback is a skill, and explaining someone else's analysis is one of the best tests of whether you understand your own. Your quad also means you always have three people to ask before you get stuck for long.
+
+**Why random presenters?** Your quad presents together twice: at Session 1 (Project 1) or Session 3 (Project 3), as the instructor assigns, and at Session 4 (Project 4). Project 2 is different: at Session 2 every student presents their own map in a gallery walk. Each time your quad presents, it presents together on one member's project, and the instructor draws that member at random. So every student needs a finished talk, and every member needs to know their teammates' projects well enough to answer questions about them.
+
+## How quads work
+
+### Forming quads
+
+- The instructor forms quads before the Project 1 kickoff (Fri Jan 22), using the course survey to mix schedules, experience and majors. Quads are formed within a recitation section, so your quad shares your recitation day and can use the last minutes of recitation for check-ins.
+- Quads stay together through Projects 1 to 3. At the Project 4 kickoff (Mon Apr 12) the instructor may re-form some quads; any new quad writes a new contract.
+- If a quad drops below three members, the instructor merges or rebalances quads.
+- Monday is laptop day when the activity needs software; Wednesdays and Fridays are screen-free. Plan data checks for Monday class or recitation (lab computers have QGIS and ArcGIS Pro), and bring printed drafts to peer reviews that fall on a Wednesday or Friday.
+
+### Support roles rotate
+
+Each member takes one support role per project. Your **roster number** is your place in your quad's alphabetical list of first names, written on the team contract. Roles rotate so that you hold each one over the semester. **In a three-person quad, the Facilitator also covers the extra role.**
+
+| Roster number | Project 1 | Project 2 | Project 3 | Project 4 |
+| :---- | :---- | :---- | :---- | :---- |
+| Member 1 | Facilitator | Data Steward | Map Critic | Presentation Coach |
+| Member 2 | Data Steward | Map Critic | Presentation Coach | Facilitator |
+| Member 3 | Map Critic | Presentation Coach | Facilitator | Data Steward |
+| Member 4 (4-person quads) | Presentation Coach | Facilitator | Data Steward | Map Critic |
+
+| Role | What you do for the quad |
+| :---- | :---- |
+| Facilitator | Runs the quad's check-ins (Form C), keeps everyone on the timeline, and is the quad's contact with the instructor and TA. |
+| Data Steward | Before each milestone, opens every teammate's data in the GIS and checks that it loads, is cited, has a known coordinate reference system, and covers the study area. Reports anything that breaks. |
+| Map Critic | Gives every teammate feedback on their maps and layouts: map type, classification, color (color-blind safe), legend with units, scale, source line. |
+| Presentation Coach | Runs the readiness rehearsal, times every talk, and fills in Form D. |
+
+**Everyone, whatever their role:** comes to check-ins, writes feedback (Form B) on every teammate's Milestone 2 draft, gives their own talk in the rehearsal, and learns enough about each teammate's project to answer a question about it.
+
+### Helping without doing someone's work
+
+| Fine | Not fine |
+| :---- | :---- |
+| Talking through question ideas, study areas and data sources | Running a teammate's analysis or making their map for them |
+| Looking at a teammate's error or odd result together, and pointing to the chapter or tool that would help | Copying a teammate's layers, layout or paragraphs into your project |
+| Commenting on a draft: what's unclear, what's missing, what would make a map clearer | Turning in a map, table or analysis a teammate made |
+| Two members using the same data source, each with their own question, study area or analysis | Two members turning in the same question and analysis |
+
+When a teammate's idea changes your project, record it in your **feedback log**. Using feedback well is part of your grade; it is not cheating.
+
+### The feedback log
+
+The last section of every project write-up is a feedback log like this one. Add rows as you go.
+
+| Date | From | What they suggested | What I did |
+| :---- | :---- | :---- | :---- |
+| Jan 29 | Sam | My question was too broad; pick one variable | Narrowed it to broadband access only |
+| Feb 5 | Ari | The legend has no units | Added "percent of households" |
+| Feb 5 | Jordan | Equal interval puts 80 counties in one class | Switched to quantiles and said why |
+| ... |  |  |  |
+
+### Presentation sessions
+
+1. In a presenting quad, every student turns in their own slides with the final, so any member's project can be presented. (Session 2 is a gallery walk: every student brings their own printed map and pitches it, so steps 2 to 4 don't apply.)
+2. All members of the quad come to the front together.
+3. At the start of the session the instructor draws, at random and in front of the class, one **presenter** and one **alternate** for each quad, all at once.
+4. The presenter presents **their own project**. If the presenter is absent, the alternate presents their own project instead. If both are absent, the instructor draws again from the members present.
+5. Questions can go to **any** member of the quad about the presented project, for example: what feedback did you give, and what changed?
+6. When your quad presents, everyone in it is assessed on the presentation, drawn or not: on having your talk ready and rehearsed, and on being there and ready to answer (see each project's rubric).
+7. An excused absence (illness, university-approved travel, emergency) is not penalized. Tell the instructor and your quad as early as you can.
+
+### How the quad parts are graded
+
+Every project has four parts: milestones, your project, presentation and quad support (three parts when your quad doesn't present that project, which is Project 1 or Project 3). It gets one mark: Excellent (3), Satisfactory (2), Revision Needed (1) or Not Assessable (0), as each project sheet explains. Quad support is the feedback you gave, your feedback log, and your teammates' peer evaluations of you. A teammate's project never changes your project grade. All four projects count the same. Your course grade comes from the [grade bundles](grading.qmd#grade-bundles); for an A you need 3 project presentations (Project 2, plus Project 1 or 3, plus Project 4). A quad presentation counts for every member of the presenting quad who meets the Presentation part, drawn or not.
+
+### When something goes wrong
+
+1. **Talk** at the next check-in, using the contract. Describe what happened, not what kind of person someone is. Agree on a specific fix and a date.
+2. **Write it down** on the check-in form.
+3. **Ask for help.** If the fix hasn't happened by the agreed date, any member can email the instructor or the TA, or come to office hours. Asking is never penalized.
+4. **Instructor decides,** for example by moving a student to another quad.
+
+::: {.callout-warning}
+
+## Signs it's time to ask for help early
+
+- A member has missed two check-ins in a row.
+- Someone's feedback is always "looks good".
+- You're avoiding raising something because it feels awkward.
+- Someone is struggling personally: point them to the Dean of Students or CAPS and let the instructor know.
+:::

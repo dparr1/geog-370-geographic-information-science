@@ -198,7 +198,8 @@ w("## At a glance {#sec-glance}\n")
 w("### Projects and presentations\n")
 w("Each project is your own work, done with support from your **quad** (a team of four, "
   "sometimes three). Each is built in steps (milestones), with peer review before the final. "
-  "Your quad presents at one of Sessions 1 to 3, and every quad presents at Session 4.\n")
+  "Everyone presents their own Project 2 map in the Session 2 gallery walk, your quad "
+  "presents at Session 1 or 3, and every quad presents at Session 4.\n")
 w("| Project | Draws on | Milestones | Presentations |")
 w("|:--|:--|:--|:--|")
 for p in d["projects"]:

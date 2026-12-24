@@ -335,7 +335,7 @@ Everything is due at **5 pm Eastern** unless it says otherwise, and exercises an
 - **Readings:** {n_read} chapters, about {round(total_read / 60)} hours of reading in all (about 30 minutes each). Reading times are estimates for a typical reader; yours may be shorter or longer.
 - **Exercises:** {n_ex} lab exercises, about an hour each, done in your weekly recitation or on your own, usually due on Mondays. Each has a free 4-day extension (shown with the task).
 - **Exams:** 5 short exams (30 minutes, on paper, in class), one per unit. No written final exam.
-- **Projects:** 4 projects with milestones, plus 4 presentation sessions. Your quad presents at one of Sessions 1 to 3, and every quad presents Project 4 during the final exam slot.
+- **Projects:** 4 projects with milestones, plus 4 presentation sessions. Everyone presents their own Project 2 map in the Session 2 gallery walk, your quad presents at Session 1 or 3, and every quad presents Project 4 during the final exam slot.
 - **Quad and learning experiments:** every two weeks you try a new study strategy and share what happened with your quad.
 
 """)
@@ -360,7 +360,7 @@ for wi, (title, anchor, wk) in enumerate(weeks):
 
 w("""## Any time {#sec-any-time}
 
-- **Resubmissions:** you can resubmit work up to 4 weeks after it was first due, or until the end of the semester if that comes first (2 tokens each; see [Tokens](syllabus.qmd#tokens)).
+- **Resubmissions:** you can resubmit work up to 4 weeks after it was first due, or until the end of the semester if that comes first (2 tokens each; see [Tokens](grading.qmd#tokens)).
 - **Late work:** the first 4 days late are free; after that, late work costs tokens. After 13 days late it can't be turned in for the first time.
 - **Stuck?** Try for 15 to 30 minutes, then ask: come to [office hours](office-hours.qmd) or ask your quad.
 
