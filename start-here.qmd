@@ -117,8 +117,6 @@ Watch it online: <https://geog370.org/videos/syllabus-core-principles.mp4>
 
 What a quad is, the four support roles, the one firm line on helping, and how quad presentations work. The [Quad Handbook](quad-handbook.qmd) has the details.
 
-The video uses older names for two of the roles. The *technical reviewer* in the video is the **Data Steward**, and the *design reviewer* is the **Map Critic**. The role names in the syllabus and the Quad Handbook are the ones we use.
-
 ::: {.content-visible when-format="html"}
 ::: {.content-visible when-profile="geog370"}
 {{< video /videos/syllabus-quad.mp4 title="Your quad" aspect-ratio="16x9" >}}
@@ -137,7 +135,7 @@ A quad is a team of four classmates, sometimes three, that I put together before
 
 Why quads? Because people who work with maps and data rarely work alone. They check each other's work, critique each other's maps and graphs, and rehearse each other's talks, and explaining someone else's analysis is one of the best tests of whether you understand your own.
 
-On each project, everyone takes one support role, and the roles rotate so you can try them all. The facilitator runs check-ins and keeps the quad on schedule. The technical reviewer checks that everyone's code or workflow runs. The design reviewer gives feedback on graphs and maps, and the presentation coach runs the rehearsal and times the talks.
+On each project, everyone takes one support role, and the roles rotate so you can try them all. The facilitator runs check-ins and keeps the quad on schedule. The data steward checks that everyone's code or workflow runs. The map critic gives feedback on graphs and maps, and the presentation coach runs the rehearsal and times the talks.
 
 There's one firm line. Helping is great. Talk through ideas, look at an error message together, comment on a draft, but doing someone else's work isn't. Never do a teammate's code, GIS work, or writing, and never copy theirs.
 
