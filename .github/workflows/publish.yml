@@ -139,5 +139,15 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update GEOG 370 book from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+          # daveparr.com also gets pushes from the GEOG 215 book and elsewhere, so
+          # main can move while this job runs and the push is rejected ("fetch
+          # first"). Each book owns its own folder, so rebasing onto the new main
+          # can't conflict: rebase and try again, up to 3 times.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            echo "::warning::Push to daveparr.com rejected (attempt ${attempt}); rebasing onto its latest main."
+            sleep $((attempt * 5))
+            git pull --rebase origin main
+          done
           git push origin HEAD:main
 
