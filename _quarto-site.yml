@@ -2,8 +2,8 @@
 # Used for geog370.org (`--profile geog370` turns this on too).
 book:
   # Top menu on every page: Welcome, Syllabus, Schedule, Checklist, and Textbook.
-  # Welcome, Syllabus, Schedule, Checklist, Policies, AI policy, Student Services,
-  # Privacy policy, and About are public on geog370.org; every other page
+  # Welcome, Start Here, Syllabus, How Grading Works, Schedule, Checklist,
+  # Policies, AI policy, Student Services, Quad Handbook, Privacy policy, and About are public on geog370.org; every other page
   # (Office Hours and the textbook) asks students to sign in (see PUBLIC_PAGES in
   # assets/auth-gate.html). assets/navbar-active.html highlights the item.
   navbar:
@@ -23,13 +23,16 @@ book:
     - part: "Course"
       chapters:
         - index.qmd
+        - start-here.qmd
         - syllabus.qmd
+        - grading.qmd
         - schedule.qmd
         - checklist.qmd
         - office-hours.qmd
         - policies.qmd
         - ai-policy.qmd
         - student-services.qmd
+        - quad-handbook.qmd
         - privacy.qmd
         - about.qmd
     - preface.qmd

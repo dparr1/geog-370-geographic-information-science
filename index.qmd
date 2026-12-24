@@ -64,7 +64,10 @@ And at the end of the day, rest up. Tomorrow, there's more to explore.
 
 | | |
 |:--|:--|
-| [**Syllabus**](syllabus.qmd) | How the course works: units and modules, key dates and deadlines, learning objectives, grading, tokens, and the AI rules. |
+| [**Start Here**](start-here.qmd) | Short videos to watch before the first week: welcome, our core principles, quads, and AI. |
+| [**Syllabus**](syllabus.qmd) | The official course document: units and the textbook, key dates and deadlines, learning objectives, grade bundles, attendance, and the AI rules. |
+| [**How Grading Works**](grading.qmd) | Specifications grading, how each kind of work is marked, revising, tokens, and late work, with short videos. |
+| [**Quad Handbook**](quad-handbook.qmd) | How quads work: support roles, helping without doing someone's work, the feedback log, and presentation sessions. |
 | [**Textbook**](preface.qmd) | The course textbook, with self-check questions and a quiz for each chapter. Students sign in with the email on the class list. Also available as a [PDF](Geographic-Information-Science.pdf). |
 | [**Schedule**](schedule.qmd) | The Spring 2027 plan (draft), day by day: what to read before each class, recitations and exercises, projects, and exams. |
 | [**Office Hours**](office-hours.qmd) | When and where to find Dr. Parr and the teaching assistant. Students sign in with the email on the class list. |
