@@ -41,7 +41,7 @@ Exercises, projects, and grades are on **Canvas**, and announcements and discuss
 **Email:** [daveparr\@unc.edu](mailto:daveparr@unc.edu){.email}\
 **Teams:** [chat with Dr. Parr](https://teams.microsoft.com/l/chat/0/0?users=daveparr@ad.unc.edu)\
 **Zoom:** [unc.zoom.us/my/daveparr](https://unc.zoom.us/my/daveparr)\
-**Office hours:** Mondays 10–11 am (in my office), Tuesdays 4–5 pm (Zoom), Wednesdays 1:30–2:30 pm (in my office)
+**Office hours:** Mondays 10–11 am (in my office), Tuesdays 4–5 pm (Zoom), Wednesdays 1:30–2:15 pm (in my office)
 
 The teaching assistant also holds office hours each week: see the [Office Hours](office-hours.qmd) page. Free peer tutoring is available from the [UNC Learning Center](https://learningcenter.unc.edu/appointment-peer-tutoring/).
 
