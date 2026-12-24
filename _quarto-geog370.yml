@@ -7,6 +7,9 @@ format:
       # Google tag (Google Tag Manager, GTM-PFN96BZ2) on every page.
       - assets/google-tag.html
       - assets/auth-gate.html
+      # Exercise pages stay "coming soon" for students until released on the
+      # admin page's Exercises tab (setup.sql section 17).
+      - assets/exercise-release.html
       # Home-screen app: manifest, icons, iPhone tags, offline service worker.
       - assets/pwa-head.html
     # Google Tag Manager's <noscript> fallback, right after <body>.
