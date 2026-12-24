@@ -15,7 +15,7 @@ Office hours are for everyone: come for help with an assignment or project, ques
 ::: {.content-visible when-profile="geog370"}
 | Who | Email | Office hours | Where |
 |:--|:--|:--|:--|
-| **Dr. David Parr**, instructor | <daveparr@unc.edu> | Mondays 10–11 am<br>Tuesdays 4–5 pm<br>Wednesdays 1:30–2:30 pm | 317B Carolina Hall<br>[Zoom](https://unc.zoom.us/my/daveparr)<br>317B Carolina Hall |
+| **Dr. David Parr**, instructor | <daveparr@unc.edu> | Mondays 10–11 am<br>Tuesdays 4–5 pm<br>Wednesdays 1:30–2:15 pm | 317B Carolina Hall<br>[Zoom](https://unc.zoom.us/my/daveparr)<br>317B Carolina Hall |
 | **Lydia Stranathan**, teaching assistant | <lydstran@unc.edu> | To be announced | To be announced |
 
 ::: {.callout-warning appearance="simple"}
