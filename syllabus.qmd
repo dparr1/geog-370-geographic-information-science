@@ -53,7 +53,7 @@ The teaching assistant also holds office hours each week: see the [Office Hours]
 - **Meeting dates:** January 6 to April 26, 2027
 - **Location:** Carolina Hall 220
 - **Recitations:** Carolina Hall 322. Section 701, Tuesdays 11–11:50 am; Section 702, Thursdays 2–2:50 pm
-- **Final exam time (Project 4 presentations):** to be published by UNC
+- **Final exam time (Project 4 presentations):** Wednesday, April 28, 2027, noon–3 pm, in our classroom
 - **Credit hours:** 3
 - **Prerequisites:** None
 - **Target audience:** Geospatial Data Science majors, GISc minors, Data Science minors, Data Science BA, Geography majors, General Education
@@ -84,7 +84,7 @@ The course has five units. Each unit goes with a part of the [textbook](preface.
 | **Class** (Section 007) | Mondays, Wednesdays, and Fridays, 9:05–9:55 am | Carolina Hall 220 |
 | **Recitation 701** | Tuesdays, 11–11:50 am | Carolina Hall 322 |
 | **Recitation 702** | Thursdays, 2–2:50 pm | Carolina Hall 322 |
-| **Final exam slot** | To be published by UNC (Presentation Session 4) | Carolina Hall 220 |
+| **Final exam slot** | Wednesday, April 28, noon–3 pm (Presentation Session 4) | Carolina Hall 220 |
 
 Class meetings are for activities, discussion, peer review, and presentations, not lecture: read the textbook chapters on this site before class. In your weekly recitation, led by the teaching assistant, you do the week's lab exercise in QGIS or ArcGIS Pro. Both recitation sections do the same exercise. There is no recitation in the first week.
 
@@ -109,7 +109,7 @@ These are the key dates. The [Schedule](schedule.qmd) page has the plan for ever
 | **Wednesday, April 14** | **Project 3 presentations in class (Session 3)** |
 | **Friday, April 23** | **Exam 5 in class** |
 | Monday, April 26 | Last day of class |
-| **Final exam time (to be published by UNC)** | **Project 4 presentations (Session 4, every quad presents)** |
+| **Wednesday, April 28** | **Project 4 presentations, noon–3 pm, during the final exam time (Session 4, every quad presents)** |
 
 ### Exercise and project deadlines
 
@@ -120,7 +120,7 @@ Everything is submitted on Canvas by **5 pm Eastern** on the due date. Exercises
 | **P1** Mapping a North Carolina Story | Kickoff Fri Jan 22 · M1 question + joined data Fri Jan 29 · M2 draft map for peer review Fri Feb 5 | **Mon Feb 15** | Session 1: Wed Feb 17 |
 | **P2** Building and Vetting a Dataset | Kickoff Fri Feb 19 · M1 study area + data inventory Wed Feb 24 · M2 draft quality report for peer review Fri Mar 5 | **Wed Mar 17** | Session 2: Fri Mar 19 (gallery walk) |
 | **P3** Answering a Spatial Question | Kickoff Mon Mar 22 · M1 question + geocoded data Wed Mar 31 · M2 draft maps and memo for peer review Mon Apr 5 | **Mon Apr 12** | Session 3: Wed Apr 14 |
-| **P4** Suitability or Risk Model | Kickoff Mon Apr 12 · M1 proposal Fri Apr 16 · M2 full draft for peer review Wed Apr 21 · M3 practice run Mon Apr 26 | **Final exam time** | Session 4: final exam time (every quad) |
+| **P4** Suitability or Risk Model | Kickoff Mon Apr 12 · M1 proposal Fri Apr 16 · M2 full draft for peer review Wed Apr 21 · M3 practice run Mon Apr 26 | **Wed Apr 28, noon** | Session 4: Wed Apr 28, noon–3 pm, final exam time (every quad) |
 
 ## Learning objectives
 

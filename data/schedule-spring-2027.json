@@ -24,9 +24,9 @@
   }
  },
  "final_slot": {
-  "day": "TBD",
-  "start": "",
-  "end": ""
+  "day": "Wed Apr 28",
+  "start": "12:00",
+  "end": "15:00"
  },
  "due_time": "17:00",
  "no_class": [
@@ -79,8 +79,8 @@
   {
    "project": "P4 Suitability or Risk Model",
    "draws_on": "Unit 5 (Ch 18 to 21: interpolation, kriging, suitability, risk) plus the whole course",
-   "milestones": "Kickoff Mon Apr 12 · M1 proposal Fri Apr 16 · M2 full draft for peer review Wed Apr 21 · M3 practice run Mon Apr 26 · Final Final exam slot",
-   "presentation": "Session 4: final exam slot (every quad)"
+   "milestones": "Kickoff Mon Apr 12 · M1 proposal Fri Apr 16 · M2 full draft for peer review Wed Apr 21 · M3 practice run Mon Apr 26 · Final Wed Apr 28, noon",
+   "presentation": "Session 4: Wed Apr 28, noon to 3 pm, final exam slot (every quad)"
   }
  ],
  "exams": [
@@ -762,14 +762,14 @@
    ]
   },
   {
-   "title": "Final exam slot · date and time to be published by UNC",
+   "title": "Final exam slot · Wed Apr 28, noon to 3 pm",
    "classes": [
     {
      "class": "final",
-     "day": "TBD",
+     "day": "Wed Apr 28",
      "laptop": "no",
      "title": "Presentation Session 4",
-     "in_class": "PRESENTATION SESSION 4: every quad presents Project 4 (6 min per quad), in the final exam slot (UNC publishes the time in early spring). No written final exam.",
+     "in_class": "PRESENTATION SESSION 4: every quad presents Project 4 (6 min per quad), in the final exam slot. No written final exam.",
      "read": "",
      "due": [
       "PROJECT 4 FINAL (at the start of the slot)"

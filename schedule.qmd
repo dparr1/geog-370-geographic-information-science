@@ -10,7 +10,7 @@
 ```
 
 ::: {.callout-warning appearance="simple"}
-**Draft.** This is the working plan for Spring 2027. The final exam slot is not published yet, and any date here can change.
+**Draft.** This is the working plan for Spring 2027, and any date here can change.
 :::
 
 This is the day-by-day plan for GEOG 370 in Spring 2027. We meet **Mondays, Wednesdays, and Fridays, 9:05 am to 9:55 am** (Carolina Hall 220), and you also have **one recitation a week**: Section 701 on Tuesdays or Section 702 on Thursdays, in a computer lab with the teaching assistant. Read each chapter *before* the class it is listed for: class time is for activities, discussion, peer review, and presentations, not lecture. Everything is due at **5 pm Eastern** on the day listed unless it says otherwise.
@@ -72,7 +72,7 @@ Each project is your own work, done with support from your **quad** (a team of f
 | **P1 Mapping a North Carolina Story** | Units 1 and 2 (Ch 1 to 8: data models, coordinates, projections, queries, joins, classification) | Kickoff Fri Jan 22 · M1 question + joined data Fri Jan 29 · M2 draft map for peer review Fri Feb 5 · Final Mon Feb 15 | Session 1: Wed Feb 17 |
 | **P2 Building and Vetting a Dataset** | Unit 3 (Ch 9 to 13: Census, federal data, OpenStreetMap, uncertainty, DEMs) | Kickoff Fri Feb 19 · M1 study area + data inventory Wed Feb 24 · M2 draft quality report for peer review Fri Mar 5 · Final Wed Mar 17 | Session 2: Fri Mar 19 (gallery walk) |
 | **P3 Answering a Spatial Question** | Unit 4 (Ch 14 to 17: buffers and overlay, geocoding, density, raster analysis) | Kickoff Mon Mar 22 · M1 question + geocoded data Wed Mar 31 · M2 draft maps and memo for peer review Mon Apr 5 · Final Mon Apr 12 | Session 3: Wed Apr 14 |
-| **P4 Suitability or Risk Model** | Unit 5 (Ch 18 to 21: interpolation, kriging, suitability, risk) plus the whole course | Kickoff Mon Apr 12 · M1 proposal Fri Apr 16 · M2 full draft for peer review Wed Apr 21 · M3 practice run Mon Apr 26 · Final Final exam slot | Session 4: final exam slot (every quad) |
+| **P4 Suitability or Risk Model** | Unit 5 (Ch 18 to 21: interpolation, kriging, suitability, risk) plus the whole course | Kickoff Mon Apr 12 · M1 proposal Fri Apr 16 · M2 full draft for peer review Wed Apr 21 · M3 practice run Mon Apr 26 · Final Wed Apr 28, noon | Session 4: Wed Apr 28, noon to 3 pm, final exam slot (every quad) |
 
 ### Exams
 
@@ -553,12 +553,12 @@ No class and nothing due.
 
 :::
 
-### Final exam slot · date and time to be published by UNC
+### Final exam slot · Wed Apr 28, noon to 3 pm
 
 ::: {.sds-class .sds-present}
-[Final exam slot]{.sds-class-day} [Date and time to be published]{.sds-class-n}
+[Wednesday, April 28, noon to 3 pm]{.sds-class-day} [Final exam slot]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** **PRESENTATION SESSION 4**: every quad presents Project 4 (6 min per quad), in the final exam slot (UNC publishes the time in early spring). No written final exam.
+[Screen-free]{.sds-laptop} **In class:** **PRESENTATION SESSION 4**: every quad presents Project 4 (6 min per quad), in the final exam slot. No written final exam.
 
 **Due at the start:** PROJECT 4 FINAL (at the start of the slot)
 
