@@ -94,6 +94,6 @@ Sign in inside the app by typing the 6-digit code from the sign-in email (the li
 - **Gen Ed:** IDEAs in Action FC-QUANT or FC-NATSCI
 - **Software:** QGIS and ArcGIS Pro (installed on the recitation lab computers)
 - **Assignments and grades:** on Canvas. Announcements and discussion are on Microsoft Teams.
-- **Final exam:** Wednesday, April 28, 2027, noon–3 pm, in our classroom
+- **Final exam time (Project 4 presentations):** Wednesday, April 28, 2027, noon–3 pm, in our classroom
 
 :::
