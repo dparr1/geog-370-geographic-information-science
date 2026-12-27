@@ -10,8 +10,7 @@ Office hours are for everyone: come for help with an assignment or project, ques
 
 <!-- Staff emails and office hours appear only on geog370.org, behind the
      sign-in. The public copy on daveparr.com leaves them out.
-     PLACEHOLDER: Dr. Parr's hours are still the Fall 2026 hours, and the TA's
-     hours and room are not set yet. Update them once Spring 2027 hours are set. -->
+     TO FILL IN (David): the TA's office hours and room. -->
 ::: {.content-visible when-profile="geog370"}
 | Who | Email | Office hours | Where |
 |:--|:--|:--|:--|
@@ -19,7 +18,7 @@ Office hours are for everyone: come for help with an assignment or project, ques
 | **Lydia Stranathan**, teaching assistant | <lydstran@unc.edu> | To be announced | To be announced |
 
 ::: {.callout-warning appearance="simple"}
-**Spring 2027 office hours: to be announced.** Dr. Parr's hours above are from Fall 2026. Spring 2027 office hours will be posted here before classes start on January 6.
+**TA office hours: to be announced.** They will be posted here before classes start on January 6.
 :::
 
 You can also message Dr. Parr on [Teams](https://teams.microsoft.com/l/chat/0/0?users=daveparr@ad.unc.edu).
