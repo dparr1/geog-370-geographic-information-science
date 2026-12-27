@@ -110,7 +110,7 @@ def add(day, cat, text, detail="", link="", time="", order=None, when=""):
 exams = {parse_day(e["day"]): e for e in SCHED["exams"]}
 ex_ext = {e["name"]: e["extension"] for e in SCHED["exercises"]}
 final = SCHED["final_slot"]
-# The final exam slot is not published yet ("TBD"): sort it at the start of
+# While the final exam slot is not published ("TBD"), sort it at the start of
 # the exam period and show "Exam slot" instead of a date.
 FINAL_TBD = final["day"] == "TBD"
 final_day = dt.date(YEAR, 4, 28) if FINAL_TBD else parse_day(final["day"])
@@ -145,7 +145,7 @@ for wi, w in enumerate(SCHED["weeks"]):
 
 for wi, (title, anchor, w) in enumerate(weeks):
     for c in w.get("classes", []):
-        if c["day"] == "TBD":
+        if c["class"] == "final" or c["day"] == "TBD":   # added below
             continue
         day = parse_day(c["day"])
         week_of[day] = wi
@@ -223,13 +223,23 @@ for wi, (title, anchor, w) in enumerate(weeks):
 # Final exam slot (not a numbered class)
 fw = next(i for i, (_, a, _) in enumerate(weeks) if a == "final-slot")
 week_of[final_day] = fw
-slot = "TBA" if FINAL_TBD else f"{final['start']} to {final['end']}"
+
+
+def clock(s):
+    h, m = map(int, s.split(":"))
+    if (h, m) == (12, 0):
+        return "noon"
+    return f"{h % 12 or 12}" + (f":{m:02d}" if m else "") + (" am" if h < 12 else " pm")
+
+
 add(final_day, "project", "Project 4 final due (report, map layouts, and slides)",
-    "Due at the start of the final exam slot.", time="start of slot",
+    "Due at the start of the final exam slot.",
+    time="start of slot" if FINAL_TBD else clock(final["start"]),
     when="Exam slot" if FINAL_TBD else "")
 add(final_day, "present", "Presentation Session 4: every quad presents Project 4",
-    "In our final exam slot (UNC publishes the date and time in early spring). No written final exam.",
-    time="exam slot", when="Exam slot" if FINAL_TBD else "")
+    "In our final exam slot" + (" (UNC publishes the date and time in early spring)" if FINAL_TBD else "")
+    + ". No written final exam.",
+    time="exam slot" if FINAL_TBD else f"{clock(final['start'])} to {clock(final['end'])}", when="Exam slot" if FINAL_TBD else "")
 for t in EXTRA["tasks"][:0]:
     pass
 

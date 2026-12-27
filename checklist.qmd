@@ -269,12 +269,12 @@ No class and nothing due. Rest, or get ahead on reading.
 </ul>
 ```
 
-## Final exam slot · date and time to be published by UNC {#sec-final-slot}
+## Final exam slot · Wed Apr 28, noon to 3 pm {#sec-final-slot}
 
 ```{=html}
 <ul class="ck-list" data-week="final-slot" data-start="2027-04-28" data-end="2027-04-28">
-<li class="ck-item ck-present" data-id="c39be2c750" data-cat="present" data-date="2027-04-28"><input type="checkbox" id="ck-c39be2c750" aria-labelledby="ck-c39be2c750-t"><div class="ck-body"><span class="ck-when">Exam slot · exam slot</span> <span class="ck-tag">Presentation</span><span class="ck-text" id="ck-c39be2c750-t">Presentation Session 4: every quad presents Project 4</span><span class="ck-detail">In our final exam slot (UNC publishes the date and time in early spring). No written final exam.</span></div></li>
-<li class="ck-item ck-project" data-id="f17ecbebec" data-cat="project" data-date="2027-04-28"><input type="checkbox" id="ck-f17ecbebec" aria-labelledby="ck-f17ecbebec-t"><div class="ck-body"><span class="ck-when">Exam slot · start of slot</span> <span class="ck-tag">Project</span><span class="ck-text" id="ck-f17ecbebec-t">Project 4 final due (report, map layouts, and slides)</span><span class="ck-detail">Due at the start of the final exam slot.</span></div></li>
+<li class="ck-item ck-present" data-id="c39be2c750" data-cat="present" data-date="2027-04-28"><input type="checkbox" id="ck-c39be2c750" aria-labelledby="ck-c39be2c750-t"><div class="ck-body"><span class="ck-when">Wed Apr 28 · noon to 3 pm</span> <span class="ck-tag">Presentation</span><span class="ck-text" id="ck-c39be2c750-t">Presentation Session 4: every quad presents Project 4</span><span class="ck-detail">In our final exam slot. No written final exam.</span></div></li>
+<li class="ck-item ck-project" data-id="f17ecbebec" data-cat="project" data-date="2027-04-28"><input type="checkbox" id="ck-f17ecbebec" aria-labelledby="ck-f17ecbebec-t"><div class="ck-body"><span class="ck-when">Wed Apr 28 · noon</span> <span class="ck-tag">Project</span><span class="ck-text" id="ck-f17ecbebec-t">Project 4 final due (report, map layouts, and slides)</span><span class="ck-detail">Due at the start of the final exam slot.</span></div></li>
 </ul>
 ```
 

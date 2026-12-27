@@ -67,6 +67,8 @@ def long_day(day):
 
 
 def clock(t):
+    if (t.hour, t.minute) == (12, 0):
+        return "noon"
     s = f"{t.hour % 12 or 12}" + (f":{t.minute:02d}" if t.minute else "")
     return s + (" am" if t.hour < 12 else " pm")
 
@@ -109,6 +111,7 @@ def md_cell(s):
 meets = d["meets"]
 start, end = hm(meets["start"]), hm(meets["end"])
 due_t = hm(d["due_time"])
+final_start, final_end = hm(d["final_slot"]["start"]), hm(d["final_slot"]["end"])
 recs = d["recitations"]
 
 # ------------------------------------------------------------------ page
@@ -127,7 +130,7 @@ w("""# Schedule {.unnumbered}
 """)
 if d.get("draft"):
     w("""::: {.callout-warning appearance="simple"}
-**Draft.** This is the working plan for Spring 2027. The final exam slot is not published yet, and any date here can change.
+**Draft.** This is the working plan for Spring 2027, and any date here can change.
 :::
 """)
 w(f"This is the day-by-day plan for GEOG 370 in {d['term']}. We meet "
@@ -244,8 +247,9 @@ for wk in d["weeks"]:
                 else " .sds-present" if inc.startswith("PRESENTATION") else "")
         inc = re.sub(r"^(EXAM \d|PRESENTATION SESSION \d)", r"**\1**", inc)
         final = c["class"] == "final"
-        when = "Final exam slot" if final else long_day(day)
-        sub = "Date and time to be published" if final else f"Class {c['class']}"
+        when = (f"{long_day(day)}, {clock(final_start)} to {clock(final_end)}" if final
+                else long_day(day))
+        sub = "Final exam slot" if final else f"Class {c['class']}"
         w(f"::: {{.sds-class{kind}}}")
         w(f"[{when}]{{.sds-class-day}} [{sub}]{{.sds-class-n}}\n")
         lap = c.get("laptop", "no")
@@ -377,8 +381,12 @@ def build_ics(sec):
     for wk in d["weeks"]:
         for c in wk["classes"]:
             day = parse_day(c["day"])
-            if not day:          # final exam slot: added once UNC publishes it
+            if not day:
                 continue
+            # The final exam slot has its own times, and its work is due at the start.
+            final = c["class"] == "final"
+            s_t, e_t = (final_start, final_end) if final else (start, end)
+            d_t = final_start if final else due_t
             lap = c.get("laptop", "no")
             desc = [("Laptop day: bring your laptop if you have one. " if lap == "yes" else
                      "Laptops optional today. " if lap == "optional" else
@@ -386,13 +394,13 @@ def build_ics(sec):
             if c["read"]:
                 desc.append(f"Read before class: {c['read']}")
             if c["due"]:
-                desc.append("Due today by 5 pm: " + "; ".join(c["due"]))
+                desc.append(f"Due today by {clock(d_t)}: " + "; ".join(c["due"]))
             desc.append(f"Full schedule: {PAGE_URL}")
             summary = short_summary(c) + (" (bring laptop)" if lap == "yes" else "")
-            event(f"class-{day:%Y%m%d}", summary, "DTSTART;" + local(day, start),
-                  "DTEND;" + local(day, end), "\n\n".join(desc), meets["location"])
+            event(f"class-{day:%Y%m%d}", summary, "DTSTART;" + local(day, s_t),
+                  "DTEND;" + local(day, e_t), "\n\n".join(desc), meets["location"])
             for item in c["due"]:
-                deadline(item, day, due_t)
+                deadline(item, day, d_t)
 
     r = recs[sec]
     key = "tue" if r["day"] == "Tuesday" else "thu"
