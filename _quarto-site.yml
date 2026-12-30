@@ -32,6 +32,7 @@ book:
         - policies.qmd
         - ai-policy.qmd
         - student-services.qmd
+        - learning-experiments.qmd
         - quad-handbook.qmd
         - privacy.qmd
         - about.qmd

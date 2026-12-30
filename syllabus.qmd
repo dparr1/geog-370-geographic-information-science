@@ -210,6 +210,10 @@ You do each of the four projects on your own, but never alone: you work inside a
 
 The instructor forms quads, and your quad meets for the first time at the Project 1 kickoff on Friday, January 22, to write its team contract. If your quad isn't working, talk about it at your next check-in, write down what you agree, and if it still isn't fixed, come see Dr. Parr. Asking for help is never penalized. The [Quad Handbook](quad-handbook.qmd) explains the roles, the feedback forms, and how presentations work, and the [Start Here](start-here.qmd) page has a video about quads.
 
+### Learning experiments
+
+Six times this semester you design a small **learning experiment** that runs for two weeks: pick one study strategy, predict what it will change, use it at least three times on your GEOG 370 work, and track one number, like your chapter quiz score. You share your design with your quad, and two weeks later you report back on what happened. Share days are the last 5 minutes of class every other Friday, from January 22 to April 16, and you look back on all six on the last day of classes, Monday, April 26 (see the [Semester Checklist](checklist.qmd)). The [Learning Experiments Guide](learning-experiments.qmd) has ten ideas to start from and the steps for designing your own. Learning experiments are not graded: a strategy that didn't help is still a useful result.
+
 ## Grading
 
 This class uses ***specifications grading***: instead of points, each piece of work is checked against clear specifications, and your final grade comes from the **grade bundle** you complete. [How Grading Works](grading.qmd) explains the marks, revising, tokens, and late work, with short videos.

@@ -85,6 +85,11 @@ The last section of every project write-up is a feedback log like this one. Add 
 6. When your quad presents, everyone in it is assessed on the presentation, drawn or not: on having your talk ready and rehearsed, and on being there and ready to answer (see each project's rubric).
 7. An excused absence (illness, university-approved travel, emergency) is not penalized. Tell the instructor and your quad as early as you can.
 
+### Learning experiments
+
+Every two weeks you also design a small learning experiment of your own: one study strategy, a prediction, and one number to track. The [Learning Experiments Guide](learning-experiments.qmd) has ten ideas, the steps for designing your own, and the design card.  
+On share days (the last 5 minutes of class every other Friday, from Fri Jan 22 to Fri Apr 16) your quad runs a quick round: each member reports back for about 45 seconds, then pairs swap their next design cards and check them with the four quad-check questions. After class, the Facilitator posts the quad's best tip in the quad's group chat. If someone misses a share day, they post their report and next design card in the quad's group chat by Monday, and a quadmate does the quad check there. Experiments are not graded and don't count toward quad support.
+
 ### How the quad parts are graded
 
 Every project has four parts: milestones, your project, presentation and quad support (three parts when your quad doesn't present that project, which is Project 1 or Project 3). It gets one mark: Excellent (3), Satisfactory (2), Revision Needed (1) or Not Assessable (0), as each project sheet explains. Quad support is the feedback you gave, your feedback log, and your teammates' peer evaluations of you. A teammate's project never changes your project grade. All four projects count the same. Your course grade comes from the [grade bundles](grading.qmd#grade-bundles); for an A you need 3 project presentations (Project 2, plus Project 1 or 3, plus Project 4). A quad presentation counts for every member of the presenting quad who meets the Presentation part, drawn or not.

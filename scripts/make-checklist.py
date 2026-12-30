@@ -346,7 +346,7 @@ Everything is due at **5 pm Eastern** unless it says otherwise, and exercises an
 - **Exercises:** {n_ex} lab exercises, about an hour each, done in your weekly recitation or on your own, usually due on Mondays. Each has a free 4-day extension (shown with the task).
 - **Exams:** 5 short exams (30 minutes, on paper, in class), one per unit. No written final exam.
 - **Projects:** 4 projects with milestones, plus 4 presentation sessions. Everyone presents their own Project 2 map in the Session 2 gallery walk, your quad presents at Session 1 or 3, and every quad presents Project 4 during the final exam slot.
-- **Quad and learning experiments:** every two weeks you try a new study strategy and share what happened with your quad.
+- **Quad and learning experiments:** every two weeks you try a new study strategy and share what happened with your quad (see the [Learning Experiments Guide](learning-experiments.qmd)).
 
 """)
 
