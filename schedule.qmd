@@ -357,7 +357,7 @@ Exam days and presentation sessions are highlighted.
 ::: {.sds-class .sds-exam}
 [Friday, March 5]{.sds-class-day} [Class 24]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** **EXAM 3** (Unit 3, Ch 9 to 13), first 30 minutes. Then: Project 2 peer review. Spring break starts at 5 pm.
+[Screen-free]{.sds-laptop} **In class:** **EXAM 3** (Unit 3, Ch 9 to 13), first 30 minutes. Then: Project 2 peer review; learning experiment share. Spring break starts at 5 pm.
 
 **Due by 5 pm:** P2 Milestone 2: draft quality report for peer review
 
@@ -394,7 +394,7 @@ No class and nothing due.
 ::: {.sds-class .sds-present}
 [Friday, March 19]{.sds-class-day} [Class 27]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** **PRESENTATION SESSION 2**: Project 2 gallery walk with printed maps; class vote.
+[Screen-free]{.sds-laptop} **In class:** **PRESENTATION SESSION 2**: Project 2 gallery walk with printed maps; class vote. Learning experiment share.
 
 :::
 
@@ -447,7 +447,7 @@ No class and nothing due.
 ::: {.sds-class}
 [Friday, April 2]{.sds-class-day} [Class 32]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** Map algebra on grid paper (local, focal, reclassify); cost distance by hand.
+[Screen-free]{.sds-laptop} **In class:** Map algebra on grid paper (local, focal, reclassify); cost distance by hand. Learning experiment share.
 
 **Read before class:** [Ch 17 Raster Analysis](chapters/raster.qmd)
 
@@ -503,7 +503,7 @@ No class and nothing due.
 ::: {.sds-class}
 [Friday, April 16]{.sds-class-day} [Class 38]{.sds-class-n}
 
-[Screen-free]{.sds-laptop} **In class:** Site a campus food truck: the class votes on the weights; whose weights?
+[Screen-free]{.sds-laptop} **In class:** Site a campus food truck: the class votes on the weights; whose weights? Learning experiment share.
 
 **Read before class:** [Ch 20 Suitability Modeling](chapters/suitability-modeling.qmd)
 
