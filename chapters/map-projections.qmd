@@ -196,6 +196,14 @@ The classic example is Greenland and Africa (@fig-greenland). On a Mercator map 
 
 ![Greenland (blue) and Africa (green) on a Mercator map (left) and an equal-area map (right). The dashed red outline is Greenland at its true size, moved to the equator over Africa.](../images/map-projections/greenland-africa.png){#fig-greenland fig-alt="Two maps of the Atlantic side of the world, from Greenland to southern Africa. Left, On a Mercator map: blue Greenland at the top is huge, nearly as tall as Africa below it, which is green. A small dashed red outline of Greenland at its true size sits inside central Africa, covering only a narrow strip. Right, At true size, equal-area: Greenland at the top is a small blue shape, and green Africa is very large. The same dashed red outline of Greenland sits in the middle of Africa, small compared with the continent."}
 
+:::: {.content-visible when-profile="site"}
+::: {.callout-tip appearance="simple"}
+## Try it: the projection playground
+
+Open the [Projection playground](projection-playground.qmd) and drag Greenland down to the Equator. Watch it shrink on Mercator, then switch to an equal-area projection and try again.
+:::
+::::
+
 **Use Mercator for navigation, not for comparing areas.**
 
 ::: {.callout-note .did-you-know appearance="simple" icon=false}

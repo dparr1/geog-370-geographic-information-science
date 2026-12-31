@@ -1,7 +1,8 @@
 # Full site (default profile): course pages, top menu, and the textbook.
 # Used for geog370.org (`--profile geog370` turns this on too).
 book:
-  # Top menu on every page: Welcome, Syllabus, Schedule, Checklist, and Textbook.
+  # Top menu on every page: Welcome, Syllabus, Schedule, Checklist, My Progress,
+  # and Textbook (My Progress needs sign-in on geog370.org).
   # Welcome, Start Here, Syllabus, How Grading Works, Schedule, Checklist,
   # Policies, AI policy, Student Services, Quad Handbook, Privacy policy, and About are public on geog370.org; every other page
   # (Office Hours and the textbook) asks students to sign in (see PUBLIC_PAGES in
@@ -16,6 +17,8 @@ book:
         text: Schedule
       - href: checklist.qmd
         text: Checklist
+      - href: progress.qmd
+        text: My Progress
       - href: preface.qmd
         text: Textbook
 
@@ -28,12 +31,18 @@ book:
         - grading.qmd
         - schedule.qmd
         - checklist.qmd
+        - progress.qmd
+        - my-tokens.qmd
         - office-hours.qmd
+        - puzzle.qmd
         - policies.qmd
         - ai-policy.qmd
         - student-services.qmd
         - learning-experiments.qmd
         - quad-handbook.qmd
+        # Class map gallery: hidden in the sidebar until turned on at
+        # /admin/gallery.html (assets/gallery-link.html; geog370.org only).
+        - gallery.qmd
         - privacy.qmd
         - about.qmd
     - preface.qmd
@@ -50,6 +59,9 @@ book:
         - chapters/map-projections.qmd
         - chapters/map-projections-exercise.qmd
         - chapters/map-projections-quiz.qmd
+        # Drag countries around and watch projections distort them
+        # (assets/projection-playground/). geog370.org only, not the PDF.
+        - chapters/projection-playground.qmd
         - units/unit-1-quiz.qmd
     - part: units/unit-2.qmd
       chapters:
